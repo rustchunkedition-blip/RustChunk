@@ -61,3 +61,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Verify Index/Ledger ID, path, SHA, and primary-decision consistency.
 - Confirm user authorization before crossing a batch boundary.
 - After each repository write, read back the changed files and confirm \`main\` did not move.
+
+## 2026-11-28 — Foundation refresh commit verification
+
+- **Scope:** clean-start rewrite of the seven foundation documents; no source-code implementation or Starling file review.
+- **Commit:** `79fd7426c1ad2419c37b8b593dbe921398025687`.
+- **Parent:** `1676520369a9ed43cbd31faccc51b2f7d71388ee`.
+- **New audit branch HEAD after update:** `79fd7426c1ad2419c37b8b593dbe921398025687`.
+- **Files read back from GitHub:** `.gitignore`, `AUDIT_PROTOCOL.md`, `AUDIT_CONTINUITY.md`, `AUDIT_INDEX.md`, `AUDIT_LEDGER_TEMPLATE.md`, `AUDIT_QA_LOG.md`, and `AUDIT_MEDIA_ARCHIVE.md`.
+- **Read-back result:** all seven returned blob SHAs matched the expected tree entries; content was present for every file.
+- **Tree:** `09b2b4c38c2a09e8eb428d97ec6600db615744a3`; recursive result complete, not truncated; seven target paths present.
+- **main:** remained at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Old:** no write operations performed.
+- **Disposition:** foundation documentation refresh verified. New source-review records remain at 0; architecture pillars remain at 0; target Minecraft version remains unresolved. No implementation, build, test, APK, device, or gameplay result is claimed.
