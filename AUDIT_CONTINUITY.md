@@ -50,13 +50,17 @@ Each source file receives one review record. **A Ledger file may contain at most
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**ARCHITECTURE DISCOVERY METHOD PREPARED; STRUCTURAL SOURCE INVENTORY COMPLETE; SOURCE-CONTENT REVIEW NOT STARTED.**
+**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL SOURCE INVENTORY COMPLETE; SOURCE-CONTENT REVIEW NOT STARTED; BRANCH-PROTECTION GATE UNVERIFIED.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
 - Pinned Starling tree: 12,916 entries (11,727 blobs, 1,189 trees), `truncated:false`.
-- The inventory is metadata-only. No source-file Ledger records or review IDs were created.
-- Next: obtain/confirm the explicit first source-review authorization and selected scope, then execute the discovery method in 25-file checkpoints. Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
+- The inventory is metadata-only. No source-file Ledger records have been created and no source contents have been reviewed.
+- Frozen first selection: 200 unique paths from 11,727 blobs; 11,527 remain queued. See `STARLING_REVIEW_SELECTION_0001_0200.tsv` and `STARLING_SELECTION_REGISTER.md`.
+- The TSV order is authoritative. Each text file must be read to EOF; files over 400 lines use exact consecutive, non-overlapping chunks of at most 400 lines. Any missing/unverifiable chunk blocks progression; no skipping or replacement.
+- The prior protocol's "one Ledger per 50-record batch" wording has been corrected: one Ledger file holds up to 200 records, independent of authorization/checkpoint boundaries.
+- Source review remains blocked until repository branch-protection status is verified or an explicit operational substitute is approved. The GitHub connector could not read classic branch-protection settings; do not infer that protections are absent.
+- Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
 
 ## Resume rules
 1. Re-read this document and `AUDIT_PROTOCOL.md`.

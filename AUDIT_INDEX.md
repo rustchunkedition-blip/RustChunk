@@ -38,11 +38,15 @@ Rules:
 
 ## Ordering and selection
 
-The initial selected path set and its scope must be approved before ID 1 is assigned.
+The first global source-review selection is frozen in:
+- `STARLING_REVIEW_SELECTION_0001_0200.tsv` — 200 exact source paths, each with its blob SHA and byte size.
+- `STARLING_SELECTION_REGISTER.md` — selection rationale, group rules, full-inventory subtraction, and no-missing-line controls.
 
-Default ordering rule once approved: case-sensitive lexicographic ordering of selected blob paths. Exclude paths already present in this Index when selecting the next authorized batch. Do not switch to raw recursive-tree order midway through a sequence.
+Selection size: **200 of 11,727 blobs**. Remaining queue: **11,527 blobs**, retained in `STARLING_TREE_MANIFEST.tsv`. The selection is a focused Android build/startup/runtime tranche, not the first 200 paths in global lexical order. The TSV row order is the only authoritative order: group order first, then case-sensitive ordinal path order within each group.
 
-Do not fetch or review paths beyond the authorized batch. Paths discovered outside scope remain unreviewed and are not counted as completed work.
+Rows 0001–0200 are planned sequence positions, not completed review records. When each file is actually read and recorded, its position becomes its stable Ledger/Index ID. No source file has been reviewed yet. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
+
+For text files, every logical line must be read exactly once through EOF; files over 400 lines use consecutive, non-overlapping chunks no larger than 400 lines, with the final chunk verified against EOF. A missing, duplicate, truncated, or unverified range is not complete. For binary files, record actual complete parser/renderer/playback coverage.
 
 ## Architecture discovery materials
 
@@ -61,22 +65,23 @@ Do not fetch or review paths beyond the authorized batch. Paths discovered outsi
 | Project target and device baseline | CONFIRMED | Minecraft 1.20.1 Vanilla; Galaxy A22 4G / 6 GB RAM / 128 GB |
 | Source commit/tree pin | VERIFIED AT SETUP; RECHECK REQUIRED BEFORE REVIEW | Commit SHA, tree SHA, entry count, \`truncated:false\` |
 | Structural source inventory | COMPLETE | `STARLING_SOURCE_INVENTORY.md` and `STARLING_TREE_MANIFEST.tsv` |
-| Selected source-review scope | NOT STARTED | Explicitly approved categories/paths and deterministic order |
+| Selected source-review scope | FROZEN — 200 PATHS | Selection TSV and register; 200 unique paths match the complete master manifest; 11,527 blobs remain queued |
 | Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
 | QA method | DEFINED | \`AUDIT_QA_LOG.md\` and protocol checks |
 | Media evidence policy | DEFINED | \`AUDIT_MEDIA_ARCHIVE.md\` |
 | Architecture-discovery method | PREPARED | `ARCHITECTURE_DISCOVERY.md`; content review remains unstarted |
 | Dependency/runtime/Android maps | NOT STARTED | Authorized source review and evidence-backed traces |
 | Architecture-pillar map | NOT STARTED | Discovery evidence and reviewed pillar specifications |
+| Branch protections | UNVERIFIED | Connector could not read classic branch-protection settings; verify before source review starts |
 | Implementation | NOT AUTHORIZED | Pillar map and explicit implementation approval |
 
 ## Active records
 
-**No new source-review records yet.**
+**No new source-review records yet.** The selection register freezes the planned sequence positions 0001–0200; it does not claim that any file has been read or reviewed.
 
-| ID range | Reviewed | Blocked | Status |
+| Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
-| None | 0 | 0 | STRUCTURAL INVENTORY COMPLETE; CONTENT REVIEW STILL NOT STARTED; WAITING FOR FIRST REVIEW AUTHORIZATION |
+| 0001–0200 | 200 | 0 | FROZEN / UNREVIEWED; source review waits on final foundation gate |
 
 ## Decision changes and corrections
 

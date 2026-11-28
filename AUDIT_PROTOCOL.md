@@ -116,13 +116,15 @@ Every decision must have a reason tied to inspected evidence. An Index row and i
 
 ## 7. Index and Ledger organization
 
-- \`AUDIT_INDEX.md\` is the canonical global list of new review records.
-- \`AUDIT_LEDGER_TEMPLATE.md\` defines the record schema; it is not evidence that any file has been reviewed.
-- Use one Ledger file per authorized 50-record batch, with a filename whose range exactly matches the first and last record IDs it contains (for example, \`AUDIT_LEDGER_0001_0050.md\`).
-- Do not append records outside the filename's range. Do not split or merge Ledger stages without updating and verifying all cross-references.
-- Choose and record one deterministic path-ordering rule before the first batch. The default is case-sensitive lexicographic path order over the explicitly selected blob paths, after excluding paths already indexed.
-- Never mix raw Git tree ordering and a separately sorted path ordering in the same sequence.
-- New source paths discovered outside the active approved range are queued in the Index as unreviewed additions only if the current scope permits inventory; do not read them ahead of authorization.
+- `AUDIT_INDEX.md` is the canonical global list of source-review records actually created. A selected/unreviewed path is not a completed record.
+- `AUDIT_LEDGER_TEMPLATE.md` defines the exact 15-field schema; it is not evidence that any file has been reviewed.
+- The frozen path set and sequence for the first 200-file authorization are in `STARLING_REVIEW_SELECTION_0001_0200.tsv`; its rules and coverage controls are in `STARLING_SELECTION_REGISTER.md`.
+- The TSV's sequence positions 0001–0200 are planned review order, not proof of review. When a row is actually processed, its sequence position becomes its stable new record ID. Keep IDs aligned with the row order; never skip, swap, reuse, or silently renumber a row.
+- One Ledger file may contain up to **200 records**. This is only a file-capacity limit; it is independent of the 50/100/200 authorization size and the 25-file checkpoint boundaries. A 200-file authorization can fit in one Ledger file; smaller authorizations do not require an arbitrary 50-record-per-file split.
+- Ledger filenames must match the actual first and last IDs stored. Do not append records outside that range or infer contents from a filename. Split before record 201 in a file.
+- At every 25-source-file checkpoint, finish and commit the corresponding records and updates, then read them back before starting the next checkpoint.
+- Never mix raw Git tree order with a different selection order. For the first 200, the selection TSV's row order is definitive. For a later authorization, freeze a new explicit selected set and ordering rule before assigning IDs.
+- Paths outside the frozen authorization remain queued/unreviewed. Do not fetch or inspect them ahead of authorization.
 
 ## 8. QA discipline
 
@@ -133,7 +135,8 @@ At each checkpoint, verify:
 - source paths are unique unless an explicit exception is documented;
 - every Ledger record has each of the 15 fields exactly once;
 - path, SHA, and byte size match the pinned tree;
-- text coverage ranges are consecutive, complete, and end at EOF;
+- the selection sequence is complete and unique; every selected path/SHA/size matches the pinned master manifest, and the queued remainder equals the master manifest minus the selected set;
+- text coverage ranges are consecutive, complete, and end at EOF; every expected line is covered exactly once, with no gaps, overlaps, or skipped chunks;
 - Index and Ledger IDs, paths, and primary decisions agree;
 - Decision values use the approved primary/qualifier distinction;
 - filename ranges match the exact Ledger contents;
@@ -156,7 +159,7 @@ One reviewed source file produces one review record. Divide each authorization i
 
 A 25-file checkpoint is a mandatory registration/verification boundary, not a new-authorization boundary. A 50-file boundary inside an active 100/200 authorization is internal reporting only and does not cancel the larger grant. Stop for fresh authorization only after the full granted amount (50, 100, or 200 files), or earlier for a blocker, material decision, failed checkpoint, or explicit user stop. Never inspect beyond the active authorization.
 
-Ledger capacity is independent: no Ledger file may contain more than 200 records.
+Ledger capacity is independent: no Ledger file may contain more than 200 records. Its filename range must match its actual first and last records; it is not tied to a 50-file authorization batch.
 
 ## 10. Git safety and verification
 
