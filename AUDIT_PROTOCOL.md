@@ -34,24 +34,24 @@ Studying Starling does not mean copying Starling wholesale. RustChunk must have 
 
 The Starling application release and the Minecraft Java version it contains are distinct facts. Neither one decides RustChunk's target version.
 
-## 3. Decisions that must not be guessed
+## 3. Confirmed project definition and remaining decisions
 
-The following project decisions remain open until explicitly decided:
+Confirmed:
+- Target: **Minecraft Java Edition 1.20.1 Vanilla**. Forge is not part of the first playable target.
+- Goal: bring up a working, playable game on Android by whichever technically reliable route is simplest.
+- Reference device: **Samsung Galaxy A22 4G, 6 GB RAM, 128 GB storage**.
+- Direction: Starling is an Android-oriented project derived from Horizon, whose primary project is for PC. No suitable existing Starling release is known to run Minecraft 1.20.1. RustChunk must comprehensively study and document Starling's files and architecture, then port/rewrite what is required for 1.20.1 Vanilla.
 
-- RustChunk's target Minecraft Java version.
-- The first supported gameplay scope (for example, Vanilla single-player versus additional server, mod-loader, or multiplayer requirements).
-- Android minimum OS/API level, supported ABIs, and the reference device/performance class.
-- Runtime and Java strategy, including which components run natively and which are supplied by an Android runtime.
-- Distribution, licensing, asset acquisition, and update model.
+Still to be discovered: exact first playable boundary and measurable stability criteria; Android minimum API/ABIs beyond the A22 baseline; Java/runtime arrangement, native boundaries, rendering/input and packaging; distribution, licensing, assets and updates; and which Starling components can be reused conceptually, adapted, or rewritten after full review.
 
-The Old project historically targeted Minecraft Java 1.20.1, Forge 47.x, and Android. The current Starling pin identifies Minecraft Java 26.3. These are not interchangeable. Do not select 1.20.1, Forge 47.x, or 26.3 by inheritance or convenience. Until the target is decided, mark version-sensitive architecture and implementation choices as BLOCKED / TARGET UNRESOLVED.
+Do not treat Starling 26.3 as compatible with 1.20.1. Do not silently switch to Forge or another Minecraft version. Report blockers and propose alternatives rather than changing the target.
 
 ## 4. Foundation gates
 
 Work proceeds through these gates in order. A later gate cannot be marked complete by assumptions from an earlier one.
 
 ### Gate A — Project definition
-Record the product goal, first milestone, target game version, supported platform/device baseline, runtime model, and explicit exclusions. Separate the first playable milestone from future features. Do not allow launcher polish, mod systems, or multiplayer features to silently expand the first milestone.
+Record the confirmed goal (playable Android game by the simplest reliable route), Minecraft 1.20.1 Vanilla target, Galaxy A22 4G / 6 GB RAM / 128 GB baseline, and exclusions. Derive first-playable scope and stability criteria from complete Starling/Horizon discovery. Keep future features separate.
 
 ### Gate B — Repository and source foundation
 Verify repository ownership, branch policy, source commit/tree pin, license/provenance boundaries, .gitignore protection, and documentation read-back. Confirm that Old is read-only and main remains unchanged.
@@ -142,14 +142,21 @@ At each checkpoint, verify:
 
 When correcting a mistake, add a correction event identifying the earlier record and exact change. Preserve the original finding where chronology matters. A QA PASS applies only to the checks stated; it does not imply semantic correctness or runtime success.
 
-## 9. Work cadence and user authorization
+## 9. Review authorization, checkpoints, and work cadence
 
-- Work in groups of 50 source records when a source-review batch is authorized.
-- Use 25-record internal checkpoints to detect ordering, coverage, and schema errors early.
-- If the user's authorization explicitly covers all 50, continue through the 25-record checkpoint unless a blocker or material decision arises.
-- At the 50-record boundary, report completed range, unchanged/changed/removed/blocked counts where applicable, key findings, QA results, and the next proposed range; then stop for fresh authorization.
-- Never inspect files beyond the authorized boundary merely to get ahead.
-- Related low-risk checks inside the authorized scope may be batched. Do not bundle unrelated work or bypass a separate approval gate.
+Exactly three review authorizations exist:
+
+| Authorization | Source files | 25-file checkpoints |
+|---|---:|---:|
+| **Ordinary** | 50 | 2 |
+| **Exceptional** | 100 | 4 |
+| **Global** | 200 | 8 |
+
+One reviewed source file produces one review record. Divide each authorization into consecutive checkpoints of **25 files**. At the end of every checkpoint, complete Ledger records and relevant Index/QA/Continuity/Protocol/Media updates, commit to GitHub, then read back every changed file. Verify commit/parent, blob SHAs, byte sizes, field labels and values, source evidence, EOF/coverage, Index/Ledger consistency, and branch state. Begin the next 25 files only after read-back QA passes.
+
+A 25-file checkpoint is a mandatory registration/verification boundary, not a new-authorization boundary. A 50-file boundary inside an active 100/200 authorization is internal reporting only and does not cancel the larger grant. Stop for fresh authorization only after the full granted amount (50, 100, or 200 files), or earlier for a blocker, material decision, failed checkpoint, or explicit user stop. Never inspect beyond the active authorization.
+
+Ledger capacity is independent: no Ledger file may contain more than 200 records.
 
 ## 10. Git safety and verification
 
@@ -183,12 +190,6 @@ Keep private inputs outside Git and record only lawful provenance, metadata, has
 
 ## 12. Completion definition for the foundation stage
 
-The foundation stage is ready only when:
-- this protocol and its companion documents have been read back and QA-checked;
-- repository and branch protections are verified;
-- the target-version and first-milestone decision gates are either resolved or explicitly listed as blockers;
-- the Starling source pin and legal/provenance boundaries are recorded;
-- no historical Old records have been silently imported;
-- the initial architecture-pillar proposal is ready for user review.
+The foundation stage is ready only when this protocol and companion documents pass read-back QA; repository/branch protections are verified; Minecraft 1.20.1 Vanilla and the Galaxy A22 4G / 6 GB RAM / 128 GB baseline are recorded; Starling source pin and provenance boundaries are recorded; complete source inventory and architecture-discovery method are ready without importing Old records; and the initial architecture-pillar proposal is grounded in discovery evidence and ready for user review.
 
-Only after this stage is declared ready may pillar design begin. Implementation begins only after the pillar map and each implementation scope are explicitly approved.
+Pillar design may begin only after the foundation is declared ready. Implementation begins only after the pillar map and each implementation scope are explicitly approved.

@@ -74,3 +74,30 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **main:** remained at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Old:** no write operations performed.
 - **Disposition:** foundation documentation refresh verified. New source-review records remain at 0; architecture pillars remain at 0; target Minecraft version remains unresolved. No implementation, build, test, APK, device, or gameplay result is claimed.
+
+
+## 2026-11-28 — Old branch scope-limited study and authorization-method correction
+- **Old repository/ref:** `imamirhosein/RustChunk`, branch `starling-1.20.1-port-audit`, HEAD `24d207aa628cf4e497dd9023e1cd2bfa12f65fa3`.
+- **Scope:** 104 tree entries; 85 files total (67 non-Ledger, 18 Ledger). Contents of all 67 non-Ledger files were examined. Only one Ledger sample, `AUDIT_LEDGER_3601_3800.md`, was read. No other Ledger contents and no full historical 1–3700 reread were performed.
+- **Sample:** 100 records, IDs 3601–3700, 15 fields each. Filename suggests 3601–3800; prevent this mismatch in new files. Records 3601–3625 had `undefined` in `Evidence required before adoption`; validate values, not just labels.
+- **Authorization method from Old QA:** Ordinary 50 files / 2 checkpoints; Exceptional 100 / 4; Global 200 / 8. Each checkpoint is 25 files. Commit records and related docs after every checkpoint, read back and verify before continuing. A checkpoint is not a new authorization boundary. Internal 50-file boundaries do not stop active 100/200 grants.
+- **Independent Ledger capacity:** maximum 200 records per Ledger file.
+- **Historical failures:** field-value shifts despite 15 labels and progress reported without a successful commit. Validate values, commit existence, read-back, and Index/Ledger consistency.
+- **Version conflicts:** Old mixes Vanilla 1.20.1 direction with older Forge/JNI plans and Starling snapshots. New target is Minecraft Java 1.20.1 Vanilla; do not inherit Forge or assume Starling 26.3 is compatible.
+- **Limitations:** scope-limited static/documentary study, not semantic verification of every implementation line and not an executed build/test/runtime assessment. Old remained read-only.
+- **Result:** lessons captured; no new source-review records created.
+
+## 2026-11-28 — Confirmed project target and device baseline
+- **Target:** Minecraft Java Edition 1.20.1 Vanilla.
+- **Goal:** playable Android game using the simplest reliable technical route.
+- **Device:** Samsung Galaxy A22 4G, 6 GB RAM, 128 GB storage.
+- **Direction:** comprehensively inspect/document Starling, then port/rewrite as required for 1.20.1. No existing compatible Starling version is assumed.
+- **Not claimed:** successful port, build, APK, device launch, or gameplay.
+
+## 2026-11-28 — Authorization protocol and companion-document refresh
+- **Scope:** protocol, continuity, Ledger template, QA rules, and Index updated for target, device, authorizations, checkpoints, and Ledger capacity.
+- **Authorization:** Ordinary 50 (2 checkpoints); Exceptional 100 (4); Global 200 (8).
+- **Checkpoint:** after each 25 files, commit records/docs, read back every changed file, verify SHA/size/content/field values/coverage/Index-Ledger alignment/branch state, then continue only after PASS.
+- **Boundary:** 25 is a registration checkpoint, not authorization renewal. Internal 50 boundaries do not stop active 100/200 grants. Stop at full authorization or earlier for blocker/failed QA/explicit stop.
+- **Ledger capacity:** max 200 records per file, independent of authorization.
+- **Commit:** pending until successful GitHub write and read-back.

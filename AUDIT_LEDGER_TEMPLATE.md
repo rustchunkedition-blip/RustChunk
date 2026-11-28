@@ -2,7 +2,7 @@
 
 This template is derived from the 15-field record structure used in the Old RustChunk audit, with explicit fixes for gaps observed in its QA history. The Old project had no standalone template file; this document formalizes the schema for the new project.
 
-Create a record only for an in-scope source blob that has actually been fetched and reviewed.
+Create one record per in-scope source file actually fetched and reviewed; a tree listing alone is not a review.
 
 ## <NEW ID> — <SOURCE PATH>
 
@@ -47,3 +47,10 @@ A qualifier is not a primary decision. In particular, never use Reference as the
 - A passing unit test does not prove APK creation, device launch, playable Minecraft, Forge support, or multiplayer compatibility.
 - Do not treat upstream marketing claims, README statements, screenshots, or old Ledger findings as independent verification.
 - A candidate implementation mapping is not permission to copy upstream code, assets, binaries, or Minecraft files.
+
+
+## Ledger file capacity and naming
+- Maximum **200 records per Ledger file**. This is a file-capacity limit, not an authorization size.
+- Split before the 201st record. An authorization may span one or more Ledger files.
+- Filename range must identify the actual first and last record IDs stored. Do not infer contents or count from an old filename.
+- At every 25-source-file checkpoint, finish and commit corresponding records, then read them back before starting the next checkpoint.
