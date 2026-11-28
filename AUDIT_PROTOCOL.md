@@ -17,6 +17,9 @@ Studying Starling does not mean copying Starling wholesale. RustChunk must have 
 - Make approved documentation and audit-administration changes on the audit branch.
 - Do not merge or move work to \`main\` until review gates are complete and the user explicitly approves.
 
+### Explicit branch-protection decision (2026-11-29)
+The user inspected GitHub Settings → Branches and Rulesets. No classic branch protection rules or repository rulesets were present. The user explicitly declined creating any rule and instructed that no repository settings be imposed or changed. This is accepted and does not block source review. Do not create or change rules without new explicit user authorization. Operational controls in Section 10 are mandatory substitutes; they do not mean formal GitHub branch protection exists.
+
 ### Old project
 - Repository: \`imamirhosein/RustChunk\`
 - Account and repository are strictly read-only.
@@ -193,6 +196,6 @@ Keep private inputs outside Git and record only lawful provenance, metadata, has
 
 ## 12. Completion definition for the foundation stage
 
-The foundation stage is ready only when this protocol and companion documents pass read-back QA; repository/branch protections are verified; Minecraft 1.20.1 Vanilla and the Galaxy A22 4G / 6 GB RAM / 128 GB baseline are recorded; Starling source pin and provenance boundaries are recorded; complete source inventory and architecture-discovery method are ready without importing Old records; and the initial architecture-pillar proposal is grounded in discovery evidence and ready for user review.
+The foundation stage is ready only when this protocol and companion documents pass read-back QA; the user-approved branch-safety decision and its operational controls are recorded (formal GitHub protections remain absent by choice); Minecraft 1.20.1 Vanilla and the Galaxy A22 4G / 6 GB RAM / 128 GB baseline are recorded; Starling source pin and provenance boundaries are recorded; complete source inventory and architecture-discovery method are ready without importing Old records; and the initial architecture-pillar proposal is grounded in discovery evidence and ready for user review.
 
 Pillar design may begin only after the foundation is declared ready. Implementation begins only after the pillar map and each implementation scope are explicitly approved.

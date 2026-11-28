@@ -7,6 +7,7 @@
 - New RustChunk: `rustchunkedition-blip/RustChunk`
 - Active preparation branch: `audit/initial-review`
 - Keep `main` unchanged until explicit user approval.
+- User decision (2026-11-29): do not create or change Rulesets or classic Branch Protection rules. User inspected both settings pages; none existed. Formal absence is accepted; use Protocol §10 operational safeguards only.
 - Old RustChunk: `imamirhosein/RustChunk`; strictly read-only.
 - Starling reference: `rustchunkedition-blip/starling-fork`; read-only at the pinned commit below.
 
@@ -34,7 +35,7 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 | Exceptional | 100 | 4 × 25 |
 | Global | 200 | 8 × 25 |
 
-At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
+At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 25/200 static reviews complete; 175 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
 
 Each source file receives one review record. **A Ledger file may contain at most 200 records.** This capacity is independent of authorization size. Filenames must match actual record ranges and counts.
 
@@ -43,14 +44,14 @@ Each source file receives one review record. **A Ledger file may contain at most
 - That branch had 104 tree entries: 85 files (67 non-Ledger, 18 Ledger).
 - Non-Ledger file contents were examined. Only one Ledger sample, `AUDIT_LEDGER_3601_3800.md`, was read; it contained IDs 3601–3700 (100 records). Other Ledger contents and historical 1–3700 records were not reread.
 - Old QA evidenced the three authorization levels and 25-file checkpoints; its standalone protocol did not consolidate them accurately.
-- No new Starling source file has been reviewed under RustChunk's new sequence. No pillar is approved or implemented.
+- First completed static review: 25 Starling source/documentation files, IDs 0001–0025, in `AUDIT_LEDGER_0001_0025.md`. This is not a runtime/build/test assessment. No pillar is approved or implemented.
 - No build, test, APK, device launch, gameplay, Forge, or multiplayer result is claimed.
 
 ## Lessons retained
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL SOURCE INVENTORY COMPLETE; SOURCE-CONTENT REVIEW NOT STARTED; BRANCH-PROTECTION GATE UNVERIFIED.**
+**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL INVENTORY COMPLETE; CHECKPOINT 0001–0025 STATIC REVIEW COMPLETE; 175 SELECTED FILES REMAIN; FORMAL BRANCH PROTECTION WAIVED BY USER.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
@@ -59,7 +60,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Frozen first selection: 200 unique paths from 11,727 blobs; 11,527 remain queued. See `STARLING_REVIEW_SELECTION_0001_0200.tsv` and `STARLING_SELECTION_REGISTER.md`.
 - The TSV order is authoritative. Each text file must be read to EOF; files over 400 lines use exact consecutive, non-overlapping chunks of at most 400 lines. Any missing/unverifiable chunk blocks progression; no skipping or replacement.
 - The prior protocol's "one Ledger per 50-record batch" wording has been corrected: one Ledger file holds up to 200 records, independent of authorization/checkpoint boundaries.
-- Source review remains blocked until repository branch-protection status is verified or an explicit operational substitute is approved. The GitHub connector could not read classic branch-protection settings; do not infer that protections are absent.
+- The user inspected GitHub Settings → Branches and Rulesets and found no configured protections; the user explicitly refused creating any. This decision is accepted. Never change those settings without new authorization. Operational controls in Protocol §10 are mandatory for all writes.
 - Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
 
 ## Resume rules

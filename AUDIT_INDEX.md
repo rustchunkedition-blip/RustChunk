@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-New record IDs begin at **1** only when the initial source-study scope, selected path set, and deterministic ordering rule are approved. No current Starling source entry has yet been reviewed under this fresh sequence.
+The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0025 are now assigned to the first static-review checkpoint; IDs 0026–0200 remain unreviewed.
 
 ## Project and source pins
 
@@ -44,7 +44,7 @@ The first global source-review selection is frozen in:
 
 Selection size: **200 of 11,727 blobs**. Remaining queue: **11,527 blobs**, retained in `STARLING_TREE_MANIFEST.tsv`. The selection is a focused Android build/startup/runtime tranche, not the first 200 paths in global lexical order. The TSV row order is the only authoritative order: group order first, then case-sensitive ordinal path order within each group.
 
-Rows 0001–0200 are planned sequence positions, not completed review records. When each file is actually read and recorded, its position becomes its stable Ledger/Index ID. No source file has been reviewed yet. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
+Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0025 have complete static-review Ledger records; rows 0026–0200 remain UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
 
 For text files, every logical line must be read exactly once through EOF; files over 400 lines use consecutive, non-overlapping chunks no larger than 400 lines, with the final chunk verified against EOF. A missing, duplicate, truncated, or unverified range is not complete. For binary files, record actual complete parser/renderer/playback coverage.
 
@@ -69,19 +69,21 @@ For text files, every logical line must be read exactly once through EOF; files 
 | Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
 | QA method | DEFINED | \`AUDIT_QA_LOG.md\` and protocol checks |
 | Media evidence policy | DEFINED | \`AUDIT_MEDIA_ARCHIVE.md\` |
-| Architecture-discovery method | PREPARED | `ARCHITECTURE_DISCOVERY.md`; content review remains unstarted |
+| Architecture-discovery method | PREPARED | `ARCHITECTURE_DISCOVERY.md`; source review has begun, architecture maps remain unstarted |
 | Dependency/runtime/Android maps | NOT STARTED | Authorized source review and evidence-backed traces |
 | Architecture-pillar map | NOT STARTED | Discovery evidence and reviewed pillar specifications |
-| Branch protections | UNVERIFIED | Connector could not read classic branch-protection settings; verify before source review starts |
+| Branch protection settings | WAIVED BY USER | User inspected Branch protection rules and Rulesets; no rules exist. User explicitly declined creating any. Use only operational safeguards in Protocol §10; do not alter settings. |
 | Implementation | NOT AUTHORIZED | Pillar map and explicit implementation approval |
 
 ## Active records
 
-**No new source-review records yet.** The selection register freezes the planned sequence positions 0001–0200; it does not claim that any file has been read or reviewed.
+**First checkpoint completed:** `AUDIT_LEDGER_0001_0025.md` contains records 0001–0025, one per selected file. All are COMPLETE_STATIC; no runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
-| 0001–0200 | 200 | 0 | FROZEN / UNREVIEWED; source review waits on final foundation gate |
+| 0001–0025 | 25 | 25 | COMPLETE_STATIC — pending checkpoint read-back QA |
+| 0026–0200 | 175 | 0 | FROZEN / UNREVIEWED |
+| **Total** | **200** | **25** | **25 complete; 175 remaining** |
 
 ## Decision changes and corrections
 
