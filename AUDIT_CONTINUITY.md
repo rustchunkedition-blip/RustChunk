@@ -35,7 +35,7 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 | Exceptional | 100 | 4 × 25 |
 | Global | 200 | 8 × 25 |
 
-At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 25/200 static reviews complete; 175 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
+At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 50/200 static reviews recorded; checkpoint 1 QA PASS; checkpoint 2 read-back QA pending; 150 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
 
 Each source file receives one review record. **A Ledger file may contain at most 200 records.** This capacity is independent of authorization size. Filenames must match actual record ranges and counts.
 
@@ -44,7 +44,7 @@ Each source file receives one review record. **A Ledger file may contain at most
 - That branch had 104 tree entries: 85 files (67 non-Ledger, 18 Ledger).
 - Non-Ledger file contents were examined. Only one Ledger sample, `AUDIT_LEDGER_3601_3800.md`, was read; it contained IDs 3601–3700 (100 records). Other Ledger contents and historical 1–3700 records were not reread.
 - Old QA evidenced the three authorization levels and 25-file checkpoints; its standalone protocol did not consolidate them accurately.
-- First completed static review: 25 Starling source/documentation files, IDs 0001–0025, in `AUDIT_LEDGER_0001_0025.md`. This is not a runtime/build/test assessment. No pillar is approved or implemented.
+- Two static review checkpoints cover 50 Starling files, IDs 0001–0050, in `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md`. This is not a runtime/build/test assessment. No pillar is approved or implemented.
 - No build, test, APK, device launch, gameplay, Forge, or multiplayer result is claimed.
 
 ## Lessons retained

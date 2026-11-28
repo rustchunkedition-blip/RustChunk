@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0025 are now assigned to the first static-review checkpoint; IDs 0026–0200 remain unreviewed.
+The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0050 are now assigned to two completed static-review checkpoints; IDs 0051–0200 remain unreviewed.
 
 ## Project and source pins
 
@@ -44,7 +44,7 @@ The first global source-review selection is frozen in:
 
 Selection size: **200 of 11,727 blobs**. Remaining queue: **11,527 blobs**, retained in `STARLING_TREE_MANIFEST.tsv`. The selection is a focused Android build/startup/runtime tranche, not the first 200 paths in global lexical order. The TSV row order is the only authoritative order: group order first, then case-sensitive ordinal path order within each group.
 
-Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0025 have complete static-review Ledger records; rows 0026–0200 remain UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
+Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0050 have complete static-review Ledger records; rows 0051–0200 remain UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
 
 For text files, every logical line must be read exactly once through EOF; files over 400 lines use consecutive, non-overlapping chunks no larger than 400 lines, with the final chunk verified against EOF. A missing, duplicate, truncated, or unverified range is not complete. For binary files, record actual complete parser/renderer/playback coverage.
 
@@ -55,7 +55,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 - Complete path/object manifest: `STARLING_TREE_MANIFEST.tsv`
 - Inventory pin: `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`
 - Inventory scope: 12,916 Git entries (11,727 blobs, 1,189 trees), complete and not truncated.
-- Content-review status: **0 source files reviewed; no Ledger IDs assigned by inventory work.**
+- Inventory-creation status: metadata-only structural discovery; no source content was reviewed during that earlier inventory step. Current review progress is tracked below.
 - These artifacts are metadata-only structural discovery, not source-content review or runtime evidence.
 
 ## Initial readiness state
@@ -77,13 +77,14 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**First checkpoint completed:** `AUDIT_LEDGER_0001_0025.md` contains records 0001–0025, one per selected file. All are COMPLETE_STATIC; no runtime/test claim is made.
+**Two checkpoints completed:** `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md` contain records 0001–0050, one per selected file. All are COMPLETE_STATIC; no runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
-| 0001–0025 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `a21fd215eee9a28e4ce28abe9d5ac32b4f67b730`) |
-| 0026–0200 | 175 | 0 | FROZEN / UNREVIEWED |
-| **Total** | **200** | **25** | **25 complete; 175 remaining** |
+| 0001–0025 | 25 | 25 | COMPLETE_STATIC — **PASS** |
+| 0026–0050 | 25 | 25 | COMPLETE_STATIC — **pending read-back QA** |
+| 0051–0200 | 150 | 0 | FROZEN / UNREVIEWED |
+| **Total** | **200** | **50** | **50 complete; 150 remaining** |
 
 ## Decision changes and corrections
 

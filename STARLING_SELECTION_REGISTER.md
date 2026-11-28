@@ -12,7 +12,7 @@
 | Remaining source files | **11,527**, retained in the master inventory queue |
 | Selection list | `STARLING_REVIEW_SELECTION_0001_0200.tsv` |
 
-This register is a selection/coverage control, not a substitute for the Ledger. A row leaves UNREVIEWED only after its blob is SHA/size matched, read through EOF (or parsed by an approved binary method), and recorded in all 15 Ledger fields. Rows 0001–0025 now have COMPLETE_STATIC records; rows 0026–0200 remain UNREVIEWED.
+This register is a selection/coverage control, not a substitute for the Ledger. A row leaves UNREVIEWED only after its blob is SHA/size matched, read through EOF (or parsed by an approved binary method), and recorded in all 15 Ledger fields. Rows 0001–0050 now have COMPLETE_STATIC records; rows 0051–0200 remain UNREVIEWED.
 
 ## Why this selection
 

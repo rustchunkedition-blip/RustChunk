@@ -186,3 +186,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Git integrity:** first content commit parent is verified as `d6238bb7efe40bd08a5eab9a96d6f71373892df6`; correction commit parent is verified as the first content commit. Audit branch ref points to the correction commit. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Branch settings:** no Rulesets or classic Branch Protection rules were created or changed. User's explicit no-settings-change decision remains active; operational safeguards are used.
 - **Checkpoint disposition:** **PASS** for static source coverage, Ledger schema/value integrity, source-to-TSV matching, changed-file read-back, commit ancestry, branch state and main immutability. No build, tests, APK, Android install/launch, gameplay, license clearance, architecture pillar approval or implementation is claimed.
+## 2026-11-29 — Checkpoint 2 source review content commit; read-back QA pending
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Selection:** IDs 0026–0050, 25 exact rows from frozen TSV. Paths, blob SHA and byte size agree with pinned tree; every fetched file returned the corresponding expected blob SHA.
+- **Coverage:** all 25 files read through EOF in single ranges 1–400; observed line counts 10–279, all below the 400-line cap. No missing or overlapping chunks.
+- **Contents:** 17 GitHub scripts/workflows and 8 Cargo manifests; includes GitHub board/issue automation, Android SDK/build and release flows, CI and parity workflows, native-mod management and manifests for mod CLI, service addresses, Android, anti-cheat, assets, benchmarks, bots and chat filter.
+- **Findings recorded:** PR-target scripts that deliberately execute main-branch code only; token scopes and fork safety; mod builds executing source; self-hosted runner trust boundaries; release keystore/environment; persistent parity runner with private reference data; temporary integration workflow; Starling 26.3 version constraints; Rust-version mismatch between root workspace and horizon-android manifest.
+- **Ledger:** `AUDIT_LEDGER_0026_0050.md`, 25 records with all 15 fields; each record `COMPLETE_STATIC`. Static-only; no workflow execution, build/test, APK, device run, gameplay, license clearance or architecture pillar approval.
+- **TSV:** rows 0026–0050 updated to COMPLETE_STATIC; 0001–0025 remain COMPLETE_STATIC; 0051–0200 remain UNREVIEWED.
+- **Progress:** 50/200 selected files recorded, 150 remaining; 11,527 blobs outside the selected authorization remain queued.
+- **Git controls:** audit branch was revalidated at `2c1a00e87b95d1126669777691e808779e9b2597`; main stayed at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected parent and non-force update required.
+- **Disposition:** content prepared for commit; full read-back and checkpoint QA are pending. Do not begin checkpoint 3 until PASS.
