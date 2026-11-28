@@ -44,16 +44,29 @@ Default ordering rule once approved: case-sensitive lexicographic ordering of se
 
 Do not fetch or review paths beyond the authorized batch. Paths discovered outside scope remain unreviewed and are not counted as completed work.
 
+## Architecture discovery materials
+
+- Method: `ARCHITECTURE_DISCOVERY.md`
+- Structural inventory: `STARLING_SOURCE_INVENTORY.md`
+- Complete path/object manifest: `STARLING_TREE_MANIFEST.tsv`
+- Inventory pin: `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`
+- Inventory scope: 12,916 Git entries (11,727 blobs, 1,189 trees), complete and not truncated.
+- Content-review status: **0 source files reviewed; no Ledger IDs assigned by inventory work.**
+- These artifacts are metadata-only structural discovery, not source-content review or runtime evidence.
+
 ## Initial readiness state
 
 | Gate | State | Evidence required |
 |---|---|---|
 | Project target and device baseline | CONFIRMED | Minecraft 1.20.1 Vanilla; Galaxy A22 4G / 6 GB RAM / 128 GB |
 | Source commit/tree pin | VERIFIED AT SETUP; RECHECK REQUIRED BEFORE REVIEW | Commit SHA, tree SHA, entry count, \`truncated:false\` |
-| Selected source-path scope | NOT STARTED | Complete Starling inventory, approved categories/paths, deterministic order |
+| Structural source inventory | COMPLETE | `STARLING_SOURCE_INVENTORY.md` and `STARLING_TREE_MANIFEST.tsv` |
+| Selected source-review scope | NOT STARTED | Explicitly approved categories/paths and deterministic order |
 | Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
 | QA method | DEFINED | \`AUDIT_QA_LOG.md\` and protocol checks |
 | Media evidence policy | DEFINED | \`AUDIT_MEDIA_ARCHIVE.md\` |
+| Architecture-discovery method | PREPARED | `ARCHITECTURE_DISCOVERY.md`; content review remains unstarted |
+| Dependency/runtime/Android maps | NOT STARTED | Authorized source review and evidence-backed traces |
 | Architecture-pillar map | NOT STARTED | Discovery evidence and reviewed pillar specifications |
 | Implementation | NOT AUTHORIZED | Pillar map and explicit implementation approval |
 
@@ -63,7 +76,7 @@ Do not fetch or review paths beyond the authorized batch. Paths discovered outsi
 
 | ID range | Reviewed | Blocked | Status |
 |---|---:|---:|---|
-| None | 0 | 0 | WAITING FOR ARCHITECTURE-DISCOVERY SCOPE AND FIRST REVIEW AUTHORIZATION |
+| None | 0 | 0 | STRUCTURAL INVENTORY COMPLETE; CONTENT REVIEW STILL NOT STARTED; WAITING FOR FIRST REVIEW AUTHORIZATION |
 
 ## Decision changes and corrections
 

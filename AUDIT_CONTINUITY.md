@@ -50,8 +50,13 @@ Each source file receives one review record. **A Ledger file may contain at most
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FOUNDATION DOCUMENTATION — UPDATED FOR THE CONFIRMED TARGET AND AUTHORIZATION MODEL; READ-BACK QA PENDING.**
-After read-back QA, comprehensively discover Starling directories/files, modules, runtime flow, dependencies, and integration boundaries; then propose architecture pillars for user review. Do not implement during discovery.
+**ARCHITECTURE DISCOVERY METHOD PREPARED; STRUCTURAL SOURCE INVENTORY COMPLETE; SOURCE-CONTENT REVIEW NOT STARTED.**
+- Method: `ARCHITECTURE_DISCOVERY.md`.
+- Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
+- Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
+- Pinned Starling tree: 12,916 entries (11,727 blobs, 1,189 trees), `truncated:false`.
+- The inventory is metadata-only. No source-file Ledger records or review IDs were created.
+- Next: obtain/confirm the explicit first source-review authorization and selected scope, then execute the discovery method in 25-file checkpoints. Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
 
 ## Resume rules
 1. Re-read this document and `AUDIT_PROTOCOL.md`.

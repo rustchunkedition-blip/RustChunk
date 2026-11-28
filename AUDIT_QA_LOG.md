@@ -114,3 +114,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **main:** unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Old:** no write operations performed.
 - **Disposition:** documentation refresh read-back verified. This does not establish source-port completion, builds, tests, APK, device launch, or gameplay.
+
+
+## 2026-11-28 — Starling structural inventory and architecture-discovery method prepared
+
+- **RustChunk branch before write:** `audit/initial-review` at `2477c95e4399a26bb22b60b2823397fbe1945e88`; main at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Starling source identity reverified:** `rustchunkedition-blip/starling-fork` branch `starling`, commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Tree response:** 12,916 entries (11,727 blobs, 1,189 trees), `truncated:false`; total blob byte sizes 180,651,889.
+- **Artifacts prepared:** `ARCHITECTURE_DISCOVERY.md`, `STARLING_SOURCE_INVENTORY.md`, and `STARLING_TREE_MANIFEST.tsv`.
+- **Manifest semantics:** one row per tree/blob entry; records object type, blob size where applicable, object SHA, and exact path. Structural metadata only.
+- **Crate inventory:** 75 immediate crate directories under `crates/`.
+- **Scope limitation:** no Starling source-content review, no Ledger review IDs, no implementation/pillar decision, no build, test, APK, device launch or gameplay validation in this stage.
+- **Historical QA correction:** the baseline entry above marked the target Minecraft version UNRESOLVED at setup. That was true at that earlier point; the later confirmed decision (Minecraft Java Edition 1.20.1 Vanilla) supersedes it and remains the active target. This event does not rewrite the historical setup observation.
+- **Result:** pending GitHub commit and read-back QA.
