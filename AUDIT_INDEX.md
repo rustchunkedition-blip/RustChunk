@@ -82,7 +82,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
 | 0001–0025 | 25 | 25 | COMPLETE_STATIC — **PASS** |
-| 0026–0050 | 25 | 25 | COMPLETE_STATIC — **pending read-back QA** |
+| 0026–0050 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `2808637d1989310a974a9c995381a9e228dc828a`) |
 | 0051–0200 | 150 | 0 | FROZEN / UNREVIEWED |
 | **Total** | **200** | **50** | **50 complete; 150 remaining** |
 

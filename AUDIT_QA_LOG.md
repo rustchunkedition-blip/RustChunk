@@ -204,3 +204,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Correction:** Populated field 14 separately for all 25 records with specific evidence gates covering the relevant workflow/token/runner/license/runtime risks. Field 14 now has a non-empty value for every record; all records still contain exactly fields 1–15 in order and no `undefined`.
 - **Scope:** No Starling source file was copied or changed; no new source reread was needed for this metadata repair. The previous commit remains as immutable history; this correction is recorded append-only.
 - **Read-back and checkpoint QA:** pending on this correction commit.
+
+## 2026-11-29 — Checkpoint 2 corrected read-back QA: PASS
+
+- **Content commit:** `580a63b3a7089e7be2f1b9a9b2b45d16c9cdd305`; parent `2c1a00e87b95d1126669777691e808779e9b2597`. Initial read-back found field 14 set to `undefined` in 25 records; this commit remains historical and is superseded by the correction.
+- **Correction commit:** `2808637d1989310a974a9c995381a9e228dc828a`; parent `580a63b3a7089e7be2f1b9a9b2b45d16c9cdd305`; branch ref pointed to this corrected Ledger.
+- **Ledger read-back:** `AUDIT_LEDGER_0026_0050.md` was read in ranges 1–400 and 401–488; both returned blob SHA `9b5e655172ce750e26faf3ab1b6cd386b2ec6838`. Verified IDs 0026–0050, exactly fields 1–15 in order, field 14 populated for every record, no `undefined`, all COMPLETE_STATIC.
+- **Source/selection alignment:** Each Ledger ID/path/SHA/byte size matches its frozen TSV row and the pinned full source tree. The source tree has 12,916 entries and is complete/not truncated. Zero mismatches among the 25 records.
+- **Selection state:** TSV contains 200 selected rows: 50 COMPLETE_STATIC (0001–0050) and 150 UNREVIEWED (0051–0200). The 11,527 blobs outside this authorization remain queued.
+- **Companion documents:** Index and Continuity report 50/200 and 150 remaining; the selection register reports rows 0001–0050 complete; correction history remains append-only.
+- **Git integrity:** correction commit parent verified; audit branch was revalidated at the correction commit before this QA event; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Branch settings:** no Rulesets or classic Branch Protection rules were created or changed, by explicit user decision.
+- **Checkpoint disposition:** **PASS** for source coverage, Ledger schema/value integrity, TSV/tree cross-checks, read-back, commit ancestry, branch state and main immutability. No workflows were executed; no build/test/APK/device/gameplay, license clearance, architecture-pillar approval or implementation is claimed.
