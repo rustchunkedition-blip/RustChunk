@@ -144,3 +144,17 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch state:** `audit/initial-review` read back at `05d837b37e3eb99e0037b47cf7270b2829d8723b`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; Starling `starling` branch remained at the pinned commit. Old was not written.
 - **Scope:** method and structural inventory only. No Starling source-content review, no Ledger IDs, no runtime/build/test/APK/device/gameplay validation, and no architecture pillar approval.
 - **Result:** **PASS — documentation and complete tree manifest read-back verified.**
+
+
+## 2026-11-28 — First 200-file source selection freeze and read-back QA
+
+- **RustChunk selection commit:** `e620ff8b7113f01df2c521d02bb4735ee1a6e971`; parent `3be1ef7d3964502650703821001b6789307bdfb4`; tree `26cfbb79a9a898ab8df17541e5e0c5f8ea88fea7`.
+- **Starling identity:** `rustchunkedition-blip/starling-fork`, branch `starling`, pinned commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Master inventory:** 12,916 entries: 11,727 blobs and 1,189 trees. The selection was derived from the complete `STARLING_TREE_MANIFEST.tsv`, not from a truncated path listing.
+- **Frozen selection:** `STARLING_REVIEW_SELECTION_0001_0200.tsv` contains exactly 200 ordered rows; all 200 paths are unique; every path, blob SHA, and byte size matches the master manifest. The remaining `11,527` blob paths remain queued and unreviewed.
+- **Group counts:** root configuration/governance 17; Cargo config 1; GitHub CI 24; immediate crate manifests 75; Android package 38; remaining `horizon-prepare` files 18; native-mods 9; xtask 5; launcher build files 2; explicit Android runtime trace files 11.
+- **Selection package read-back:** Protocol `e67484a1fd92b506f8054e5afacb298e7f113240`; Index `af98bb6eb9a5f2f04a3e3663016829f9d2fd5e59`; Continuity `61b32495c14755891ead378168fef76cb7d17424`; Selection Register `60902acc06b44c30e9bd12ef2d6873a854bb0ab7`; Selection TSV `f82dc3e74956a91afb977a1ec9b6d2c3dfc74aea`. All five were fetched back with the expected blob SHAs and non-empty content. Every TSV row was re-compared against the full master manifest.
+- **Branch safety:** audit branch read back at the selection commit; `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No write was made to `main`, Old, or Starling.
+- **Branch-protection check:** GET on both `main/protection` and `audit/initial-review/protection` returned 403 `Resource not accessible by integration`; repository rulesets returned an empty list. This does **not** prove branch protection is absent. Status remains **UNVERIFIED / BLOCKED**.
+- **Source-review status:** 0 of 200 files reviewed; no new Ledger records; no source lines fetched or reviewed; no build, test, APK, device, or gameplay claim.
+- **QA disposition:** **PASS** for selection derivation, uniqueness, manifest SHA/size matching, queue subtraction, commit parent, branch ref, main immutability, and changed-document read-back. **BLOCKED** for the separate branch-protection prerequisite; do not start source-content review until it is verified or an explicit operational substitute is approved.
