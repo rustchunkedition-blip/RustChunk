@@ -101,3 +101,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Boundary:** 25 is a registration checkpoint, not authorization renewal. Internal 50 boundaries do not stop active 100/200 grants. Stop at full authorization or earlier for blocker/failed QA/explicit stop.
 - **Ledger capacity:** max 200 records per file, independent of authorization.
 - **Commit:** pending until successful GitHub write and read-back.
+
+
+## 2026-11-28 — Foundation protocol refresh commit read-back verification
+
+- **Commit:** `d6a86a7ccc7511ee30672dcee598bb0989e66a26`.
+- **Parent:** `b5461b1d6f3e060d6e16dcfbbb3449607d54b044`.
+- **Tree:** `4b73bc256cb61a8b86e0ef79ab9ee85178299eb3`.
+- **Changed files read back from GitHub:** `AUDIT_PROTOCOL.md`, `AUDIT_CONTINUITY.md`, `AUDIT_LEDGER_TEMPLATE.md`, `AUDIT_QA_LOG.md`, and `AUDIT_INDEX.md`.
+- **Verified blob SHAs:** Protocol `648027378f88415b13de583017974f39d9f98e87`; Continuity `3487b644874aa59f91f17723751457410cee6670`; Ledger template `cf656c62fcb6ab16d4e2912d1b98317810257baa`; QA Log `108356640835511653dfab691ec2b133b1897244`; Index `bf036dbc8b750ccee1188a62a374a601d453fabb`.
+- **Read-back result:** every changed file was returned from the target branch with the expected blob SHA and non-empty content. The project target and authorization rules were present in the relevant documents.
+- **main:** unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Old:** no write operations performed.
+- **Disposition:** documentation refresh read-back verified. This does not establish source-port completion, builds, tests, APK, device launch, or gameplay.
