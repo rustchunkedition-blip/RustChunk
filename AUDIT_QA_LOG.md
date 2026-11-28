@@ -127,3 +127,20 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Scope limitation:** no Starling source-content review, no Ledger review IDs, no implementation/pillar decision, no build, test, APK, device launch or gameplay validation in this stage.
 - **Historical QA correction:** the baseline entry above marked the target Minecraft version UNRESOLVED at setup. That was true at that earlier point; the later confirmed decision (Minecraft Java Edition 1.20.1 Vanilla) supersedes it and remains the active target. This event does not rewrite the historical setup observation.
 - **Result:** pending GitHub commit and read-back QA.
+
+
+## 2026-11-28 — Architecture-discovery package read-back QA
+
+- **Content commit:** `05d837b37e3eb99e0037b47cf7270b2829d8723b`; parent `2477c95e4399a26bb22b60b2823397fbe1945e88`; tree `c4af7b95463af672d08b01577400ec8d9aa77158`.
+- **Changed-document read-back:**
+  - `ARCHITECTURE_DISCOVERY.md`: blob `f031e86bdeffc455cbc2a16c1589e0c06c68b488`, 18529 bytes
+  - `STARLING_SOURCE_INVENTORY.md`: blob `5ddee1067fc44d5bba829c845add05d01115bcf0`, 13246 bytes
+  - `AUDIT_INDEX.md`: blob `485150ba40115adea1fcb7bbde80aa9672528f1b`, 4824 bytes
+  - `AUDIT_CONTINUITY.md`: blob `c4a71894996670d8f540ead2027695c412d326bb`, 4678 bytes
+  - `AUDIT_QA_LOG.md`: blob `79e660c4ef4e03eae2c0c27837a96e0483f7e2f6`, 12168 bytes
+  - `STARLING_TREE_MANIFEST.tsv`: blob `3c93e998f2ddd0100dfbba36921def915dec3a26`, 1296086 bytes; read back through the GitHub Contents API because the file-content helper returned an empty body for this large file.
+- **Manifest verification:** 12,916 non-header rows; 1,189 tree entries and 11,727 blob entries; every path, object kind, blob size and object SHA matched the complete pinned Starling recursive tree exactly. Header matched the documented TSV schema.
+- **Pinned Starling source:** `0e5bb58a44efa8e38ee067172a11e3c573829976`; tree `6acb102d50d80693b093ea955441659e2e438a09`; complete, `truncated:false`.
+- **Branch state:** `audit/initial-review` read back at `05d837b37e3eb99e0037b47cf7270b2829d8723b`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; Starling `starling` branch remained at the pinned commit. Old was not written.
+- **Scope:** method and structural inventory only. No Starling source-content review, no Ledger IDs, no runtime/build/test/APK/device/gameplay validation, and no architecture pillar approval.
+- **Result:** **PASS — documentation and complete tree manifest read-back verified.**
