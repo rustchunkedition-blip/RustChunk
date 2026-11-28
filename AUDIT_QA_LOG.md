@@ -169,3 +169,10 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - TSV rows 0001–0025 updated to COMPLETE_STATIC; rows 0026–0200 remain UNREVIEWED.
 - Static documentary review only; no code copied, no license clearance, no build/tests/APK/device installation/launch/gameplay. No architecture pillar or implementation approved.
 - Write state: commit read-back and final checkpoint QA still pending.
+## 2026-11-29 — Correction: Ledger fields 13 and 14; first checkpoint QA still pending
+
+- **Detection:** Read-back of first content commit `3dc0b74df6867ea3b21ecf21c967989f2c61a970` confirmed all seven committed blob SHAs, but Ledger records 0001–0025 had literal `undefined` in fields 13 and 14. Therefore checkpoint read-back QA is NOT PASS and no subsequent checkpoint may start.
+- **Correction:** Rebuilt the 25 records without altering source findings: field 11 now states the target-version limitation; the prior mapping context is placed in field 13; field 14 now enumerates provenance/license, 1.20.1 validation, relevant tests/build, artifact inspection and Galaxy A22 evidence required before any adoption. Every record now has ordered fields 1–15; no undefined/placeholder remains.
+- **Historical accuracy:** The earlier pending event's statement that field 14 had specific evidence requirements was premature. This correction supersedes that claim; the QA log remains append-only.
+- **Source coverage:** The original 25 source files remain completely read through EOF with verified SHA/size and contiguous chunk coverage. This correction is Ledger metadata repair, not a new source-content read.
+- **Current state:** corrected Ledger blob is prepared for a new commit; full read-back and checkpoint QA remain pending.

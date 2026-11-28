@@ -16,10 +16,10 @@
 8. **Findings:** Useful context filter, but not a substitute for .gitignore or secret scanning.
 9. **RustChunk relevance:** No direct Android APK role; only possible future container services.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; **Reason:** Not relevant to Android first milestone.
-11. **Target-version implications:** Container/build tooling only.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No adoption now; if container path is approved, test that JARs/assets/private inputs cannot enter.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Container/build tooling only.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -35,10 +35,10 @@
 8. **Findings:** Deterministic endings help parity tests; custom merge works only if its driver is configured.
 9. **RustChunk relevance:** Useful repository hygiene for reproducible tests.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Paths and driver are upstream-specific.
-11. **Target-version implications:** Repository hygiene/test fixtures.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Map RustChunk-generated files and driver; run cross-platform checkout/merge tests.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Repository hygiene/test fixtures.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -54,10 +54,10 @@
 8. **Findings:** Strong baseline against accidental private game-data commits; ignored paths can still be force-added or already tracked.
 9. **RustChunk relevance:** Highly relevant to public Android project storing users' own game inputs and saves.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Categories transfer; exact paths must be RustChunk-specific.
-11. **Target-version implications:** Repository safety and data separation.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Test negative cases with git check-ignore/status; add public-tree checks/secret scan; verify no protected files are already tracked.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Repository safety and data separation.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -73,10 +73,10 @@
 8. **Findings:** Useful architecture index and source/data separation; commands and paths are Horizon-specific and were not executed.
 9. **RustChunk relevance:** Model for RustChunk engineering docs and architecture discovery.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; **Reason:** Contains 26.3-era architecture and cannot establish 1.20.1 mappings.
-11. **Target-version implications:** Engineering protocol, architecture map and privacy boundaries.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Cross-check all paths/commands against RustChunk and execute approved tests; guide text is not test evidence.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Engineering protocol, architecture map and privacy boundaries.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -92,10 +92,10 @@
 8. **Findings:** Build requirements are instructions, not proof of success. Upstream license policy is strict and needs file-by-file screening.
 9. **RustChunk relevance:** Directly relevant to RustChunk Android build, device-test and license discipline.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; License-review-required; **Reason:** Requirements target Starling 26.3, not a 1.20.1 specification.
-11. **Target-version implications:** Build/release and provenance controls.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Derive independent toolchain and lawful 1.20.1 preparation; require clean build, tests, A22 run, privacy and per-file license review.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Build/release and provenance controls.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -111,10 +111,10 @@
 8. **Findings:** Includes Android deps plus desktop, Windows, macOS, Linux and WASM graph; versions are tied to 26.3 workspace.
 9. **RustChunk relevance:** Dependency discovery, not a usable 1.20.1 lockfile.
 10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific; Reference; **Reason:** No 1.20.1 compatibility established.
-11. **Target-version implications:** Build dependency graph and Android boundary.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Create fresh manifest/lock graph; audit transitive licenses and ABI; require reproducible cargo build --locked and device validation.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Build dependency graph and Android boundary.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -130,10 +130,10 @@
 8. **Findings:** Comments describe NativeActivity, Android guest stack and custom touch input; these guide tracing but do not prove full runtime.
 9. **RustChunk relevance:** Core for mapping Android build graph and native boundary.
 10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific; Reference; **Reason:** 26.3 workspace/toolchain; no 1.20.1 build shown.
-11. **Target-version implications:** Workspace, packaging, native Android, renderer and input.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Trace crates and patches; audit licenses; design minimal RustChunk workspace; build/test on ARM64.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Workspace, packaging, native Android, renderer and input.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -149,10 +149,10 @@
 8. **Findings:** Upstream constitution does not apply to RustChunk or transfer project roles/authority.
 9. **RustChunk relevance:** No direct relevance to playable Android milestone.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; **Reason:** Project-specific, Minecraft-version-independent.
-11. **Target-version implications:** None for game architecture.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No adoption; any RustChunk governance must be separately drafted and approved.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** None for game architecture.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -168,10 +168,10 @@
 8. **Findings:** Root license is not blanket permission for dependencies, third-party assets or Mojang materials.
 9. **RustChunk relevance:** Model for distinguishing owned code from third-party material.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; License-review-required; **Reason:** Not version-specific.
-11. **Target-version implications:** Legal/provenance policy.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Choose RustChunk license independently; audit ownership, dependencies, notices and Mojang terms before reuse.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Legal/provenance policy.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -187,10 +187,10 @@
 8. **Findings:** Explicitly 26.3; claims no JVM during gameplay and temporary Java for preparation; feature/ABI/device claims are not independently tested. README says Rust 1.90+ while Cargo workspace requires Rust 1.95.
 9. **RustChunk relevance:** Discovery map and test questions, not evidence of A22 or 1.20.1 support.
 10. **Decision:** **Primary:** Undetermined; **Qualifiers:** Reference; Version-specific; **Reason:** Explicit 26.3, no 1.20.1 proof.
-11. **Target-version implications:** Android first run, preparation, touch, packaging and acceptance planning.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Trace claims in source; resolve toolchain discrepancy; require build, APK inspection, A22 launch/gameplay and parity/resource measurements.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Android first run, preparation, touch, packaging and acceptance planning.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -206,10 +206,10 @@
 8. **Findings:** Explicit 26.3 scope; Android is long-term in Horizon while Starling is the separate Android fork. Status claims are not test evidence.
 9. **RustChunk relevance:** Question bank only; not RustChunk 1.20.1 acceptance spec.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; Version-specific; Optional/future; **Reason:** Upstream 26.3 features/priorities cannot be imported as 1.20.1 criteria.
-11. **Target-version implications:** Discovery question list.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Trace only topics tied to approved requirements; demand implementation, tests and device proof.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Discovery question list.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -225,10 +225,10 @@
 8. **Findings:** At note time Android/desktop builds and test follow-ups were unchecked. Includes maintainer-local path and machine details; historical, not current CI evidence.
 9. **RustChunk relevance:** Caution: completed merge is not verified integration.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; Version-specific; **Reason:** Bound to named Horizon 5 sync and 26.3.
-11. **Target-version implications:** No subsystem; integration follow-up lesson.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Do not carry local paths; require current workflow logs and independent device/test results.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** No subsystem; integration follow-up lesson.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -244,10 +244,10 @@
 8. **Findings:** Mixed license surface; separates downloaded from shipped material; records removal of improperly licensed code. Root MIT is not enough for blanket reuse.
 9. **RustChunk relevance:** Critical audit model for RustChunk provenance and asset boundaries; approves no item automatically.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; License-review-required; **Reason:** Contains Android/26.3-specific components; licensing principles are general.
-11. **Target-version implications:** Legal supply chain and Android resource acquisition.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Create RustChunk SBOM/notices; inspect exact license/header/commit for every candidate; resolve restricted/unclear licensing first.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Legal supply chain and Android resource acquisition.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -263,10 +263,10 @@
 8. **Findings:** Rules reflect Horizon invariants; Clippy was not run and enforcement is unverified.
 9. **RustChunk relevance:** Pattern may help enforce RustChunk architecture rules later.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Test-only; Reference; **Reason:** Method paths are version-specific.
-11. **Target-version implications:** Static quality gates for input/movement.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Define RustChunk invariants first; write lint tests and run CI Clippy.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Static quality gates for input/movement.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -282,10 +282,10 @@
 8. **Findings:** Pins Nix environment only; no Android packaging or Rust graph.
 9. **RustChunk relevance:** No direct first-milestone value unless Nix chosen.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Version-specific; **Reason:** Upstream Nix setup, not game target.
-11. **Target-version implications:** Optional developer environment.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No action unless Nix is selected; then verify flake evaluation and reproducibility.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Optional developer environment.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -301,10 +301,10 @@
 8. **Findings:** Primarily desktop/Linux/server; no Android APK output.
 9. **RustChunk relevance:** Not needed for first Android milestone; maybe future host environment.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Version-specific; **Reason:** Horizon 26.3 metadata, no 1.20.1 inference.
-11. **Target-version implications:** Optional build/CI environment.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No adoption now; future use requires Nix evaluation, reproducible host build and license review.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Optional build/CI environment.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -320,10 +320,10 @@
 8. **Findings:** Explicitly Minecraft 26.3, not 1.20.1; contains metadata/checksums, not game JAR bytes.
 9. **RustChunk relevance:** Integrity-pinning pattern useful, exact values unusable.
 10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific; Reference; **Reason:** Explicit 26.3; cannot be used as 1.20.1 lock.
-11. **Target-version implications:** Game preparation provenance.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Rebuild all hashes from lawful 1.20.1 inputs; verify official manifest/hash failure cases; keep JAR/assets outside repo/APK.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Game preparation provenance.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -339,10 +339,10 @@
 8. **Findings:** Assumes an xtask package exists; no task command was run.
 9. **RustChunk relevance:** Could organize RustChunk development tasks if a task crate is needed.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Minecraft-version-neutral tooling.
-11. **Target-version implications:** Developer task runner interface.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Decide whether to add xtask; test help and argument forwarding before aliasing.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Developer task runner interface.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -358,10 +358,10 @@
 8. **Findings:** CODEOWNERS routes review but does not itself enforce approval; paths/team are upstream-specific.
 9. **RustChunk relevance:** Sensitive release ownership is relevant when RustChunk has release machinery.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Version-independent repository process.
-11. **Target-version implications:** Release/security ownership boundary.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Define RustChunk maintainers/paths and test matches; settings enforcement requires separate explicit approval.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Release/security ownership boundary.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -377,10 +377,10 @@
 8. **Findings:** Triage structure useful, but logs may expose account, paths or game data; privacy guidance is missing.
 9. **RustChunk relevance:** Relevant to future A22 test and defect triage.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Android-focused but Starling-specific fields.
-11. **Target-version implications:** Bug intake and diagnostics.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Define minimization/redaction; validate form and sample report; ensure logs contain no credentials, assets, worlds or unnecessary personal data.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Bug intake and diagnostics.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -396,10 +396,10 @@
 8. **Findings:** Assumes separate upstream game-core repo; RustChunk topology may differ.
 9. **RustChunk relevance:** Useful only if core and Android shell later split.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Optional/future; **Reason:** Version-neutral metadata.
-11. **Target-version implications:** Issue ownership boundary.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Decide repository/support topology before copying contact links.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Issue ownership boundary.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -415,10 +415,10 @@
 8. **Findings:** Native-mod workflow is Starling-specific and outside vanilla first playable; no workflow run checked.
 9. **RustChunk relevance:** No first-milestone value.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific; Optional/future; **Reason:** Bound to Starling native-mod API/release.
-11. **Target-version implications:** None for first milestone.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No adoption; future service requires untrusted-code isolation, signing and security controls.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** None for first milestone.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -434,10 +434,10 @@
 8. **Findings:** One label identifies a local machine holding private Minecraft files; never reuse that label or expose private inputs to untrusted PRs.
 9. **RustChunk relevance:** Only useful if RustChunk adopts Actions and these runners.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; **Reason:** CI config tied to upstream runner inventory.
-11. **Target-version implications:** CI runner security boundary.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Prefer hosted runners; if self-hosted, isolate secrets/game inputs and clean workspaces.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** CI runner security boundary.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -453,10 +453,10 @@
 8. **Findings:** Promotes evidence and honest test status; labels/layers/tools are Horizon-specific; template cannot prove tests passed.
 9. **RustChunk relevance:** Useful model for RustChunk reviews.
 10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Vanilla reference must be 1.20.1, not 26.3.
-11. **Target-version implications:** Code review and test evidence process.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** Draft only after architecture/test commands approved; validate required checks and tested/not-tested status.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Code review and test evidence process.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -472,10 +472,10 @@
 8. **Findings:** Specific to upstream release scheme; parsing contract not inspected.
 9. **RustChunk relevance:** No value before RustChunk has its own release model.
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific; **Reason:** Upstream release metadata only.
-11. **Target-version implications:** Release metadata.
+11. **Target-version implications:** This source file alone provides no evidence of Minecraft Java 1.20.1 compatibility; any 26.3-specific behavior, settings or paths require independent target-version validation.
 12. **Follow-up checks:** No adoption; trace consumers if future versioning design requires it.
-13. **RustChunk implementation mapping:** undefined
-14. **Evidence required before adoption:** undefined
+13. **RustChunk implementation mapping:** Release metadata.
+14. **Evidence required before adoption:** If reconsidered for use, verify exact provenance and per-file/dependency license; revalidate against Minecraft 1.20.1; run relevant static/unit/integration/build checks; inspect the resulting APK/artifact for private or proprietary inputs; and validate runtime behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
 
