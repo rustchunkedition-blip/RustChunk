@@ -19,7 +19,7 @@
 11. **Target-version implications:** No action for first playable. If later adopted, inspect the calling workflow, token scopes, rate limits, retries and project permissions.
 12. **Follow-up checks:** Project planning/administration only.
 13. **RustChunk implementation mapping:** Test against a dummy project; restrict token scopes; test pagination, duplicate additions, rate limits and protection of manually set fields.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Before any reuse, test GraphQL pagination, retry/rate-limit behavior, duplicate-item prevention and preservation of manual fields against a disposable project; verify the caller's exact token scopes and file provenance.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -38,7 +38,7 @@
 11. **Target-version implications:** No first-milestone action. A RustChunk implementation would need its own project/issue IDs, token scopes and idempotence tests.
 12. **Follow-up checks:** Project reporting only.
 13. **RustChunk implementation mapping:** Test marker failure handling, token separation, pagination, issue body preservation and least-privilege permissions.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Before reuse, test malformed/missing marker blocks, issue-body preservation, pagination and token separation; prove the bot cannot edit text outside its designated block and review its file license.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -57,7 +57,7 @@
 11. **Target-version implications:** Do not reuse names, IDs or permissions. Any RustChunk reviewer roles require independent explicit approval.
 12. **Follow-up checks:** Repository authorization boundary only.
 13. **RustChunk implementation mapping:** Require verified account IDs, explicit owner approval, audit history, revocation tests and least-privilege handling before designing a RustChunk allowlist.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Before reuse, independently verify every numeric account ID and explicit role grant, exercise revocation and audit logging, and ensure no upstream identity or permission is copied into RustChunk.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -76,7 +76,7 @@
 11. **Target-version implications:** Trace the actual NativeActivity/runtime path and compare with a minimal vanilla 1.20.1 client. Defer native mods; verify toolchain, NDK, dynamic loading and release permissions before reuse.
 12. **Follow-up checks:** Android packaging/native shared-library boundary; optional native-mod extension.
 13. **RustChunk implementation mapping:** Require reproducible ARM64 builds, ELF/TLS inspection, APK/signature/content scan, exact 1.20.1 runtime proof, A22 install/launch, and review of fetched-mod provenance, credentials and release permissions.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Before reuse, reproduce the Android ARM64 build, inspect ELF/TLS dependencies, verify downloaded catalog hashes and APK contents, test on the A22, verify 1.20.1 behavior, and review release-token/keystore isolation and all component licenses.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -95,7 +95,7 @@
 11. **Target-version implications:** Inspect build script, lifecycle, signing and release controls. Define RustChunk API/ABI and build chain from target 1.20.1/device; never copy Starling signing secrets.
 12. **Follow-up checks:** Android build/package, ABI, signing and release boundary.
 13. **RustChunk implementation mapping:** Require reproducible clean builds; per-ABI validation; signature verification; APK scan proving no private/Mojang data; isolated signing keys; release environment audit; A22 install/launch and 1.20.1 gameplay/parity.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Require reproducible builds for every intended ABI; inspect APK contents and signatures; prove no Mojang/user data is embedded; audit release-environment permissions and signing-key isolation; install and run the 1.20.1 build on the A22.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -114,7 +114,7 @@
 11. **Target-version implications:** Only consider if RustChunk later needs CI cleanup. Preserve the no-checkout/no-PR-code behavior and fork-aware filtering.
 12. **Follow-up checks:** CI lifecycle automation only.
 13. **RustChunk implementation mapping:** Test fork branch collisions, API states, permission scope, and confirm no untrusted code is checked out or evaluated.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Test closed/merged fork PRs with identical branch names, verify the run filter selects only that PR's runs, confirm the token can only cancel Actions runs, and prove no PR code is executed.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -133,7 +133,7 @@
 11. **Target-version implications:** Design RustChunk CI after its minimal code and test strategy exist. Separate host/Rust/Android jobs, scan private inputs and artifacts, and adopt explicit action pinning.
 12. **Follow-up checks:** Build/test gates, repository hygiene and supply-chain controls.
 13. **RustChunk implementation mapping:** Require fork-safe/ephemeral runners, least privilege, pinned action SHAs or equivalent controls, successful clean CI runs, artifact/secret scans and proof private game files cannot leak.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Run the entire workflow from a clean checkout; inspect successful test logs and uploaded artifacts; test fork routing and token scopes; scan for secrets/private game data; establish an action-pinning and license policy.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -152,7 +152,7 @@
 11. **Target-version implications:** No first-milestone action. Any future claim bot needs independent role policy, command syntax and issue permissions.
 12. **Follow-up checks:** Contributor workflow/authorization only.
 13. **RustChunk implementation mapping:** Test hostile comments, bot users, fork PRs, reviewer revocation, race conditions and token scope; verify no PR code execution.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Test malicious issue comments, bot identities, fork PR comments, role revocation and concurrent claims; verify no PR code runs and the token has only the required issue permissions.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -171,7 +171,7 @@
 11. **Target-version implications:** Defer until vanilla 1.20.1 is stable and mod support is explicitly scoped. If used, isolate mod builds and keep secrets/private data unavailable.
 12. **Follow-up checks:** Optional mod compatibility testing.
 13. **RustChunk implementation mapping:** Verify catalog provenance/hash checks, ephemeral runners, no credentials/private inputs, stable baseline and reproducible results.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Use ephemeral, credential-free runners to compile fetched mod packages; verify catalog integrity and baseline reproducibility; audit all package licenses and confirm no player data or secrets are accessible.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -190,7 +190,7 @@
 11. **Target-version implications:** Do not adopt the registry now. Any future CI must prove untrusted forks cannot access privileged self-hosted machines and build with no secrets.
 12. **Follow-up checks:** Optional mod distribution/registry CI.
 13. **RustChunk implementation mapping:** Test fork PR routing, inspect runner configuration/isolation, confirm no secrets or persistent sensitive workspace, and verify locked tests in a clean runner.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Verify fork pull requests cannot reach a persistent self-hosted runner; inspect runner isolation and cleanup; run locked fmt/Clippy/tests from a clean workspace and keep secrets/private inputs inaccessible.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -209,7 +209,7 @@
 11. **Target-version implications:** Create a separate target-specific integrity process only after lawful input acquisition and player-owned data boundaries are defined.
 12. **Follow-up checks:** Game preparation/provenance monitoring.
 13. **RustChunk implementation mapping:** Verify official manifest source, distinguish republishing from version changes, validate hashes and ensure proprietary JARs/assets are not stored or uploaded.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the reported hashes against the official public Mojang manifest; test republish vs version-change classification; verify no game JAR/assets are downloaded, stored or uploaded.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -228,7 +228,7 @@
 11. **Target-version implications:** Do not implement before vanilla milestone and explicit mod scope. Any future use requires full parser, allowlist, provenance, OIDC, token, runner, signing and artifact review.
 12. **Follow-up checks:** Optional mod build/release subsystem, not core vanilla client.
 13. **RustChunk implementation mapping:** Require malicious-input tests, allowlist review, least-privilege tokens, isolated builds, OIDC trust validation, signed artifact provenance, per-mod license review and device validation.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Test hostile issue input and invalid package IDs; verify allowlist/tag provenance, OIDC trust, per-job token scopes, runner isolation, artifact signing and per-mod licensing before considering any native-mod flow.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -247,7 +247,7 @@
 11. **Target-version implications:** No first-milestone action. Preserve no-PR-code execution if a comparable RustChunk tool is ever requested.
 12. **Follow-up checks:** Code review collaboration only.
 13. **RustChunk implementation mapping:** Test fork PRs, diff boundary handling, disabled git hooks/external diff/textconv and exact token scope.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Test fork PRs and malformed diffs; confirm only main's trusted script runs, PR heads are never checked out or executed, and comments are the only write action.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -266,7 +266,7 @@
 11. **Target-version implications:** Only design performance benchmarking after a working RustChunk client exists; use generated inputs, controlled hardware and trusted isolated runners.
 12. **Follow-up checks:** Performance/resource-pack measurement only.
 13. **RustChunk implementation mapping:** Use deterministic synthetic packs, repeated runs, variance, telemetry disabled and no private inputs; restrict self-hosted runner access to trusted branches.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Run repeated benchmarks on controlled hardware with identical generated inputs and report variance; verify trusted branch access, runner isolation, telemetry disabled and no private game files.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -285,7 +285,7 @@
 11. **Target-version implications:** Design a separate lawful 1.20.1 reference harness after runtime architecture discovery; ensure runner/data privacy and repeatability.
 12. **Follow-up checks:** Future parity/correctness testing and trusted-data boundary.
 13. **RustChunk implementation mapping:** Verify runner access, cleanup and log/artifact redaction; validate harness against known 1.20.1 vanilla cases; require deterministic reruns and no proprietary data publication.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Validate a new vanilla 1.20.1 parity oracle with known-good cases; verify runner access and data cleanup, redact logs/artifacts, and require deterministic reruns before using parity as a release gate.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -304,7 +304,7 @@
 11. **Target-version implications:** Define RustChunk labels only after code layers/review rules exist.
 12. **Follow-up checks:** PR review classification only.
 13. **RustChunk implementation mapping:** Test hostile PR text, path matching, label permission and ensure no PR code is executed.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Test malicious PR body data and path patterns; verify labels are the only mutation, the main-branch script is used, and no contributor code is executed.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -323,7 +323,7 @@
 11. **Target-version implications:** Do not adopt. Create RustChunk validation workflow from approved test plan when code exists.
 12. **Follow-up checks:** Temporary integration CI only.
 13. **RustChunk implementation mapping:** Verify temporary workflow removal, runner safety, reproducible logs and no private game data in CI artifacts.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Run the relevant checks from a clean environment; verify the temporary workflow is removed when its sync purpose ends, artifact logs are sanitized, and no private game input reaches CI.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -342,7 +342,7 @@
 11. **Target-version implications:** No adoption now. If mod tooling is separately approved, inspect CLI source, package verification, WASM sandbox and exact dependency licenses.
 12. **Follow-up checks:** Optional mod/tooling layer, not vanilla client runtime.
 13. **RustChunk implementation mapping:** Require source/threat-model review, reproducible signed packages/checksums, sandbox tests, SBOM/license audit and API compatibility tests against approved version.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Review CLI source and threat model; test package signatures/checksums and WASM isolation; audit the full transitive dependency/license graph and test against the exact approved version/API.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -361,7 +361,7 @@
 11. **Target-version implications:** Inspect endpoint values, call sites, data flow, user consent and offline behavior before classification.
 12. **Follow-up checks:** Network/service configuration boundary.
 13. **RustChunk implementation mapping:** Trace every endpoint to a caller and purpose; evaluate TLS, data collection, consent, offline mode and parity with vanilla 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Trace each actual endpoint to its caller and data flow; verify TLS, consent, offline behavior, destination ownership and compatibility with vanilla 1.20.1 before including any address.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -380,7 +380,7 @@
 11. **Target-version implications:** Trace android_lib.rs, lifecycle, entry points, JNI, feature activation and exact deps; define a minimal vanilla-only RustChunk Android crate.
 12. **Follow-up checks:** Android native entry, cdylib packaging and platform dependency boundary.
 13. **RustChunk implementation mapping:** Require cargo metadata/build across targets, minimum API/ABI tests, lifecycle tests on A22 and proof of 1.20.1 client integration.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Build the Android target for chosen ABIs/API levels; trace NativeActivity/JNI lifecycle; verify minimum API, native library dependencies, audio behavior, and install/launch plus 1.20.1 gameplay on the A22.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -399,7 +399,7 @@
 11. **Target-version implications:** No client action. A separately authorized server scope would need source and protocol testing.
 12. **Follow-up checks:** Server anti-cheat configuration only.
 13. **RustChunk implementation mapping:** For any server reuse, inspect each check and settings model; test exact protocol/version and false-positive behavior.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Inspect server anti-cheat rules and configuration, test against the exact protocol/version with false-positive cases, and review privacy implications before any server use.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -418,7 +418,7 @@
 11. **Target-version implications:** Inspect parsers/codecs, version assumptions and test fixtures; compare with 1.20.1 resource formats before adapting.
 12. **Follow-up checks:** Asset/resource decoding layer, candidate for further discovery only.
 13. **RustChunk implementation mapping:** Require real 1.20.1 fixtures, malformed-input/fuzz tests, cross-target decoding tests and dependency provenance/license review.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Run resource/model decoders against representative 1.20.1 fixtures and malformed inputs; fuzz critical parsers, test non-WASM/WASM behavior, and audit codec dependency provenance/licenses.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -437,7 +437,7 @@
 11. **Target-version implications:** After the game runs, inspect schema and design lightweight, privacy-preserving A22 performance measurements.
 12. **Follow-up checks:** Performance instrumentation/reporting only.
 13. **RustChunk implementation mapping:** Validate metric meaning, repeatability, thermal/battery effects and ensure no device IDs or personal data are uploaded.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Validate each report field and hardware probe against known devices; measure repeatability and thermal/battery effects; minimize data and prove no device identifiers or personal data are uploaded.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -456,7 +456,7 @@
 11. **Target-version implications:** No current adoption. A separately approved server/test scope would require protocol adaptation.
 12. **Follow-up checks:** Server load/performance tests only.
 13. **RustChunk implementation mapping:** If considered later, validate protocol compatibility and load behavior against 1.20.1 server fixtures; do not treat bot tests as client gameplay tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Only consider after an explicit server/test scope; validate bot protocol against 1.20.1 server fixtures and distinguish server load results from Android client compatibility/gameplay tests.
 15. **Completion state:** COMPLETE_STATIC
 
 
@@ -475,7 +475,7 @@
 11. **Target-version implications:** No client action. If server/moderation scope is later approved, inspect matcher, list provenance, language coverage and false-positive handling.
 12. **Follow-up checks:** Server moderation/config boundary only.
 13. **RustChunk implementation mapping:** Audit list provenance/licenses, language coverage, false positives, privacy and protocol/version test cases before server reuse.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Audit filter-list provenance/licenses and supported languages; test false positives, evasion, privacy and protocol behavior against the exact server version before any server-side reuse.
 15. **Completion state:** COMPLETE_STATIC
 
 

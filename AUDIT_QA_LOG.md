@@ -198,3 +198,9 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Progress:** 50/200 selected files recorded, 150 remaining; 11,527 blobs outside the selected authorization remain queued.
 - **Git controls:** audit branch was revalidated at `2c1a00e87b95d1126669777691e808779e9b2597`; main stayed at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected parent and non-force update required.
 - **Disposition:** content prepared for commit; full read-back and checkpoint QA are pending. Do not begin checkpoint 3 until PASS.
+## 2026-11-29 — Correction: Ledger field 14 evidence values were missing; QA pending
+
+- **Detection:** The 25 records 0026–0050 had all 15 field labels in place, but field 14 values were `undefined`. This was a Ledger construction error; source coverage was not affected. No PASS is claimed from the original content commit.
+- **Correction:** Populated field 14 separately for all 25 records with specific evidence gates covering the relevant workflow/token/runner/license/runtime risks. Field 14 now has a non-empty value for every record; all records still contain exactly fields 1–15 in order and no `undefined`.
+- **Scope:** No Starling source file was copied or changed; no new source reread was needed for this metadata repair. The previous commit remains as immutable history; this correction is recorded append-only.
+- **Read-back and checkpoint QA:** pending on this correction commit.
