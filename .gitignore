@@ -1,33 +1,35 @@
-# Rust / Cargo
+# Rust / Cargo outputs
 /target/
 **/target/
+debug/
 **/*.rs.bk
 *.pdb
 rustc-ice-*.txt
 **/mutants.out*/
 
-# Gradle / Android build output
-.gradle/
+# Android / Gradle outputs and machine-local configuration
+/.gradle/
+/.gradle/
 **/.gradle/
-build/
 **/build/
-app/build/
-**/app/build/
+/build/
+/app/build/
+/local.properties
 local.properties
-**/local.properties
+*.iml
 
 # IDE and operating-system files
 .idea/
 **/.idea/
-*.iml
 .DS_Store
 Thumbs.db
 *.swp
 *.swo
 *~
 
-# Local-only state and signing material — never commit credentials
+# Local-only data and credentials — never commit
 /.local/
+**/.local/
 /.ci-signing/
 **/.ci-signing/
 .env
@@ -40,14 +42,14 @@ Thumbs.db
 *.p12
 *.pfx
 *.mobileprovision
-*.key
+*.pem
 id_rsa
 id_rsa.*
 id_ed25519
 id_ed25519.*
 *.hprof
 
-# Generated application and compiled artifacts
+# Generated packages, binaries, and crash dumps
 *.apk
 *.aab
 *.aar
@@ -55,10 +57,13 @@ id_ed25519.*
 *.class
 *.dmp
 *.dump
+hs_err_pid*.log
 
-# Local game/runtime inputs and downloaded private data
+# Private Minecraft inputs / generated runtime data — keep outside the public repo
 /.minecraft/
-/.minecraft
+/.minecraft/
 /private-game-data/
 /game-data-local/
 /runtime-data-local/
+/decompiled-game-data/
+/generated-game-data/

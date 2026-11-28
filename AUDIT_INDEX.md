@@ -1,64 +1,68 @@
-# RustChunk — Audit Index and Reconciliation Register
+# RustChunk — Fresh Source-Study Index
 
-## Active audit scope
+## Clean-start declaration
 
-- Target repository: `rustchunkedition-blip/RustChunk`
-- Working branch: `audit/initial-review`
-- Active Starling source: `rustchunkedition-blip/starling-fork` at `0e5bb58a44efa8e38ee067172a11e3c573829976`
-- Active source tree: `6acb102d50d80693b093ea955441659e2e438a09`
-- Tree inventory at pinning: 12,916 entries; recursive result complete and not truncated.
-- RustChunk's final Minecraft compatibility target: **UNRESOLVED**.
+This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The active source snapshot identifies Starling v0.9.0 and Minecraft Java Edition 26.3. Keep those facts separate from RustChunk's still-unselected target version.
+New record IDs begin at **1** only when the initial source-study scope, selected path set, and deterministic ordering rule are approved. No current Starling source entry has yet been reviewed under this fresh sequence.
 
-## Historical baseline — provisional until reconciled
+## Project and source pins
 
-The historical audit in `imamirhosein/RustChunk`, branch `starling-1.20.1-port-audit`, claims entries 1–3700 against historical source snapshot `5432370d573642041585c69b40fb045b27133488`.
+- RustChunk repository: \`rustchunkedition-blip/RustChunk\`
+- Working branch: \`audit/initial-review\`
+- Starling repository: \`rustchunkedition-blip/starling-fork\`
+- Starling commit: \`0e5bb58a44efa8e38ee067172a11e3c573829976\`
+- Starling recursive tree: \`6acb102d50d80693b093ea955441659e2e438a09\`
+- Tree entries checked: 12,916; complete, not truncated.
+- Starling snapshot labels: v0.9.0 / Minecraft Java Edition 26.3.
+- RustChunk target Minecraft version: **UNRESOLVED**.
 
-The historical material is a comparison baseline only. It is not a completed review of the active source pin above.
+Revalidate the pin before source review. A change of source repository, commit, or tree requires a new QA event and explicit scope review.
 
-Initial inventory recorded 18 historical ledger files. The file named `AUDIT_LEDGER_3601_3800.md` contains entries 3601–3700 in the inspected content. Do not infer entries 3701–3800 from that filename. The exact record count, continuity, and index-to-ledger agreement remain pending the readiness reconciliation.
+## New review-record format
 
-The historical `AUDIT_MEDIA_ARCHIVE.md` states that media backfill is incomplete. Media coverage must remain marked incomplete until independently reconciled.
+Each row represents one selected source blob and must map to exactly one detailed Ledger record. Use these columns:
 
-## Reconciliation checklist
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
 
-| Check | Status | Required evidence |
+Rules:
+- IDs are stable, unique, and sequential within the new review.
+- Source paths are unique unless an exception is explained and approved.
+- Primary decision must be one of Essential, Adaptable, Rewrite required, Unnecessary, or Undetermined.
+- Qualifiers are separate values such as Reference, Version-specific, Optional/future, Test-only, Fixture-only, or License-review-required.
+- Path, ID, and primary decision must exactly match the detailed Ledger.
+- Do not assign a reviewed status based only on a filename, tree listing, README claim, or old review.
+
+## Ordering and selection
+
+The initial selected path set and its scope must be approved before ID 1 is assigned.
+
+Default ordering rule once approved: case-sensitive lexicographic ordering of selected blob paths. Exclude paths already present in this Index when selecting the next authorized batch. Do not switch to raw recursive-tree order midway through a sequence.
+
+Do not fetch or review paths beyond the authorized batch. Paths discovered outside scope remain unreviewed and are not counted as completed work.
+
+## Initial readiness state
+
+| Gate | State | Evidence required |
 |---|---|---|
-| Verify active source commit and tree pin | VERIFIED AT SETUP | Exact commit SHA, tree SHA, entry count, and non-truncated recursive result |
-| Inventory all historical ledger files | PENDING | Full path list and actual first/last record numbers per file |
-| Reconcile historical record numbering | PENDING | Gap, duplicate, overlap, and boundary report |
-| Reconcile Index against ledger records | PENDING | Path, decision, and record-number consistency |
-| Validate historical QA claims | PENDING | Evidence-backed versus unsupported claim classification |
-| Reconcile historical media archive | PENDING | Media path inventory and inspection-status gaps |
-| Begin active-source file comparison | NOT STARTED | Readiness gate completed and user-approved batch start |
+| Project target and first milestone | PENDING | Explicit product/version/platform/scope decision |
+| Source commit/tree pin | VERIFIED AT SETUP; RECHECK REQUIRED BEFORE REVIEW | Commit SHA, tree SHA, entry count, \`truncated:false\` |
+| Selected source-path scope | NOT STARTED | Approved categories/paths and deterministic order |
+| Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
+| QA method | DEFINED | \`AUDIT_QA_LOG.md\` and protocol checks |
+| Media evidence policy | DEFINED | \`AUDIT_MEDIA_ARCHIVE.md\` |
+| Architecture-pillar map | NOT STARTED | Discovery evidence and reviewed pillar specifications |
+| Implementation | NOT AUTHORIZED | Pillar map and explicit implementation approval |
 
-## Active review tracking
+## Active records
 
-Do not populate this section from an unverified assumption. Add a row only after the readiness gate has passed and a review batch has been authorized.
+**No new source-review records yet.**
 
-| Record range | Unchanged | Changed/re-read | Removed | Added paths queued | Blocked | Status |
-|---|---:|---:|---:|---:|---:|---|
-| Not started | 0 | 0 | 0 | 0 | 0 | WAITING FOR READINESS RECONCILIATION |
+| ID range | Reviewed | Blocked | Status |
+|---|---:|---:|---|
+| None | 0 | 0 | WAITING FOR PROJECT SCOPE AND FIRST REVIEW AUTHORIZATION |
 
-## New-source additions
+## Decision changes and corrections
 
-New paths found in the active source tree must be inventoried separately from historical record numbers. Do not silently insert them into the historical sequence. For each addition, record its path, blob SHA, byte size, category, reason it was not represented historically, and disposition. Additions do not become reviewed merely by being inventoried.
-
-## Decision vocabulary
-
-Use explicit, justified labels where applicable: Essential, Adaptable, Rewrite required, Unnecessary, Reference, Version-specific, and Optional/future. A decision is a review recommendation, not an implementation approval or permission to copy upstream code/assets.
-
-## Record maintenance
-
-- Preserve historical numbering and chronology.
-- Update an existing historical record in place when its active-source counterpart changes.
-- Preserve the original historical conclusion and clearly append/revise the new comparison result.
-- Do not delete historical records for removed source paths.
-- Do not renumber to conceal missing, duplicate, or inconsistent records.
-- Keep QA evidence append-only.
-- Update this index only from verified ledger/checkpoint results.
-
-## Batch reporting
-
-The audit cadence is 100 historical records per authorized batch, with internal 25-record checkpoints. At each 100-record boundary, report counts, material findings, blockers, and the next proposed range; then stop for explicit user authorization.
+Never overwrite an earlier decision without an auditable correction. Add a QA event, update the Ledger, and then update this Index. Keep the Index as a compact summary, not a substitute for source evidence.

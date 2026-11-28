@@ -1,56 +1,62 @@
-# RustChunk — Media and Binary Evidence Archive
+# RustChunk — Permanent Image and Video Archive
 
-## Purpose
+## Purpose and scope
 
-This file records provenance and actual inspection evidence for image, video, audio, archive, and other binary files encountered during the Starling audit. It is not a catalogue of files that were merely listed by a tree API.
+This is the single chronological archive for image and video files reviewed during the new RustChunk source study. It is an evidence archive, not a generic catalogue of every binary file.
 
-## Source and coverage status
+Follow the useful Old-project rule: every image/video review has one record in the normal Ledger and a corresponding entry here, using the same new audit ID, source path, and media type. Neither document replaces the other.
 
-- Active source: `rustchunkedition-blip/starling-fork` at `0e5bb58a44efa8e38ee067172a11e3c573829976`.
-- Active source tree: `6acb102d50d80693b093ea955441659e2e438a09`.
-- The recursive source tree contains 12,916 entries and was verified complete at setup.
-- A complete media-path inventory for the active source has not yet been performed.
-- The historical media archive in `imamirhosein/RustChunk` explicitly reports incomplete backfill. Historical media coverage is therefore **INCOMPLETE / NOT RECONCILED**.
+The Old archive was explicitly incomplete. Its old numbering, media entries, estimates, and coverage are not imported. New-project media coverage starts as **NOT STARTED**.
 
-Do not claim media coverage is complete until both historical records and the active pinned tree have been reconciled.
+## Source and review boundaries
 
-## Inspection standards
+- Active Starling source: \`rustchunkedition-blip/starling-fork\`.
+- Pinned commit: \`0e5bb58a44efa8e38ee067172a11e3c573829976\`.
+- Pinned tree: \`6acb102d50d80693b093ea955441659e2e438a09\`.
+- Verify path, source SHA, and exact byte size against this pin before creating an archive entry.
+- Do not fetch or visually review media outside the currently authorized source-review range.
 
-For every media/binary item that receives a review record:
+Images and videos are archived here. Other binary formats are documented in their ordinary Ledger records using a format-appropriate parser/tool.
 
-- Verify source path, immutable source commit, Git blob SHA, and exact byte size.
-- Identify the actual format using a reliable parser or file signature where possible; do not rely only on the extension.
-- Images: record whether the full-resolution image was rendered and visually inspected. Record dimensions only when measured.
-- Video: record whether the video was actually played and what portion was viewed. A thumbnail or metadata listing is not playback.
-- Audio: record whether it was actually decoded or played.
-- Archives: record whether the archive was opened, whether extraction completed, and whether every relevant member was inventoried.
-- Structured binary formats: record parser/tool version and parse outcome.
-- If actual rendering, playback, parsing, or extraction was unavailable, mark the item pending or blocked and state the limitation.
+## Image review rules
 
-A file's presence, filename, extension, hash, or metadata does not establish its visual or runtime meaning.
+When rendering is available:
+- Render the actual image, not only its filename, metadata, or a reference screenshot.
+- Record dimensions only when measured.
+- Describe visible content, readable UI text, layout, context, notable details, and relevant limitations.
+- Distinguish visible facts from claims printed inside the image. A screenshot's claim is not independent proof of the feature it describes.
+- Record whether the review was full-resolution or limited.
 
-## Per-item record template
+When rendering is unavailable, mark **NEEDS USER REVIEW**. Do not call it visually reviewed.
 
-### <SOURCE PATH>
+## Video review rules
 
-- **Source repository/ref:** <repository and immutable commit SHA>
-- **Source SHA:** <Git blob SHA>
-- **Size:** <exact bytes>
-- **Detected format:** <format and detection method>
-- **Purpose/context:** <verified context or unknown>
-- **Inspection method:** <renderer, player, parser, or tool and version>
-- **Coverage:** <full render/playback/parse, partial range, metadata-only, or unavailable>
-- **Observed details:** <concise factual observations>
-- **Dependencies/cross-references:** <verified related paths>
-- **RustChunk relevance:** <candidate relevance; no adoption implied>
-- **Decision:** <reference/adaptable/unnecessary/version-specific/pending>
-- **Limitations:** <what was not inspected or established>
-- **Evidence:** <captured metadata, tool output, or user-review status>
-- **Completion state:** <COMPLETE_VISUAL / COMPLETE_PLAYBACK / COMPLETE_PARSE / METADATA_ONLY / PENDING_USER_REVIEW / BLOCKED>
+- Identify the file as video and record verified format/metadata where available.
+- Unless actual playback and inspection are performed, mark **NEEDS USER WATCH**.
+- A filename, poster frame, thumbnail, or metadata record is not video review.
+- Record the exact inspected duration/range if playback does occur.
 
-## Prohibited conclusions
+## Entry format
 
-- Do not claim an image was visually reviewed unless the image itself was rendered and inspected.
-- Do not claim a video or audio file was reviewed from its filename, thumbnail, or metadata.
-- Do not infer that a game asset is licensed for redistribution because it exists in the source repository.
-- Do not copy upstream media or Minecraft game assets into the public RustChunk repository as part of this audit.
+### Audit entry <NEW ID> — IMAGE|VIDEO — <REVIEW STATUS>
+
+- **Source path:** <path>
+- **Source repository/ref:** <exact repository and immutable commit>
+- **Source SHA:** <blob SHA>
+- **Source size:** <exact bytes>
+- **Media type/format:** <verified format>
+- **Inspection method:** <renderer/player and method>
+- **Review status:** <VISUALLY REVIEWED / PLAYBACK REVIEWED / NEEDS USER REVIEW / NEEDS USER WATCH / BLOCKED>
+- **Observed content:** <factual description>
+- **Claims shown:** <claims visible in the asset, explicitly unverified unless independently tested>
+- **RustChunk relevance:** <context only; no adoption implied>
+- **Limitations/follow-up:** <what remains unknown>
+
+## Completeness and safety
+
+- Keep entries in the same order as their corresponding new audit IDs.
+- Verify every Ledger image/video record has exactly one matching archive entry and vice versa.
+- Do not create a separate media-only numbering system.
+- Do not infer total image/video counts from estimates or file extensions alone.
+- Do not copy Starling or Minecraft assets into the public RustChunk repository as part of an audit.
+- Media provenance does not grant redistribution rights. Review the exact asset/dependency license before any use.

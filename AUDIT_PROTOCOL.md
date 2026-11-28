@@ -1,148 +1,194 @@
-# RustChunk — Source Audit Protocol
+# RustChunk — Project Foundation and Source-Study Protocol
 
-## 1. Purpose and limits
+## 1. Purpose
 
-This protocol governs a read-only engineering review of the pinned Starling source so RustChunk can classify what may be reused as a concept, adapted, rewritten, replaced, or newly implemented.
+RustChunk is being established as a fresh project in the Main GitHub account. The purpose of this protocol is to prepare a reliable foundation, study the pinned Starling source as an engineering reference, identify the architecture pillars RustChunk actually needs, and only then begin implementation.
 
-The audit is evidence gathering, not implementation. Do not copy source code, assets, binaries, or game data into RustChunk as part of this phase. Do not modify application code, build workflows, patches, or submodules while performing the source review.
+This is a clean start. The historical Old-account audit is methodological reference material only. Do not import its audit numbering, Index rows, Ledger findings, QA counts, media records, implementation decisions, or unfinished work into the new project. New source-review records begin at 1 only after the scope and selection rules have been explicitly established.
 
-RustChunk's final Minecraft compatibility target is **UNRESOLVED**. Do not assume Minecraft 1.20.1 because the historical RustChunk audit used that target. Do not assume Minecraft 26.3 merely because the currently pinned Starling snapshot identifies that game version. Starling release version and Minecraft game version are separate facts. The pinned source identifies Starling v0.9.0 and Minecraft Java Edition 26.3; neither fact authorizes selecting RustChunk's target. A target-version decision requires an explicit project decision before version-specific implementation planning.
+Studying Starling does not mean copying Starling wholesale. RustChunk must have its own requirements, boundaries, architecture, code, provenance, tests, and release criteria.
 
-Static source inspection does not prove a successful build, a complete game port, APK creation, device launch, gameplay, Forge compatibility, multiplayer compatibility, or server interoperability.
+## 2. Repositories, access, and branch policy
 
-## 2. Repositories, branches, and immutable source pins
+### New RustChunk project
+- Repository: \`rustchunkedition-blip/RustChunk\`
+- Preparation and review branch: \`audit/initial-review\`
+- Keep \`main\` unchanged during foundation preparation, source study, and architecture design.
+- Make approved documentation and audit-administration changes on the audit branch.
+- Do not merge or move work to \`main\` until review gates are complete and the user explicitly approves.
 
-### RustChunk working repository
-- Repository: `rustchunkedition-blip/RustChunk`
-- Audit branch: `audit/initial-review`
-- Keep `main` untouched during audit preparation and review.
-- All audit-administration changes belong on the audit branch.
-- Do not write to the historical Old account or its repositories.
+### Old project
+- Repository: \`imamirhosein/RustChunk\`
+- Account and repository are strictly read-only.
+- Use its documents and implementation history to learn methods, identify prior mistakes, and avoid repeating them.
+- Do not create branches, commits, files, comments, patches, or other changes in Old.
+- Do not assume an Old decision or target automatically applies to the new RustChunk project.
 
-### Current Starling review source
-- Repository: `rustchunkedition-blip/starling-fork`
-- Pinned commit: `0e5bb58a44efa8e38ee067172a11e3c573829976`
-- Pinned recursive tree: `6acb102d50d80693b093ea955441659e2e438a09`
-- Verified tree size at pinning: 12,916 entries
-- The recursive tree response was complete and not truncated.
+### Starling reference source
+- Repository: \`rustchunkedition-blip/starling-fork\`
+- Pinned commit: \`0e5bb58a44efa8e38ee067172a11e3c573829976\`
+- Pinned recursive tree: \`6acb102d50d80693b093ea955441659e2e438a09\`
+- Verified inventory at setup: 12,916 entries; recursive result complete and not truncated.
 - The pinned snapshot identifies Starling v0.9.0 and Minecraft Java Edition 26.3.
-- Use the exact commit and tree above. Do not silently substitute the moving `starling` branch or a newer release.
+- Treat the source as read-only. Use this exact commit for any review performed under this protocol; never substitute a moving branch without recording and approving a new pin.
 
-Before each audit session, fetch the pinned commit and recursive tree again. Confirm the commit SHA, tree SHA, entry count, and non-truncated status. If any value differs, stop and record the discrepancy; do not continue against a moving source.
+The Starling application release and the Minecraft Java version it contains are distinct facts. Neither one decides RustChunk's target version.
 
-### Historical audit source — read-only
-- Historical RustChunk repository: `imamirhosein/RustChunk`
-- Historical branch: `starling-1.20.1-port-audit`
-- Historical source snapshot recorded in the old audit: `5432370d573642041585c69b40fb045b27133488`
-- Treat the Old account and repository as read-only. Read for lessons and provenance only.
-- A previous old protocol incorrectly associated another fixed Starling commit with the Old account's Starling repository. Do not copy that repository-path claim. The active review pin for this project is the Main-account fork and commit listed above.
+## 3. Decisions that must not be guessed
 
-The historical audit is claimed to cover entries 1–3700. That claim is a starting point for reconciliation, not proof that all records, files, ranges, or media are complete. In particular, the old file named `AUDIT_LEDGER_3601_3800.md` contains records through 3700 in its inspected content; do not infer records 3701–3800 from the filename.
+The following project decisions remain open until explicitly decided:
 
-## 3. Readiness gate before reviewing source entries
+- RustChunk's target Minecraft Java version.
+- The first supported gameplay scope (for example, Vanilla single-player versus additional server, mod-loader, or multiplayer requirements).
+- Android minimum OS/API level, supported ABIs, and the reference device/performance class.
+- Runtime and Java strategy, including which components run natively and which are supplied by an Android runtime.
+- Distribution, licensing, asset acquisition, and update model.
 
-Complete and document all of the following before beginning the first source-entry re-review:
+The Old project historically targeted Minecraft Java 1.20.1, Forge 47.x, and Android. The current Starling pin identifies Minecraft Java 26.3. These are not interchangeable. Do not select 1.20.1, Forge 47.x, or 26.3 by inheritance or convenience. Until the target is decided, mark version-sensitive architecture and implementation choices as BLOCKED / TARGET UNRESOLVED.
 
-1. Verify the current Starling commit and complete recursive tree against the fixed pin.
-2. Inventory every historical ledger file and its actual numbered range.
-3. Reconcile the historical index against ledger records: identify gaps, duplicates, overlaps, missing paths, and mismatched decisions.
-4. Confirm the exact historical range represented by the records. Preserve existing numbering; do not manufacture missing records to make a range look complete.
-5. Check the historical QA log for what was actually evidenced versus what was merely claimed.
-6. Review media-archive coverage and retain its known incomplete status until reconciled.
-7. Record source-tree metadata needed for deterministic path, blob-SHA, and byte-size comparison.
+## 4. Foundation gates
 
-If the readiness gate finds inconsistencies, document and resolve or explicitly bound them before entry 1 is re-reviewed. Do not hide uncertainty behind a green completion status.
+Work proceeds through these gates in order. A later gate cannot be marked complete by assumptions from an earlier one.
 
-## 4. Re-audit method
+### Gate A — Project definition
+Record the product goal, first milestone, target game version, supported platform/device baseline, runtime model, and explicit exclusions. Separate the first playable milestone from future features. Do not allow launcher polish, mod systems, or multiplayer features to silently expand the first milestone.
 
-Keep historical record numbers and chronology stable. Re-review records in their existing order.
+### Gate B — Repository and source foundation
+Verify repository ownership, branch policy, source commit/tree pin, license/provenance boundaries, .gitignore protection, and documentation read-back. Confirm that Old is read-only and main remains unchanged.
 
-For every historical record, compare its historical source path and blob SHA with the pinned current tree:
+### Gate C — Architecture discovery
+Study relevant Starling manifests, module boundaries, runtime entry points, Android integration, rendering/input flow, world/data systems, networking boundaries, asset preparation, persistence, and build pipeline. Record what was actually inspected. Do not infer a working end-to-end client from crate names, README claims, screenshots, test fixtures, or source presence.
 
-- **Same path and same blob SHA:** carry forward the prior review as an unchanged historical result. No re-reading is required solely for that unchanged blob. Record the comparison evidence and preserve the original review attribution.
-- **Same path, different blob SHA:** inspect the entire current file. Verify path, blob SHA, byte size, and complete end-of-file coverage. Compare the new content with the historical finding and update the existing record without erasing its history.
-- **Historical path absent:** mark the historical item as removed from the pinned target snapshot. Preserve the old record and its original review.
-- **Possible rename or move:** path/SHA matches are leads, not proof. Verify the relationship using repository history or content evidence. Until verified, preserve the old path and queue the new path as an addition.
-- **New path:** inventory separately as an addition. Do not silently insert it into historical numbering or change the prior record sequence.
+### Gate D — Pillar design
+For each proposed RustChunk architecture pillar, write a short specification with:
+- purpose and first-milestone responsibility;
+- explicit non-responsibilities;
+- public interfaces/data contracts;
+- dependencies and dependency direction;
+- lifecycle and ownership rules;
+- platform/version assumptions;
+- test strategy and measurable acceptance criteria;
+- risks, unknowns, and alternatives.
 
-A source-tree listing is not a file review. A file is not complete merely because a partial response was returned. For text files over 400 lines, read consecutive chunks of at most 400 lines, with no gaps or overlaps, and verify the final line/EOF. For shorter text files, verify the entire content. For binary files, verify blob SHA and byte size and use a format-appropriate parser or renderer when available.
+Keep pillars loosely coupled and independently testable. Do not create code or package/module scaffolding merely because a pillar name sounds plausible. The user reviews and approves the pillar map before implementation starts.
 
-When a tool truncates or rejects content, mark the item blocked or incomplete and choose another reliable retrieval method. Never fill gaps from assumptions.
+### Gate E — Implementation readiness
+Before coding a pillar, verify that its prerequisites and interfaces are stable, target-version assumptions are known, required source/data inputs are legally obtainable, tests are defined, and the user has approved implementation scope.
 
-## 5. Ledger schema and evidence quality
+## 5. Source pinning and review evidence
 
-Every detailed ledger record uses the same 15 fields, in this order:
+Before a source-study session:
+1. Fetch the pinned Starling commit and recursive tree.
+2. Verify commit SHA, tree SHA, total entry count, and \`truncated:false\`.
+3. Record the exact repository owner/name as well as the SHA. A correct SHA attached to the wrong repository path is not valid provenance.
+4. Select only files within the authorized review scope.
+5. Verify each selected path, blob SHA, and exact byte size against the pinned tree.
 
-1. Source repository/ref
-2. Source SHA
-3. Size
-4. Coverage
-5. Purpose
-6. Dependencies / cross-references
-7. Implementation / logic
-8. Findings
-9. RustChunk relevance
-10. Decision
-11. Target-version implications
-12. Follow-up checks
-13. RustChunk implementation mapping
-14. Evidence required before adoption
-15. Completion state
+For UTF-8 text:
+- Read the complete file through EOF.
+- Files longer than 400 logical lines must be read in consecutive chunks of no more than 400 lines, with no gaps or overlaps.
+- Record exact line ranges and verify the final line.
+- Count logical lines consistently: a terminal LF does not create an additional empty logical line. Preserve exact byte size from the blob; do not calculate size from normalized text.
+- If content is truncated, unavailable, or cannot be verified, mark the record BLOCKED or INCOMPLETE.
 
-The source path and historical record number belong in the record heading. Keep the 15 fields intact. Do not replace missing evidence with a confident-sounding summary.
+For binary files:
+- Verify path, blob SHA, and byte size.
+- Identify the format using a reliable signature/parser where available.
+- Record the actual parser, renderer, or playback method and its result.
+- Do not claim visual inspection, playback, extraction, or parsing unless it actually happened.
 
-Separate statements made by the source project, observations directly verified in the reviewed file, results produced by parsers/tests/builds/runtime checks, and assumptions or unanswered questions.
+## 6. Review records and decisions
 
-Use explicit decision labels where applicable: Essential, Adaptable, Rewrite required, Unnecessary, Reference, Version-specific, and Optional/future. Multiple labels may apply; explain each briefly. A recommendation in a ledger is not permission to copy code or assets.
+Each reviewed source path receives one stable record ID. Do not reuse IDs, silently renumber records, or assign two IDs to the same source path unless a documented reason is approved.
 
-Completion states must describe the evidence actually obtained. Use states such as `UNREVIEWED`, `IN_PROGRESS`, `COMPLETE_STATIC`, `COMPLETE_PARSED`, `BLOCKED`, or `REMOVED_IN_TARGET` as appropriate. Do not use COMPLETE to imply runtime validation when only static inspection was performed.
+Each detailed Ledger record uses the exact 15-field schema in \`AUDIT_LEDGER_TEMPLATE.md\`. The path and record ID belong in the heading.
 
-## 6. Media and binary review
+Use one primary decision per record:
+- **Essential** — required for the approved RustChunk milestone, subject to implementation and license review.
+- **Adaptable** — the concept or limited implementation can be adapted after target-specific validation.
+- **Rewrite required** — useful behavior or design is relevant, but implementation must be independently rewritten.
+- **Unnecessary** — outside the approved scope or offers no meaningful value.
+- **Undetermined** — evidence or project decisions are insufficient.
 
-Maintain media provenance separately in `AUDIT_MEDIA_ARCHIVE.md`. Record source path, pinned source SHA, byte size, media type, inspection method, and concise observations.
+Use qualifiers separately, where useful: Reference, Version-specific, Optional/future, Test-only, Fixture-only, Media-image, Media-video, or License-review-required. A qualifier such as Reference must never appear as the sole primary decision.
 
-- For images, record whether the actual image was rendered and visually inspected. Metadata or a filename alone is not visual review.
-- For video, record whether playback was actually performed. A file listing, thumbnail, or metadata inspection is not video review.
-- For audio, record whether it was actually played or decoded.
-- For archives and structured binary data, record the parser/tool and whether extraction or parsing completed.
-- If the required renderer or playback capability is unavailable, mark the item pending user review. Do not claim inspection.
+Every decision must have a reason tied to inspected evidence. An Index row and its Ledger record must agree on record ID, path, and primary decision.
 
-The historical media archive is known to be incomplete. Do not claim complete historical media coverage until every relevant range and source item has been reconciled.
+## 7. Index and Ledger organization
 
-## 7. Work cadence and approval boundaries
+- \`AUDIT_INDEX.md\` is the canonical global list of new review records.
+- \`AUDIT_LEDGER_TEMPLATE.md\` defines the record schema; it is not evidence that any file has been reviewed.
+- Use one Ledger file per authorized 50-record batch, with a filename whose range exactly matches the first and last record IDs it contains (for example, \`AUDIT_LEDGER_0001_0050.md\`).
+- Do not append records outside the filename's range. Do not split or merge Ledger stages without updating and verifying all cross-references.
+- Choose and record one deterministic path-ordering rule before the first batch. The default is case-sensitive lexicographic path order over the explicitly selected blob paths, after excluding paths already indexed.
+- Never mix raw Git tree ordering and a separately sorted path ordering in the same sequence.
+- New source paths discovered outside the active approved range are queued in the Index as unreviewed additions only if the current scope permits inventory; do not read them ahead of authorization.
 
-Review historical records in batches of 100. Within each batch, use 25-record checkpoints to validate progress and catch drift early.
+## 8. QA discipline
 
-At the end of each 100-record batch, report:
-- record range completed;
-- unchanged, changed/re-read, removed, added, blocked, and unresolved counts;
-- material engineering or compatibility findings;
-- source and evidence limitations;
-- exact next range proposed.
+\`AUDIT_QA_LOG.md\` is append-only. Record each setup check, review checkpoint, correction, failure, and verification as a dated event. Do not rewrite older QA events to make the history appear cleaner.
 
-Stop at the 100-record boundary and wait for explicit user authorization before starting the next batch. Do not automatically cross an approval boundary. Related low-risk checks inside an authorized batch may be grouped, but unrelated or separately authorized work must remain separate.
+At each checkpoint, verify:
+- record IDs are sequential and unique within the authorized range;
+- source paths are unique unless an explicit exception is documented;
+- every Ledger record has each of the 15 fields exactly once;
+- path, SHA, and byte size match the pinned tree;
+- text coverage ranges are consecutive, complete, and end at EOF;
+- Index and Ledger IDs, paths, and primary decisions agree;
+- Decision values use the approved primary/qualifier distinction;
+- filename ranges match the exact Ledger contents;
+- out-of-scope files were not inspected or counted;
+- reported build/test/runtime claims have actual execution evidence.
 
-## 8. Git and repository safety
+When correcting a mistake, add a correction event identifying the earlier record and exact change. Preserve the original finding where chronology matters. A QA PASS applies only to the checks stated; it does not imply semantic correctness or runtime success.
 
-Before every Git write:
-1. Fetch the audit branch HEAD and compare it with the expected SHA.
-2. Fetch `main` and record its SHA.
-3. Confirm the target ref is `audit/initial-review`.
-4. Confirm the proposed tree contains only authorized audit-administration files or specifically approved audit updates.
+## 9. Work cadence and user authorization
+
+- Work in groups of 50 source records when a source-review batch is authorized.
+- Use 25-record internal checkpoints to detect ordering, coverage, and schema errors early.
+- If the user's authorization explicitly covers all 50, continue through the 25-record checkpoint unless a blocker or material decision arises.
+- At the 50-record boundary, report completed range, unchanged/changed/removed/blocked counts where applicable, key findings, QA results, and the next proposed range; then stop for fresh authorization.
+- Never inspect files beyond the authorized boundary merely to get ahead.
+- Related low-risk checks inside the authorized scope may be batched. Do not bundle unrelated work or bypass a separate approval gate.
+
+## 10. Git safety and verification
+
+Before every write:
+1. Fetch \`audit/initial-review\` and confirm its exact expected HEAD.
+2. Fetch \`main\` and record its SHA.
+3. Confirm the target branch is \`audit/initial-review\`.
+4. Confirm the proposed tree contains only approved files and changes.
+5. Use a non-force update with an expected-SHA guard.
 
 After every commit:
-1. Fetch the new commit and branch ref.
-2. Read back every changed file and verify its path and content.
-3. Confirm the commit parent is the expected audit-branch HEAD.
-4. Confirm `main` is unchanged.
-5. Report the resulting commit SHA and exact changed-file list.
+1. Fetch the commit and branch ref.
+2. Verify the commit parent equals the expected prior branch HEAD.
+3. Read back every changed file.
+4. Verify changed paths, blob SHAs, and byte sizes.
+5. Confirm \`main\` is unchanged.
+6. Record the commit SHA and verification result in the QA log.
 
-Never force-push. Never write to `main` as a workaround for permission or API errors. Never modify the Old repository, historical branches, or pinned Starling source.
+Never force-push. Never write to \`main\` to work around a permission error. Never write to the Old repository or pinned Starling source.
 
-## 9. Public-repository and licensing boundary
+## 11. Public repository, security, and licensing
 
-RustChunk is public. Do not commit credentials, tokens, private keys, signing files, `local.properties`, private user data, private crash data, private generated game data, Minecraft JARs, game assets, downloaded proprietary inputs, or decompiled/proprietary source.
+The new RustChunk repository is public. Never commit:
+- access tokens, passwords, OAuth secrets, private keys, signing keystores, or \`.env\` secrets;
+- local machine paths or personal data;
+- private crash reports, memory dumps, or diagnostic logs;
+- downloaded Minecraft JARs, game assets, proprietary inputs, private generated game data, or decompiled proprietary source;
+- build outputs or local game/runtime data that are meant to remain on the user's device.
 
-Keep necessary local game inputs outside the public repository. Commit metadata, hashes, provenance, and original RustChunk-authored tooling only where appropriate. Before any future source-code reuse, review the exact file's license, copyright notices, dependency license, and applicable distribution conditions. A general project license or an upstream README is not sufficient proof that every file or game asset may be copied.
+Keep private inputs outside Git and record only lawful provenance, metadata, hashes, and original RustChunk-authored tools when appropriate. Inspect the exact license and notices for every dependency and candidate file. The upstream repository license does not automatically grant rights to redistribute Minecraft assets or every third-party component.
 
-This protocol controls audit conduct. It does not choose RustChunk's final Minecraft version, authorize implementation, or authorize merging audit work into `main`.
+## 12. Completion definition for the foundation stage
+
+The foundation stage is ready only when:
+- this protocol and its companion documents have been read back and QA-checked;
+- repository and branch protections are verified;
+- the target-version and first-milestone decision gates are either resolved or explicitly listed as blockers;
+- the Starling source pin and legal/provenance boundaries are recorded;
+- no historical Old records have been silently imported;
+- the initial architecture-pillar proposal is ready for user review.
+
+Only after this stage is declared ready may pillar design begin. Implementation begins only after the pillar map and each implementation scope are explicitly approved.

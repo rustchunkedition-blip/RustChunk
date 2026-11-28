@@ -1,31 +1,49 @@
-# RustChunk — Audit Ledger Record Template
+# RustChunk — Source Review Ledger Template
 
-Copy this template for each numbered source record. Preserve historical numbering. The record number and source path are in the heading; the following 15 fields must remain in this exact order.
+This template is derived from the 15-field record structure used in the Old RustChunk audit, with explicit fixes for gaps observed in its QA history. The Old project had no standalone template file; this document formalizes the schema for the new project.
 
-## <RECORD NUMBER> — <SOURCE PATH>
+Create a record only for an in-scope source blob that has actually been fetched and reviewed.
 
-1. **Source repository/ref:** <repository and immutable commit SHA>
-2. **Source SHA:** <Git blob SHA>
-3. **Size:** <exact byte size>
-4. **Coverage:** <complete EOF / consecutive line ranges / binary inspection method; identify any gaps>
-5. **Purpose:** <what the file is for, based on evidence>
-6. **Dependencies / cross-references:** <verified paths, modules, formats, or systems>
-7. **Implementation / logic:** <observed behavior or structure; distinguish source claims from direct observations>
-8. **Findings:** <material observations, risks, limitations, and uncertainties>
-9. **RustChunk relevance:** <why this file matters or does not matter to RustChunk>
-10. **Decision:** <Essential / Adaptable / Rewrite required / Unnecessary / Reference / Version-specific / Optional-future; explain>
-11. **Target-version implications:** <compatibility impact; state explicitly when RustChunk target is unresolved>
-12. **Follow-up checks:** <specific checks still required>
-13. **RustChunk implementation mapping:** <candidate subsystem or state that no mapping is approved yet>
-14. **Evidence required before adoption:** <tests, license review, parser/runtime proof, or other gates>
-15. **Completion state:** <UNREVIEWED / IN_PROGRESS / COMPLETE_STATIC / COMPLETE_PARSED / BLOCKED / REMOVED_IN_TARGET>
+## <NEW ID> — <SOURCE PATH>
+
+1. **Source repository/ref:** <exact owner/repository and immutable commit SHA>
+2. **Source SHA:** <exact Git blob SHA>
+3. **Size:** <exact byte size from the pinned tree/blob>
+4. **Coverage:** <complete EOF / exact consecutive line ranges / binary inspection method; state gaps>
+5. **Purpose:** <actual role of the file, based on its content; do not repeat only the path>
+6. **Dependencies / cross-references:** <verified modules, paths, libraries, formats, or systems>
+7. **Implementation / logic:** <observed structure and behavior; separate source claims from direct observations>
+8. **Findings:** <technical findings, risks, limits, unknowns, and contradictions>
+9. **RustChunk relevance:** <why it matters to the approved first milestone>
+10. **Decision:** <one primary decision plus separate qualifiers and a reason>
+11. **Target-version implications:** <compatibility observations; explicitly mark BLOCKED when the target is unresolved>
+12. **Follow-up checks:** <specific unresolved checks, not vague reminders>
+13. **RustChunk implementation mapping:** <candidate pillar/subsystem; do not imply approval to implement>
+14. **Evidence required before adoption:** <license, tests, parser, parity, build, device, or other required proof; never write "undefined">
+15. **Completion state:** <UNREVIEWED / IN_PROGRESS / COMPLETE_STATIC / COMPLETE_PARSED / BLOCKED / OUT_OF_SCOPE>
+
+## Decision field format
+
+Field 10 must contain:
+- **Primary:** Essential / Adaptable / Rewrite required / Unnecessary / Undetermined
+- **Qualifiers:** zero or more of Reference / Version-specific / Optional-future / Test-only / Fixture-only / License-review-required / Media-image / Media-video
+- **Reason:** a concise evidence-based explanation
+
+A qualifier is not a primary decision. In particular, never use Reference as the sole decision.
+
+## Coverage and line-count rules
+
+- Verify the exact blob SHA and byte size before review.
+- For UTF-8 text, count logical lines consistently. A single final LF terminates the last line and does not create an extra empty logical line.
+- For long files, record consecutive, non-overlapping ranges no larger than 400 logical lines and confirm the final range reaches EOF.
+- Do not normalize file content before calculating byte size or comparing hashes.
+- For binary files, record the parser/renderer/playback method and actual coverage instead of inventing a line count.
+- If content was truncated, inaccessible, or partially inspected, the state cannot be COMPLETE_STATIC or COMPLETE_PARSED.
 
 ## Evidence rules
 
-- Confirm the path, blob SHA, and byte size against the pinned source tree.
-- For text, verify the full content through EOF. If chunked, use consecutive ranges with no gaps or overlaps and record them.
-- For binary/media content, record the exact inspection tool and whether parsing, rendering, or playback actually completed.
-- A static review must not be described as a build, test, APK, device, game, Forge, or multiplayer result.
-- Never mark an item complete when content was truncated, unavailable, or inferred.
-- If the source path is absent, preserve the historical record and use `REMOVED_IN_TARGET`; do not erase its original evidence.
-- A candidate mapping is not permission to copy code, assets, binaries, or game data.
+- A static source review is not a test execution.
+- Reading a test or fixture is not running it.
+- A passing unit test does not prove APK creation, device launch, playable Minecraft, Forge support, or multiplayer compatibility.
+- Do not treat upstream marketing claims, README statements, screenshots, or old Ledger findings as independent verification.
+- A candidate implementation mapping is not permission to copy upstream code, assets, binaries, or Minecraft files.
