@@ -533,3 +533,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Ledger:** continue appending to `AUDIT_LEDGER_201_400.md`; preserve all 100 records 0201–0300 unchanged.
 - **Next steps:** review exactly IDs 0301–0400 in four 25-file checkpoints; perform commit/read-back QA after each. Do not inspect IDs 0401+.
 - **Execution boundary:** no tests, builds, APK creation or device runs were performed as part of this scope-freeze step.
+
+
+## 2026-11-29 — Checkpoint 1 source review 0301–0325 (read-back pending)
+
+- **Scope:** NBT path probing and mutation, block-entity data/type codecs, boss events, component/text parsing and trust provenance, Java/fastutil iteration order, game-rule registry/persistence, identifiers, localized key display, language resource loading, particle/potion catalogues, command registries, scoreboards/teams, SNBT presentation, sound categories, suggestions, UUID/event-source helpers, and input action definitions.
+- **Source verification:** all 25 frozen source paths 0301–0325 were read through EOF from `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`. Long files were read in consecutive, non-overlapping ranges of at most 400 logical lines. Each fetched blob SHA matched its TSV and the pinned recursive tree; byte sizes come from the pinned tree.
+- **Static findings:** a large portion of the inspected catalogues and persisted schemas target Starling 26.3 and must not be treated as Minecraft Java 1.20.1 data. The most reusable patterns are explicit trust provenance for text events, bounded/iterative parsing and disposal, session-scoped registry data, deterministic Java ordering where observable, layered resources, and decoupled input actions. Target-specific rule, particle, potion, block-entity, scoreboard and component definitions require reconstruction.
+- **Execution boundary:** reading source/tests does not execute them. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
+- **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0326 until PASS is independently verified.

@@ -131,3 +131,16 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 - Checkpoint boundaries: 0301–0325, 0326–0350, 0351–0375, 0376–0400.
 - Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
 - IDs 0401–0500 are outside authorization and must not be inspected.
+
+
+### Checkpoint 1 — IDs 0301–0325 (review prepared; read-back pending)
+
+| IDs | Selected | COMPLETE_STATIC | QA |
+|---|---:|---:|---|
+| 0301–0325 | 25 | 25 | Review records committed; read-back QA pending |
+| 0326–0350 | 25 | 0 | UNREVIEWED |
+| 0351–0375 | 25 | 0 | UNREVIEWED |
+| 0376–0400 | 25 | 0 | UNREVIEWED |
+| **New grant total** | **100** | **25** | **25/100 reviewed; three checkpoints remain** |
+
+The 25 source files 0301–0325 were read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; the checkpoint's independent GitHub read-back QA is pending.

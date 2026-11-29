@@ -1808,3 +1808,453 @@ This single Ledger covers the full 200-ID window 0201–0400. IDs 0201–0300 ar
 13. **RustChunk implementation mapping:** Confirm operation order/attribute set against Java 1.20.1.
 14. **Evidence required before adoption:** Test invalid hardness/modifiers and target break-time fixtures.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0301 — `crates/horizon-client-core/examples/nbt_path_reader_probe.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2e24857763a6d03586d11a97c54bdfb050f17921`
+3. **Size:** 929 bytes (pinned Git tree)
+4. **Coverage:** 1–22 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** A newline-delimited JSON probe around NbtPath::parse_prefix; it reports the parsed cursor and path bytes or a structured parse error.
+6. **Dependencies / cross-references:** horizon-client-core::nbt_path; serde_json; process stdin/stdout.
+7. **Implementation / logic:** Reads one JSON request per line, parses the path prefix, and emits a compact success/error response suitable for an external compatibility harness.
+8. **Findings:** An executable probe/fixture rather than runtime client logic. Its protocol is useful for differential tests, but no Java 1.20.1 oracle or invocation contract is embedded here.
+9. **RustChunk relevance:** Useful only for building a target-version regression harness for NBT-path parsing; it does not belong in the Android runtime.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only, Reference; **Reason:** This is a standalone parser probe, not gameplay or client infrastructure.
+11. **Target-version implications:** No production API compatibility claim. Its expected parse results must be regenerated/verified against Java 1.20.1 before reuse as an oracle.
+12. **Follow-up checks:** Identify the harness that consumes this JSONL protocol; compare cursor/error output against 1.20.1 Brigadier NbtPathArgument.
+13. **RustChunk implementation mapping:** Optional test-tooling under a RustChunk-owned parser parity suite; exclude from the shipping app.
+14. **Evidence required before adoption:** Harness source, target-side oracle corpus, malformed-input coverage and a reproducible test run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0302 — `crates/horizon-client-core/src/block_entity_nbt.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `538f67adf124ae16f549f27f650b9f0b6d84700d`
+3. **Size:** 45685 bytes (pinned Git tree)
+4. **Coverage:** 1–1181 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Maps structured block-entity state to/from NBT for the engine's supported block-entity kinds, including defaults, item slots, sign text, containers, and special entities.
+6. **Dependencies / cross-references:** horizon_core::nbt::{Tag,Compound}; block_entity_types registry; item stack/component codecs; entity/block state and component representations.
+7. **Implementation / logic:** Uses typed per-kind field readers/writers and default values, supports conversion/coercion helpers, and overlays selected serialized fields while preserving fields outside the typed model.
+8. **Findings:** The catalog and persisted field conventions are pinned to Starling 26.3. It uses later item data-component structure (`count`/`components`) and modern sign/jukebox/sculk-era types; it cannot represent 1.20.1 legacy item `Count`/`tag` and old sign text layout unchanged. Unknown-field preservation is valuable but depends on merge precedence and field allowlists. Narrowing casts and slot/list behavior require adversarial tests.
+9. **RustChunk relevance:** Block entities are essential to a playable Minecraft world and save/network parity, but this exact catalogue is not the approved 1.20.1 schema.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** The per-type persisted schema and item codec assumptions are from 26.3; retain the architectural pattern only.
+11. **Target-version implications:** BLOCKED for direct adoption until each supported block entity and its NBT layout is compared with Java 1.20.1 Vanilla.
+12. **Follow-up checks:** Build a 1.20.1 block-entity matrix; check sign front/back, containers and slot numbering, furnace, banner, skull, spawner, beacon, command block and structure block; fuzz malformed/missing fields, overflow casts and unknown-field merge behavior.
+13. **RustChunk implementation mapping:** Future world/block-entity persistence pillar, implemented against 1.20.1 registries and codecs.
+14. **Evidence required before adoption:** Version-pinned Java 1.20.1 save fixtures, round-trip/property tests, malformed-NBT tests, unknown-field preservation tests and license/provenance review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0303 — `crates/horizon-client-core/src/block_entity_types.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `edc386b0d00e89f6aae532e2e3e02715c0222e8d`
+3. **Size:** 12368 bytes (pinned Git tree)
+4. **Coverage:** 1–342 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines the block-entity type catalogue and lookup/registration state, including names, block membership, templates and factory-kind metadata.
+6. **Dependencies / cross-references:** NBT block-entity codec; block identifiers/registry; OnceLock and Arc shared state; per-type templates/factories.
+7. **Implementation / logic:** Builds a process-lifetime registry with canonical type declarations and lookup by name/id, retaining declared membership and template/factory classification.
+8. **Findings:** Registry identity and assigned wire ids depend on deterministic registration order and the registry is frozen after initialization. The table reflects 26.3-era types; a one-time global registry complicates test isolation and dynamic content reload.
+9. **RustChunk relevance:** A block-entity type registry is required to decode block entities and route them to the right state handler.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** The registry/factory separation is reusable, but its type set and ids must come from 1.20.1.
+11. **Target-version implications:** Do not reuse 26.3 registry ordinals or type membership for 1.20.1. The target's exact block-entity type map is required.
+12. **Follow-up checks:** Trace all registration call sites, verify deterministic ids, test unknown types and duplicate registrations, and decide whether the target runtime needs reloadable registries.
+13. **RustChunk implementation mapping:** World pillar: RustChunk-owned block-entity registry and factory dispatch.
+14. **Evidence required before adoption:** 1.20.1 registry dump/source comparison, stable-id tests, duplicate/unknown-type tests and process/reload lifecycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0304 — `crates/horizon-client-core/src/bossbar.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f5d8031bdd7d902eb41105341600d54b3ab4f87d`
+3. **Size:** 7724 bytes (pinned Git tree)
+4. **Coverage:** 1–224 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Represents and persists custom boss events, including title, progress, color/overlay, player membership and visibility/audio/fog flags.
+6. **Dependencies / cross-references:** Text/component model; UUID conversion; NBT Tag codec; ordered player set.
+7. **Implementation / logic:** Converts boss-event state to/from NBT, normalizes progress and enum values, and derives stable UUID-like identities for custom events.
+8. **Findings:** The serialized field set includes modern flags such as boss music and world fog and is not the 1.20.1 boss-event wire/save schema. Hash-derived identity is deterministic but must not be confused with a server-issued UUID contract. Progress clamping and invalid floats need parity checks.
+9. **RustChunk relevance:** Boss bars are a visible HUD feature and require correct protocol state, player membership and title rendering.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** The modern event schema and custom identity approach cannot be assumed to match Java 1.20.1.
+11. **Target-version implications:** BLOCKED pending exact target packet/event fields and boss-bar lifecycle comparison.
+12. **Follow-up checks:** Compare 1.20.1 clientbound boss event actions; test add/update/remove ordering, duplicate UUIDs, progress NaN/infinity, player join/leave and reconnect.
+13. **RustChunk implementation mapping:** Potential HUD/status subsystem after the target protocol and text model are frozen.
+14. **Evidence required before adoption:** 1.20.1 packet fixtures, lifecycle tests, UUID collision analysis and rendering integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0305 — `crates/horizon-client-core/src/component.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ed3569e607ba058c951ba90d00a669fb89454202`
+3. **Size:** 58862 bytes (pinned Git tree)
+4. **Coverage:** 1–1451 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Parses SNBT/JSON text-component input and converts structured components into styled spans, including translations, selectors, hover/click metadata and inline objects.
+6. **Dependencies / cross-references:** text::{Text,Style,Origin,ClickEvent,InlineObject}; NBT and JSON codecs; language manager; identifier parser; entity/selector resolution hooks.
+7. **Implementation / logic:** Uses a bounded-depth SNBT parser, structured component decoding, origin-aware event parsing, iterative JSON cloning/discard, and resolution hooks for selector/nbt content. Remote file-open actions are rejected and remote URLs are restricted to http/https schemes.
+8. **Findings:** The component schema contains later-era click actions and metadata (`show_dialog`, custom actions, shadow colors, inline objects) and does not map directly to 1.20.1 chat components. The SNBT parser has its own accepted grammar and numeric rules; URI validation is scheme-level, so URL handling still needs host-side validation. Iterative clone/discard and depth limits are robust design elements.
+9. **RustChunk relevance:** Chat, signs, tooltips, names and HUD text are central to client usability; remote component events are also a trust boundary.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Preserve bounded parsing and per-node trust provenance, but rebuild the component codec and allowed events against 1.20.1.
+11. **Target-version implications:** BLOCKED for wire-format adoption until 1.20.1 component JSON/NBT and ClickEvent/HoverEvent codecs are matched.
+12. **Follow-up checks:** Audit all build/render branches after selected sources; compare legacy camelCase and modern snake_case event behavior; test malicious/deep components, selector expansion, URI parsing, hover recursion and JSON round trips.
+13. **RustChunk implementation mapping:** Client-core text/component pillar; separate parser, semantic model and presentation, with server text permanently untrusted.
+14. **Evidence required before adoption:** Java 1.20.1 codec fixtures, differential parser tests, fuzz/depth tests, trust-boundary tests and security review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0306 — `crates/horizon-client-core/src/fastutil_order.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `05e12af79bdad68c2939d99026d08b49078ea00a`
+3. **Size:** 8555 bytes (pinned Git tree)
+4. **Coverage:** 1–270 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Reproduces relevant Java/fastutil map and set iteration orders used where serialization or UI iteration order must match Java.
+6. **Dependencies / cross-references:** Java String hashing semantics over UTF-16; open-addressed slot table; hash-set bucket/insertion ordering; scoreboard and NBT serializers.
+7. **Implementation / logic:** Implements Java-compatible hash calculations and deterministic ordered collections, including insertion, deletion, rehash and iteration behavior.
+8. **Findings:** String.hashCode's UTF-16 behavior is stable and portable, but table capacity, load factor, probing and fastutil version semantics are implementation-specific. Relying on this only where order is observable avoids unnecessary complexity.
+9. **RustChunk relevance:** Exact iteration order can affect deterministic saves, protocol fixtures and parity tests; it is not required for every Rust map.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reuse only the verified Java ordering semantics required by 1.20.1; do not assume the fastutil implementation details match.
+11. **Target-version implications:** BLOCKED for any order-sensitive port until Java 1.20.1/its fastutil dependency version is measured with identical insert/remove/resize traces.
+12. **Follow-up checks:** Differential-test hash collisions, threshold resize, reverse/forward slot order, removal shift, duplicate inserts and UTF-16 surrogate keys.
+13. **RustChunk implementation mapping:** Core compatibility utilities, only behind narrow deterministic-map adapters where save/protocol parity proves necessary.
+14. **Evidence required before adoption:** JVM reference traces and exhaustive/property tests across capacity boundaries and collision clusters.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0307 — `crates/horizon-client-core/src/gamerules.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fcfe79b7670f2fb805a49f02550e6a6410f9571a`
+3. **Size:** 31267 bytes (pinned Git tree)
+4. **Coverage:** 1–782 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines the game-rule registry, available/default values and session rule state, plus validation and persistence to the game's compressed NBT file.
+6. **Dependencies / cross-references:** Rule registry and typed values; world feature flags; NBT named tags; Gzip compression; filesystem; shared Arc session definitions.
+7. **Implementation / logic:** Provides bool/int rules with min/max ranges, immutable registry definitions, feature-gated visibility, stable indices, preservation of unknown saved fields, and gzip/NBT load-save.
+8. **Findings:** The rule catalogue, DATA_VERSION and saved file conventions are from 26.3. It includes later rules/features and a different persistence schema; importing the table wholesale would produce wrong 1.20.1 gameplay and saves. Unknown-field retention is a useful forward-compatibility pattern, while silently defaulting on malformed/missing files may hide corruption unless diagnostics are added.
+9. **RustChunk relevance:** Game rules affect core simulation and world behavior, and must be applied consistently in single-player/server state.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** The complete rule inventory, indexes, feature gating and storage format must be reconstructed for 1.20.1.
+11. **Target-version implications:** BLOCKED until a Java 1.20.1 vanilla rule inventory/default/range map and its save encoding are pinned.
+12. **Follow-up checks:** Extract the exact 1.20.1 rules and packet sync; check default values, integer bounds, gamerule names/types, unknown-field behavior and corrupt gzip/NBT handling.
+13. **RustChunk implementation mapping:** World/gameplay rules subsystem, registry-backed but with RustChunk-owned 1.20.1 definitions.
+14. **Evidence required before adoption:** 1.20.1 GameRules registry/source data, protocol fixtures, disk round trips, migration tests and malformed-save diagnostics.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0308 — `crates/horizon-client-core/src/identifier.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a2fe1cd1327223aada1f4a3afced8e0b037c0963`
+3. **Size:** 1351 bytes (pinned Git tree)
+4. **Coverage:** 1–35 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Parses and normalizes Minecraft-style namespaced resource identifiers, defaulting omitted namespaces to minecraft.
+6. **Dependencies / cross-references:** ASCII character validation; registry, component and resource-path callers.
+7. **Implementation / logic:** Splits an optional namespace from a path, substitutes minecraft for an empty/omitted namespace, validates allowed lower-case ASCII characters, and returns a canonical namespaced string.
+8. **Findings:** The two public parsers do not enforce exactly identical edge rules: parse_identifier rejects namespace `..`, while normalize_id does not; neither visibly rejects empty namespace/path components. Callers must select the right validator and avoid assuming canonicality from normalization alone.
+9. **RustChunk relevance:** Identifiers underpin resource loading, registries, blocks/items, events and assets.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** The small normalization model is broadly reusable, subject to strict target-compatible edge-case tests.
+11. **Target-version implications:** Likely conceptually compatible, but verify exact Identifier validation rules in Java 1.20.1, including empty segments, colon multiplicity and path punctuation.
+12. **Follow-up checks:** Create parity tests for empty id, `:path`, `ns:`, repeated colons, `..`, uppercase, Unicode and slash placement.
+13. **RustChunk implementation mapping:** Shared identifier utility used at subsystem boundaries, returning a typed validated identifier rather than unchecked strings.
+14. **Evidence required before adoption:** Java 1.20.1 Identifier parser fixtures and exhaustive accepted/rejected character tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0309 — `crates/horizon-client-core/src/key_display.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `04631ad2c2cc52f0bd64144a1754bda7ed80883b`
+3. **Size:** 10942 bytes (pinned Git tree)
+4. **Coverage:** 1–277 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Builds localized human-readable key labels and learns/resolves alternate keyboard-layout positions for UI display.
+6. **Dependencies / cross-references:** Keybind/action mapping; language translations; keyboard key-code abstraction; synchronized layout map.
+7. **Implementation / logic:** Maps physical key codes and modifier combinations to names, provides symbolic labels and resolves saved/default key actions against detected keyboard-layout alternatives.
+8. **Findings:** The mapping is UI-only; the global layout state needs explicit reset/isolation for tests and device changes. Key names and winit key-code variants are not a Minecraft 1.20.1 API contract and may differ by platform.
+9. **RustChunk relevance:** Keyboard display remains relevant for desktop and external keyboards on Android, but it does not implement touch input.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** The localization/layout idea is reusable while key-code names and action mapping must be replaced for RustChunk.
+11. **Target-version implications:** Verify physical key mapping and translated labels for the chosen 1.20.1 input backend and Android hardware keyboards.
+12. **Follow-up checks:** Test AZERTY/QWERTY remapping, modifier combinations, duplicate keys, layout switch and concurrent update/reset.
+13. **RustChunk implementation mapping:** Input/settings UI adapter; keep physical key identity separate from displayed label and gameplay action.
+14. **Evidence required before adoption:** Cross-platform keyboard fixtures, locale tests and layout-switch tests on desktop and Android hardware keyboards.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0310 — `crates/horizon-client-core/src/lang.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7b24fd84906140aa560971673804a26bf23ac660`
+3. **Size:** 59164 bytes (pinned Git tree)
+4. **Coverage:** 1–1411 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Loads game and mod language resources from prioritized resource sources, manages language availability/fallback and provides thread-aware translation lookup.
+6. **Dependencies / cross-references:** ResourceSource abstraction; bundled and crate language assets; pack.mcmeta; lenient JSON parser in horizon_world; serde_json; process RwLock and thread-local scopes.
+7. **Implementation / logic:** Loads en_us before the selected locale across namespaces/sources, applies later-source overrides and deprecated key migrations, supports Gson-like lenient language files, regional aliases, bidi metadata and scoped lookups.
+8. **Findings:** The loading order and resource-source precedence are architectural choices, but available languages and translation keys are tied to the 26.3 assets. The lenient parser is a compatibility surface and malformed/non-string values can stop further ingestion. Process-wide publication plus test-local overrides needs disciplined reload lifecycle.
+9. **RustChunk relevance:** Localized menus, chat, item/block names, tooltips and controls are required for a usable client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep the resource-source layering and fallback model, but use 1.20.1 resources and exact Gson behavior.
+11. **Target-version implications:** BLOCKED for bundled content or deprecated mappings until the 1.20.1 asset set and loading rules are verified.
+12. **Follow-up checks:** Compare precedence against Java 1.20.1; test UTF-8/BOM, comments, duplicate keys, invalid values, regional codes, namespace order, reload publication and bidi layout consumers.
+13. **RustChunk implementation mapping:** Client resource/i18n service behind a resource-source interface; keep resource packs above engine defaults and define safe reload ownership.
+14. **Evidence required before adoption:** Pinned 1.20.1 lang asset corpus, Gson differential tests, resource-priority tests and multithreaded reload tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0311 — `crates/horizon-client-core/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fe29bd4011962217e326cd64df320479a71f0c94`
+3. **Size:** 915 bytes (pinned Git tree)
+4. **Coverage:** 1–30 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Declares and re-exports the client-core modules as the public crate surface and forbids unsafe Rust in this crate.
+6. **Dependencies / cross-references:** All sibling modules in horizon-client-core; downstream crates importing the re-exported types.
+7. **Implementation / logic:** Uses module declarations and public re-exports to expose shared text, language, registry, NBT, scoreboard and gameplay support APIs.
+8. **Findings:** No runtime behavior is implemented here. The re-export surface creates coupling for downstream crates, so broad re-exports should not be copied without first stabilizing RustChunk's own module boundaries.
+9. **RustChunk relevance:** Provides an architectural clue for separating client-independent shared logic from rendering and platform code.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** The module-boundary pattern is useful, but the listed APIs and module set are upstream-specific.
+11. **Target-version implications:** No target-version runtime semantics in this file; its public API should expose only RustChunk-owned 1.20.1 concepts.
+12. **Follow-up checks:** Map imports and actual crate consumers; identify modules that are truly platform-neutral and which pull renderer/platform dependencies transitively.
+13. **RustChunk implementation mapping:** Shared core crate facade, with narrow public modules and no accidental renderer or native backend dependency.
+14. **Evidence required before adoption:** Dependency graph, cargo feature/build matrix and API boundary review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0312 — `crates/horizon-client-core/src/nbt_path.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a120b47234920d316562aa3596dd36774cf5149a`
+3. **Size:** 38970 bytes (pinned Git tree)
+4. **Coverage:** 1–1109 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements parsing and evaluation of NBT paths for reading, counting, creating, setting, inserting and removing tags, including filtered matches and numeric arrays.
+6. **Dependencies / cross-references:** horizon_core NBT Tag/Compound/JavaString; SNBT parser; compare_nbt; Brigadier error/translation keys at call sites.
+7. **Implementation / logic:** Parses child, quoted child, match child, root/filter, wildcard, index and list-filter nodes; walks tag trees; mutates compound/list/array values; enforces maximum nesting and array element types.
+8. **Findings:** The adapter treats numeric arrays as list-like for selection and uses destination-specific numeric conversions on writes. Some return counts intentionally mirror Vanilla quirks (empty wildcard assignment can report one even when an invalid value is not inserted). Parsing cursor/quote semantics and negative indices are carefully tested, but all edge behavior must be compared to 1.20.1.
+9. **RustChunk relevance:** NBT paths are used by commands, datapack logic and data modification; correctness affects world interaction and command parity.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** The parser/evaluator shape is useful, but exact Brigadier/NBT semantics need target parity and possibly a rewrite of edge cases.
+11. **Target-version implications:** BLOCKED until parse errors, accepted syntax, numeric-array behavior, depth and cursor offsets are verified against 1.20.1.
+12. **Follow-up checks:** Differential-test every parser error/cursor, quoting/Unicode, arrays, negative and out-of-range indices, create/set/remove/insert and 512-depth boundary.
+13. **RustChunk implementation mapping:** NBT command/data utility in the world pillar; separate syntax tree, parser and mutation engine.
+14. **Evidence required before adoption:** Java 1.20.1 Brigadier oracle corpus, property-based mutation tests, malformed/deep NBT fuzzing and NBT round-trip fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0313 — `crates/horizon-client-core/src/nbt_value.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3cafe957300843abbf5d964b4da48a4a18a3a98b`
+3. **Size:** 1056 bytes (pinned Git tree)
+4. **Coverage:** 1–32 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Provides small typed accessors for converting an NBT value to text, integer-like numeric value or floating-point value.
+6. **Dependencies / cross-references:** horizon_core::nbt::Tag and JavaString conversion.
+7. **Implementation / logic:** Accepts strings only for text, accepts all NBT numeric tag variants for i64 conversion and preserves fractions for Float/Double in f64 extraction.
+8. **Findings:** Integer extraction uses Rust narrowing casts for long/float/double and thus has conversion edge behavior that should be verified against Java's Number methods, especially NaN/infinity and overflow. It does not parse numeric strings.
+9. **RustChunk relevance:** Shared data decoding is needed for NBT-backed entities, block entities, commands and saves.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Tiny generic helpers are reusable after matching Java's numeric conversion semantics.
+11. **Target-version implications:** Verify exact target 1.20.1 NumericTag accessors, especially Float/Double cast behavior and non-finite values.
+12. **Follow-up checks:** Add per-tag conversion tests for min/max, fraction, negative, NaN and infinity; ensure callers distinguish invalid string values from numeric values.
+13. **RustChunk implementation mapping:** Shared NBT conversion helpers with explicit checked conversions where Vanilla's behavior permits.
+14. **Evidence required before adoption:** Java 1.20.1 NumberTag fixtures and Rust/JVM differential tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0314 — `crates/horizon-client-core/src/particle_type.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `6d5ba7b8befd571f8e0b1a2ca7ede39323ee9cbb`
+3. **Size:** 8687 bytes (pinned Git tree)
+4. **Coverage:** 1–236 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Enumerates particle types and exposes registry names plus per-type distance limiter and translucent-layer flags.
+6. **Dependencies / cross-references:** Particle registry identifiers; sprite-set and particle renderer layer selection.
+7. **Implementation / logic:** Defines a static ParticleType enum/table, parses names with optional minecraft namespace and classifies types whose particle implementations override distance limits or use translucent rendering.
+8. **Findings:** The enumeration includes post-1.20.1 types (including trial, gust, nautilus/sulfur and other later content), and the flags encode renderer implementation details, not just registry metadata. A direct copy would advertise unsupported packets/types and wrong render layers.
+9. **RustChunk relevance:** Particles contribute to effects, combat feedback and environmental visuals, but they are downstream of entity/world rendering.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** Rebuild the registry and rendering flags from the 1.20.1 client.
+11. **Target-version implications:** BLOCKED until the target particle registry and particle class/layer behavior are enumerated.
+12. **Follow-up checks:** Compare all 1.20.1 particle ids and packet payloads; trace each type's renderer class, sprite binding, limiter and translucency.
+13. **RustChunk implementation mapping:** World/render effects subsystem after base entity and particle engine exist.
+14. **Evidence required before adoption:** 1.20.1 particle registry list, packet fixtures and visual comparisons for each implemented particle.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0315 — `crates/horizon-client-core/src/pattern.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `0ddd3b826195dd440f066271b88c96804ced2cc5`
+3. **Size:** 4735 bytes (pinned Git tree)
+4. **Coverage:** 1–142 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements a small regular-expression subset used to evaluate pack.mcmeta filter blocks with Java find/unanchored-match semantics.
+6. **Dependencies / cross-references:** pack.mcmeta resource filtering; Unicode char iteration; no external regex crate.
+7. **Implementation / logic:** Parses literals, dot, character classes, escapes, simple quantifiers, anchors and top-level alternation into a compact pattern representation, then recursively backtracks across possible matches.
+8. **Findings:** Groups and brace quantifiers are rejected, so this is not a full Java Pattern implementation. Recursive backtracking can revisit many states for ambiguous repeated patterns, with no explicit input/step budget; untrusted pack metadata could cause excessive CPU or recursion. The subset may not match Java's accepted grammar.
+9. **RustChunk relevance:** Resource-pack filtering affects assets and resource selection, not core gameplay.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep only if the exact 1.20.1 predicate subset and worst-case behavior are proven.
+11. **Target-version implications:** Verify Java 1.20.1 Pattern.asPredicate semantics and exact pack.mcmeta filter syntax.
+12. **Follow-up checks:** Differential-test anchors, groups, escaped classes, empty alternatives, Unicode, newline, nested quantifiers and adversarial long input; add memoization/step and recursion limits.
+13. **RustChunk implementation mapping:** Optional resource-pack filter evaluator, isolated from the hot rendering path.
+14. **Evidence required before adoption:** JVM Pattern oracle tests, adversarial CPU/stack tests and a bounded-execution design.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0316 — `crates/horizon-client-core/src/potions.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `403759b53feb7517360a470672df49d6ec74c86c`
+3. **Size:** 15805 bytes (pinned Git tree)
+4. **Coverage:** 1–433 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines vanilla mob-effect and potion catalogues, supports one-time content-mod effect registration and calculates displayed potion/effect colors.
+6. **Dependencies / cross-references:** Effect registry indexes; categories; potion effect tuples; resource-pack color overrides; OnceLock and RwLock.
+7. **Implementation / logic:** Stores effect IDs, colors, categories, instant flags and sort order; supplies potion-to-effect data; computes amplifier-weighted RGB mixtures and namespace/sprite keys.
+8. **Findings:** The static effect and potion catalog contains later-era entries and is not the 1.20.1 registry. Mod effect registration is process-once (first writer wins), and namespaced() creates leaked static strings for cached ids. Pack color overrides and integer weight arithmetic need validation for extreme amplifiers.
+9. **RustChunk relevance:** Potion effects influence HUD status, rendering color and gameplay indicators.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** The registry content, indexes and potion recipes must be rebuilt from the 1.20.1 Vanilla target.
+11. **Target-version implications:** BLOCKED until 1.20.1 MobEffects/Potions order, colors, categories, duration/amplifier data and sprite names are verified.
+12. **Follow-up checks:** Create exact target registry fixtures; test potion color rounding, negative/large amplifier input, mod registry lifecycle and world/resource reload behavior.
+13. **RustChunk implementation mapping:** Gameplay effects registry plus a separate HUD color resolver; do not hardcode later identifiers.
+14. **Evidence required before adoption:** Java 1.20.1 registry/source data, potion color oracle tests and packet/save integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0317 — `crates/horizon-client-core/src/registries.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `52e1d3d815953cfbc43da4c9025a004ecc58cef9`
+3. **Size:** 17021 bytes (pinned Git tree)
+4. **Coverage:** 1–420 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Holds registry snapshots and completion context used by command parsing and suggestion generation.
+6. **Dependencies / cross-references:** Server/live registry access; vanilla command registry export JSON; selectors and custom completions; feature/recipe/damage/attribute catalogs.
+7. **Implementation / logic:** Stores typed vectors/maps for registry ids/tags, fills missing built-ins from an export while leaving data-pack-reloadable registries live, merges snapshots and synchronizes current-world damage type ids.
+8. **Findings:** The broad carrier is useful, but the exported catalog is tied to 26.3 and may contain newer registry names. Some fields are sorted/deduplicated selectively; callers must understand which vectors preserve server order. World-specific data must be cleared/replaced on world switch, not leaked from the prior session.
+9. **RustChunk relevance:** Command suggestions and validation depend on current server registry data, but the client must not invent registry contents.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep the data-flow model, rebuild the schema and source adapters around 1.20.1 live registries.
+11. **Target-version implications:** BLOCKED until packet/export source and registry names are compared with Java 1.20.1; any static catalog must be version-frozen.
+12. **Follow-up checks:** Trace every field producer/consumer; test two-world transitions, mod/pack registry changes, empty vs absent arrays, duplicate ids and custom completion add/remove/set.
+13. **RustChunk implementation mapping:** Protocol/command suggestion boundary; live session registry snapshot passed into parser/completion service.
+14. **Evidence required before adoption:** 1.20.1 registry packet fixtures, world-switch integration tests and command completion parity corpus.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0318 — `crates/horizon-client-core/src/scoreboard.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ce6ff504baa7537fff8053e4aebcbdb0a7fabbd1`
+3. **Size:** 59645 bytes (pinned Git tree)
+4. **Coverage:** 1–1659 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Models scoreboard objectives, scores, display slots and teams; applies team gameplay rules and packs/unpacks saved scoreboard state.
+6. **Dependencies / cross-references:** Text components/canonicalization; NBT; Registry snapshot; Java/fastutil ordering helpers; UUID conversion.
+7. **Implementation / logic:** Tracks criteria, display formats, score holders, team membership and ordering; computes name visibility/collision/alliance/death-message behavior; serializes scoreboard NBT with codec defaults and UUID conversion in component events.
+8. **Findings:** Includes newer statistic ids and number-format/component serialization behavior, so the complete catalog and save format are not directly portable to 1.20.1. Ordered objectives/teams/holders deliberately reproduce Java iteration. Unknown score holders and stale membership paths need behavioral testing; team API calls assume referenced team existence in some paths.
+9. **RustChunk relevance:** Scoreboard and team state affect HUD, player identity, damage/collision and commands; persistence and protocol state must match target.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** Retain domain model ideas, but rebuild criteria/catalogue, wire handling and persistence against 1.20.1.
+11. **Target-version implications:** BLOCKED until 1.20.1 objective criteria, statistics, score packet updates, team packet fields and scoreboard.dat format are verified.
+12. **Follow-up checks:** Build packet/state transition fixtures; test removing objective/team, reassigning members, dead holder cleanup, iteration order, number formats and pack/unpack.
+13. **RustChunk implementation mapping:** Gameplay/team model plus HUD scoreboard renderer; authoritative update adapter should be separate.
+14. **Evidence required before adoption:** Java 1.20.1 scoreboard source and saved worlds, packet fixtures, invariant/property tests and HUD rendering comparisons.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0319 — `crates/horizon-client-core/src/snbt.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e9e764afc63bc0e60372ae945eb9b4984663a69d`
+3. **Size:** 19495 bytes (pinned Git tree)
+4. **Coverage:** 1–522 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Formats NBT as compact SNBT and styled command text, including indentation, type suffixes, arrays and provenance-specific piston/block-entity key order.
+6. **Dependencies / cross-references:** horizon_core NBT; Java float/double number formatting; text style/span model; hash-order rules; block entity and piston metadata.
+7. **Implementation / logic:** Uses a Pretty visitor with depth/list/array display limits, applies colors to keys and numbers, and selects Java-like map iteration order or special piston/block-entity writer order.
+8. **Findings:** Display truncation at depth 64 and 128 entries is UI-only and should not be reused for persistence. The key ordering tables and piston writer provenance encode later entity/block-entity serialization details; these are not guaranteed for 1.20.1.
+9. **RustChunk relevance:** Useful for command output, debug views and NBT inspection, but not a core game simulation dependency.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Preserve separated compact/pretty writers and bounded display, while verifying number format/order for the target.
+11. **Target-version implications:** Verify SNBT number formatting and compounds against 1.20.1; target-specific entity/piston key order is unresolved.
+12. **Follow-up checks:** Differential-test float edge cases, quoted keys, arrays over 128, nesting >64, map ordering and piston/block-entity fields.
+13. **RustChunk implementation mapping:** Developer/command NBT display layer, separate from canonical binary save serialization.
+14. **Evidence required before adoption:** 1.20.1 command NBT output fixtures and golden tests; ensure display truncation cannot leak into serialization.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0320 — `crates/horizon-client-core/src/sound_source.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d181d6ac5aae9abd6bcbc519cc4ac03bdb622a4e`
+3. **Size:** 243 bytes (pinned Git tree)
+4. **Coverage:** 1–7 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Lists sound source/category names in the order expected by the upstream engine.
+6. **Dependencies / cross-references:** Sound category registry and options/audio mixer.
+7. **Implementation / logic:** Exports a fixed ordered array of eleven category identifiers, including `ui`.
+8. **Findings:** The list is tiny but the `ui` category and exact 11-entry ordering need confirmation for 1.20.1; a wrong category list can break option persistence or packet/category mapping.
+9. **RustChunk relevance:** Sound category volume controls and sound routing are part of client polish, not a launch prerequisite.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific; **Reason:** Rebuild the short enumeration from the target SoundSource registry.
+11. **Target-version implications:** Verify exact Java 1.20.1 SoundSource ids and ordinal/order.
+12. **Follow-up checks:** Compare options volume map, network ids and default values with 1.20.1.
+13. **RustChunk implementation mapping:** Audio category constants shared by settings UI and mixer.
+14. **Evidence required before adoption:** 1.20.1 source/registry check and settings save/load tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0321 — `crates/horizon-client-core/src/suggestion.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `06adb7385c46a3bd904c59b29f680ce634c448ac`
+3. **Size:** 586 bytes (pinned Git tree)
+4. **Coverage:** 1–17 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Represents a command/chat completion and applies its replacement range to the input string.
+6. **Dependencies / cross-references:** Brigadier suggestion ranges and text; optional integer sort value; command/chat suggestion UI.
+7. **Implementation / logic:** Stores byte-range endpoints, replacement text, optional tooltip and integer value; constructs the result by slicing the input around the clamped range.
+8. **Findings:** Clamping prevents out-of-range slicing but does not check UTF-8 character boundaries or `start <= end`; malformed externally-derived ranges can panic. Vanilla/Brigadier ranges must be translated carefully to Rust byte offsets.
+9. **RustChunk relevance:** Command completion is a visible usability feature and receives ranges calculated from parsed input.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** The data model is small; range validation and index units must be made explicit.
+11. **Target-version implications:** Verify target Brigadier cursor/range semantics and whether all indices are UTF-16 or source-string units before adapting.
+12. **Follow-up checks:** Test Unicode before/inside/after replacement, empty and reversed ranges, endpoints beyond length and integer suggestion ordering.
+13. **RustChunk implementation mapping:** Command suggestion model with validated byte ranges at the Rust text boundary.
+14. **Evidence required before adoption:** Brigadier 1.20.1 fixtures and property tests proving apply never panics for rejected ranges.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0322 — `crates/horizon-client-core/src/text.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `012abb1e3b51363f72d68f0ab81530ad7f90f0ff`
+3. **Size:** 74503 bytes (pinned Git tree)
+4. **Coverage:** 1–1955 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines styled text spans, translation formatting, legacy formatting, click/hover actions, inline object metadata and source provenance.
+6. **Dependencies / cross-references:** Language manager; component decoder/serializer; colors and styles; JSON component representation; local/remote trust tags; iterative disposal helpers.
+7. **Implementation / logic:** Maintains a flattened render cache alongside canonical structured source, tracks local/remote origin per node, preserves provenance through append/style/slice/translation, constrains remote OpenFile actions, formats translated placeholders under expansion limits and avoids recursive cleanup.
+8. **Findings:** The origin model and bounded allocation/iterative disposal are strong security/robustness patterns. The component/action set includes post-1.20.1 features such as dialogs/custom click actions and inline objects, and style key names follow later schema. Translation argument limits are engine-specific. Provenance is deliberately omitted when serializing, so trust must be re-established at every decode boundary.
+9. **RustChunk relevance:** Text is used across chat, HUD, controls, item/block labels, hover UI and accessibility/localization.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Preserve per-node provenance and bounded text building, but define a RustChunk text model and 1.20.1 component codec.
+11. **Target-version implications:** BLOCKED until 1.20.1 component/style/action semantics and text placeholder behavior are matched.
+12. **Follow-up checks:** Threat-model all server-originated events; test append and nested hover trees, translation amplification, legacy § codes, style precedence, inline metadata and JSON round trips.
+13. **RustChunk implementation mapping:** Client-core text service with trust-safe event dispatch separated from pure formatting and UI rendering.
+14. **Evidence required before adoption:** 1.20.1 component fixtures, adversarial depth/expansion tests, property round trips, event permission tests and renderer snapshots.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0323 — `crates/horizon-client-core/src/uuid.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a91b5e38f8fd699a95b0b102be01abdfae0a9167`
+3. **Size:** 1766 bytes (pinned Git tree)
+4. **Coverage:** 1–59 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Converts UUIDs between the four-int NBT/protocol form and the conventional hexadecimal text form.
+6. **Dependencies / cross-references:** Four 32-bit words; ASCII hexadecimal; callers storing UUID int arrays or string identifiers.
+7. **Implementation / logic:** Formats each word to eight lowercase hexadecimal digits and parses 32 hex digits while ignoring hyphens wherever they occur.
+8. **Findings:** The parser validates hex and rejects multibyte input but accepts arbitrary hyphen placement/count (including undashed strings); whether this is compatible with Java UUID parsing depends on the specific target call path.
+9. **RustChunk relevance:** UUIDs identify entities, players, boss bars and serialized hover entities.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** The four-int conversion is straightforward; input grammar needs target-specific strictness.
+11. **Target-version implications:** Compare with Java 1.20.1 UUID.fromString and UUIDUtil.CODEC separately; do not conflate their accepted textual forms.
+12. **Follow-up checks:** Test standard, undashed, short groups, extra/misplaced dashes, uppercase and overflow/invalid hex.
+13. **RustChunk implementation mapping:** Shared UUID codec with explicitly named strict text and NBT-array adapters.
+14. **Evidence required before adoption:** Java 1.20.1 UUID parser and codec oracle cases plus round-trip tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0324 — `crates/horizon-client-core/src/who.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `34a6d0fa4a2d9c14e87b15b28143018ab00524fa`
+3. **Size:** 899 bytes (pinned Git tree)
+4. **Coverage:** 1–36 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Distinguishes the player, living mob and general entity that caused a game event or is the target of an action.
+6. **Dependencies / cross-references:** Entity runtime numeric ids; damage/targeting/event dispatch callers.
+7. **Implementation / logic:** Defines Who for player/mob participation in living targeting and EventSource with an additional non-living Entity case; provides conversion and actor filtering.
+8. **Findings:** Small domain type with no persistence or wire format. Numeric ids are transient runtime identifiers and should not be mistaken for UUIDs or stable entity identity.
+9. **RustChunk relevance:** Useful for combat attribution, interaction events and distinguishing living actors from non-living sources.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** The narrow discriminated-union model is independent of renderer/platform choices.
+11. **Target-version implications:** Check event call sites in the target client/server protocol to ensure entity-vs-mob distinctions and id lifetime match 1.20.1.
+12. **Follow-up checks:** Trace all conversions and ensure non-living entities cannot accidentally enter living-target code; test despawn/id reuse.
+13. **RustChunk implementation mapping:** Shared gameplay event source type at the entity/combat boundary.
+14. **Evidence required before adoption:** Entity lifecycle tests and packet/event mapping tests on the chosen 1.20.1 architecture.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0325 — `crates/horizon-client-input/src/actions.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ea178ce7b8c5bfb56a9b37039f00f1c3d19bfa67`
+3. **Size:** 6480 bytes (pinned Git tree)
+4. **Coverage:** 1–147 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Declares the complete upstream key-mapping action enumeration, saved names, default keyboard keys and additional controller-only actions.
+6. **Dependencies / cross-references:** winit KeyCode; keybind definitions; held-key state; gamepad action list; input subsystem.
+7. **Implementation / logic:** Generates Action from one macro table; preserves mapping order, returns optional default key, parses stable action names and tests consistency against mapping/gamepad tables.
+8. **Findings:** The table contains Horizon-specific and newer actions and uses winit key codes. Actions with None are not all equivalent: mouse mappings, pad-only mappings, debug keys and no-default mappings have different held-state semantics. Copying names/order risks saved-settings incompatibility.
+9. **RustChunk relevance:** A central action abstraction is needed to map physical devices to gameplay intent and later support Android touch/controller input.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reuse a single action registry concept, but rebuild the actual action set and device mappings for RustChunk's 1.20.1 baseline.
+11. **Target-version implications:** BLOCKED until 1.20.1 key mappings and Android/controller actions are mapped to the desired runtime input events.
+12. **Follow-up checks:** Trace held-state consumers and keybind serialization; classify every None action; test keyboard, mouse, touchscreen and controller transitions including focus loss.
+13. **RustChunk implementation mapping:** Input pillar: canonical game actions decoupled from keyboard, mouse, touch and gamepad bindings.
+14. **Evidence required before adoption:** 1.20.1 mapping table, remapping/save-load tests and device integration tests on Android.
+15. **Completion state:** COMPLETE_STATIC

@@ -126,3 +126,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Source pin remains `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - IDs 0401–0500 require a new explicit user authorization and must not be inspected yet.
 - Static review only unless actual test/build/APK/device execution is separately recorded. No such execution is claimed here.
+
+
+### Checkpoint 1 — IDs 0301–0325 (review prepared; read-back pending)
+
+- Source records 0301–0325 have been appended to the cumulative 200-record Ledger `AUDIT_LEDGER_201_400.md`.
+- All 25 entries have 15 ordered fields, exact source paths, pinned SHA/byte size, explicit EOF coverage and COMPLETE_STATIC state.
+- Selection TSV statuses for 0301–0325 are COMPLETE_STATIC; 0326–0400 remain UNREVIEWED.
+- Independent read-back QA is pending. Do not start checkpoint 2 until that verification passes.
