@@ -245,3 +245,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion documents:** Index, Continuity and Selection Register report 75/200; checkpoint 3 awaits read-back QA.
 - **Git controls:** Working branch `audit/initial-review`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected-parent non-force update required.
 - **Read-back status:** Pending; do not begin checkpoint 4 until PASS is recorded.
+
+## 2026-11-29 — Checkpoint 3 read-back QA: PASS
+
+- **Checkpoint commit:** `5799b956be52820347dd4ca84afb4abdf1608f16`; parent `12b9f966e3d8c94e190274096a6833a86dc8a3e2`.
+- **Canonical Ledger:** `AUDIT_LEDGER_1_200.md` read back in full (140,977 characters); blob SHA `85ccb313ad73f6a8ba6ba87cbef3326967f24c2f0` was re-fetched and matched. The file contains exactly 75 sequential records (0001–0075); each has fields 1–15 once and in order, field 14 non-empty, and COMPLETE_STATIC state.
+- **Source/selection integrity:** All 75 Ledger IDs, paths, source SHAs and byte sizes match selection rows 0001–0075. Zero mismatches. The 200-row selection has 75 COMPLETE_STATIC and 125 UNREVIEWED; 11,527 other blobs remain queued.
+- **Coverage:** All 25 manifests in checkpoint 3 were completely read through EOF; longest 281 logical lines. The records describe manifest declarations only; no workflow/build/test result is claimed.
+- **Companion state:** Index, Continuity, Selection Register and TSV show 75/200; one Ledger file remains active for this authorization.
+- **Git integrity:** Audit branch revalidated at `5799b956be52820347dd4ca84afb4abdf1608f16`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Expected-parent and non-force update applied.
+- **Disposition:** **PASS**. Checkpoint 4 may proceed with rows 0076–0100 under the existing Global authorization. No new permission required.

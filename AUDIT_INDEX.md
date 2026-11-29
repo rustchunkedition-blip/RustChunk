@@ -83,7 +83,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 |---|---:|---:|---|
 | 0001–0025 | 25 | 25 | COMPLETE_STATIC — **PASS** |
 | 0026–0050 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `2808637d1989310a974a9c995381a9e228dc828a`) |
-| 0051–0075 | 25 | 25 | COMPLETE_STATIC — pending read-back QA |
+| 0051–0075 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `5799b956be52820347dd4ca84afb4abdf1608f16`) |
 | 0076–0200 | 125 | 0 | FROZEN / UNREVIEWED |
 | **Total** | **200** | **75** | **75 complete; 125 remaining** |
 
