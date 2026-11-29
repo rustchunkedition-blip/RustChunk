@@ -265,3 +265,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion docs:** Index, Continuity and Selection Register updated; checkpoint 4 awaits read-back QA.
 - **Git controls:** Working branch `audit/initial-review`; main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected-parent non-force update required.
 - **Read-back:** Pending; do not start checkpoint 5 until PASS.
+
+## 2026-11-29 — Checkpoint 4 read-back QA: PASS
+
+- **Checkpoint commit:** `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`; parent `edee4f200cf4fa822e4d30aeb87024f9f99d5677`.
+- **Canonical Ledger:** `AUDIT_LEDGER_1_200.md` read back in full; 100 sequential records (0001–0100), one active Ledger for the 200-file authorization. Each record has exactly fields 1–15 in order, field 14 populated and completion state COMPLETE_STATIC.
+- **Selection alignment:** Records 0076–0100 match TSV rows by ID, path, source SHA and byte size; zero mismatches. All 100 complete records match TSV status; remaining 100 selection rows remain UNREVIEWED.
+- **Coverage:** All 25 Cargo manifests in checkpoint 4 were read through EOF; longest file 82 lines. Decisions distinguish mod tooling/service infrastructure from vanilla gameplay. No build/test result is claimed.
+- **Companion documents:** Index, Continuity and Selection Register show 100/200; same Ledger path remains active.
+- **Git integrity:** Audit branch ref `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Disposition:** **PASS**. Checkpoint 5 (0101–0125) may proceed under the existing Global authorization. No renewed permission is required.
