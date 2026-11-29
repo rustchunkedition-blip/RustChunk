@@ -434,3 +434,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Static risks noted:** daily integration tests can silently skip when prepared resources are absent; launch_api scratch path is predictable and recursively removed; density graph codecs are incomplete and registry identifier validation is not enforced; zero gradient period and zero blended-noise factors need validation; NBT network reader `read_network` does not install the exact heap quota despite `Limits::network()` naming; SNBT typed arrays cast without explicit type/range rejection; geometry/movement require 1.20.1 differential validation; moved-block stress test runs 2,000,000 iterations in ordinary test mode.
 - **Execution boundary:** no Cargo tests, ignored daily tests, benchmarks, builds, APKs or device runs were executed. Findings are static only.
 - **Disposition:** source review prepared; checkpoint commit and read-back QA pending.
+
+
+## 2026-11-29 — Checkpoint 1 read-back QA: PASS
+
+- Commit `b8e42b7f2f44d668dec6c457ba06a29095653db6` was fetched from GitHub; parent and audit branch head matched the expected values; main remained unchanged.
+- All five changed artifacts were fetched again. Ledger has exactly 25 records 0201–0225; each has 15 ordered fields and COMPLETE_STATIC state. TSV has 100 rows; 0201–0225 COMPLETE_STATIC and 0226–0300 UNREVIEWED.
+- All 25 IDs, paths, blob SHAs and byte sizes match the frozen selection and pinned Starling tree. Coverage ranges are contiguous through EOF; zero schema, alignment, coverage or source-tree mismatches.
+- Index and Continuity report 25/100; no source files outside the first 25 were read under this grant.
+- Disposition: **PASS**. Proceed to checkpoint 2 (0226–0250) under the same 100-file authorization.

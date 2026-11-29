@@ -51,7 +51,7 @@ Each source file receives one review record. **Exactly one Ledger file is used f
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FIRST 200-FILE GRANT COMPLETE; SECOND EXCEPTIONAL 100 GRANT ACTIVE (0201–0300); SCOPE FROZEN; REVIEW 25/100; CHECKPOINT 1 SOURCE REVIEW COMPLETE, COMMIT/READ-BACK QA PENDING; 75 REMAIN; FOUR CHECKPOINTS REQUIRED; FORMAL BRANCH PROTECTION WAIVED BY USER.**
+**FIRST 200-FILE GRANT COMPLETE; SECOND EXCEPTIONAL 100 GRANT ACTIVE (0201–0300); SCOPE FROZEN; REVIEW 25/100; CHECKPOINT 1 SOURCE REVIEW AND READ-BACK QA PASS; 75 REMAIN; FOUR CHECKPOINTS REQUIRED; FORMAL BRANCH PROTECTION WAIVED BY USER.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
@@ -95,8 +95,8 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Frozen selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv`; register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
 - One cumulative Ledger: `AUDIT_LEDGER_201_300.md`.
 - Scope freeze verified against pinned Starling tree: 100 unique paths, each with exact blob SHA and byte size; none overlaps prior 200.
-- Scope at freeze: 0/100 reviewed; 100 UNREVIEWED. Current review progress: 25/100 COMPLETE_STATIC; checkpoint 1 commit/read-back QA pending; 75 remain. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
+- Scope at freeze: 0/100 reviewed; 100 UNREVIEWED. Current review progress: 25/100 COMPLETE_STATIC; checkpoint 1 commit/read-back QA PASS; 75 remain. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
 - Selection focus: game launch, core primitives, protocol, world state, items and assets. No source content in this scope was read before the freeze.
 - Source pin unchanged; main remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
 
-- Checkpoint 1 (0201–0225): all 25 selected text files read through EOF; long files were read in consecutive chunks of at most 400 lines. Ledger/TSV/QA blobs prepared; commit and independent read-back remain pending. No tests/builds/APK/device execution.
+- Checkpoint 1 (0201–0225): all 25 selected text files read through EOF; long files were read in consecutive chunks of at most 400 lines. Ledger/TSV/QA committed at `b8e42b7f2f44d668dec6c457ba06a29095653db6`; independent read-back QA PASS. No tests/builds/APK/device execution.

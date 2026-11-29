@@ -112,8 +112,8 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 ### Checkpoint status — Exceptional 100
 | IDs | Count | COMPLETE_STATIC | QA |
 |---|---:|---:|---|
-| 0201–0225 | 25 | 25 | Commit/read-back pending |
+| 0201–0225 | 25 | 25 | **PASS** — read-back verified at `b8e42b7f2f44d668dec6c457ba06a29095653db6` |
 | 0226–0250 | 25 | 0 | Not started |
 | 0251–0275 | 25 | 0 | Not started |
 | 0276–0300 | 25 | 0 | Not started |
-| **Total** | **100** | **25** | **Checkpoint 1 pending QA** |
+| **Total** | **100** | **25** | **Checkpoint 1 PASS; 75 remain** |
