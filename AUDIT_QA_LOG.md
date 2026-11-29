@@ -381,3 +381,24 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch controls:** audit branch only; expected-parent non-force update; `main` remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
 - **Read-back:** pending.
 
+
+## 2026-11-29 — Checkpoint 8 read-back QA: PASS
+
+- **Commit:** `09d0824638c1b7d1db002de058841d6e3c578c55`; parent `a6dc6a191b2578d654799be5a2d5e4e55bffdc0a`.
+- **Read-back:** all six changed files fetched again from `audit/initial-review`; branch head and commit parent matched; Ledger has exactly 200 unique sequential records; each record has 15 ordered fields, populated evidence field 14 and COMPLETE_STATIC field 15.
+- **Alignment:** all 200 IDs, paths, SHAs and byte sizes match the frozen TSV; all 200 TSV states are COMPLETE_STATIC. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Disposition:** **PASS**. All eight 25-file checkpoints are complete. The active 200-file authorization is exhausted; do not read beyond row 0200 without a separate explicit grant.
+
+## 2026-11-29 — Global cross-document and pinned-tree QA: PASS
+
+- **Pinned source:** re-fetched Starling recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries (11,727 blobs, 1,189 trees), `truncated:false`.
+- **Full 200-row source reconciliation:** each selected path resolves to a blob in the pinned source tree; all 200 SHA values and byte sizes match the source tree, selection TSV and corresponding Ledger entry. Zero missing paths, zero duplicate IDs/paths, zero SHA/size mismatches.
+- **Ledger schema:** exactly 200 headings, IDs 0001–0200 sequential and unique; all 200 records have fields 1–15 exactly once and in order, non-empty field 14, and COMPLETE_STATIC field 15. All 200 primary decisions are in the approved decision vocabulary.
+- **Selection/Index/Register:** exactly 200 unique TSV rows; every row COMPLETE_STATIC; Ledger IDs/paths/source SHAs/byte sizes align with TSV; eight 25-file ranges total 200; all 11,527 non-selected blobs remain outside this grant.
+- **Coverage corrections:** global range scan found two formatting omissions, not missing source reads: record 0025 was a one-line file recorded as `1 EOF` and was corrected to `1–1 EOF`; record 0139's complete 4,302-line JSON parse was recorded without a numeric range and was corrected to `1–4302 EOF`. The earlier QA entry evidences the complete parse and schema counts. After correction, every text record has EOF coverage and contiguous ranges.
+- **Cross-document repair:** corrected stale 150/200 progress and checkpoint-5 statements in Continuity; updated source-pin gate, checkpoint 7/8 PASS rows and global PASS status in Index. Selection Register already reflected 200/200 COMPLETE_STATIC.
+- **Security and Android findings retained:** `xtask/src/main.rs::new_folder` has a high-severity static destructive-path risk because `remove_dir_all(out)` lacks a checkout-containment guard; Android mouse queue overflow can silently drop events; shared-storage migration checks size but not content; controller disconnect cleanup needs explicit validation; 64-bit Android preparation memory/worker policy remains unvalidated.
+- **Execution boundary:** no source scripts or packaging commands were run; no Cargo tests, APK build/install, or device test was run. Findings are static and are not claimed as reproduced runtime failures.
+- **Git integrity:** this QA update is on `audit/initial-review` only; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No source files or files outside the 200-row grant were modified.
+- **Disposition:** **PASS**. The Global 200-file static-review authorization is complete. The 11,527 remaining Starling blobs stay queued and unreviewed.
+

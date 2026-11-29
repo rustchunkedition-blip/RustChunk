@@ -63,7 +63,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 | Gate | State | Evidence required |
 |---|---|---|
 | Project target and device baseline | CONFIRMED | Minecraft 1.20.1 Vanilla; Galaxy A22 4G / 6 GB RAM / 128 GB |
-| Source commit/tree pin | VERIFIED AT SETUP; RECHECK REQUIRED BEFORE REVIEW | Commit SHA, tree SHA, entry count, \`truncated:false\` |
+| Source commit/tree pin | REVERIFIED AT GLOBAL QA | Commit SHA, tree SHA, entry count, \`truncated:false\` |
 | Structural source inventory | COMPLETE | `STARLING_SOURCE_INVENTORY.md` and `STARLING_TREE_MANIFEST.tsv` |
 | Selected source-review scope | FROZEN — 200 PATHS | Selection TSV and register; 200 unique paths match the complete master manifest; 11,527 blobs remain queued |
 | Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
@@ -77,7 +77,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It contains all records 0001–0200 (200 records) in sequence. All 200 records are COMPLETE_STATIC; all eight 25-file checkpoints are complete subject to final global QA; no selected file remains. No runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It contains all records 0001–0200 (200 records) in sequence. All 200 records are COMPLETE_STATIC; all eight 25-file checkpoints passed read-back QA and the global cross-document audit; no selected file remains. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
@@ -87,9 +87,9 @@ For text files, every logical line must be read exactly once through EOF; files 
 | 0076–0100 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`) |
 | 0101–0125 | 25 | 25 | COMPLETE_STATIC — **PASS** (post-correction read-back verified at `fef24d4622468acf708f3f892ffbd6983b7c662c`) |
 | 0126–0150 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `5430a33499a1bf82d50b5a64c40af97231651b90`) |
-| 0151–0175 | 25 | 25 | COMPLETE_STATIC — pending this checkpoint's read-back QA |
-| 0176–0200 | 25 | 25 | COMPLETE_STATIC — pending final read-back QA |
-| **Total** | **200** | **200** | **200 recorded; final global QA pending** |
+| 0151–0175 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `a6dc6a191b2578d654799be5a2d5e4e55bffdc0a`) |
+| 0176–0200 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `09d0824638c1b7d1db002de058841d6e3c578c55`) |
+| **Total** | **200** | **200** | **200 recorded; global QA PASS** |
 
 ## Decision changes and corrections
 

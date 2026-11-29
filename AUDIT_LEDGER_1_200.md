@@ -459,7 +459,7 @@
 1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
 2. **Source SHA:** `3b04cfb60da13a716867848ebeb2191a164887d9`
 3. **Size:** 4 bytes (pinned Git tree)
-4. **Coverage:** 1 EOF; exact SHA/size verified against frozen selection and pinned tree.
+4. **Coverage:** 1–1 EOF; exact SHA/size verified against frozen selection and pinned tree.
 5. **Purpose:** Stores upstream release-line identifier 0.2.
 6. **Dependencies / cross-references:** Upstream release/version scripts; consumer not traced here.
 7. **Implementation / logic:** One-line text marker.
@@ -2500,7 +2500,7 @@ The filename represents the full authorization range, not the number of records 
 1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
 2. **Source SHA:** `12163a3bb5551046fe622f959b382e61556fbecc`
 3. **Size:** 123749 bytes (pinned Git tree)
-4. **Coverage:** Complete 4302-line JSON parsed and schema counts checked; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+4. **Coverage:** 1–4302 EOF; complete JSON parsed and schema counts checked; blob SHA and exact byte size match frozen selection TSV and pinned tree.
 5. **Purpose:** Versioned catalog of native-mod injection hooks/helpers mapping names to Horizon/Starling Rust targets and mod API contracts.
 6. **Dependencies / cross-references:** JSON helper/hook records; targets under horizon_client; listen/collect/cancel/replace contracts; NeoForge event names and side/cancellable annotations.
 7. **Implementation / logic:** Full JSON parsed: 113 helpers, 386 unique hooks, all hook version 1; contracts 225 listen,36 collect,100 cancel,25 replace; sides 223 server,33 client,4 both,126 unspecified; 236 NeoForge annotations; 66 cancellable true and 33 false.
