@@ -461,3 +461,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - All 50 IDs, paths, source SHAs and byte sizes match the frozen selection and pinned source tree. Coverage ranges are contiguous through EOF. Zero schema, alignment, coverage or source-tree mismatches.
 - Index/Continuity report 50/100; only the first two 25-file checkpoints are complete.
 - Disposition: **PASS**. Proceed to checkpoint 3 (0251–0275) under the same active authorization.
+
+
+## 2026-11-29 — User correction: Ledger spans 200 IDs across two 100-file grants
+
+- **Correction:** a Ledger represents a 200-record ID window, not one 100-file authorization. Two consecutive explicit 100-file grants fill one Ledger; the second 100-file grant must be separately issued and must never be inferred.
+- **Current window:** `AUDIT_LEDGER_201_400.md` contains IDs 0201–0400 when complete. The current authorization covers only IDs 0201–0300. IDs 0301–0400 are reserved for a later explicit 100-file authorization.
+- **Next window:** after IDs 0201–0400 are complete, the next 100-file grant starts IDs 0401–0500 in `AUDIT_LEDGER_401_600.md`.
+- **Correction to prior branch state:** replaced the active filename `AUDIT_LEDGER_201_300.md` with `AUDIT_LEDGER_201_400.md`; revised Protocol, Ledger Template, Index, Continuity and the 0201–0300 Selection Register to distinguish 100-file grants from 200-ID Ledger windows.
+- **Preservation:** existing records 0201–0250 were preserved without changing their source findings. The TSV still contains exactly 100 rows: 50 COMPLETE_STATIC (0201–0250) and 50 UNREVIEWED (0251–0300). Existing checkpoint 1 and 2 read-back QA PASS results remain in force.
+- **Scope:** this documentation/naming correction adds no source-review records and does not authorize IDs 0301–0400. Current 100-file grant remains active only for IDs 0201–0300.
+- **Pre-write state:** `audit/initial-review` at `70c2f6d9469f6ea1ad1fecd0f09279c36938658e`; `main` at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Read-back status:** pending this correction commit.

@@ -123,11 +123,16 @@ Every decision must have a reason tied to inspected evidence. An Index row and i
 - `AUDIT_LEDGER_TEMPLATE.md` defines the exact 15-field schema; it is not evidence that any file has been reviewed.
 - The frozen path set and sequence for the first 200-file authorization are in `STARLING_REVIEW_SELECTION_0001_0200.tsv`; its rules and coverage controls are in `STARLING_SELECTION_REGISTER.md`.
 - The TSV's sequence positions are globally unique planned review IDs, not proof of review. For later authorizations, continue from the next unused ID after the prior authorization (here 0201–0300); never reset to 0001, skip, swap, reuse, or silently renumber a row.
-- **Exactly one Ledger file per authorization.** The file contains the entire authorized range and is updated cumulatively as checkpoints complete. For this active Global authorization, the exact canonical path is `AUDIT_LEDGER_1_200.md`; all 200 records 0001–0200 must remain in this one file.
-- Use exactly one Ledger per authorization, named for its globally unique record-ID span (for example, the second authorization of 100 records after IDs 0001–0200 uses `AUDIT_LEDGER_201_300.md`). Do not reset IDs or create one Ledger per 25-file checkpoint. The filename must match the first and last IDs actually assigned to that authorization.
-- The filename identifies the full authorized range, not the currently completed record count. At the current reconciled state, `AUDIT_LEDGER_1_200.md` contains records 0001–0125; after each checkpoint, append the next 25 records to this same file. The Index, selection TSV and QA log—not the filename—state the actual completion count.
-- The authorization-wide file capacity is capped at **200 records**. This Global authorization therefore fits in one Ledger file without splitting.
-- At every 25-source-file checkpoint, finish the next records in the same Ledger file and update relevant companion documents, commit the cumulative state, read it back, and pass QA before starting the next checkpoint.
+- **One Ledger per 200-record ID window, not per 100-file authorization.** Each Ledger covers one consecutive 200-ID range.
+- Canonical names follow the full 200-ID window: IDs 0001–0200 use `AUDIT_LEDGER_1_200.md`; IDs 0201–0400 use `AUDIT_LEDGER_201_400.md`; IDs 0401–0600 use `AUDIT_LEDGER_401_600.md`; continue the same pattern.
+- A user grant of 100 source files fills only the next 100 IDs in the active 200-record Ledger. The current grant covers 0201–0300, the first half of `AUDIT_LEDGER_201_400.md`.
+- The second half, IDs 0301–0400, may be reviewed only after the user explicitly grants a further 100 source files. That second 100-file grant completes the same `AUDIT_LEDGER_201_400.md`; it does not create a new Ledger.
+- After IDs 0201–0400 are complete, the next separately authorized 100-file grant starts IDs 0401–0500 in the new `AUDIT_LEDGER_401_600.md`. Do not create a new Ledger at ID 0301.
+- A 200-file grant fills one complete 200-ID Ledger; a 50-file grant fills only its explicitly authorized 50-ID segment. Never infer a later grant from a prior one.
+- Selection TSV/register files name and freeze each grant's authorized subset (for example, `STARLING_REVIEW_SELECTION_0201_0300.tsv`); they do not determine Ledger filename or capacity.
+- The Ledger filename always identifies the full 200-ID window, not the number of records currently present. The Index, selection TSV, Continuity and QA log report actual grant and completion state.
+- At every 25-file checkpoint, append to the same active 200-ID Ledger and update the relevant companion records. Do not create a separate Ledger for a 25-file checkpoint or 100-file grant.
+- Maximum capacity is 200 records per Ledger. Do not place records outside its named 200-ID window in that file.
 - Never mix raw Git tree order with a different selection order. For the first 200, the selection TSV's row order is definitive. For a later authorization, freeze a new explicit selected set and ordering rule before assigning IDs.
 - Paths outside the frozen authorization remain queued/unreviewed. Do not fetch or inspect them ahead of authorization.
 
@@ -144,7 +149,7 @@ At each checkpoint, verify:
 - text coverage ranges are consecutive, complete, and end at EOF; every expected line is covered exactly once, with no gaps, overlaps, or skipped chunks;
 - Index and Ledger IDs, paths, and primary decisions agree;
 - Decision values use the approved primary/qualifier distinction;
-- exactly one Ledger file is active for the authorization; its name matches the authorized range, and all present record IDs are sequential and within that range;
+- exactly one Ledger file is active for each 200-ID window; its filename matches the full 200-ID span, and present records are sequential and limited to the user-authorized subrange(s);
 - out-of-scope files were not inspected or counted;
 - reported build/test/runtime claims have actual execution evidence.
 
@@ -152,7 +157,7 @@ When correcting a mistake, add a correction event identifying the earlier record
 
 ## 9. Review authorization, checkpoints, and work cadence
 
-Exactly three review authorizations exist:
+Grant sizes remain explicit and independent: 50, 100, or 200 source files. These are user authorization sizes, not Ledger sizes.
 
 | Authorization | Source files | 25-file checkpoints |
 |---|---:|---:|
@@ -160,7 +165,9 @@ Exactly three review authorizations exist:
 | **Exceptional** | 100 | 4 |
 | **Global** | 200 | 8 |
 
-One reviewed source file produces one review record. Divide each authorization into consecutive checkpoints of **25 files**. At the end of every checkpoint, complete Ledger records and relevant Index/QA/Continuity/Protocol/Media updates, commit to GitHub, then read back every changed file. Verify commit/parent, blob SHAs, byte sizes, field labels and values, source evidence, EOF/coverage, Index/Ledger consistency, and branch state. Begin the next 25 files only after read-back QA passes.
+One reviewed source file produces one review record. Divide each grant into consecutive checkpoints of **25 files**. At the end of every checkpoint, complete Ledger records and relevant Index/QA/Continuity/Protocol/Media updates, commit to GitHub, then read back every changed file. Verify commit/parent, blob SHAs, byte sizes, field labels and values, source evidence, EOF/coverage, Index/Ledger consistency, and branch state. Begin the next 25 files only after read-back QA passes.
+
+**Two consecutive 100-file grants fill one 200-record Ledger.** Complete the first 100 and report it at its exact authorized boundary; do not read the next 100 until the user explicitly issues that second grant. When granted, append those next 100 IDs to the remaining half of the same Ledger. The third 100-file grant after IDs 0201–0400 starts the next Ledger at IDs 0401–0500.
 
 **An authorization is a completion obligation, not a discretionary stopping limit.** When the user grants 50, 100, or 200 source files, complete exactly that many files before treating the task as finished. Do not stop, ask for renewed approval, or end with only a proposed next step at a 25-file checkpoint, a 50-file reporting boundary, or any other partial point. Immediately continue to the next checkpoint after its QA PASS, until the full active authorization is complete. A 25-file checkpoint exists only to save verified progress and protect against interruption; it never closes the work session by itself.
 
@@ -168,7 +175,7 @@ If checkpoint QA fails, do not proceed to the next source file. Repair the affec
 
 A 50-file boundary inside an active 100/200 authorization is internal reporting only and does not cancel the larger grant. Future grants use the exact number the user explicitly states; a usual preference for 100-file grants does not create standing authorization beyond a specific grant.
 
-There is exactly one Ledger file for the active authorization. Each checkpoint appends to and commits the same cumulative file; a 25-file boundary never creates a new Ledger. The filename identifies the authorization range, while the Index/TSV/QA log track how many records are actually complete. Maximum capacity is 200 records.
+There is exactly one Ledger file for each 200-ID window. Each checkpoint and each separately granted 100-ID half appends to and commits the same cumulative file; a 25-file boundary or a 100-file authorization boundary never creates a new Ledger. The filename identifies the 200-ID window, while the Index/TSV/QA log track the current grant and actual completed count. Maximum capacity is 200 records.
 
 ## 10. Git safety and verification
 

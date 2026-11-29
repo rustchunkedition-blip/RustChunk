@@ -9,7 +9,7 @@
 - Immutable source commit: `0e5bb58a44efa8e38ee067172a11e3c573829976`.
 - Recursive tree: `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, 11,727 blobs, 1,189 trees, `truncated:false`.
 - Selection file: `STARLING_REVIEW_SELECTION_0201_0300.tsv`.
-- Sole authorization Ledger: `AUDIT_LEDGER_201_300.md`.
+- 200-record Ledger window: `AUDIT_LEDGER_201_400.md`; this authorization covers only its first half, IDs 0201–0300.
 - This register and TSV are selection/coverage controls; they do not count as source-content review.
 
 ## Selection rationale
@@ -31,7 +31,7 @@ The TSV order is authoritative. Group order is 01 through 05 as listed above; pa
 
 - At file start, verify repository, immutable commit/tree, exact path, blob SHA and byte size.
 - Read UTF-8 text completely through EOF. More than 400 logical lines: consecutive non-overlapping chunks of at most 400 lines.
-- Record all 15 fields in the one authorization Ledger. IDs must match TSV positions 0201–0300.
+- Record all 15 fields in the one 200-ID-window Ledger; this grant may append only IDs 0201–0300. IDs must match TSV positions 0201–0300.
 - Binary content requires a real format parser and honest coverage evidence; no visual/playback claim without actual inspection.
 - At each 25-file checkpoint: update Ledger/TSV/Index/QA/Continuity, commit on audit branch with expected-SHA non-force guard, read back every changed file, verify all source evidence and main unchanged, then continue.
 - Any inaccessible file, mismatch, missing range or failed QA blocks progression. Do not skip or replace a path.
@@ -39,4 +39,4 @@ The TSV order is authoritative. Group order is 01 through 05 as listed above; pa
 
 ## Queue boundary
 
-This authorization covers exactly IDs 0201–0300. All other unselected paths remain queued and must not be fetched or reviewed under this grant.
+This authorization covers exactly IDs 0201–0300, the first half of `AUDIT_LEDGER_201_400.md`. IDs 0301–0400 belong to the second half of that Ledger but remain unauthorized until the user explicitly grants another 100 source files. Do not fetch or review those IDs under the current grant. All other unselected paths remain queued.

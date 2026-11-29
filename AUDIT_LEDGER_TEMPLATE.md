@@ -50,8 +50,10 @@ A qualifier is not a primary decision. In particular, never use Reference as the
 
 
 ## Ledger file capacity and naming
-- Use **exactly one Ledger file per authorization**. For a 200-file Global authorization, the canonical filename is `AUDIT_LEDGER_1_200.md`; all records 0001–0200 belong in this one file. Later authorization files use their globally unique ID span (for example, IDs 0201–0300 use `AUDIT_LEDGER_201_300.md`); IDs are never reset or reused.
-- The same file is committed cumulatively after each 25-file checkpoint. Do not create separate checkpoint or 50-record Ledger files, and do not split one authorization across multiple Ledgers.
-- The filename identifies the full globally unique record-ID span for the authorization, not the number of records currently written. Actual progress is shown by the record IDs present and the Index/TSV/QA log.
-- Maximum capacity is 200 records in one Ledger file. This also ensures the full Global authorization fits in one file.
-- At every 25-source-file checkpoint, append the next 25 completed records to the same file, commit the cumulative file and companion updates, read them back, and pass QA before starting the next checkpoint.
+- A Ledger covers exactly one **200-record ID window**, independent of how the user splits authorization.
+- Canonical windows include `AUDIT_LEDGER_1_200.md` for IDs 0001–0200, `AUDIT_LEDGER_201_400.md` for IDs 0201–0400, and `AUDIT_LEDGER_401_600.md` for IDs 0401–0600.
+- Two consecutive explicit 100-file grants fill one 200-record Ledger: the first grant fills the first 100 IDs; only after a second explicit 100-file grant may the next 100 IDs be reviewed and appended to the same file.
+- A 100-file selection TSV/register names the authorized half-range (for example, 0201–0300) but does not change the 200-ID Ledger filename. Never inspect the ungranted half.
+- The filename identifies the full 200-ID span, not the current number of records. Actual progress is tracked in the Index, TSV, Continuity and QA log.
+- Each 25-file checkpoint commits the updated cumulative Ledger. Do not create a separate file per checkpoint or per 100-file grant.
+- Maximum capacity is 200 records in one Ledger.

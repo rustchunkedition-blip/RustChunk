@@ -101,11 +101,11 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 
 - Selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv` — 100 frozen unique paths with source SHA and byte size.
 - Register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
-- Sole Ledger: `AUDIT_LEDGER_201_300.md`.
+- 200-record Ledger: `AUDIT_LEDGER_201_400.md` (this 100-file grant fills IDs 0201–0300, its first half).
 - Focus: game entry, core primitives, protocol wire/adapter, world/chunk state, items/assets.
 - Source pin remains Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
-- Status: 50/100 COMPLETE_STATIC; checkpoint 1 PASS; checkpoint 2 (0226–0250) committed, read-back QA pending; 50 rows remain UNREVIEWED. Four 25-file checkpoints planned.
-- No file content from this 100-file selection has been reviewed at scope-freeze time.
+- Current status: 50/100 COMPLETE_STATIC; checkpoints 1–2 PASS; 50 rows (0251–0300) remain UNREVIEWED. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
+- At the original scope-freeze moment, 0/100 source contents had been reviewed; the current 50/100 state below reflects the two subsequently completed and QA-passed checkpoints.
 - Previous grant 0001–0200 remains complete and globally QA PASS. Do not reopen it except for a separately logged correction.
 
 

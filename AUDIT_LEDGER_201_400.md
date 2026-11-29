@@ -1,11 +1,11 @@
-# RustChunk — Exceptional 100-File Source Review Ledger (IDs 0201–0300)
+# RustChunk — 200-Record Source Review Ledger (IDs 0201–0400)
 
 Source: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 Pinned tree: `6acb102d50d80693b093ea955441659e2e438a09`
-Authorization: 100 source files; user-issued 2026-11-29.
+Active grant: 100 source files, IDs 0201–0300; user-issued 2026-11-29.
 Branch: `audit/initial-review`; main is read-only during this stage.
 Selection order: `STARLING_REVIEW_SELECTION_0201_0300.tsv`.
-One cumulative Ledger for this authorization; append records 0201–0300 in 25-file checkpoints. Do not reset IDs or inspect beyond 0300.
+This single Ledger covers the full 200-ID window 0201–0400. The current grant authorizes only IDs 0201–0300 (first half). IDs 0301–0400 remain outside scope until a separate explicit 100-file grant. Append completed records in 25-file checkpoints; do not reset IDs or inspect beyond the active grant.
 
 ## 0201 — `crates/horizon-game/build.rs`
 

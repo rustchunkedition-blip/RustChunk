@@ -37,7 +37,7 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 
 At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 200/200 unique source records recorded; checkpoints 1–8 passed read-back QA and the global cross-document audit; 11,527 non-selected blobs remain outside this authorization. The 200-file grant is complete; no further source review is authorized by this grant. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
 
-Each source file receives one review record. **Exactly one Ledger file is used for each authorization.** For this active Global authorization, the canonical file is `AUDIT_LEDGER_1_200.md`; records 0001–0200 are appended sequentially to that same file. Each 25-file checkpoint commits an updated cumulative version of the same file. The filename states the authorized range, not the current number of records present. The maximum capacity remains 200 records.
+Each source file receives one review record. **Exactly one Ledger file covers each 200-ID window, not each 100-file grant.** The canonical file for IDs 0001–0200 is `AUDIT_LEDGER_1_200.md`; the next file is `AUDIT_LEDGER_201_400.md`; the following file is `AUDIT_LEDGER_401_600.md`. Two consecutive explicit 100-file grants fill the same 200-record Ledger in two halves. A second half is never inferred or inspected until separately authorized. Each 25-file checkpoint commits an updated cumulative version of that same file. The filename states the full 200-ID window, not the number of records present. Maximum capacity remains 200 records.
 
 ## Completed work and limitations
 - Old study was limited to branch `starling-1.20.1-port-audit`, read-only.
@@ -59,7 +59,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The structural inventory is metadata-only; separate source review completed 200 static Ledger records (IDs 0001–0200) across eight 25-file checkpoints. This is static source review only; no build, test, APK or device result is claimed.
 - Frozen first selection: 200 unique paths from 11,727 blobs; 11,527 remain queued. See `STARLING_REVIEW_SELECTION_0001_0200.tsv` and `STARLING_SELECTION_REGISTER.md`.
 - The TSV order is authoritative. Each text file must be read to EOF; files over 400 lines use exact consecutive, non-overlapping chunks of at most 400 lines. Any missing/unverifiable chunk blocks progression; no skipping or replacement.
-- The controlling Ledger layout is one file per authorization. For the active Global 200-file authorization, all records 0001–0200 remain in `AUDIT_LEDGER_1_200.md`; each of the eight 25-file checkpoints updates and commits that same cumulative file. Never split the authorization into separate Ledger files.
+- The controlling Ledger layout is one file per 200-ID window. For IDs 0001–0200, all records remain in `AUDIT_LEDGER_1_200.md`. For IDs 0201–0400, use `AUDIT_LEDGER_201_400.md`: the current explicit 100-file grant may fill only IDs 0201–0300, and a later separately granted 100 may fill IDs 0301–0400. Never create a new Ledger at the 100-file boundary or split one 200-ID window across files.
 - The user inspected GitHub Settings → Branches and Rulesets and found no configured protections; the user explicitly refused creating any. This decision is accepted. Never change those settings without new authorization. Operational controls in Protocol §10 are mandatory for all writes.
 - Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
 
@@ -84,7 +84,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - **Exact-scope completion:** An explicit authorization for N source files means complete all N files. Do not stop at a 25-file checkpoint, at a 50-file internal reporting boundary, at 100 within a 200-file grant, or because the work has become lengthy. A checkpoint is only a commit/read-back/QA boundary; it never renews or limits authorization.
 - **Checkpoint discipline:** Retain 25-file Git/QA checkpoints. After a failed checkpoint, repair and rerun QA, then continue the already authorized scope; do not silently abandon the remaining grant or ask for renewed permission. Stop at the exact authorized count, or for an actual unresolved blocker, explicit user stop or safety boundary.
 - **Future batch sizes:** The user expects future grants to commonly be 100 files, but each task must follow the exact N explicitly granted; never assume a default amount.
-- **Single Ledger:** One authorization uses one cumulative Ledger file. For the completed Global grant, all IDs 0001–0200 are in `AUDIT_LEDGER_1_200.md`; 25-file checkpoints update that same file.
+- **200-ID Ledger window:** One cumulative Ledger file covers each 200 consecutive IDs, regardless of whether the user issues two 100-file grants or one 200-file grant. For IDs 0001–0200, use `AUDIT_LEDGER_1_200.md`; for 0201–0400, use `AUDIT_LEDGER_201_400.md`.
 - **Assistant operating commands:** `/NO AUTOPILOT` (no unapproved scope expansion or irreversible action); `/DELIBERATE THINKING` (deliberate reasoning and sequencing); `/BLINDSPOT` (look for omissions and unsupported assumptions); `/SECONDORDER` (consider downstream consequences); `/REGRET` (prefer reversible/auditable choices); `/ANTI_ME` (do not agree blindly; correct mistakes explicitly).
 - **Memory continuity:** Keep project decisions and current progress reflected in the active conversation and durable project documentation. Do not claim account-level Saved Memory changed unless that capability actually confirms a change. Use the audit branch for external project records and leave `main` untouched until separately authorized.
 
@@ -93,9 +93,9 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - User explicitly authorized exactly 100 additional source files.
 - IDs continue globally: 0201–0300. No reuse or reset of 0001–0200.
 - Frozen selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv`; register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
-- One cumulative Ledger: `AUDIT_LEDGER_201_300.md`.
+- One 200-record Ledger: `AUDIT_LEDGER_201_400.md`; this grant occupies only its first half, IDs 0201–0300.
 - Scope freeze verified against pinned Starling tree: 100 unique paths, each with exact blob SHA and byte size; none overlaps prior 200.
-- Scope at freeze: 0/100 reviewed; 100 UNREVIEWED. Current review progress: 50/100 COMPLETE_STATIC; checkpoint 1 PASS; checkpoint 2 commit/read-back QA PASS; 50 remain. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
+- At scope freeze: 0/100 reviewed. Current reconciled progress: 50/100 COMPLETE_STATIC; checkpoints 1–2 read-back QA PASS; 50 remain (0251–0300). The current grant fills only IDs 0201–0300, first half of the 200-ID Ledger 0201–0400. IDs 0301–0400 are outside the current grant and must not be read until a second explicit 100-file authorization.
 - Selection focus: game launch, core primitives, protocol, world state, items and assets. No source content in this scope was read before the freeze.
 - Source pin unchanged; main remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
 
