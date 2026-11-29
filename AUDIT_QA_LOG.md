@@ -286,3 +286,11 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion documents:** Index, Continuity, Selection Register and TSV updated to 125/200; checkpoint 5 awaits read-back QA.
 - **Git controls:** Audit branch `audit/initial-review`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; commit uses expected parent and non-force ref update.
 - **Read-back:** Pending; checkpoint 6 must not start until a PASS event is recorded.
+
+## 2026-11-29 — Checkpoint 5 15-field repair (read-back pending)
+
+- **Detection:** The read-back of checkpoint commit `a57e930052e02119636c8896ff6d27de7563e7c3` showed that the record builder had omitted the separate Findings/Relevance slot and shifted Decision qualifiers/reason/target fields. Field 14 was consequently written as `undefined` for records 0101–0125.
+- **Repair:** Rebuilt records 0101–0125 in the one canonical Ledger. All original source IDs, paths, SHA values, byte sizes, coverage and checkpoint evidence were preserved; Findings, RustChunk relevance, Decision (primary/qualifiers/reason), target implications, follow-ups, implementation mapping and adoption evidence are now assigned to their correct fields.
+- **Schema precheck:** 25 records; exact ordered labels 1–15; non-empty field 14; no undefined/placeholder values.
+- **Audit history:** The faulty source-review commit remains in Git history, followed by this correction commit. Checkpoint 5 is not PASS until the corrected complete Ledger and TSV alignment are read back.
+- **Read-back status:** Pending; checkpoint 6 remains gated.
