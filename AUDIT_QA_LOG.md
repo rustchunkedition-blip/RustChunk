@@ -443,3 +443,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - All 25 IDs, paths, blob SHAs and byte sizes match the frozen selection and pinned Starling tree. Coverage ranges are contiguous through EOF; zero schema, alignment, coverage or source-tree mismatches.
 - Index and Continuity report 25/100; no source files outside the first 25 were read under this grant.
 - Disposition: **PASS**. Proceed to checkpoint 2 (0226–0250) under the same 100-file authorization.
+
+
+## 2026-11-29 — Checkpoint 2 source review 0226–0250
+
+- **Scope:** core volume/palette/position/random/storage/version files and the first protocol adapter/translation/framing/connection files.
+- **Source verification:** all 25 selected blob SHAs and byte sizes match the frozen TSV and pinned Starling tree. Every text file was read through EOF; files over 400 lines were covered in consecutive non-overlapping chunks of at most 400 lines. The 1,345-line 1.20.2 registry map was also parsed end-to-end: 20 range tables, 24 name aliases, no source-range overlap or invalid u16 range; one non-injective particle alias overlap was identified for explicit reverse-direction review.
+- **Static findings:** prepared-resource walker follows symlink directories and uses predictable temp-file cleanup/open behavior; paletted wire decoding does not verify declared global bits; inclusive RNG bounds do not reject reversed endpoints; ordered RNG lane guard does not publish in-flight state on panic; protocol bridge has no 1.20.1 protocol 763 adapter; session state can advance before translation success; buffer NBT reader lacks exact heap quota and writer can silently replace serialization errors with End; optional VarInt boundary arithmetic is unchecked.
+- **Execution boundary:** no Cargo tests, fuzzers, benchmarks, builds, APKs or device runs were executed. All findings are static.
+- **Disposition:** source review prepared; checkpoint commit and read-back QA pending.

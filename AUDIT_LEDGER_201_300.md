@@ -457,3 +457,453 @@ One cumulative Ledger for this authorization; append records 0201–0300 in 25-f
 14. **Evidence required before adoption:** Compare exact double and float outputs against 1.20.1 references over seed/coordinate boundary vectors.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0226 — `crates/horizon-core/src/noise/volume.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `61f87b848f388e47ed563dc053b727a601b9859a`
+3. **Size:** 3474 bytes (pinned Git tree)
+4. **Coverage:** 1–95 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Defines the strided density volume and maps block coordinates into sample-lattice offsets.
+6. **Dependencies / cross-references:** Density samplers, worldgen interpolation, BlockPos and axis-aligned volume dimensions.
+7. **Implementation / logic:** Checks the volume product against i32::MAX, computes Z-X-Y flat offsets, maps blocks to sample coordinates and derives inclusive maximum block positions.
+8. **Findings:** Index arithmetic intentionally preserves Java-style wrapping; callers must use valid dimensions/steps and in-range coordinates. No target-version parity is established.
+9. **RustChunk relevance:** Core bulk-worldgen data layout and bounds contract.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Worldgen, Bounds-sensitive, Version-specific; **Reason:** The volume model is portable, but sample layout and wrap semantics must match 1.20.1.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Test zero/negative dimensions, large products, negative coordinates, stride divisibility and boundary block mapping against 1.20.1.
+13. **RustChunk implementation mapping:** Implement RustChunk volume dimensions with checked construction and a documented Z-X-Y layout.
+14. **Evidence required before adoption:** Differentially verify sample indices and maximum block extents for all axis/stride combinations.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0227 — `crates/horizon-core/src/paletted.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8a6957ead1cc8411bbed8ace7f1a21d2c57de65d`
+3. **Size:** 65629 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–1649 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Implements single/list/global paletted containers, palette transitions, packed storage, disk/wire conversion and optimized mapped reads.
+6. **Dependencies / cross-references:** PackedStorage, Strategy, registry ID maps, chunk sections, biome palettes and network packet codecs.
+7. **Implementation / logic:** Chooses Single/List/Global palettes from bit widths, interns values, resizes/compacts palettes, packs values into padded long arrays and supports scalar/bulk/mapped reads.
+8. **Findings:** from_wire selects Global for any bits above the list threshold and then uses strategy.global_bits without requiring the declared wire bits to equal global_bits. This can accept malformed width headers. Strategy::blocks also accepts an unchecked global_bits value. Some index/length APIs rely on caller bounds and can panic. Differential index-check tests are ignored daily.
+9. **RustChunk relevance:** Critical chunk block-state and biome serialization path.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Protocol-boundary, Data-integrity-risk, Version-specific; **Reason:** The data model is essential, but wire validation and exact 1.20.1 thresholds must be proven before reuse.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Reject invalid global bit headers; validate global_bits and word lengths; fuzz malformed palettes/indices and run saved/wire parity tests in default CI.
+13. **RustChunk implementation mapping:** Build RustChunk paletted containers using exact 1.20.1 block/biome strategy thresholds and strict wire validation.
+14. **Evidence required before adoption:** Compare every encoding transition and packed word against 1.20.1 Java PalettedContainer for blocks and biomes.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0228 — `crates/horizon-core/src/position.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `500a0dd9a24eb5ac36bf53fac5e090c9a6f4f23a`
+3. **Size:** 5644 bytes (pinned Git tree)
+4. **Coverage:** 1–186 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Defines packed BlockPos, SectionPos, ChunkPos, region and section-relative coordinate conversions.
+6. **Dependencies / cross-references:** Chunk storage, collision, packet positions, worldgen and Java-compatible bit operations.
+7. **Implementation / logic:** Packs signed X/Z/Y fields into Java long layouts, unpacks with sign extension and derives section, region and local coordinates.
+8. **Findings:** Bit layout and signed shifts are exact-version contracts; no obvious local safety defect found in the selected implementation.
+9. **RustChunk relevance:** Foundational coordinate primitive used throughout gameplay and protocol.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Coordinate-contract, Version-specific; **Reason:** The representation is reusable if it matches 1.20.1's packed field widths and order.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Differentially test negative/extreme coordinates, sign boundaries and pack/unpack round trips against 1.20.1.
+13. **RustChunk implementation mapping:** Create a RustChunk position type with explicit 1.20.1 bit layout and checked constructor where needed.
+14. **Evidence required before adoption:** Compare Java BlockPos/SectionPos/ChunkPos pack/unpack vectors including i32 extremes.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0229 — `crates/horizon-core/src/position/iter.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `58385753848bbe1257e5709e5da725738d1abbbe`
+3. **Size:** 5430 bytes (pinned Git tree)
+4. **Coverage:** 1–160 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Iterates closed integer block boxes in a deterministic axis order with bounded volume.
+6. **Dependencies / cross-references:** BlockPos, Axis step ordering, AABB conversion and world/block scans.
+7. **Implementation / logic:** Computes inclusive dimensions and checked volume, selects traversal order from axis steps and yields each block in deterministic nested loops.
+8. **Findings:** Construction rejects volumes above i32::MAX, but callers must still handle invalid bounds; iteration order is observable by callers and must match Java for deterministic behavior.
+9. **RustChunk relevance:** Useful for block scans, collision and world operations.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Bounds-sensitive, Determinism-sensitive, Version-specific; **Reason:** The iterator is portable only if inclusive endpoints and traversal order match 1.20.1.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Test reversed bounds, single-block boxes, negative coordinates, max volume and axis-order tie cases.
+13. **RustChunk implementation mapping:** Implement a RustChunk bounded block-box iterator and avoid silently changing traversal order.
+14. **Evidence required before adoption:** Compare emitted BlockPos sequences against 1.20.1 BlockPos.betweenClosedStream/iterators.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0230 — `crates/horizon-core/src/prepared_files.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `cf6eec93085b71ee7fbc07a5be0a545ba7086801`
+3. **Size:** 27508 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–698 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Builds and opens an indexed prepared-resource file that accelerates repeated reads from a prepared data root.
+6. **Dependencies / cross-references:** Resource folders, source manifest, filesystem traversal, file offsets, mmap/read helpers and generated horizon-data.bin.
+7. **Implementation / logic:** Walks resource roots, writes a temporary indexed container, stores names/offsets/lengths and reopens entries by indexed range.
+8. **Findings:** Filesystem walk uses fs::metadata and recursively follows symlink directories without proving canonical paths remain under root. Temporary files use a predictable PID name, cleanup removes matching temp files, and File::create is not create_new/no-follow, creating races. The index also lacks per-entry content hashes and does not clearly reject offsets overlapping index bytes. Treat as security/integrity-sensitive.
+9. **RustChunk relevance:** High relevance to Android asset preparation and resource loading, but unsafe to transplant unchanged.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Security-critical, Filesystem-boundary, Storage-integrity-risk, Android-relevant; **Reason:** Symlink escape and temporary-file races can read/package unintended files or corrupt another writer's output.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Canonicalize every traversed path and enforce containment; reject symlinks or resolve safely; use unique create_new temp files, lock writers, validate offset regions and add content hashes/read-back.
+13. **RustChunk implementation mapping:** Design a RustChunk-owned resource index with sandbox containment, immutable snapshot and per-entry integrity; do not reuse this implementation.
+14. **Evidence required before adoption:** Adversarial tests for symlink-to-outside, symlink temp race, concurrent writers, stale temp cleanup, corrupt offsets, overlapping ranges and same-length content mutation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0231 — `crates/horizon-core/src/random.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `76030d148ac5a286e55d787030ea701d3a0af775`
+3. **Size:** 14143 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–439 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Defines LegacyRandom and XoroshiroRandom, Java-compatible draw methods, bounded integers, forks and Gaussian caching.
+6. **Dependencies / cross-references:** RandomSource, positional/worldgen adapters, Java math log and deterministic worldgen/gameplay.
+7. **Implementation / logic:** Implements 48-bit LCG, xoroshiro128++, bounded rejection sampling, fork behavior, Gaussian cache and seed mixing.
+8. **Findings:** next_int_between_inclusive wraps max-min+1 without first rejecting min>max; some reversed ranges can wrap to a positive bound and return a value rather than Err. Invalid/reversed endpoint tests are absent. Exact Xoroshiro nextInt/seed behavior remains target-version-sensitive.
+9. **RustChunk relevance:** Critical deterministic gameplay and worldgen dependency.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Determinism-critical, Numerical-edge-risk, Version-specific; **Reason:** The generators are core, but boundary semantics and exact 1.20.1 random stream must be validated.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Reject min>max explicitly; test full i32 range, reversed endpoints, power-of-two bounds, Gaussian cache, forks and exact random draw order against 1.20.1.
+13. **RustChunk implementation mapping:** Implement only the random algorithms used by the 1.20.1 first-milestone path; keep the Java oracle vectors in CI.
+14. **Evidence required before adoption:** Differentially compare every draw method and resulting internal state against 1.20.1 RandomSource for extreme seeds/bounds.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0232 — `crates/horizon-core/src/random/hash.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `15cd501744758e242037a067ea6006124784962f`
+3. **Size:** 5788 bytes (pinned Git tree)
+4. **Coverage:** 1–157 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Derives Java-compatible positional seeds from UTF-16 strings using MD5 and maps them to signed long seeds.
+6. **Dependencies / cross-references:** JavaString semantics, MD5 digest, positional random constructors and worldgen/resource seeds.
+7. **Implementation / logic:** Encodes UTF-16 units with Java replacement behavior, hashes bytes using an internal MD5 implementation and converts digest halves with defined endianness.
+8. **Findings:** MD5 is used for deterministic compatibility, not security. The custom implementation needs standard vectors and exact Java UTF-16 replacement behavior; no security use is appropriate.
+9. **RustChunk relevance:** Relevant to named positional random streams and deterministic worldgen.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Determinism-critical, Cryptographic-primitive, Version-specific; **Reason:** The algorithm is useful only if the 1.20.1 seed contract matches; MD5 must not be repurposed for security.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Verify RFC MD5 vectors, malformed surrogate handling and Java RandomSupport.seedFromHash vectors.
+13. **RustChunk implementation mapping:** Prefer a vetted MD5 crate or a small parity-tested implementation behind a clearly named compatibility function.
+14. **Evidence required before adoption:** Compare digest bytes, UTF-16 encoding, endianness and final signed seed against 1.20.1.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0233 — `crates/horizon-core/src/random/ordered.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b5220ff698487b64172ec661721a8e6837fb1561`
+3. **Size:** 19760 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–479 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Serializes a shared LegacyRandom stream across parallel lanes while preserving item-order draw determinism.
+6. **Dependencies / cross-references:** LegacyRandom, mutex/condvar, atomic lane progress, worker-thread scheduling and mob-tick list ordering.
+7. **Implementation / logic:** Each lane announces ascending item indices; first draw/reseed waits until all other lanes pass that item, then locks shared RNG state until end_item; LaneDone unblocks waiters on panic.
+8. **Findings:** LaneDone marks a lane finished but does not publish a currently held lane's local RNG state if a panic occurs before end_item; later lanes can continue from stale state. finish() also relies on the caller to wait until all lanes are finished. The contract requires ascending items and one thread per lane.
+9. **RustChunk relevance:** Relevant to deterministic parallel server ticks, not necessarily the Android client first boot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Concurrency-sensitive, Determinism-critical, Panic-path-risk, Version-specific; **Reason:** The ordered-stream model is valuable, but panic publication and lifecycle contracts need stronger tests.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Test panic before/after end_item, reseed then panic, lane cancellation, finish-before-done, duplicate/decreasing item indices and worker starvation.
+13. **RustChunk implementation mapping:** Only implement if RustChunk uses parallel deterministic world ticks; prefer a guard that publishes or explicitly aborts shared RNG state on panic.
+14. **Evidence required before adoption:** Compare parallel output and final RNG state with a serial 1.20.1 execution under injected panics/cancellation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0234 — `crates/horizon-core/src/random/positional.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `100bc672ba2d29ccb37ff38b3b7cddd3f601feda`
+3. **Size:** 6149 bytes (pinned Git tree)
+4. **Coverage:** 1–166 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Implements positional random factories for legacy and xoroshiro sources using block/section coordinates and string hashes.
+6. **Dependencies / cross-references:** LegacyRandom, XoroshiroRandom, BlockPos/SectionPos and Java string hashing.
+7. **Implementation / logic:** Combines base seeds with coordinate hashes, masks legacy LCG state and builds deterministic positional/forked streams.
+8. **Findings:** Coordinate multipliers, mask and seed mixing are version-specific; callers must preserve Java overflow and coordinate order.
+9. **RustChunk relevance:** High relevance to deterministic worldgen and feature placement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Determinism-critical, Version-specific; **Reason:** The factory shape is reusable but exact seed formulas must match 1.20.1.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Verify negative/extreme coordinates, section/block distinction, string seeds and fork sequences against 1.20.1.
+13. **RustChunk implementation mapping:** Implement 1.20.1 positional random factories with explicit Java wrapping arithmetic.
+14. **Evidence required before adoption:** Differentially compare seed state and draw vectors against the target server.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0235 — `crates/horizon-core/src/random/worldgen.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8115835d116a93b113f5c89cfb18f5831de5b2c7`
+3. **Size:** 6801 bytes (pinned Git tree)
+4. **Coverage:** 1–206 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Adapts LegacyRandom/XoroshiroRandom to worldgen-specific seed, decoration, fork and slime-chunk APIs.
+6. **Dependencies / cross-references:** RandomSource, positional factories, Java bit operations and worldgen feature generation.
+7. **Implementation / logic:** Tracks draw counts, supports decoration/large-feature seeds, positional forks, bit extraction and slime-chunk seed construction.
+8. **Findings:** WorldgenRandom preserves the underlying Gaussian cache across set_seed by design comment; draw-count reset semantics also need exact comparison with 1.20.1. Bit-count APIs rely on valid internal callers.
+9. **RustChunk relevance:** Core worldgen determinism and feature placement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Determinism-critical, Version-specific; **Reason:** Seed formulas and call-count semantics must be exact; no 1.20.1 proof exists here.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Compare setSeed count/cache behavior, decoration/feature seed formulas and slime chunk results with 1.20.1 oracle vectors.
+13. **RustChunk implementation mapping:** Port only target-required worldgen random APIs after exact seed/counter parity.
+14. **Evidence required before adoption:** Verify random state, count, Gaussian cache and slime-chunk outcomes for extreme seeds/coordinates.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0236 — `crates/horizon-core/src/storage.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `62e0ef8e01bd15b4b10919333766a0b828437d74`
+3. **Size:** 15684 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–416 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Stores fixed-width packed integer arrays with padded or contiguous layouts and optimized bulk reads/writes.
+6. **Dependencies / cross-references:** PalettedStorage, block/biome palettes, bit widths, architecture-specific fast paths and serialization.
+7. **Implementation / logic:** Computes packed word lengths, supports padded and contiguous layouts, read/write/word runs, unpack and palette mapping; uses multiplication magic on selected architectures and division on ARM64.
+8. **Findings:** unpack_into assumes output has at least len entries and can panic for a short slice; several low-level index/stride contracts are debug-asserted or caller-owned. ARM64 deliberately avoids the x86 magic path, but this must be benchmarked on Android.
+9. **RustChunk relevance:** Critical chunk storage and memory bandwidth path.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Performance-sensitive, Bounds-contract, Android-relevant, Version-specific; **Reason:** The packed representation is central, but API bounds and ARM64 performance need validation.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Return an error or assert output length explicitly; fuzz bits/entries/strides and benchmark ARM64 division vs alternative methods.
+13. **RustChunk implementation mapping:** Implement the exact 1.20.1 padded/contiguous storage contract; use target-device profiling before architecture-specific optimization.
+14. **Evidence required before adoption:** Compare packed words and all read/write/unpack sequences with 1.20.1 and test short buffers, zero entries and extreme bit widths.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0237 — `crates/horizon-core/src/version.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `29994823ce19c7c531b3456dc4727c4501ea97b1`
+3. **Size:** 1141 bytes (pinned Git tree)
+4. **Coverage:** 1–21 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Declares the upstream game's exact version, data version, protocol version and Java compatibility.
+6. **Dependencies / cross-references:** Build metadata, protocol adapter selection, resource/data version handling and runtime compatibility checks.
+7. **Implementation / logic:** Constants identify Minecraft Java 26.3, data version 5023, protocol 777 and Java 25.
+8. **Findings:** Direct mismatch with RustChunk's approved Minecraft Java 1.20.1 Vanilla target (protocol 763/data version Shared). This is definitive evidence that Starling is not a compatible drop-in runtime.
+9. **RustChunk relevance:** Critical source-version guard; prevents accidental reuse of incompatible packet/data formats.
+10. **Decision:** **Primary:** Essential; **Qualifiers:** High-relevance, Version-mismatch, Release-blocker; **Reason:** Every port decision must use the actual 1.20.1 target, not these upstream constants.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Set RustChunk-owned version constants to 1.20.1 values only after confirming against authoritative 1.20.1 sources; add build-time rejection of mismatched data/protocol versions.
+13. **RustChunk implementation mapping:** Treat this file as a hard warning; never import its version constants into RustChunk.
+14. **Evidence required before adoption:** Verify 1.20.1 protocol 763, data version and Java baseline against Mojang's release metadata and server JAR.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0238 — `crates/horizon-protocol/src/adapter.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `94100d22c772665162d61da36fbf3a577f1a580e`
+3. **Size:** 22774 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–616 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Selects server-version adapters and dispatches packet translation between pinned 26.3 and supported older clients.
+6. **Dependencies / cross-references:** ServerVersion definitions, packet ID remaps, adapter session and translate modules.
+7. **Implementation / logic:** Maps protocol numbers to version enums, selects per-version adapters and exposes client/server translation hooks.
+8. **Findings:** Supported adapters include 1.20.2 (764), 1.20.3 (765), 1.20.6 (766) and 26.3 (777); protocol 763 for 1.20.1 is absent. The adapter is designed for older clients connecting to a newer server, not a 1.20.1 client runtime.
+9. **RustChunk relevance:** Useful protocol-version dispatch architecture but directly exposes a missing target adapter.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Protocol-boundary, Version-mismatch, Version-specific; **Reason:** The architecture can inform RustChunk, but the selected upstream compatibility direction and supported versions do not include the target.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Add a native 1.20.1 (763) protocol implementation from authoritative packet definitions; do not route through the 1.20.2+ bridge.
+13. **RustChunk implementation mapping:** Create a RustChunk 1.20.1 client protocol module rather than porting this older-client translation layer.
+14. **Evidence required before adoption:** Compare handshake/login/config/play packet IDs and layouts against the 1.20.1 protocol reference and server JAR.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0239 — `crates/horizon-protocol/src/adapter/client_session.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e3fb3683283d432b45f0f8543a801e12266b4c17`
+3. **Size:** 55566 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1406 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Tracks and translates per-client protocol state, entity/teleport metadata and inventory/entity packet layouts for older clients.
+6. **Dependencies / cross-references:** ServerVersion, translation functions, clientbound/serverbound packet IDs, registries and session state.
+7. **Implementation / logic:** Maintains reading/writing protocol state, held slot, teleports and entity ID/type metadata; rewrites old packet layouts and tracks entities/acks.
+8. **Findings:** State transitions are stored before translation/rewriting completes; if the transformation fails, session state can advance despite the packet being rejected or passed through. Some translation failures deliberately fall back to sending original pinned payloads. State maps/teleport queues also rely on server-side lifecycle cleanup.
+9. **RustChunk relevance:** Useful for understanding protocol state machines and version adapters, not the approved Android client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Protocol-state-risk, Version-specific, Server-compatibility-only; **Reason:** The state-machine concepts are relevant, but the fail-open behavior and direction are unsuitable for direct client reuse.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Make transitions transactional (commit only after successful decode/encode); bound or clean queues; test malformed packets and duplicate entity/teleport IDs.
+13. **RustChunk implementation mapping:** Use a RustChunk-owned strict 1.20.1 client state machine; reject malformed packets without mutating state.
+14. **Evidence required before adoption:** Fuzz every state transition and verify errors leave both protocol state and entity/teleport maps unchanged.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0240 — `crates/horizon-protocol/src/adapter/session.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d9be459ff75156857eca3cd3bdf6685d79ea6835`
+3. **Size:** 19858 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–496 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Owns protocol session state and coordinates server/client packet translation and legacy registry adaptation.
+6. **Dependencies / cross-references:** ServerVersion, adapter::translate, packet IDs, registry maps and outgoing/incoming queues.
+7. **Implementation / logic:** Maintains handshake/login/configuration/play state, secure-chat policy and legacy registry views; rewrites packet directions and IDs.
+8. **Findings:** State is advanced before translation success is known, so a malformed/unsupported packet can leave the state machine ahead of the actual wire exchange. Unknown handshake intentions are broadly treated as login rather than rejected explicitly.
+9. **RustChunk relevance:** Architecture reference for packet-state handling and registry compatibility.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Protocol-state-risk, Validation-gap, Version-specific; **Reason:** The state-machine organization is useful, but state transitions and intent validation need stricter semantics.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Make transitions transactional; validate handshake intention and protocol IDs; fuzz invalid state/direction combinations.
+13. **RustChunk implementation mapping:** Implement a strict 1.20.1 client protocol state machine with explicit valid transitions and rollback on decode failure.
+14. **Evidence required before adoption:** Test all valid/invalid handshake, login, configuration and play transitions against the 1.20.1 server.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0241 — `crates/horizon-protocol/src/adapter/translate.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `369e338c6da1511d8ca1517749655d52244896c2`
+3. **Size:** 123142 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–2000; 2001–2400; 2401–2800; 2801–3114 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Translates packet IDs and payloads between the pinned 26.3 server and selected 1.20.x/1.21.x older clients.
+6. **Dependencies / cross-references:** Adapter IDs, registry mappings, chunk/light codecs, entity metadata, item components, chat, particles and server packet definitions.
+7. **Implementation / logic:** Rewrites packet payloads by version across handshake/login/config/play, registry data, chunks/light, entity spawn/movement, inventory, chat and world events.
+8. **Findings:** This is a large, version-bound translation layer with explicit TODO/placeholder paths: some 1.21.8 explosion values are guessed, spawn position assumes Overworld, and several layouts are test-only or incomplete. Unsupported packet translations can fall back to original payloads. Serverbound enum mapping can subtract one from unvalidated i32 values, risking overflow on malformed input.
+9. **RustChunk relevance:** High-level protocol compatibility reference; not the target 1.20.1 client codec.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Protocol-boundary, Incomplete, Security-sensitive, Version-specific; **Reason:** Use as a map of packet families only; do not port guessed layouts or fail-open behavior.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Validate every mapping against authoritative 1.20.1 packet schemas; reject invalid enum/varint values; make unsupported translation explicit and fuzz all packet families.
+13. **RustChunk implementation mapping:** Build a native 1.20.1 packet codec/state machine; keep this bridge out of the Android client runtime.
+14. **Evidence required before adoption:** Differential packet captures against a 1.20.1 server for handshake through play, plus malformed-packet fuzzing and state invariance checks.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0242 — `crates/horizon-protocol/src/adapter/v1_20_2.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b73ac2a19019fad8aadcd752d01bf13aa1715eaa`
+3. **Size:** 3907 bytes (pinned Git tree)
+4. **Coverage:** 1–81 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Maps packet IDs for protocol 764 (Minecraft 1.20.2) to/from the pinned 26.3 protocol.
+6. **Dependencies / cross-references:** ServerVersion dispatch, packet name tables and remapping arrays.
+7. **Implementation / logic:** Defines clientbound/serverbound arrays with Option slots for unsupported packets and protocol number 764.
+8. **Findings:** This is a 1.20.2 map, not 1.20.1. Missing/None slots are intentional unmapped packets; the table cannot supply protocol 763.
+9. **RustChunk relevance:** Useful as a nearby version-difference reference only.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Protocol-data, Version-specific, Version-mismatch; **Reason:** The approved target is 1.20.1, and the table starts at 1.20.2.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Obtain a separately generated and verified 1.20.1 packet map; do not decrement IDs or infer compatibility.
+13. **RustChunk implementation mapping:** Do not use in the 1.20.1 client.
+14. **Evidence required before adoption:** Verify protocol 763 packet IDs directly from 1.20.1 sources.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0243 — `crates/horizon-protocol/src/adapter/v1_20_2_ids.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a32ca9195085b2fadf849107a5112de638da9b09`
+3. **Size:** 196158 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1345 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Stores compressed range mappings for block states/items/particles/sounds and explicit registry-name aliases between 1.20.2 and pinned 26.3.
+6. **Dependencies / cross-references:** Remap range implementation, 1.20.3 base ID tables, registries and adapter translation.
+7. **Implementation / logic:** Defines 20 source/destination range arrays and 24 name aliases; ranges are source-ordered and bounded, with alias-driven non-bijective mappings such as particle type convergence.
+8. **Findings:** Programmatic full-file parse found valid u16 ranges and no source-range overlaps. PARTICLE_TYPE_UP has a target overlap/non-injective alias and no exact reverse range for the converged ID; this may be intentional but reverse packet behavior needs proof. The table is based on 1.20.2, not 1.20.1.
+9. **RustChunk relevance:** Important reference for registry compatibility and migration mapping.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Protocol-data, Registry-boundary, Version-specific, Non-bijective-alias; **Reason:** The tables are generated for a different version and contain intentional alias semantics that must be understood before reuse.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Verify every alias against Java registry names and reverse-direction behavior; regenerate 1.20.1 mappings from authoritative registry reports.
+13. **RustChunk implementation mapping:** Generate RustChunk's 1.20.1 registry mappings; keep explicit alias metadata and reject ambiguous reverse mappings.
+14. **Evidence required before adoption:** Compare every mapped range and registry name to 1.20.1 registries; prove round-trip behavior for all non-aliased IDs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0244 — `crates/horizon-protocol/src/adapter/v1_20_3.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4d7a66630a68b6f6ad61257bf169f5b1490c97cc`
+3. **Size:** 3962 bytes (pinned Git tree)
+4. **Coverage:** 1–81 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Maps packet IDs for protocol 765 (Minecraft 1.20.3) to/from the pinned 26.3 protocol.
+6. **Dependencies / cross-references:** ServerVersion dispatch and packet name tables.
+7. **Implementation / logic:** Defines clientbound/serverbound Option arrays for protocol 765.
+8. **Findings:** Version 1.20.3 only; not protocol 763. Unmapped slots are represented as None.
+9. **RustChunk relevance:** Version-difference reference only.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Protocol-data, Version-specific, Version-mismatch; **Reason:** Does not cover the approved 1.20.1 target.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Generate a dedicated 1.20.1 mapping from packet definitions and compare every state/direction.
+13. **RustChunk implementation mapping:** Do not use as a 1.20.1 packet table.
+14. **Evidence required before adoption:** Verify protocol 763 packet IDs directly.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0245 — `crates/horizon-protocol/src/adapter/v1_20_6.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `913a9340c352052f8fd1e1c1676205ced7c577b5`
+3. **Size:** 4097 bytes (pinned Git tree)
+4. **Coverage:** 1–83 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Maps packet IDs for protocol 766 (Minecraft 1.20.6) to/from the pinned 26.3 protocol.
+6. **Dependencies / cross-references:** ServerVersion dispatch and packet name tables.
+7. **Implementation / logic:** Defines clientbound/serverbound Option arrays for protocol 766.
+8. **Findings:** Version 1.20.6 only; not protocol 763. Unmapped slots are represented as None.
+9. **RustChunk relevance:** Version-difference reference only.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Protocol-data, Version-specific, Version-mismatch; **Reason:** Does not cover the approved 1.20.1 target.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Generate a dedicated 1.20.1 mapping from packet definitions and compare every state/direction.
+13. **RustChunk implementation mapping:** Do not use as a 1.20.1 packet table.
+14. **Evidence required before adoption:** Verify protocol 763 packet IDs directly.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0246 — `crates/horizon-protocol/src/buf.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `61218d64d0753db90bcb9d04631bebfb1570e472`
+3. **Size:** 31941 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–947 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Defines protocol readers/writers and codecs for VarInt, strings, NBT, identifiers, positions, bitsets, UUIDs, optional values and lists.
+6. **Dependencies / cross-references:** Frame parsing, packet schemas, NBT implementation, network limits and registry identifiers.
+7. **Implementation / logic:** Provides bounded byte readers, Java UTF-8 replacement behavior, VarInt/VarLong, typed codecs and writer helpers.
+8. **Findings:** Reader::nbt uses read_network with Limits::network but does not install exact NbtAccounter heap quota. Writer::nbt silently emits End on serialization error, risking silent data loss. OptVarInt uses v±1 without checked overflow; identifier codec permits empty path/namespace edge cases; fixed_longs multiplies count by eight without checked arithmetic.
+9. **RustChunk relevance:** Critical untrusted network boundary for the client.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Security-critical, Protocol-boundary, Data-integrity-risk, Validation-gap; **Reason:** The NBT quota mismatch and silent fallback are unacceptable for a strict client protocol implementation.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Use exact network NBT heap accounting; return serialization errors instead of substituting End; check optional-varint boundaries and fixed-long multiplication; reject invalid identifiers.
+13. **RustChunk implementation mapping:** Implement RustChunk-owned bounded codecs with explicit Result propagation and 1.20.1 wire semantics.
+14. **Evidence required before adoption:** Fuzz oversized NBT, empty identifiers, malformed/overlong varints, i32 boundary optionals, truncated arrays and length overflow.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0247 — `crates/horizon-protocol/src/connection.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `399771f9337fb27e452e1ed0f43446fce8b1b8e9`
+3. **Size:** 44416 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1135 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Manages TCP/memory connections, asynchronous address racing, encryption/compression, framing, packet send/receive and counters.
+6. **Dependencies / cross-references:** frame.rs, buf.rs, server address resolution, adapter session and TCP/Condvar primitives.
+7. **Implementation / logic:** Connects addresses with staggered attempts, wraps streams, reads/writes framed packets, enables encryption/compression and supports detached read/write polling.
+8. **Findings:** In-flight address attempts are not cancelled after a winning connection, so extra transient connections may reach the server. read_from suppresses malformed-header errors while reading more bytes; frame_into trusts preframed content length and casts usize to i32; memory pipes have no explicit frame/buffer cap.
+9. **RustChunk relevance:** High relevance to Android network transport and packet processing.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Network-boundary, Resource-bound-risk, Version-specific; **Reason:** The transport architecture is useful, but error propagation and resource limits need hardening.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Cancel outstanding connect attempts; surface malformed frame headers immediately; validate frame length in frame_into/send_contents; bound memory pipes and test partial reads/timeouts.
+13. **RustChunk implementation mapping:** Build a RustChunk-owned transport over Android sockets with bounded buffers and strict framing; do not import legacy server adapter logic.
+14. **Evidence required before adoption:** Fuzz malformed/truncated/oversized frames, partial TCP reads, timeout/cancel races and concurrent memory-pipe writers.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0248 — `crates/horizon-protocol/src/frame.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d3769c0bfd54d6f92184c099ec2e1d0b1ebd4ede`
+3. **Size:** 16288 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–436 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Encodes and decodes Minecraft packet frames, including VarInt lengths, zlib compression and uncompressed size limits.
+6. **Dependencies / cross-references:** Protocol VarInt rules, zlib inflater/deflater and connection reader/writer.
+7. **Implementation / logic:** Enforces a 2 MiB frame limit and 8 MiB decompressed body limit; builds compressed/uncompressed frames and checks declared decompressed length.
+8. **Findings:** Inflater accepts a completed zlib stream without checking that all input bytes were consumed, so trailing bytes after the stream may be ignored. Verify this against 1.20.1's decoder; frame helpers also rely on caller validation for some direct APIs.
+9. **RustChunk relevance:** Critical network framing and decompression boundary.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Security-sensitive, Compression-boundary, Version-specific; **Reason:** The explicit frame/decompression caps are useful; strict trailing-input and direct API validation need parity tests.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Reject or explicitly document trailing compressed bytes; fuzz zlib bombs, concatenated streams, exact limits and malformed VarInt headers.
+13. **RustChunk implementation mapping:** Implement the 1.20.1 framing contract with hard memory limits and strict decoder consumption.
+14. **Evidence required before adoption:** Compare valid/invalid compressed frames to the 1.20.1 Java decoder and fuzz compressed-size/decompressed-size boundaries.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0249 — `crates/horizon-protocol/src/ids.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `892b6af9a53c105ad663c56c07db9fe3714a61b8`
+3. **Size:** 22066 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–590 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Defines pinned 26.3 packet IDs and names across handshake/status/login/configuration/play directions.
+6. **Dependencies / cross-references:** Packet codecs, adapter translation and server/client packet dispatch.
+7. **Implementation / logic:** Exports state/direction modules with numeric constants and NAMES tables for packet name lookup.
+8. **Findings:** The table belongs to protocol 777 and 26.3; it is not a 1.20.1 packet-ID source. The crate also uses separate older-version adapter tables.
+9. **RustChunk relevance:** Useful generated-table structure and packet-name lookup reference.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Protocol-data, Version-specific, Version-mismatch; **Reason:** RustChunk must use protocol 763 packet IDs, not the pinned upstream table.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Generate a 1.20.1 packet ID table and validate constant/name alignment for each state/direction.
+13. **RustChunk implementation mapping:** Do not port the numeric IDs; retain only the typed table-generation pattern.
+14. **Evidence required before adoption:** Compare all packet names/IDs with authoritative 1.20.1 protocol definitions.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0250 — `crates/horizon-protocol/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `85f8ef203744c5af05196b97824565c17e7e9612`
+3. **Size:** 4336 bytes (pinned Git tree)
+4. **Coverage:** 1–136 EOF; complete text read through EOF in consecutive non-overlapping ranges.
+5. **Purpose:** Declares the horizon-protocol crate module tree and re-exports selected protocol APIs.
+6. **Dependencies / cross-references:** adapter, buf, codec, connection, frame, packet, registry, server, mod_net and version modules.
+7. **Implementation / logic:** Exposes many modules and re-exports connection/session/codec APIs; includes mod-specific and server-facing modules in the same crate.
+8. **Findings:** The crate is not a clean Vanilla client-only protocol package; its module surface contains mod_net and server modules and targets 26.3. Module presence does not prove complete implementation.
+9. **RustChunk relevance:** Useful dependency and architecture map only.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Architecture-reference, Mod-only, Server-oriented, Version-specific; **Reason:** The boundaries are informative but must be split/trimmed for a Vanilla Android client.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3 (protocol 777). RustChunk's approved target is Minecraft Java 1.20.1 Vanilla (protocol 763). No adapter, data table or algorithm in this batch is presumed compatible without direct 1.20.1 verification.
+12. **Follow-up checks:** Map required clientbound/serverbound packet dependencies and exclude server/mod-specific modules from the first milestone.
+13. **RustChunk implementation mapping:** Create a minimal RustChunk 1.20.1 client protocol crate with no Horizon mod/server assumptions.
+14. **Evidence required before adoption:** Build the chosen Android target and verify only required Vanilla packet codecs are linked.
+15. **Completion state:** COMPLETE_STATIC
+
