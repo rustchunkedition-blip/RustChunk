@@ -473,3 +473,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Scope:** this documentation/naming correction adds no source-review records and does not authorize IDs 0301–0400. Current 100-file grant remains active only for IDs 0201–0300.
 - **Pre-write state:** `audit/initial-review` at `70c2f6d9469f6ea1ad1fecd0f09279c36938658e`; `main` at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Read-back status:** pending this correction commit.
+
+## 2026-11-29 — Corrected Ledger naming/protocol read-back QA: PASS
+
+- **Correction commit:** `44a42d294ddb0d076d467c94c4b4dca325513e4e`; Git data confirms parent `70c2f6d9469f6ea1ad1fecd0f09279c36938658e`.
+- **Branch integrity:** audit branch head matched the correction commit. `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Rename and preservation:** the old `AUDIT_LEDGER_201_300.md` was removed and `AUDIT_LEDGER_201_400.md` is present. It contains exactly 50 sequential records, 0201–0250, with 15 ordered fields each.
+- **Source alignment:** all 50 Ledger IDs, paths, source blob SHAs and byte sizes match the corresponding TSV rows; all 50 are COMPLETE_STATIC. The TSV contains exactly 100 rows: 50 COMPLETE_STATIC and 50 UNREVIEWED.
+- **Companion documents:** Protocol, Template, Index, Continuity and the 0201–0300 Selection Register were re-fetched. They consistently define one Ledger per 200-ID window, two separate 100-file grants per Ledger, and exclude IDs 0301–0400 from the active authorization.
+- **Disposition:** **PASS** for naming/protocol correction and preserved-record reconciliation. Continue only with the remaining authorized IDs 0251–0300. No authority exists to inspect 0301–0400.
