@@ -104,7 +104,7 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 - 200-record Ledger: `AUDIT_LEDGER_201_400.md` (this 100-file grant fills IDs 0201–0300, its first half).
 - Focus: game entry, core primitives, protocol wire/adapter, world/chunk state, items/assets.
 - Source pin remains Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
-- Current status: 50/100 COMPLETE_STATIC; checkpoints 1–2 PASS; 50 rows (0251–0300) remain UNREVIEWED. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
+- Current status: 75/100 COMPLETE_STATIC; checkpoints 1–2 PASS; checkpoint 3 source records committed, read-back QA pending; 25 rows (0276–0300) remain UNREVIEWED. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
 - At the original scope-freeze moment, 0/100 source contents had been reviewed; the current 50/100 state below reflects the two subsequently completed and QA-passed checkpoints.
 - Previous grant 0001–0200 remains complete and globally QA PASS. Do not reopen it except for a separately logged correction.
 
@@ -114,6 +114,6 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 |---|---:|---:|---|
 | 0201–0225 | 25 | 25 | **PASS** — read-back verified at `b8e42b7f2f44d668dec6c457ba06a29095653db6` |
 | 0226–0250 | 25 | 25 | **PASS** — read-back verified at `9edc6e5183aa6027ba662d642c4f24e69e8698d6` |
-| 0251–0275 | 25 | 0 | Not started |
+| 0251–0275 | 25 | 25 | Source records committed; read-back QA pending |
 | 0276–0300 | 25 | 0 | Not started |
-| **Total** | **100** | **50** | **Checkpoints 1–2 PASS; 50 remain** |
+| **Total** | **100** | **75** | **Checkpoints 1–2 PASS; checkpoint 3 read-back pending; 25 remain** |

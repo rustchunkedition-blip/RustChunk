@@ -907,3 +907,452 @@ This single Ledger covers the full 200-ID window 0201–0400. The current grant 
 14. **Evidence required before adoption:** Build the chosen Android target and verify only required Vanilla packet codecs are linked.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0251 — `crates/horizon-protocol/src/packets/configuration.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f66cd14b1ee522c59eaef4bfa3929e809655e188`
+3. **Size:** 15735 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Configuration-state packets (custom payload negotiation, known/custom server links, client settings, cookies/tags and transfer-related config values).
+6. **Dependencies / cross-references:** Packet buffer/codec primitives, registry identifiers, configuration state transition and protocol packet tables.
+7. **Implementation / logic:** Defines configuration packet models and serializes client information (including language/view distance/chat colours/hand/filters), server links and custom queries; validates several enum/discriminant values and bounds variable data using reader limits.
+8. **Findings:** Some fields are version-sensitive and include post-1.20.1 configuration concepts. Review noted bounded list/string reads but semantic validation is uneven for enum-like values and client settings; codec-level parse success alone does not prove server/client state compatibility.
+9. **RustChunk relevance:** High relevance to login/configuration flow, but only as a packet model/codec reference.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Network-boundary, Validation-sensitive; **Reason:** Some fields are version-sensitive and include post-1.20.1 configuration concepts. Review noted bounded list/string reads but semantic validation is uneven for enum-like values and client settings; codec-level parse success alone does not prove server/client state compatibility.
+11. **Target-version implications:** It is a configuration protocol for pinned 26.3-era Starling, not the approved 1.20.1 packet contract. Do not reuse packet IDs or assume field parity.
+12. **Follow-up checks:** Derive the 1.20.1 configuration flow and packet layouts independently; validate every enum, direction and trailing byte against protocol 763.
+13. **RustChunk implementation mapping:** Implement only the required 1.20.1 Vanilla configuration packets in a small RustChunk-owned codec module.
+14. **Evidence required before adoption:** Differential packet fixtures against 1.20.1 Java; malformed enum, oversized list/string, truncation and trailing-byte tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0252 — `crates/horizon-protocol/src/packets/handshake.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `69a6c4d0d495e91f5a170dd5761454b80997241f`
+3. **Size:** 3113 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Handshake request parsing and optional legacy/proxy handshake handling.
+6. **Dependencies / cross-references:** Packet codec/reader, protocol negotiation and connection-state dispatcher.
+7. **Implementation / logic:** Reads protocol version, host, port and intent; offers an optional legacy proxy path with a configurable hostname cap and packet-id check; test cases cover hostname limits, proxy mode and a protocol value outside the target baseline.
+8. **Findings:** The handshake codec does not itself establish that a protocol is supported; that decision must be made by the state/dispatcher. Proxy-specific behavior is not needed for the first Vanilla Android client and must not be enabled accidentally.
+9. **RustChunk relevance:** High relevance to the first TCP packet of a client connection.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Network-boundary, Proxy-specific, Version-sensitive; **Reason:** The handshake codec does not itself establish that a protocol is supported; that decision must be made by the state/dispatcher. Proxy-specific behavior is not needed for the first Vanilla Android client and must not be enabled accidentally.
+11. **Target-version implications:** Pinned tests include protocol 777-era behavior; the 1.20.1 client must advertise protocol 763. Proxy compatibility is optional and outside the minimum route.
+12. **Follow-up checks:** Trace host/port/intent through the actual dispatcher; reject unsupported protocol numbers centrally and test hostname edge cases.
+13. **RustChunk implementation mapping:** Implement a minimal strict handshake for 1.20.1; omit proxy mode unless an explicit requirement appears.
+14. **Evidence required before adoption:** Golden handshake bytes for protocol 763, malformed host/port/intent, unsupported version, legacy packet ID and exact frame consumption.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0253 — `crates/horizon-protocol/src/packets/login.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e39ce3dd3eb63f8402eed8e97d8fc92c4365b2a5`
+3. **Size:** 7300 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Login-state packets, profile/property data and custom query/cookie/acknowledgement exchanges.
+6. **Dependencies / cross-references:** Packet primitives, UUID/profile model, compression/encryption transition and connection state machine.
+7. **Implementation / logic:** Defines client login start and server login success/disconnect/encryption/custom-query messages with bounded custom payload handling and profile/property serialization.
+8. **Findings:** This file supplies structure and codec logic, not authentication or cryptographic policy. Profile property signatures are represented as data; validation, online-mode encryption and secure-session policy live elsewhere. Some login extension messages are version-dependent.
+9. **RustChunk relevance:** High relevance to session establishment, but protocol parity and security hand-off must be proven separately.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Security-sensitive, Network-boundary, Version-specific; **Reason:** This file supplies structure and codec logic, not authentication or cryptographic policy. Profile property signatures are represented as data; validation, online-mode encryption and secure-session policy live elsewhere. Some login extension messages are version-dependent.
+11. **Target-version implications:** Pinned Starling source is 26.3-era; 1.20.1 login packet layouts and sequence must be used instead. The file is not proof that its authentication path can connect to Vanilla 1.20.1.
+12. **Follow-up checks:** Map login start, encryption request/response, compression, login success and disconnect against the 1.20.1 client/server state machine; audit crypto implementation separately.
+13. **RustChunk implementation mapping:** Create a narrow 1.20.1 login codec and hand its encryption/authentication to a separately reviewed transport/security layer.
+14. **Evidence required before adoption:** Known-answer RSA/session fixtures, signed profile validation, state-transition tests, malformed/truncated packets and online/offline-mode boundary tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0254 — `crates/horizon-protocol/src/packets/mod.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `99b69fcc1db6a041b18257f642edec3af94fa6aa`
+3. **Size:** 6044 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Packet enum declarations and generic packet body dispatch for packet encode/decode.
+6. **Dependencies / cross-references:** Packet ID tables, packet-specific codecs and framed Reader/Writer.
+7. **Implementation / logic:** Uses a packet macro to define packet structs/enums and dispatch known packets; retains unknown payloads where supported; checks exact consumption of known packet bodies and provides encode/decode tests.
+8. **Findings:** The generic dispatch pattern is useful, but packet enum membership and numeric tables are pinned to the upstream version. Unknown-packet preservation must not be confused with accepting unknown state transitions. The trusted encode path and validated encode path have different guarantees.
+9. **RustChunk relevance:** Core architecture for a typed packet layer.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Version-specific, Parser-boundary; **Reason:** The generic dispatch pattern is useful, but packet enum membership and numeric tables are pinned to the upstream version. Unknown-packet preservation must not be confused with accepting unknown state transitions. The trusted encode path and validated encode path have different guarantees.
+11. **Target-version implications:** The packet catalogue is 26.3-era, not 1.20.1. Packet IDs and enum variants are unusable as a target-version source.
+12. **Follow-up checks:** Generate packet enums from the 1.20.1 protocol map; make all public outbound paths validate frame size and state, and specify unknown packet handling per state.
+13. **RustChunk implementation mapping:** Retain a macro/dispatcher design only after substituting the complete 1.20.1 packet catalogue.
+14. **Evidence required before adoption:** Exhaustive packet-ID round trips, unknown-ID policy, trailing bytes, invalid enum values, frame caps and encode validation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0255 — `crates/horizon-protocol/src/packets/play.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9b43f818bf4a1e3c86efc853655f9b441b176912`
+3. **Size:** 148503 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–2000; 2001–2400; 2401–2800; 2801–3200; 3201–3600; 3601–3973 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Large Play-state packet catalogue and codecs for both clientbound and serverbound gameplay traffic.
+6. **Dependencies / cross-references:** Packet buffer/codec, registry IDs, entity/player/world models, item stack components and play-state dispatcher.
+7. **Implementation / logic:** Contains a very broad set of play packet models: player movement, entity/world updates, inventory, chat, sounds, maps, explosions, stats, structures, waypoints and newer gameplay systems; uses packet-specific bounds in many collections and strings.
+8. **Findings:** Strong incompatibility signal: packet tests and models explicitly reflect vanilla 26.3, including newer packet families absent from 1.20.1. Validation is uneven: FilterMask maps unknown discriminants to an empty mask; some writer paths cast/clamp values without symmetrical range checks; Explode count lacks a dedicated semantic cap; MapPatch dimensions/data coherence are not fully cross-checked. The file is far too broad to cherry-pick wholesale.
+9. **RustChunk relevance:** Critical reference for understanding the scale of the play protocol, not a direct import candidate.
+10. **Decision:** **Primary:** Do not port wholesale; **Qualifiers:** Critical, Protocol-data, Version-mismatch, Parser-boundary, Resource-limit-risk; **Reason:** Strong incompatibility signal: packet tests and models explicitly reflect vanilla 26.3, including newer packet families absent from 1.20.1. Validation is uneven: FilterMask maps unknown discriminants to an empty mask; some writer paths cast/clamp values without symmetrical range checks; Explode count lacks a dedicated semantic cap; MapPatch dimensions/data coherence are not fully cross-checked. The file is far too broad to cherry-pick wholesale.
+11. **Target-version implications:** Pinned protocol is 777 (26.3); approved 1.20.1 protocol is 763 and has a materially different packet surface. This file is a direct incompatibility risk if treated as 1.20.1 source.
+12. **Follow-up checks:** Build a packet-by-packet 1.20.1 required subset; verify directions, IDs, field order, enums, component/NBT formats and bounds against the target protocol.
+13. **RustChunk implementation mapping:** Write a RustChunk-owned 1.20.1 Play module; reuse only proven low-level patterns such as bounded readers and exact body consumption.
+14. **Evidence required before adoption:** Differential codec fixtures for all required 1.20.1 packets; fuzz variable counts, maps, explosions, masks, structures, item components and invalid enum values.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0256 — `crates/horizon-protocol/src/packets/status.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b4ec4c5ae81ad9ec4c621a472c3c86c6401bc08f`
+3. **Size:** 1438 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Status request/response and latency ping/pong packet models.
+6. **Dependencies / cross-references:** Packet reader/writer, status JSON schema and connection state.
+7. **Implementation / logic:** Small codec surface for status JSON plus ping/pong payloads; includes round-trip tests.
+8. **Findings:** Low complexity, but JSON status fields and ping semantics remain version/state-sensitive. A successful codec round trip is not a full server-list status client.
+9. **RustChunk relevance:** Useful minimal first-network milestone after the handshake.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Low-complexity, Network-boundary, Version-specific; **Reason:** Low complexity, but JSON status fields and ping semantics remain version/state-sensitive. A successful codec round trip is not a full server-list status client.
+11. **Target-version implications:** The packet envelope and fields should be checked against the 1.20.1 status protocol, even though the general request/response shape is stable.
+12. **Follow-up checks:** Compare request packet IDs, JSON payload and ping echo to 1.20.1 protocol 763.
+13. **RustChunk implementation mapping:** Implement this early as a small isolated connectivity milestone.
+14. **Evidence required before adoption:** Known 1.20.1 status response fixture, malformed JSON, exact ping echo and timeout tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0257 — `crates/horizon-protocol/src/registry.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `460d61cb019f10de5d39d0c51b0897e7084a8f99`
+3. **Size:** 30484 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–724 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Registry ID/name tables, built-in registry loading, dynamic tags and dimension-related registry data.
+6. **Dependencies / cross-references:** Registry JSON, packet ID tables, tags, dimension type and world data consumers.
+7. **Implementation / logic:** Builds typed registry identifiers from JSON, maps names to numeric IDs, loads tags and parses selected dynamic registry data; includes upper-bound and duplicate-ID tests.
+8. **Findings:** JSON protocol_id uses as_u64 then casts to usize before enforcing a cap, which can truncate on 32-bit targets. Name-index generation casts usize to i32 without an explicit checked conversion. Several extension tag/registry inputs are ignored or defaulted when unsupported, which can conceal source data gaps. Dimension/world registry semantics are also newer than target 1.20.1.
+9. **RustChunk relevance:** High relevance to joining a world and interpreting registry-backed packet values.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Registry-boundary, Version-specific, 32-bit portability-risk, Data-validation; **Reason:** JSON protocol_id uses as_u64 then casts to usize before enforcing a cap, which can truncate on 32-bit targets. Name-index generation casts usize to i32 without an explicit checked conversion. Several extension tag/registry inputs are ignored or defaulted when unsupported, which can conceal source data gaps. Dimension/world registry semantics are also newer than target 1.20.1.
+11. **Target-version implications:** The data layout and built-in IDs belong to the pinned newer release; registry contents must be rebuilt from 1.20.1 Vanilla assets/protocol.
+12. **Follow-up checks:** Use checked conversions before integer casts; reject duplicate and unsupported registry data explicitly; create target registry fixtures and compare IDs/order.
+13. **RustChunk implementation mapping:** Implement only required 1.20.1 registries first, with strict name↔ID mapping and explicit tag support.
+14. **Evidence required before adoption:** 32-bit cast-boundary tests, duplicate/huge IDs, malformed JSON/tags, missing dimensions and registry-order fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0258 — `crates/horizon-world/src/block_collision.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4da45b341f1b9117949c3e648e1d5e682bb6e0da`
+3. **Size:** 13671 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Collision helpers and dynamic block collision bindings for pistons, shulker boxes, liquids and contextual blocks.
+6. **Dependencies / cross-references:** Cached collision shapes, block-state facts, dynamic support API and level-supplied block-entity state.
+7. **Implementation / logic:** Exposes collision behavior for contextual cases and maps moving piston/shulker state to dynamic shapes; handles scaffolding, liquids and powder snow-related context.
+8. **Findings:** PistonBlockBindings::new(...).ok() suppresses all constructor errors, not just missing optional bindings, potentially turning malformed bindings into silent collision fallback. Dynamic world APIs may return no block-entity state and must be wired by the host. Source contains version-specific block categories.
+9. **RustChunk relevance:** High relevance to movement and collision, but needs host-world and data integration.
+10. **Decision:** **Primary:** Adaptable with hardening; **Qualifiers:** Collision-critical, Error-suppression, Dynamic-world-dependency, Version-specific; **Reason:** PistonBlockBindings::new(...).ok() suppresses all constructor errors, not just missing optional bindings, potentially turning malformed bindings into silent collision fallback. Dynamic world APIs may return no block-entity state and must be wired by the host. Source contains version-specific block categories.
+11. **Target-version implications:** Many block classes and shape IDs derive from newer pinned assets. Rebuild data from 1.20.1 and verify every used shape mapping.
+12. **Follow-up checks:** Differentiate absent optional bindings from malformed data; require collision state providers for dynamic blocks; compare shape IDs and boundary cases.
+13. **RustChunk implementation mapping:** Port the generic dynamic collision interface after a 1.20.1-specific facts/shape export is prepared.
+14. **Evidence required before adoption:** Differential collision-shape tests for pistons, open/closed shulkers, waterlogged blocks, scaffolding and powder snow.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0259 — `crates/horizon-world/src/block_properties.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `15d59ea4ed05ede05f0bbf5b2442a5ffa4d3dcf1`
+3. **Size:** 8815 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Derived block-state physics/visual facts such as solidity, occlusion, face support, and block-property tables.
+6. **Dependencies / cross-references:** Block registry, voxel shapes, collision data and block-state flags.
+7. **Implementation / logic:** Builds state-level facts and caches shape occlusion/support information for fast runtime queries; validates registry/data version and shape mappings.
+8. **Findings:** A solid heuristic based on bounding-box average volume or vertical extent is an approximation of engine semantics and needs exact comparison against target behavior. Face/shape cache assumptions depend on source registry and exported shape ordering.
+9. **RustChunk relevance:** Relevant to chunk rendering, collision, placement support and light/occlusion decisions.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Physics-critical, Cache-derived, Heuristic-risk, Version-specific; **Reason:** A solid heuristic based on bounding-box average volume or vertical extent is an approximation of engine semantics and needs exact comparison against target behavior. Face/shape cache assumptions depend on source registry and exported shape ordering.
+11. **Target-version implications:** Facts are derived from a newer game data export; neither the heuristic nor numeric state IDs can be assumed to match 1.20.1.
+12. **Follow-up checks:** Recompute from target data, document each flag's derivation, and compare collision/occlusion/support outputs to 1.20.1 Java.
+13. **RustChunk implementation mapping:** Use a RustChunk-owned compact facts table generated from 1.20.1 registries and shapes.
+14. **Evidence required before adoption:** Exhaustive per-state flag comparison and voxel-face occlusion differential tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0260 — `crates/horizon-world/src/block_state_properties.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `56e959ca0464f4ff660da8dbe7ff6a29522dbe53`
+3. **Size:** 14206 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Interned property strings used by block state property storage and lookup.
+6. **Dependencies / cross-references:** Block property descriptors, registry loading and state table.
+7. **Implementation / logic:** Provides shared/interned property keys and values to reduce repeated string allocation across states.
+8. **Findings:** Global interning uses leaked boxed strings behind a static mutex. This is acceptable only if values are bounded to trusted finite registry strings; the public sharing pathway can leak arbitrary caller-supplied strings permanently. Global lock contention also needs measurement on mobile.
+9. **RustChunk relevance:** Useful memory optimization pattern, with an important lifetime constraint.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Memory-lifetime-risk, Global-state, Mobile-performance; **Reason:** Global interning uses leaked boxed strings behind a static mutex. This is acceptable only if values are bounded to trusted finite registry strings; the public sharing pathway can leak arbitrary caller-supplied strings permanently. Global lock contention also needs measurement on mobile.
+11. **Target-version implications:** The set of names/values must be the approved 1.20.1 finite registry vocabulary; never feed player/world/network strings into this interner.
+12. **Follow-up checks:** Restrict inputs to prevalidated registry/property strings, expose bounded initialization and measure lock contention under concurrent world loads.
+13. **RustChunk implementation mapping:** Use a finite, immutable registry-owned intern pool or integer property keys; avoid arbitrary permanent interning.
+14. **Evidence required before adoption:** Fuzz public entry points with untrusted strings; measure allocation retention and concurrent lookup behavior.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0261 — `crates/horizon-world/src/chunk.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b7e05cc524d90f4672d71748f9d545ec16ac15f7`
+3. **Size:** 54891 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1402 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Saved chunk sections, paletted block-state containers, NBT serialization and saved tick/entity records.
+6. **Dependencies / cross-references:** NBT reader/writer, packed storage, block/fluid registries, chunk/region storage and data version.
+7. **Implementation / logic:** Loads and writes chunk NBT, palette containers, packed indices, saved scheduled ticks and legacy entities; compacts palettes into first-use order when serializing; validates palette entry types/indexes and section Y uniqueness.
+8. **Findings:** ChunkData::new requires exact pinned DATA_VERSION and explicitly has no data fixing, so a 1.20.1 world save will be rejected unless a matching fixer/version adapter exists. set_block_data is storage-only and does not update lighting, heightmaps, neighbour shapes or ticking. Palette validity is checked, but world migration and host-level consistency remain separate.
+9. **RustChunk relevance:** High relevance to persistence, but the strict data-version boundary makes direct save compatibility unsafe.
+10. **Decision:** **Primary:** Adaptable as storage design only; **Qualifiers:** Persistence-critical, Data-version-gate, Storage-only, Version-mismatch; **Reason:** ChunkData::new requires exact pinned DATA_VERSION and explicitly has no data fixing, so a 1.20.1 world save will be rejected unless a matching fixer/version adapter exists. set_block_data is storage-only and does not update lighting, heightmaps, neighbour shapes or ticking. Palette validity is checked, but world migration and host-level consistency remain separate.
+11. **Target-version implications:** The pinned DATA_VERSION is newer than target 1.20.1; do not open/edit target worlds directly with this loader.
+12. **Follow-up checks:** Build a 1.20.1 chunk NBT parser and add explicit DataFixer/version policy; preserve sections, palettes, block entities, ticks and heightmaps.
+13. **RustChunk implementation mapping:** Implement a target-version chunk codec with isolated storage mutation; route all gameplay edits through simulation and derived-data updates.
+14. **Evidence required before adoption:** Round-trip real 1.20.1 chunks, malformed palettes/indexes, missing/duplicate sections, legacy entity migration and saved tick parity.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0262 — `crates/horizon-world/src/chunk_status.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d74fbd11224b82e6fa60bb99dd5cd16424c99685`
+3. **Size:** 3306 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Chunk status identifiers and parent/progression ordering.
+6. **Dependencies / cross-references:** Chunk load pipeline, generation task scheduler and save/status metadata.
+7. **Implementation / logic:** Defines ordered status values and name parsing with a parent relationship helper.
+8. **Findings:** Status list is game-version data; the source contains statuses and labels not necessarily present in 1.20.1. Parent fallback through saturating_sub can map the earliest status to itself, which should be an explicit invariant.
+9. **RustChunk relevance:** Moderate relevance to chunk loading/generation scheduling.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Generation-pipeline, Data-table; **Reason:** Status list is game-version data; the source contains statuses and labels not necessarily present in 1.20.1. Parent fallback through saturating_sub can map the earliest status to itself, which should be an explicit invariant.
+11. **Target-version implications:** Do not reuse status order or names without checking 1.20.1 chunk-generation stages.
+12. **Follow-up checks:** Compare every enum/name/parent against 1.20.1 ChunkStatus and test invalid names and boundaries.
+13. **RustChunk implementation mapping:** Generate the RustChunk status enum from the target version only.
+14. **Evidence required before adoption:** Exhaustive name/order/parent parity against 1.20.1 and invalid-input tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0263 — `crates/horizon-world/src/level/classes.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `216bf6b4c370f908783ec136ed8d1bfdffd74a41`
+3. **Size:** 20413 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Mapping of vanilla/mod class and interface identities into compact class-set tags.
+6. **Dependencies / cross-references:** Registry block-state tables, exported class metadata and behavior dispatch modules.
+7. **Implementation / logic:** Maps known Java block classes and interfaces into compact enums/bitsets for shared behavior selection.
+8. **Findings:** The mapping includes later-release classes (for example Creaking Heart and other modern blocks) and mod-specific identities. Five u64 words impose a fixed 320-bit class ceiling; adding entries requires explicit capacity checks and coordinated data regeneration.
+9. **RustChunk relevance:** Useful architecture for grouping block behavior without a large runtime reflection system.
+10. **Decision:** **Primary:** Adaptable with regenerated target table; **Qualifiers:** Version-specific, Mod-surface, Fixed-capacity-table; **Reason:** The mapping includes later-release classes (for example Creaking Heart and other modern blocks) and mod-specific identities. Five u64 words impose a fixed 320-bit class ceiling; adding entries requires explicit capacity checks and coordinated data regeneration.
+11. **Target-version implications:** This mapping is pinned to a later version than 1.20.1; newer classes must be excluded and target classes mapped exactly.
+12. **Follow-up checks:** Generate class tags from 1.20.1's actual block classes; add capacity assertions and check class-chain order semantics.
+13. **RustChunk implementation mapping:** Create a compact, exhaustive 1.20.1 class enum/bitset mapping generated from version-matched metadata.
+14. **Evidence required before adoption:** Exhaustive coverage of all 1.20.1 blocks, duplicate/missing class mappings and bitset-capacity boundary tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0264 — `crates/horizon-world/src/level/data.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d63b41f63ce55ee9182cfd11c2aabd8c402e3c46`
+3. **Size:** 41643 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1228 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Builds immutable gameplay data, state facts, tags, fluid mappings, shape references and behavior lookup tables from prepared resources.
+6. **Dependencies / cross-references:** Registry JSON, gameplay-facts/block-behaviours exports, cached collision NBT, fluid registry and dynamic shape support.
+7. **Implementation / logic:** Loads prepared JSON/NBT bundles, validates many registry/state counts, constructs block/tag/property/facts tables and caches shape information for runtime queries.
+8. **Findings:** Several conversions use narrowing casts for exported numeric fields; unknown push reactions/instruments can silently fall back to defaults. Cache/resource loading must be version-pinned and complete. Prepared data files are large and required; missing data can change runtime behavior or fail loading.
+9. **RustChunk relevance:** Central, critical data-construction path for world simulation.
+10. **Decision:** **Primary:** Adaptable only with a fresh 1.20.1 data-export pipeline; **Qualifiers:** Data-integrity-critical, Cache-dependency, Narrowing-cast-risk, Version-mismatch; **Reason:** Several conversions use narrowing casts for exported numeric fields; unknown push reactions/instruments can silently fall back to defaults. Cache/resource loading must be version-pinned and complete. Prepared data files are large and required; missing data can change runtime behavior or fail loading.
+11. **Target-version implications:** Every prepared data bundle and registry alignment currently corresponds to the pinned newer Starling release, not target 1.20.1.
+12. **Follow-up checks:** Generate all input assets from 1.20.1, reject out-of-range numeric values before casting, make unknown enum behavior explicit and verify count/order/digests.
+13. **RustChunk implementation mapping:** Build a reproducible target-version extraction pipeline plus strict runtime loader; do not hand-edit generated facts.
+14. **Evidence required before adoption:** Schema validation, reproducible export hashes, malformed/out-of-range fields, missing-resource and full-registry alignment tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0265 — `crates/horizon-world/src/level/fluids.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7c6a00c1a3e81f930a13878d44244490abe784b7`
+3. **Size:** 42672 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1124 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Water/lava flow, fluid placement/replacement, waterlogging, fluid ticks and bucket interactions.
+6. **Dependencies / cross-references:** Fluid registry/tags, world-state/level API, shape occlusion, scheduling and block updates.
+7. **Implementation / logic:** Implements fluid tick and spread decisions, flow context, source conversion, contained-fluid behavior and water/lava placement rules.
+8. **Findings:** Several correctness paths depend on caller-supplied world state, tags, shape caches and scheduling. Shape/face occlusion errors may fail open as non-occluding; mobile hot-path costs include repeated neighbour and shape queries. Mod fluid and later block cases must be filtered for Vanilla 1.20.1.
+9. **RustChunk relevance:** High relevance to world simulation and block interaction.
+10. **Decision:** **Primary:** Adaptable with target-specific rules and fail-safe review; **Qualifiers:** Simulation-critical, Shape-error-fallback, Host-world-dependency, Version-specific; **Reason:** Several correctness paths depend on caller-supplied world state, tags, shape caches and scheduling. Shape/face occlusion errors may fail open as non-occluding; mobile hot-path costs include repeated neighbour and shape queries. Mod fluid and later block cases must be filtered for Vanilla 1.20.1.
+11. **Target-version implications:** Current fluid registry/tags and block identities are newer than target; direct use would give wrong contents and likely wrong flow semantics.
+12. **Follow-up checks:** Port only 1.20.1 fluids/tags, decide fail-open vs fail-closed on shape errors, profile flow neighborhoods and validate source conversion.
+13. **RustChunk implementation mapping:** Build a target-version fluid model with bounded neighbor reads and explicit host chunk-availability behavior.
+14. **Evidence required before adoption:** Differential fluid-flow tests across water/lava edges, waterlogging, unloaded chunks, source conversion and shape-query failures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0266 — `crates/horizon-world/src/level/mod.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `66cf6707c5d0b9dca6ac35cc604f4c858f17e060`
+3. **Size:** 83722 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–2000; 2001–2110 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Central world simulation API, host integration trait, state/event ownership and reusable simulation façade.
+6. **Dependencies / cross-references:** Nearly every horizon-world subsystem, registry/facts bundles, ticks, level events, native/mod hooks and host-provided chunk/entity state.
+7. **Implementation / logic:** Defines LevelAccess, Behaviours, Sim, Signals, game rules, level keys and a large set of host callback points; the host supplies storage, lighting, entities, block entities, random state, side effects and chunk tick/loading decisions.
+8. **Findings:** The API is very broad and many default host methods can be behaviorally wrong if the embedding game fails to override them. Event delivery is caller-owned; storage, lighting, heightmaps and entity execution are not implemented by this crate. The size and hooks indicate significant integration work, not a standalone engine.
+9. **RustChunk relevance:** Critical architectural reference for determining the host implementation burden.
+10. **Decision:** **Primary:** Do not import as a standalone engine; **Qualifiers:** Integration-critical, Large-interface, Default-hook-risk, Version-specific; **Reason:** The API is very broad and many default host methods can be behaviorally wrong if the embedding game fails to override them. Event delivery is caller-owned; storage, lighting, heightmaps and entity execution are not implemented by this crate. The size and hooks indicate significant integration work, not a standalone engine.
+11. **Target-version implications:** The interface and behaviors embed 26.3/NeoForge-oriented assumptions; target-version semantics and hooks require a new Vanilla 1.20.1 host contract.
+12. **Follow-up checks:** Enumerate every required LevelAccess method and classify must-override vs safe default; measure object size, callback frequency and mobile runtime cost.
+13. **RustChunk implementation mapping:** Design a much smaller RustChunk host interface around 1.20.1 chunks, lighting, entities, side effects and tick scheduling; port only proven algorithms.
+14. **Evidence required before adoption:** Host conformance suite, default-method trap tests, event ordering, chunk-load gates and end-to-end world simulation comparisons.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0267 — `crates/horizon-world/src/level/pistons.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `714d576ee0c6d7a70cc3d9c2ffe670ba9d4057fd`
+3. **Size:** 42448 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1096 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Piston movement, sticky structure resolution, moving piston block entities and block-event processing.
+6. **Dependencies / cross-references:** Block-state facts, collision shapes, LevelAccess hooks, tick queues, neighbour updates and carried block entities.
+7. **Implementation / logic:** Resolves up-to-12 block structures, branching adhesion, push/destroy lists, block entity carry, moving-piston progress, server/client block-event timing and final landing.
+8. **Findings:** Complex cross-system behavior is highly sensitive to update order, client/server authority and dynamic collision state. Some failures are represented as None/false with different meanings; host hooks can refuse moves or change sticky/adhesion answers. Moving piston IDs and ticker lifecycle must align with the tick owner.
+9. **RustChunk relevance:** Highly specialized but important for faithful redstone/world behavior.
+10. **Decision:** **Primary:** Adaptable only after world/tick integration; **Qualifiers:** Simulation-critical, Ordering-sensitive, Client-server-asymmetry, Block-entity-lifecycle; **Reason:** Complex cross-system behavior is highly sensitive to update order, client/server authority and dynamic collision state. Some failures are represented as None/false with different meanings; host hooks can refuse moves or change sticky/adhesion answers. Moving piston IDs and ticker lifecycle must align with the tick owner.
+11. **Target-version implications:** The source's block identities and hooks target later-version content/mod APIs; the algorithm must be differentially validated for 1.20.1 before adoption.
+12. **Follow-up checks:** Trace MovingPiston identity allocation/removal, verify event replay order and distinguish refused vs impossible moves; test dynamic collision and carried block entities.
+13. **RustChunk implementation mapping:** Implement a 1.20.1 piston subsystem only after base block updates, tick queues and block-entity ownership exist.
+14. **Evidence required before adoption:** Differential push-structure fixtures, 12-block limit, sticky branches, block-entity carry, client event replay and moving collision tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0268 — `crates/horizon-world/src/level/place.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `25f151f0f3340af85620121c602d6285ef5d3d47`
+3. **Size:** 76468 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–1914 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Block item placement resolution, replacement rules, state selection, survival/obstruction checks and companion blocks.
+6. **Dependencies / cross-references:** Block state table, world queries, fluid state, level hooks, sounds/events, collision/support and item-to-block registry.
+7. **Implementation / logic:** Builds PlaceContext/PlacementContext, computes state according to class behavior, validates survival/obstruction, places companion halves (doors/beds/plants), and exposes a non-mutating placement preview.
+8. **Findings:** Placement logic is tightly coupled to target registry/class metadata and host is_unobstructed/state hooks. Some multi-block operations perform preliminary writes (for example the upper target of DoubleHigh items) before the main write is known to succeed, deserving transactional edge-case verification. The large class chain is version-bound.
+9. **RustChunk relevance:** High relevance to block interaction in a client/game engine.
+10. **Decision:** **Primary:** Adaptable after target registry and transaction semantics are rebuilt; **Qualifiers:** Interaction-critical, Multi-block-state, Host-hook-dependency, Version-specific; **Reason:** Placement logic is tightly coupled to target registry/class metadata and host is_unobstructed/state hooks. Some multi-block operations perform preliminary writes (for example the upper target of DoubleHigh items) before the main write is known to succeed, deserving transactional edge-case verification. The large class chain is version-bound.
+11. **Target-version implications:** Later-version block classes and placement variants cannot be presumed present in 1.20.1; target-specific behavior must be regenerated.
+12. **Follow-up checks:** Validate every 1.20.1 item binding and class chain; test failed multi-block placement rollback, replaceability and host obstruction defaults.
+13. **RustChunk implementation mapping:** Port a smaller placement engine generated from 1.20.1 block classes and ensure companion writes are atomic or vanilla-equivalent.
+14. **Evidence required before adoption:** Differential placement tests for all 1.20.1 item blocks, support loss, waterlogging, doors/beds, obstruction and write failure.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0269 — `crates/horizon-world/src/level/query.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5b09b202a930643121e57efdf22d31d0b54b5877`
+3. **Size:** 18260 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Block-state query helpers, collision/support facts, dynamic piston and shulker shapes, fluid and brightness queries.
+6. **Dependencies / cross-references:** Block facts/shape tables, live LevelAccess block entity hooks and signal access.
+7. **Implementation / logic:** Provides block/tag/class queries and routes dynamic support decisions through live moving-piston/shulker state, with fallback to exported static facts.
+8. **Findings:** Some dynamic shape errors or missing block-entity lookups collapse to default/absent support facts; static fallback is only correct if host state and prepared shapes are aligned. A closed-shulker fallback is explicitly used where no block entity is supplied.
+9. **RustChunk relevance:** Useful shared query layer, but requires accurate host state for dynamic blocks.
+10. **Decision:** **Primary:** Adaptable with explicit dynamic-world contract; **Qualifiers:** Collision/support-critical, Dynamic-world-dependency, Fallback-semantics; **Reason:** Some dynamic shape errors or missing block-entity lookups collapse to default/absent support facts; static fallback is only correct if host state and prepared shapes are aligned. A closed-shulker fallback is explicitly used where no block entity is supplied.
+11. **Target-version implications:** Block state IDs and collision shape mappings are version-specific and must be rebuilt for 1.20.1.
+12. **Follow-up checks:** Make missing dynamic block-entity state observable; test open/closed shulker and all piston progress phases; cross-check brightness gate behavior.
+13. **RustChunk implementation mapping:** Implement target-version query abstractions with explicit Option/error states instead of implicit default geometry.
+14. **Evidence required before adoption:** Dynamic-support unit tests, host-missing-data tests, brightness and face-support differential tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0270 — `crates/horizon-world/src/level/states.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8d2544953e51ed2db08fcf0d2ea44925050e6972`
+3. **Size:** 13403 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Fast block-state property lookup and state-ID arithmetic derived from the registry's Cartesian property layout.
+6. **Dependencies / cross-references:** Block registry descriptors, state ID ordering, property-name interning and block metadata.
+7. **Implementation / logic:** Builds contiguous state ranges and property strides, validates every registered state against computed property combinations and offers constant/arithmetic state updates.
+8. **Findings:** The loader strongly checks ordering/product structure, which is valuable. However BlockId and PropKey use u16, property keys are cast to u16 without a visible checked conversion, and setters silently return the original state for missing/illegal values; caller errors can therefore be masked.
+9. **RustChunk relevance:** High relevance to memory-efficient world state, provided target registry ordering is exact.
+10. **Decision:** **Primary:** Adaptable after re-generating 1.20.1 registry; **Qualifiers:** Registry-order-critical, Narrowing-cast-risk, Silent-fallback; **Reason:** The loader strongly checks ordering/product structure, which is valuable. However BlockId and PropKey use u16, property keys are cast to u16 without a visible checked conversion, and setters silently return the original state for missing/illegal values; caller errors can therefore be masked.
+11. **Target-version implications:** Pinned global state IDs and property ordering do not match 1.20.1; only the arithmetic design can be considered.
+12. **Follow-up checks:** Add checked conversions/capacity validation, explicit error-returning setter options and exhaustive 1.20.1 state-table construction tests.
+13. **RustChunk implementation mapping:** Use a generated 1.20.1 property table and validate every state ID at startup.
+14. **Evidence required before adoption:** Exhaustive per-state descriptor validation, >65,535 property-key boundary and invalid-property setter tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0271 — `crates/horizon-world/src/level/tick.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ae8eb0d07ad99838c2f269c8aef3395a4587add7`
+3. **Size:** 91560 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–800; 801–1200; 1201–1600; 1601–2000; 2001–2187 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Scheduled block/fluid ticks, random ticks, precipitation, block behavior dispatch and supporting growth/weather/fire logic.
+6. **Dependencies / cross-references:** Tick queues, level random source, world state/biome/weather APIs, fluids, block classes, neighbour updates and emitted events.
+7. **Implementation / logic:** Runs scheduled block ticks then fluid ticks with a per-queue limit of 65,536; processes random-tick positions per ticking section, supports random-tick masks, and handles numerous vanilla-like block behaviors.
+8. **Findings:** Several queue operations swallow errors by terminating while-let Ok loops or ignoring finish_tick results. Tick caps and callback ordering require host parity. RandomTickMask::of truncates inputs to 4096 via .take(4096) rather than rejecting a malformed longer/shorter section. Many behavior classes belong to newer releases.
+9. **RustChunk relevance:** Core simulation subsystem, but depends on complete host scheduler and correct game-time/random order.
+10. **Decision:** **Primary:** Do not port before implementing target tick owner; **Qualifiers:** Simulation-critical, Error-suppression, Scheduler-ordering, Version-specific; **Reason:** Several queue operations swallow errors by terminating while-let Ok loops or ignoring finish_tick results. Tick caps and callback ordering require host parity. RandomTickMask::of truncates inputs to 4096 via .take(4096) rather than rejecting a malformed longer/shorter section. Many behavior classes belong to newer releases.
+11. **Target-version implications:** Tick behavior dispatch uses the newer block class map; the full block set and random ticking flags must be generated from 1.20.1.
+12. **Follow-up checks:** Propagate queue errors, assert exact section length for masks, validate 65,536 scheduling semantics and host order relative to block events/pistons.
+13. **RustChunk implementation mapping:** Build a RustChunk-owned 1.20.1 tick scheduler and port only target-relevant behavior cases.
+14. **Evidence required before adoption:** Differential scheduled/random tick order tests, queue-cap/error cases, unloaded chunks, RNG-sequence tests and section-mask exactness.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0272 — `crates/horizon-world/src/level/update.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3a1bc4be1a4c640ae0d59b50265e42e0383fde98`
+3. **Size:** 27160 bytes (pinned Git tree)
+4. **Coverage:** 1–800 EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Raw block writes, storage/side-effect coordination, block removal/destruction, neighbor update queue and signal notification order.
+6. **Dependencies / cross-references:** LevelAccess raw storage/hooks, tick queues, block states, piston/entity lifecycles and shape update logic.
+7. **Implementation / logic:** Implements Level.setBlock-like writes, checks world bounds/chunk loaded state, updates block entities, handles neighbor/shape updates in ordered stacks and emits delayed state-change notices.
+8. **Findings:** Neighbor update cap is 1,000,000 and excess updates are silently dropped by add_and_run; this is a substantial cap and should be observable. Host set_raw, loaded checks, block entity removal and callback ordering are correctness-critical. Re-entrant update stack behavior needs stress testing.
+9. **RustChunk relevance:** Fundamental world mutation mechanism; inappropriate as a standalone helper without the host.
+10. **Decision:** **Primary:** Adaptable only with a complete host mutation contract; **Qualifiers:** Mutation-critical, Ordering-sensitive, High-cap, Silent-drop-risk, Version-specific; **Reason:** Neighbor update cap is 1,000,000 and excess updates are silently dropped by add_and_run; this is a substantial cap and should be observable. Host set_raw, loaded checks, block entity removal and callback ordering are correctness-critical. Re-entrant update stack behavior needs stress testing.
+11. **Target-version implications:** The mechanics follow newer game/NeoForge semantics; 1.20.1 update flags, callbacks and order must be independently verified.
+12. **Follow-up checks:** Surface chain-cap exhaustion and update queue failures, test recursion/re-entrancy and compare exact flag handling to 1.20.1.
+13. **RustChunk implementation mapping:** Implement RustChunk's world mutation transaction around version-matched chunk storage, lighting and neighbor scheduler.
+14. **Evidence required before adoption:** Differential block-change ordering, one-million chain threshold, re-entrant writes, unloaded chunks and block-entity lifecycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0273 — `crates/horizon-world/src/level/weather.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8fd0d1c59864e913a5badb1becd8a868642b23bb`
+3. **Size:** 5428 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Biome temperature, precipitation, rain-at-position and motion-blocking top queries feeding world weather ticks.
+6. **Dependencies / cross-references:** Biome names/IDs, live worldgen features, sea level, skylight/blocklight, block tags and precipitation tick code.
+7. **Implementation / logic:** Calculates motion-blocking surface, freeze/snow/rain decisions from biome temperature settings and passes a Precipitation object to tick handling.
+8. **Findings:** Requires a live biome-temperature feature table and accurate host surface/lighting/sea-level queries. The top scan and snow-support rules rely on target tags and world data; without those features precipitation info is absent or can diverge.
+9. **RustChunk relevance:** Useful algorithm reference, not self-contained weather implementation.
+10. **Decision:** **Primary:** Adaptable after 1.20.1 biome data exists; **Qualifiers:** Worldgen-data-dependency, Lighting-dependency, Version-specific; **Reason:** Requires a live biome-temperature feature table and accurate host surface/lighting/sea-level queries. The top scan and snow-support rules rely on target tags and world data; without those features precipitation info is absent or can diverge.
+11. **Target-version implications:** Biome temperature/precipitation data must be regenerated from 1.20.1; no target correctness from the current feature bundle is assumed.
+12. **Follow-up checks:** Verify world-surface convention, freeze/snow thresholds, sky-light and precipitation type against target biomes and dimensions.
+13. **RustChunk implementation mapping:** Integrate a small target-version weather query after biome and lighting interfaces are ready.
+14. **Evidence required before adoption:** Differential rain/snow/freezing tests by biome, height, light, sea level and dimension.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0274 — `crates/horizon-world/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `70f73e7bd3ef94ae965f2bbba3a76b22372511f3`
+3. **Size:** 3746 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** Crate public module surface and version data-version re-export.
+6. **Dependencies / cross-references:** All horizon-world modules and horizon-core::version.
+7. **Implementation / logic:** Exports a very broad collection of world, entity, item, movement, effects, combat, inventory and worldgen modules and re-exports DATA_VERSION.
+8. **Findings:** This is a wide server/gameplay behavior crate rather than a small Android client world model; exporting modules does not prove each is implemented or needed. Most module contents are outside this 25-file review scope.
+9. **RustChunk relevance:** Useful module inventory for dependency discovery.
+10. **Decision:** **Primary:** Do not import wholesale; **Qualifiers:** Architecture-map, Scope-expansion-risk, Version-specific; **Reason:** This is a wide server/gameplay behavior crate rather than a small Android client world model; exporting modules does not prove each is implemented or needed. Most module contents are outside this 25-file review scope.
+11. **Target-version implications:** Public API and DATA_VERSION follow pinned 26.3-era Starling, not 1.20.1.
+12. **Follow-up checks:** Build a dependency graph of only modules required by a minimal 1.20.1 Vanilla client; keep server-only/gameplay systems out of the mobile binary.
+13. **RustChunk implementation mapping:** Create a small RustChunk client crate rather than depend on the monolithic horizon-world module surface.
+14. **Evidence required before adoption:** Build a minimal Android dependency graph, binary size and feature-link tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0275 — `crates/horizon-world/src/main.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `90de49cdf3b40db325bcab12aaa205d5a1661651`
+3. **Size:** 7972 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF in consecutive non-overlapping ranges where chunked.
+5. **Purpose:** CLI entry point for inspecting/copying region files, NBT and storage-only block data edits.
+6. **Dependencies / cross-references:** RegionFile/RegionWriter, chunk NBT, NBT codecs and compression codecs.
+7. **Implementation / logic:** Provides commands for inspect, copy-region, get-block, edit-block-data, NBT copy and network-NBT copy; bounds input to 64 MiB, creates output exclusively and preserves source files by writing a new region path.
+8. **Findings:** This is a developer data utility, not a Minecraft client or Android app entry point. edit-block-data explicitly bypasses lighting, heightmaps, ticks and neighbor updates. Timestamp conversion narrows Unix seconds to u32 without an explicit checked range, though region timestamps are 32-bit.
+9. **RustChunk relevance:** Useful for offline world-data inspection/tooling, not for the runtime milestone.
+10. **Decision:** **Primary:** Unnecessary for runtime; optional developer tool; **Qualifiers:** CLI-only, Storage-only, No-game-loop, Version-specific; **Reason:** This is a developer data utility, not a Minecraft client or Android app entry point. edit-block-data explicitly bypasses lighting, heightmaps, ticks and neighbor updates. Timestamp conversion narrows Unix seconds to u32 without an explicit checked range, though region timestamps are 32-bit.
+11. **Target-version implications:** The chunk codec is pinned to a newer DATA_VERSION than target 1.20.1 and refuses mismatched chunks; the CLI does not launch or render a game.
+12. **Follow-up checks:** If retained, separate the CLI from mobile libraries, validate timestamp overflow and prevent confusion between data edits and gameplay changes.
+13. **RustChunk implementation mapping:** Optional RustChunk host-side diagnostic tool only; not part of Android game launch path.
+14. **Evidence required before adoption:** CLI file-operation tests, 64 MiB limit, create-new behavior, path/region coordinate checks and real 1.20.1 region compatibility.
+15. **Completion state:** COMPLETE_STATIC
