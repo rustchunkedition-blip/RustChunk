@@ -2708,3 +2708,453 @@ This single Ledger covers the full 200-ID window 0201–0400. IDs 0201–0300 ar
 13. **RustChunk implementation mapping:** Renderer pillar: staged minimal texture atlas + explicit sprite metadata + batched GUI primitives/text, with platform GPU adapter; add pack/CIT/animation features only after vanilla 1.20.1 baseline.
 14. **Evidence required before adoption:** 1.20.1 vanilla resource corpus, image/ZIP adversarial tests, geometry/property tests, Naga/WGSL validation, GPU capability matrix and measured Android memory/frame-time data.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0351 — `crates/horizon-client-render/src/hud_layout.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `314ff99691c9571cf0c006b0523083bcfdecee58`
+3. **Size:** 30759 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Builds pure GUI draw-call descriptions for the vanilla HUD: hotbar/offhand, crosshair, armor, hearts, food, air, mount health, XP bar, overlays and chat-related layout.
+6. **Dependencies / cross-references:** Font/text abstractions, item draw metadata, HUD sprite ids, health/random inputs, GUI pose operations and renderer draw-call types.
+7. **Implementation / logic:** Computes positions and sprite/text/fill/blit commands without drawing immediately; represents matrix push/pop and item pop animation as explicit pose data.
+8. **Findings:** The pure extraction boundary is excellent for deterministic parity tests. Layout values, sprite names and health behavior follow the pinned upstream vanilla version, which is not the approved 1.20.1 baseline. Mobile gauge placement is an additional MIT-derived behavior and must be kept separate from vanilla parity.
+9. **RustChunk relevance:** HUD and GUI are essential for a playable client; the extract-then-render boundary supports unit fixtures and backend independence.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** Keep the draw-command model and parity approach; rebuild exact 1.20.1 calculations and retain notices for adapted mobile code.
+11. **Target-version implications:** Do not import modern HUD sprite ids, health/armor variants or draw ordering without comparing the Java 1.20.1 client.
+12. **Follow-up checks:** Compare every draw position/order, health randomization, hotbar pop, attack indicator, offhand placement, chat background and color rounding to 1.20.1; test narrow screens and left-handed mode.
+13. **RustChunk implementation mapping:** Client HUD pillar: pure 1.20.1 state-to-GUI-command extractor, separate from the renderer that consumes commands.
+14. **Evidence required before adoption:** Java 1.20.1 GUI fixtures, deterministic layout snapshots, item/heart animation parity, mobile safe-area tests and license/provenance record.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0352 — `crates/horizon-client-render/src/keypad.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fe35f5f20aae885c0cc33d186f302e36ac20bf70`
+3. **Size:** 18085 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Maps keyboard, numeric keypad, phone number keys, D-pad and TV remote inputs into a normalized controller state with configurable bindings.
+6. **Dependencies / cross-references:** Keybind name/code mapping, Android physical key identifiers, gamepad Button/PadState and JSON settings persistence.
+7. **Implementation / logic:** Keeps held keys and pending short presses; derives movement/look axes and attack/use/jump/sneak/inventory actions from a profile table; profile changes clear prior state.
+8. **Findings:** The adapter lets alternate physical devices reuse the controller pipeline rather than duplicate gameplay input. Saved action strings and the mapping inventory are Horizon-specific; the Android numeric key codes need a versioned platform adapter.
+9. **RustChunk relevance:** Optional accessibility path for physical keyboards/remotes on Android; not necessary for touch-only first launch.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Optional-future, Reference; **Reason:** Reuse the normalized-state adapter after defining RustChunk-owned actions.
+11. **Target-version implications:** The action set and default mappings must be reconstructed from Vanilla 1.20.1 key actions; do not adopt saved profile names verbatim.
+12. **Follow-up checks:** Test two keys bound to one action, one key bound to several actions, very short presses between polls, profile switching while held, Android D-pad diagonals and system-key exclusion.
+13. **RustChunk implementation mapping:** Input pillar: optional keypad adapter feeding shared normalized device state and source-owned held-key logic.
+14. **Evidence required before adoption:** AOSP event fixtures, action-map tests, settings migration tests and Android physical-keyboard/remote device tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0353 — `crates/horizon-client-render/src/pad_cursor.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `25a7e2586566091a5a70ef2c11fa01902036c3be`
+3. **Size:** 1465 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Defines a controller inventory/menu crosshair sprite and computes its top-left draw position so its center matches a logical GUI point.
+6. **Dependencies / cross-references:** HUD sprite atlas, packaged PNG asset, controller cursor target coordinates and GUI pixel scale.
+7. **Implementation / logic:** Provides fixed logical drawn dimensions, atlas sprite identity, asset bytes and a pure center-to-origin coordinate transform.
+8. **Findings:** The coordinate helper is generic; the built-in artwork and sprite namespace are Horizon-specific. The embedded PNG requires license/provenance review before reuse.
+9. **RustChunk relevance:** Optional navigation polish for controller-operated inventories, not a blocker for game rendering or touch.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, License-review-required, Reference; **Reason:** Keep the geometry idea only if controller cursor navigation is selected.
+11. **Target-version implications:** No protocol dependency; cursor positioning must use RustChunk GUI scaling and screen coordinate conventions.
+12. **Follow-up checks:** Verify atlas asset provenance, hit-point alignment at GUI scales, high-DPI behavior and cursor visibility across menu transitions.
+13. **RustChunk implementation mapping:** Optional controller UI cursor layer, using RustChunk-owned art or a validated crosshair asset.
+14. **Evidence required before adoption:** Asset license record and screenshot/geometry tests across GUI scale factors.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0354 — `crates/horizon-client-render/src/pad_glyph.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e79c734e7c4531c5876332884139c619c0de7fd2`
+3. **Size:** 24746 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Resolves logical controller actions to Xbox, PlayStation or Nintendo glyph art, labels, colors, dimensions and drawing operations.
+6. **Dependencies / cross-references:** Gamepad Button/GlyphOf/PadSettings, HUD atlas and batch renderer, embedded Horizon controller PNGs and resource-pack sprite overrides.
+7. **Implementation / logic:** Encapsulates controller family and letter-mode decisions in Glyphs; computes text fallback or atlas art dimensions and emits scaled sprites or labeled keycaps.
+8. **Findings:** Keeping physical button labels hidden behind a resolved glyph object is a good abstraction. Button enumerations, family art, colors and bundled assets are Horizon-specific; pack-provided images can have dimensions unlike built-in art.
+9. **RustChunk relevance:** Useful after external controller support is working; the renderer can initially use simple text labels.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Optional-future, Version-specific, License-review-required; **Reason:** Preserve the opaque resolved-glyph API but rebuild from RustChunk's action map and approved assets.
+11. **Target-version implications:** Ensure display labels represent the actual mapped physical button for Nintendo letter mode and do not assume upstream button ordinals.
+12. **Follow-up checks:** Test missing/oversized pack sprites, unknown controller families, remapping, unbound actions, atlas absence, text fallback and asset license notices.
+13. **RustChunk implementation mapping:** Controller UI presentation adapter from logical action to approved glyph metadata; no gameplay logic in the glyph layer.
+14. **Evidence required before adoption:** Controller family fixtures, asset provenance/license review, atlas bounds validation and localization/accessibility tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0355 — `crates/horizon-client-render/src/radial_editor.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `527799ab95a7d7fce9f7e31425949b580b359834`
+3. **Size:** 33891 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Implements settings UI for creating, editing, reordering and persisting custom controller radial-menu pages and slots.
+6. **Dependencies / cross-references:** Radial page/action models, controller settings, localization, focus navigation, button capture and JSON persistence.
+7. **Implementation / logic:** Maintains editor selection and staged page edits, validates slot/page limits, supports add/remove/reorder/assign flows, and exposes preview/render state.
+8. **Findings:** This is a product-level Horizon feature rather than a Vanilla requirement. Editor state must not mutate live gameplay bindings until save/confirm; action tokens can become stale as registries change.
+9. **RustChunk relevance:** A future controller customization feature; outside the minimum Android playable milestone.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Defer until core touch/controller controls and persistence are stable.
+11. **Target-version implications:** Any future radial action must resolve against RustChunk's 1.20.1 canonical action registry.
+12. **Follow-up checks:** Fuzz page/slot limits and stale actions; test cancel vs save, focus navigation, duplicate slots, settings migration, screen rotation and interrupted file writes.
+13. **RustChunk implementation mapping:** Optional controller-settings module separated from runtime input dispatch.
+14. **Evidence required before adoption:** UI state tests, settings-schema golden files, action-registry validation and Android usability tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0356 — `crates/horizon-client-render/src/radial_overlay.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e46d16162adc8290f1b37234d9323b0ea401a1ee`
+3. **Size:** 66893 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Renders and manages the controller radial menu overlay, including page/slot selection, stick direction, hover state and menu transitions.
+6. **Dependencies / cross-references:** Radial page data, PadState/analog sticks, action registry, HUD batch drawing, controller glyphs and UI feedback.
+7. **Implementation / logic:** Converts stick direction to a slot, animates/selects page entries, shows the overlay and forwards a chosen action to the owning input layer instead of implementing gameplay itself.
+8. **Findings:** The separation between radial visual selection and action execution is reusable. The actual slot layouts, actions, icon assets, transition timing and input semantics are Horizon-specific.
+9. **RustChunk relevance:** Optional navigation convenience; default Android UI should not depend on it.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, License-review-required, Reference; **Reason:** Defer and do not ship Horizon-only actions/art by implication.
+11. **Target-version implications:** A selected slot cannot directly invoke unsupported post-1.20.1 actions; dispatch must be mediated by RustChunk's action registry and current screen context.
+12. **Follow-up checks:** Test zero-stick and boundary directions, stick deadzone, page switch while held, focus/cancel, unknown actions, overlay occlusion and low frame rates.
+13. **RustChunk implementation mapping:** Future optional controller radial overlay over a backend-neutral action dispatcher.
+14. **Evidence required before adoption:** Version-pinned action tests, UI navigation integration tests, asset provenance and device usability measurements.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0357 — `crates/horizon-client-render/src/touch.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b38a955a6118d76ca284c411b23e4f26dd84cc79`
+3. **Size:** 23471 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Provides touch-specific event and pointer handling used to bridge touch contacts into the client/render input lifecycle.
+6. **Dependencies / cross-references:** Platform touch events, pointer identifiers, GUI coordinate conversion, touch-control state and screen/window lifecycle callbacks.
+7. **Implementation / logic:** Tracks contact state and routes pointer movement/press/release/cancel information to the owning touch consumer, keeping touch-specific mechanics out of the generic renderer.
+8. **Findings:** Pointer cancel and app/window lifecycle handling are the critical invariants: every gesture that owns an action must be released on cancellation, focus loss or view teardown. Exact event source and coordinate units depend on the platform adapter.
+9. **RustChunk relevance:** A robust touch bridge is essential for Android; the higher-level gesture/control design should remain independent of GPU rendering.
+10. **Decision:** **Primary:** Essential; **Qualifiers:** Platform-specific, Reference; **Reason:** Keep a narrowly scoped pointer lifecycle adapter with explicit cancellation and ownership.
+11. **Target-version implications:** Do not assume the desktop window backend's pointer IDs, scale or event ordering match Android MotionEvent behavior.
+12. **Follow-up checks:** Test multi-pointer IDs, pointer reuse, cancel without up, rotation, pause/resume, window recreation, density changes and simultaneous GUI/gameplay touch.
+13. **RustChunk implementation mapping:** Android touch adapter -> pointer ownership state machine -> logical action source; renderer consumes visual state only.
+14. **Evidence required before adoption:** Instrumented Android touch lifecycle tests and deterministic pointer event replay covering cancellation and device lifecycle.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0358 — `crates/horizon-client-render/src/widgets.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `41cf22b36738bde1dff135359864222cdb87499f`
+3. **Size:** 54150 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Maintains a readable/semantic representation of interface widgets for controller navigation, accessibility and external control surfaces.
+6. **Dependencies / cross-references:** GUI widget identity/bounds, labels and hierarchy, focus state, controller input, UI event dispatch and HUD/window geometry.
+7. **Implementation / logic:** Builds or updates semantic nodes for visible controls, exposes labels and geometry, and keeps widget navigation/activation separate from the pixels drawn by the HUD.
+8. **Findings:** A semantic tree can enable accessibility and controller navigation without reverse-engineering pixels. Stale node ids, reparenting, hidden widgets and coordinate transforms need careful lifecycle handling. Several node actions may be Horizon-specific.
+9. **RustChunk relevance:** Potentially valuable for usable Android UI and hardware controller support, but not a prerequisite for initial world rendering.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Optional-future; **Reason:** Reuse semantic widget separation after identifying the chosen Android accessibility/navigation API.
+11. **Target-version implications:** Widget roles/actions and navigation must be mapped to RustChunk's actual 1.20.1 screens; renderer geometry alone is not authoritative.
+12. **Follow-up checks:** Test rebuild while focused, hidden/disabled nodes, screen changes, duplicate labels, text scaling, external accessibility services and coordinate scaling.
+13. **RustChunk implementation mapping:** UI semantics service producing stable widget ids/actions consumed by Android accessibility and controller navigation adapters.
+14. **Evidence required before adoption:** Android accessibility integration, focus/order tests, screen-reader semantics review and stale-node lifecycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0359 — `crates/horizon-client-render/src/camera.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `45bac78b7738b1169dc68071bc0cd7874e9a6da3`
+3. **Size:** 49424 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Implements the client camera model, view/projection transforms, field of view, bobbing, fluid/death effects, zoom and target-specific camera motion.
+6. **Dependencies / cross-references:** Player/entity pose and eye height, render-view state, options, world tick/partial tick, matrix/quaternion math and renderer frustum.
+7. **Implementation / logic:** Computes camera orientation/position and view matrices, applies camera mode offsets and motion effects, and exposes projection inputs for culling and ray calculations.
+8. **Findings:** The mathematical decomposition is useful, but tiny float-order, signed-zero, quaternion and interpolation differences can affect Vanilla parity. Many inputs and special cases are tied to the later source version.
+9. **RustChunk relevance:** Core client rendering and interaction depend on a correct camera; camera math is high priority for a playable renderer.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reimplement and compare formulas rather than copy constants or modern entity states.
+11. **Target-version implications:** All offsets, FOV rules, bob/death/fluid effects and entity camera handling must match Java 1.20.1 exactly.
+12. **Follow-up checks:** Differential-test first person/third person/spectator, riding, sleeping, water/lava, hurt/death, view bob, zoom, extreme pitch and partial ticks.
+13. **RustChunk implementation mapping:** Pure RustChunk camera pose service shared by renderer, frustum and ray/interaction systems.
+14. **Evidence required before adoption:** Java 1.20.1 camera fixtures, matrix numerical tolerances, mode transition replays and visual comparisons.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0360 — `crates/horizon-client-render/src/chunk.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ff1884628868f75e26c1be79189c70f89411b6e9`
+3. **Size:** 58503 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Models chunk-section block states, biome palettes, block/sky light data and section snapshots with shared ownership and copy-on-write updates.
+6. **Dependencies / cross-references:** Block-state registry ids, NBT/network palette decoders, section coordinates/world height, biome ids, heightmaps and lighting arrays.
+7. **Implementation / logic:** Stores packed palette data and arrays, clones shared snapshots cheaply, mutates through copy-on-write, and tracks stale heightmap columns after block edits.
+8. **Findings:** Shared-section snapshots and column-level stale masks can reduce memory and recomputation. Unknown block ids falling back to air can hide registry/protocol mismatches; palette bit widths, minY/height and light defaults are version/world-specific.
+9. **RustChunk relevance:** Fundamental world data model for any 3D client; directly relevant to loading and displaying 1.20.1 worlds.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep COW/snapshot concepts but rebuild section layout, palette decoding and heightmap/light defaults from 1.20.1.
+11. **Target-version implications:** Starling's world-height constants and block/biome data format must not be assumed for 1.20.1 or all dimensions.
+12. **Follow-up checks:** Validate palette transitions and bit-width boundaries, unknown registry ids, empty/all-air sections, dimension minY/height, light nibble defaults, COW snapshot isolation and stale-heightmap repair.
+13. **RustChunk implementation mapping:** World data pillar: version-pinned section representation feeding meshing/light; immutable read snapshots for workers, controlled mutation on world thread.
+14. **Evidence required before adoption:** 1.20.1 packet/NBT fixtures, property-based palette round trips, dimension fixtures, snapshot mutation tests and memory profiling.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0361 — `crates/horizon-client-render/src/chunk_map.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `39a5c6a2804c55d9cad8ec83f6585a807c945709`
+3. **Size:** 28871 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Tracks loaded chunk/section membership, spatial lookup and revision changes used to invalidate renderer data.
+6. **Dependencies / cross-references:** Chunk section keys and bounds, world/chunk lifecycle notifications, resident renderer caches and visibility queries.
+7. **Implementation / logic:** Maintains spatial membership and bounds, updates revisions on membership changes and supports nearby/visible section enumeration without tying membership changes to block-content changes.
+8. **Findings:** Separating membership revisions from section content revisions avoids invalidating expensive meshes for unrelated changes. Cache eviction, replacement and world switches must invalidate all stale references.
+9. **RustChunk relevance:** Important for streaming and renderer scheduling in an Android client with constrained memory.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Adopt revision separation and explicit lifetime/eviction contracts after defining RustChunk's world ownership.
+11. **Target-version implications:** Coordinate limits, section height and chunk-distance semantics must follow target protocol and 1.20.1 world bounds.
+12. **Follow-up checks:** Test insert/remove/replace at same key, revision wrap, world switch, unload during worker task, stale bounds and deterministic visibility enumeration.
+13. **RustChunk implementation mapping:** World streaming membership index with explicit generation tokens for asynchronous meshing jobs.
+14. **Evidence required before adoption:** State-machine tests for membership/revisions, unload/reload races and bounded-cache stress tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0362 — `crates/horizon-client-render/src/level_loading.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5f13ef068e128eb98dcc8af418494f95e18bf1c7`
+3. **Size:** 34276 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Coordinates client level/chunk loading, updates, asynchronous preparation and lifecycle transitions between dimensions/worlds.
+6. **Dependencies / cross-references:** Chunk packet/cache inputs, dimension metadata, chunk map, light and meshing queues, renderer resources and world state.
+7. **Implementation / logic:** Routes chunk arrivals, partial updates, unloads and dimension changes through world/renderer stages, with job cancellation or invalidation when a level changes.
+8. **Findings:** Lifecycle correctness is more important than throughput: old-dimension jobs must not publish into a new level, and unload must cancel/reject stale work. Queue bounds and ordering should be explicit.
+9. **RustChunk relevance:** A client cannot render a world reliably without a robust level/chunk load pipeline.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reuse staged lifecycle/worker separation; implement the exact 1.20.1 protocol and dimension transition order.
+11. **Target-version implications:** Target packet forms, dimension identifiers and chunk/light sequencing need Java 1.20.1 parity.
+12. **Follow-up checks:** Test dimension switch with in-flight jobs, chunk unload/reload, partial packet ordering, duplicate updates, reconnect, cancellation and memory caps during rapid exploration.
+13. **RustChunk implementation mapping:** World loader service: protocol decoding -> version-pinned world state -> bounded worker jobs -> generation-checked renderer publication.
+14. **Evidence required before adoption:** Deterministic packet replay fixtures, concurrency/race tests, cancellation tests and Android memory/queue telemetry.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0363 — `crates/horizon-client-render/src/light.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `265bc03bb00f681e46c8633485cf3024596ecacf`
+3. **Size:** 113598 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Implements sky/block light propagation and removal over block shapes and section boundaries, including incremental relight after local changes.
+6. **Dependencies / cross-references:** Block occlusion/emission shapes, chunk section data, sky source rules, neighbor sections, dirty column masks and light arrays.
+7. **Implementation / logic:** Uses direction-aware occlusion, distinct increase/decrease propagation, search queues and unlit-region invalidation; propagates across neighboring sections and schedules full relight when incremental state is insufficient.
+8. **Findings:** Correctness depends on exact opacity/emission/shape semantics and dimension sky behavior. Incremental decrease must not leave ghost light; unloaded neighbors and incomplete chunks must be handled conservatively. Source contains comparison tests against an upstream-style algorithm, but those tests were not run.
+9. **RustChunk relevance:** Lighting is a major visual/performance system and essential for credible 1.20.1 world rendering.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** Port the algorithmic structure only after defining 1.20.1 block light properties and dimension rules.
+11. **Target-version implications:** The algorithm's tables and neighbor rules may target later blocks and height range; not directly compatible by assumption.
+12. **Follow-up checks:** Differential-test torch removal, enclosed caves, transparent shapes, skylight shafts, chunk borders/unloaded neighbors, dimension transitions and repeated edits.
+13. **RustChunk implementation mapping:** RustChunk lighting service over target block-state occlusion/emission metadata, with deterministic dirty-region scheduling.
+14. **Evidence required before adoption:** Java 1.20.1 light engine oracle fixtures, randomized world comparisons, edge-case tests and measured low-end Android performance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0364 — `crates/horizon-client-render/src/mesher.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9c87aecdaed8b44b4f7e5f913294019a64f7a120`
+3. **Size:** 119520 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Builds section geometry from block/biome/light data, including face visibility, model variants, fluids, tint, ambient occlusion and render-layer grouping.
+6. **Dependencies / cross-references:** Block-state/model tables, baked models, texture sprites, neighbor sections, lighting, resource packs, fluid state and GPU terrain vertex formats.
+7. **Implementation / logic:** Uses padded neighborhood snapshots and precomputed visibility/shape/model tables, assembles solid/translucent/tinted geometry, applies AO/color and groups draw ranges/layers for upload.
+8. **Findings:** Precomputed tables and scratch buffers are likely efficient, but correctness is coupled to model JSON, block-state registry, render-layer rules and asset metadata. Neighbor availability and translucent ordering need explicit handling.
+9. **RustChunk relevance:** Critical for displaying the Minecraft world; one of the most central renderer components.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** Rebuild against 1.20.1 registries, block models and shaders; retain only verified optimization patterns.
+11. **Target-version implications:** Model formats, state properties, render types and block ids reflect the pinned source's version/resources, not automatically 1.20.1.
+12. **Follow-up checks:** Differentially test occlusion faces, stair/slab/fence connections, fluids, AO, tinted leaves/grass, transparent blocks, animated layers, chunk borders and missing models.
+13. **RustChunk implementation mapping:** Terrain pipeline: versioned asset/model baker -> immutable MeshTables -> bounded per-section meshing workers -> typed mesh output.
+14. **Evidence required before adoption:** 1.20.1 asset/model corpus, reference screenshots/geometry goldens, property tests, adversarial resource-pack tests and Android mesh-time benchmarks.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0365 — `crates/horizon-client-render/src/render_geometry.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `92febc8a5669ee94473c8f30ab65fd9f0376dc88`
+3. **Size:** 3003 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Defines shared geometry types, vertex/instance layouts or helper contracts used between scene extraction and the render backend.
+6. **Dependencies / cross-references:** Mesh/scene data producers, GPU vertex descriptions, draw builders and math types.
+7. **Implementation / logic:** Provides compact data representations and conversion helpers that downstream rendering code consumes.
+8. **Findings:** GPU layout contracts are sensitive to padding, alignment, integer normalization and shader locations; a silent mismatch can corrupt the whole scene.
+9. **RustChunk relevance:** Important boundary for a correct and portable renderer, though not a complete rendering system itself.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Keep explicit typed geometry contracts and verify byte layout against RustChunk shaders.
+11. **Target-version implications:** Only the data structures are portable; attribute order and sizes must match RustChunk's selected backend/shader design.
+12. **Follow-up checks:** Assert size/alignment/offsets, test integer/float encodings and validate shader vertex input locations.
+13. **RustChunk implementation mapping:** Central RustChunk render-types module with compile-time layout assertions shared by mesher and GPU upload.
+14. **Evidence required before adoption:** Rust size/offset assertions, GPU validation-layer tests and minimal shader integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0366 — `crates/horizon-client-render/src/render_slots.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a9c24d8ca7575d5949c41cc34e21e9861f59b9fe`
+3. **Size:** 3164 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Provides stable slot/index bookkeeping for render resources or draw categories and their owners.
+6. **Dependencies / cross-references:** Scene/render producers, slot allocation, renderer resource tables and frame submission.
+7. **Implementation / logic:** Assigns and tracks finite render slots, maps logical owners to slot ids and supports reuse/removal without changing unrelated allocations.
+8. **Findings:** Slot reuse needs generation/version protection to prevent stale asynchronous results from writing into a recycled slot. Global or one-time initialization can complicate isolated tests and multiple renderer instances.
+9. **RustChunk relevance:** Useful to keep resource indices compact, but must be designed around RustChunk's world/device lifetimes.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Use generation-safe handles if stable slot allocation materially simplifies GPU tables.
+11. **Target-version implications:** No Minecraft protocol semantics; slot identities must be internal and not serialized as game ids.
+12. **Follow-up checks:** Test exhaustion, free/reuse, duplicate removal, generation wrap, renderer recreation and multi-world isolation.
+13. **RustChunk implementation mapping:** Renderer-internal generational slot allocator owned by each device/context.
+14. **Evidence required before adoption:** Allocator property tests, stale-handle tests and device recreation stress tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0367 — `crates/horizon-client-render/src/render_views.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b76639c3741537e98a04b5e4bf30b0bb2ba6d4ea`
+3. **Size:** 29739 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Manages secondary render views and nested views such as mirrors or portal-like surfaces, including size/depth limits and per-view isolation.
+6. **Dependencies / cross-references:** Camera/frustum state, view graph, target textures, world/dimension context, renderer resource budgets and screen geometry.
+7. **Implementation / logic:** Validates dimensions/FOV/clipping, limits nested depth and number/size of views, maintains parent-before-child ordering and isolates view resources by level.
+8. **Findings:** Explicit limits are critical for untrusted or mod-provided view graphs; validate multiplication/overflow and aggregate texture memory. Nested views can multiply draw work rapidly.
+9. **RustChunk relevance:** Likely optional for first playable build; architecture can be deferred until primary camera/surface is stable.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Reference; **Reason:** Defer portals/mirrors/secondary views until the base renderer works.
+11. **Target-version implications:** Any world/dimension context must be RustChunk 1.20.1-specific; advanced view effects are not Vanilla baseline requirements.
+12. **Follow-up checks:** Fuzz negative/huge dimensions, depth overflow, cycles, parent missing, world switch, aggregate allocation and stale target cleanup.
+13. **RustChunk implementation mapping:** Optional bounded render-view graph owned by renderer; default build uses one primary view.
+14. **Evidence required before adoption:** Graph validation tests, GPU memory budget tests and visual tests after the main renderer is stable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0368 — `crates/horizon-client-render/src/section_mask.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7a0e2e52894383644164a9acacdaf39ac867de08`
+3. **Size:** 4933 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Represents per-section or per-neighbor visibility using compact fixed-size bit masks to speed culling and adjacency tests.
+6. **Dependencies / cross-references:** Section coordinates, direction/face enumeration, visibility traversal and renderer resident cache.
+7. **Implementation / logic:** Packs visibility flags into a fixed number of machine words and provides bitwise membership/union/intersection operations.
+8. **Findings:** Compact masks are fast, but bit ordering and valid-bit count must be consistent across producer/consumer and handle unused trailing bits deterministically.
+9. **RustChunk relevance:** Potential low-cost optimization for chunk visibility and face traversal.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Reuse compact masks only after choosing RustChunk's visibility topology and proving the bit mapping.
+11. **Target-version implications:** Bit numbering is an internal contract; it must not be treated as a protocol field.
+12. **Follow-up checks:** Test all bit positions, word-boundary crossings, empty/full masks, invalid bits, set/clear/union and serialization-free behavior.
+13. **RustChunk implementation mapping:** Renderer visibility primitive using explicit direction enums and compile-time mask size.
+14. **Evidence required before adoption:** Exhaustive bit-operation tests and culling parity tests with known section graphs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0369 — `crates/horizon-client-render/src/server_terrain.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f7e03b61580f4396472457943f32cb85adcc63a1`
+3. **Size:** 37158 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Builds distant terrain LOD from server-sent chunks and optional read-only local map/cache data, avoiding reliance on world seed generation.
+6. **Dependencies / cross-references:** Server chunk snapshots, heightmaps/biomes, dimension context, Anvil region reader, external map caches, LRU storage and terrain meshing.
+7. **Implementation / logic:** Keeps a bounded column/chunk cache, derives distant geometry, resolves stale data from read-only legacy caches and limits cached regions/chunks.
+8. **Findings:** Using server-sent data avoids seed assumptions but stale external cache data can display geometry the server has since changed. Region parsing is a security boundary: path traversal, decompression bounds and DataVersion migration must be checked.
+9. **RustChunk relevance:** Far terrain is optional visual enhancement; not a first-launch requirement.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Defer distant LOD and third-party cache readers until live chunk rendering and protocol stability are done.
+11. **Target-version implications:** DataVersion and dimension height mapping in cache files must be validated for 1.20.1; never infer or generate authoritative world content from a client cache.
+12. **Follow-up checks:** Test hostile/corrupt region files, path normalization, decompression bombs, world/dimension cache isolation, stale updates, LRU caps and server disconnect.
+13. **RustChunk implementation mapping:** Optional read-only far-terrain layer consuming validated server snapshots; keep all cache reads sandboxed and non-authoritative.
+14. **Evidence required before adoption:** 1.20.1 region fixtures, fuzzed Anvil/NBT parser, sandbox/path tests, memory cap tests and visual stale-cache scenarios.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0370 — `crates/horizon-client-render/src/terrain_model.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `c7c9b1b60edcb72b4a76ed8ce06447cede76d019`
+3. **Size:** 7906 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Converts baked/native model data into terrain mesh vertices and texture references for renderer upload.
+6. **Dependencies / cross-references:** Model face definitions, sprite registry/atlas, vertex attributes, block model transform and terrain mesh builders.
+7. **Implementation / logic:** Resolves every face/sprite and validates the whole model before appending vertices, preventing partially emitted geometry when a later sprite or face fails.
+8. **Findings:** Prevalidation before mutation is a valuable atomicity pattern. Transform, UV, tint and face orientation must still follow the target model pipeline.
+9. **RustChunk relevance:** Useful for static block/item model conversion but depends on the full 1.20.1 asset pipeline.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep preflight validation/atomic emission; rebuild transforms/UV and mesh contracts for 1.20.1.
+11. **Target-version implications:** The native model source format and model tables reflect upstream resource formats; compare to the target vanilla model baker.
+12. **Follow-up checks:** Test missing sprite on late face, malformed UV, rotations, mirrored faces, tint indices, null/empty geometry and no-partial-write guarantees.
+13. **RustChunk implementation mapping:** Model adapter that validates/bakes into immutable RustChunk mesh chunks before writing to live geometry.
+14. **Evidence required before adoption:** 1.20.1 model/texture fixtures, malformed-model tests, geometry goldens and license/resource provenance checks.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0371 — `crates/horizon-client-render/src/terrain_model_tests.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8106b3882de30fa2981d4cf33209892b3b3b6cf7`
+3. **Size:** 5188 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Contains targeted tests for native terrain model conversion, sprite lookup, geometry and failure behavior.
+6. **Dependencies / cross-references:** Terrain model converter, model fixture builders, sprite registry and mesh vertex format.
+7. **Implementation / logic:** Exercises geometry/lookup/error invariants with synthetic models and expected mesh values.
+8. **Findings:** Tests provide useful specifications and regression ideas but were only read as source; they were not executed here. Their expected assets/state may target the newer upstream version.
+9. **RustChunk relevance:** Important test reference for porting the model pipeline; no direct runtime code.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Test-only, Version-specific, Reference; **Reason:** Recreate tests against RustChunk's own model format and 1.20.1 fixtures.
+11. **Target-version implications:** Passing these source tests would not establish target-version parity unless fixtures are verified to match 1.20.1.
+12. **Follow-up checks:** Review coverage of missing textures, invalid bounds, face ordering, vertex counts, transforms and partial-write behavior; add property/fuzz cases.
+13. **RustChunk implementation mapping:** Model conversion regression suite in the RustChunk renderer test target.
+14. **Evidence required before adoption:** Runnable CI tests on frozen target fixtures, geometry hashes/snapshots and a known Java 1.20.1 reference corpus.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0372 — `crates/horizon-client-render/src/world.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d0d31dfc472e945aad830c08b0a06084faadab06`
+3. **Size:** 41640 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Maintains the renderer-facing world model, block/chunk mutations, dirty columns and invalidation signals for lighting, meshing, heightmaps and visibility.
+6. **Dependencies / cross-references:** Chunk/section store, block-state registry, light engine, mesher, chunk map, world border and asynchronous renderer jobs.
+7. **Implementation / logic:** Applies block/entity/section changes, tracks dirty categories and per-column masks, and schedules relight/remesh or other derived-state updates without rebuilding the entire world.
+8. **Findings:** Explicit dirty-state propagation is central to correctness. A mutation must invalidate every derived consumer, while duplicate updates should coalesce; unloaded or replaced chunks must not receive stale worker results.
+9. **RustChunk relevance:** Core world-to-render coordination, highly relevant to a playable client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep dirty-state separation and column masks; implement against RustChunk's own 1.20.1 world/protocol state.
+11. **Target-version implications:** Block update order, height limits, light semantics and derived metadata must be checked against target Vanilla behavior.
+12. **Follow-up checks:** Test edits while meshing, repeated edits, section unload, chunk replacement, relight after opacity change, block entity update and dimension switch.
+13. **RustChunk implementation mapping:** World mutation coordinator emitting typed dirty events to light/mesh/heightmap/render systems with generation-checked tasks.
+14. **Evidence required before adoption:** Deterministic packet replay, dirty-flag invariant tests, concurrency tests and 1.20.1 reference-world screenshots.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0373 — `crates/horizon-client-render/src/worldborder.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `12991b4723a6b65529bc2aff32b56105e7861532`
+3. **Size:** 9236 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Represents and renders the world border as a bounded visual surface/overlay around the playable world region.
+6. **Dependencies / cross-references:** World-border center/size/interpolation state, camera position, render view, world projection and shader/material pipeline.
+7. **Implementation / logic:** Computes border geometry and visual parameters based on camera distance and border state.
+8. **Findings:** World-border state is server-driven; the renderer must not change collision or authoritative border behavior. Visual clipping and interpolation need float/precision care at large world coordinates.
+9. **RustChunk relevance:** A Vanilla visual element expected for correct world presentation but not required for initial boot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep visual separation from gameplay bounds; rebuild rendering parameters against 1.20.1.
+11. **Target-version implications:** Border interpolation and warning/distance visuals must match the 1.20.1 client and must not become a substitute for server enforcement.
+12. **Follow-up checks:** Test border center/size interpolation, extreme coordinates, camera crossing, dimension switch, missing chunks and transparent blending.
+13. **RustChunk implementation mapping:** World-border renderer consuming immutable server-authoritative border state, separate from collision/interaction checks.
+14. **Evidence required before adoption:** 1.20.1 world-border packet fixtures and visual comparisons at multiple camera distances.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0374 — `crates/horizon-client-render/src/gfx.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `44fd07903050220730a8476fb9cefe9409e78507`
+3. **Size:** 705292 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Implements the WGPU renderer from adapter/device selection through surface lifecycle, texture/sprite upload, pipeline creation, frame culling, terrain/entity/HUD draws, post-processing, HDR, shader compatibility and readback.
+6. **Dependencies / cross-references:** wgpu backends/devices/surfaces, Naga WGSL compilation, shader files, chunk meshes, texture atlas/mipmaps, GPU arenas, visibility/culling, platform window lifecycle and advanced shader-pack integrations.
+7. **Implementation / logic:** Selects/falls back between GPU backends, manages surface acquire/present and suspend/resume, builds pipelines and texture arrays, prepares uploads/mip chains, culls and submits draws, recovers from surface/device failures and supports extensive optional shader/HDR/pack features.
+8. **Findings:** The renderer is highly capable but far beyond a minimal first port. Backend-specific feature probing/fallback, Android Vulkan cache, surface recreation, adapter limits, upload splitting and low-memory policies are valuable. Advanced features (HDR, shader packs, Iris/OptiFine compatibility, ray queries, mirrors, pack post effects) add large scope. Embedded tests were inspected but not run. Must validate shader/resource parsing and GPU allocations against hostile inputs; per-image caps alone do not bound aggregate memory.
+9. **RustChunk relevance:** GPU device, surface, upload and basic terrain/HUD pass are essential to Android; advanced compatibility systems should be deferred.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Platform-specific, Version-specific, Reference, License-review-required; **Reason:** Architect a small Android-first renderer using verified patterns, not a wholesale port of this 26.3 renderer.
+11. **Target-version implications:** Shaders, render types, texture assets, pipeline layouts and wgpu API/features are upstream-specific. 1.20.1 geometry, atlas rules and GUI behavior require a frozen target corpus; Adreno-specific workarounds require device measurements.
+12. **Follow-up checks:** Start with Android Vulkan/GLES capability matrix, surface pause/resume/recreate, memory/texture layer limits, shader Naga validation, terrain opaque/cutout/translucent, depth and HUD; then measure. Test device-loss/recovery, queue ordering, resource-pack decompression, aggregate decode memory, malformed meshes and shader fallbacks.
+13. **RustChunk implementation mapping:** Renderer pillar: staged minimal backend + surface lifecycle + basic shader/pipeline + bounded texture atlas + terrain mesh upload/draw + HUD; optional passes added only after the Vanilla 1.20.1 baseline.
+14. **Evidence required before adoption:** 1.20.1 resource corpus, shader validation suite, GPU device matrix across Android Adreno/Mali, surface lifecycle/device-loss tests, memory/frame-time profiling and full license/provenance audit.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0375 — `crates/horizon-client-render/src/gfx/arena.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9105b196835ca06478ebbf5a2bf66f4d25f78433`
+3. **Size:** 79863 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the pinned recursive tree.
+5. **Purpose:** Manages GPU buffer pages and suballocations for renderer geometry, including reserve/write/free/reuse and page reclamation/compaction.
+6. **Dependencies / cross-references:** wgpu Buffer/device queue, vertex/index data ranges, renderer resident sections, allocation handles and upload batching.
+7. **Implementation / logic:** Suballocates ranges from pages, tracks live/free spans, coalesces released ranges, writes through staging/queue paths and may move/compact data to reclaim fragmentation.
+8. **Findings:** Arena allocation can reduce GPU buffer churn but is concurrency-sensitive: a freed/reused span must not be overwritten while an earlier GPU submission still references it. Alignment, page limits, overflow and defragmentation synchronization are key risks.
+9. **RustChunk relevance:** Useful for managing many chunk meshes with constrained Android GPU memory, but can follow a simpler per-buffer baseline.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Adopt a simpler arena only after validating retirement and synchronization semantics on chosen wgpu backend.
+11. **Target-version implications:** wgpu usage flags, mapping and queue-write behavior vary by backend; no Minecraft version dependency.
+12. **Follow-up checks:** Stress fragmentation/coalescing, wrap/overflow, page exhaustion, concurrent upload/free, in-flight retirement, device loss and compaction while meshes are visible.
+13. **RustChunk implementation mapping:** Renderer-owned GPU allocation service with explicit submission-fence/retirement tracking and bounded page budgets.
+14. **Evidence required before adoption:** Allocator property tests, wgpu validation-layer integration, long-running churn tests and Android GPU memory measurements.
+15. **Completion state:** COMPLETE_STATIC

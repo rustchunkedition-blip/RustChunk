@@ -142,3 +142,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - All 25 entries have 15 ordered fields, exact source paths, pinned SHA/byte size, explicit EOF coverage and COMPLETE_STATIC state.
 - Selection TSV statuses for 0326–0350 are COMPLETE_STATIC; 0351–0400 remain UNREVIEWED.
 - Independent read-back QA **PASS** at commit `a443d8669491e40b1a37cb7f903617b7f94aa15c`. Checkpoint 3 (0351–0375) is now the next authorized range.
+
+
+### Checkpoint 3 — IDs 0351–0375 (review prepared; read-back pending)
+
+- Source records 0351–0375 have been appended to `AUDIT_LEDGER_201_400.md`.
+- All 25 entries have 15 ordered fields, exact source paths, pinned SHA/byte size, explicit EOF coverage and COMPLETE_STATIC state.
+- Selection TSV statuses for 0351–0375 are COMPLETE_STATIC; 0376–0400 remain UNREVIEWED.
+- Independent read-back QA is pending. Do not start checkpoint 4 until that verification passes.

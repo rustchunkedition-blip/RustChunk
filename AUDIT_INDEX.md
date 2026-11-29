@@ -157,3 +157,16 @@ The 25 source files 0301–0325 were read completely from the pinned source comm
 | **New grant total** | **100** | **50** | **50/100 reviewed; checkpoints 1–2 PASS, two checkpoints remain** |
 
 The 25 source files 0326–0350 have been read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; independent GitHub read-back QA is pending.
+
+
+### Checkpoint 3 — IDs 0351–0375 (review prepared; read-back pending)
+
+| IDs | Selected | COMPLETE_STATIC | QA |
+|---|---:|---:|---|
+| 0301–0325 | 25 | 25 | PASS |
+| 0326–0350 | 25 | 25 | PASS |
+| 0351–0375 | 25 | 25 | Review records committed; read-back QA pending |
+| 0376–0400 | 25 | 0 | UNREVIEWED |
+| **New grant total** | **100** | **75** | **75/100 reviewed; one checkpoint remains** |
+
+The 25 source files 0351–0375 were read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; independent GitHub read-back QA is pending.

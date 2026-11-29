@@ -574,3 +574,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Parent and branch checks passed; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - No IDs beyond 0350 have been read for this authorization.
 - **Disposition:** **PASS**. Continue to checkpoint 3 (0351–0375).
+
+
+## 2026-11-29 — Checkpoint 3 source review 0351–0375 (read-back pending)
+
+- **Scope:** extracted Vanilla HUD draw commands, keypad-to-pad profile, controller cursor/glyphs/radial UI, touch event bridge and accessible widget tree; camera; chunk sections/palettes, membership revisions and level loading; sky/block light; terrain meshing; render geometry/slots/views/section masks; server-derived far terrain; native terrain models/tests; world dirty-state coordinator and world border; WGPU renderer and GPU arena allocator.
+- **Source verification:** all 25 frozen source paths 0351–0375 were read through EOF from `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`. Long files were read in consecutive, non-overlapping ranges of at most 400 logical lines, including the 705,292-byte `gfx.rs`; its last range ended at EOF. Fetched blob SHAs match the frozen TSV and pinned tree; byte sizes come from the pinned tree.
+- **Static findings:** important reusable architecture includes pure HUD draw extraction, shared section snapshots/COW, separate membership/content revisions, incremental dirty-column propagation, directional light decrease/increase, bounded resident caches, validated native-model emission, generation-checked world/renderer jobs, capability-based GPU backend fallback, surface suspend/resume and bounded GPU allocation. Optional or high-scope pieces include controller radial/menu/accessibility extras, far terrain and cache readers, nested render views, shader packs, HDR and advanced post effects.
+- **Target warning:** the source is Starling 26.3. Modern block/biome palettes, models, sprites, camera rules, HUD assets and rendering features must not be adopted as 1.20.1 definitions without source/fixture parity work.
+- **Risk flags:** untrusted region/pack/image input and aggregate decompressed-memory budgets; stale asynchronous jobs after chunk/dimension unload; light/mesh dirty propagation; GPU in-flight resource lifetime and arena reuse; Android device-specific surface/texture limits.
+- **Execution boundary:** tests shown in the source were read as code but were not executed. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
+- **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0376 until PASS is independently verified.
