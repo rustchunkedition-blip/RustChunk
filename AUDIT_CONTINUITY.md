@@ -113,3 +113,16 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 - Checkpoint 4 read-back QA: **PASS** at commit `d6b514ee8ae2f34dcd2e3066c6bef6eff913d3ae`. All 100 sequential Ledger records (0201–0300), their 15 ordered fields, source paths, source blob SHAs and byte sizes match the 100 frozen TSV rows. All TSV statuses are COMPLETE_STATIC. The audit branch head and parent are correct; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Authorization disposition: the granted 100-file review is complete. Stop at ID 0300. Do not inspect IDs 0301–0400 until a separate explicit 100-file grant is issued.
+
+
+## Active authorization — Exceptional 100 (2026-11-29), IDs 0301–0400
+
+- User explicitly granted exactly 100 additional source files. Active IDs are 0301–0400 only.
+- Frozen selection: `STARLING_REVIEW_SELECTION_0301_0400.tsv`; register: `STARLING_SELECTION_REGISTER_0301_0400.md`.
+- Continue in the one 200-ID Ledger `AUDIT_LEDGER_201_400.md`. Its first half, IDs 0201–0300, is complete (100/100, all four read-back checkpoints PASS); append the new 100 only as IDs 0301–0400.
+- Scope freeze verified against the pinned Starling recursive tree: exactly 100 unique paths with matching blob SHAs and byte sizes; zero overlap with the previous 300 reviewed IDs.
+- Group counts: 24 client-core, 19 client-input, 15 mobile-controls, 15 world-render-path, 27 GPU-render-pipeline. Focus is client models, input abstraction, touch/HUD controls, world rendering and GPU pipeline.
+- At freeze: 0/100 reviewed. Work proceeds in checkpoints 0301–0325, 0326–0350, 0351–0375 and 0376–0400. A checkpoint is a commit/read-back gate, not permission to stop the active 100-file grant.
+- Source pin remains `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- IDs 0401–0500 require a new explicit user authorization and must not be inspected yet.
+- Static review only unless actual test/build/APK/device execution is separately recorded. No such execution is claimed here.

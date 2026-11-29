@@ -2,10 +2,12 @@
 
 Source: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 Pinned tree: `6acb102d50d80693b093ea955441659e2e438a09`
-Active grant: 100 source files, IDs 0201–0300; user-issued 2026-11-29.
+Completed grant: 100 source files, IDs 0201–0300; all four checkpoints PASS.
+Active grant: 100 source files, IDs 0301–0400; user-issued 2026-11-29.
 Branch: `audit/initial-review`; main is read-only during this stage.
-Selection order: `STARLING_REVIEW_SELECTION_0201_0300.tsv`.
-This single Ledger covers the full 200-ID window 0201–0400. The current grant authorizes only IDs 0201–0300 (first half). IDs 0301–0400 remain outside scope until a separate explicit 100-file grant. Append completed records in 25-file checkpoints; do not reset IDs or inspect beyond the active grant.
+Previous selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv` (IDs 0201–0300, complete).
+Active selection order: `STARLING_REVIEW_SELECTION_0301_0400.tsv`.
+This single Ledger covers the full 200-ID window 0201–0400. IDs 0201–0300 are complete; the active grant authorizes IDs 0301–0400 (second half). Append completed records in 25-file checkpoints; do not reset IDs or inspect beyond the active grant.
 
 ## 0201 — `crates/horizon-game/build.rs`
 

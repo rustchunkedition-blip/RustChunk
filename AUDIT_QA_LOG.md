@@ -521,3 +521,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - No source IDs 0301–0400 were read or reviewed. Those records require a separate explicit user authorization.
 - **Execution boundary:** static review only. No Cargo test, fuzz, benchmark, build, APK or device execution was performed.
 - **Final disposition:** **PASS** — this 100-file authorization 0201–0300 is complete and independently verified.
+
+
+## 2026-11-29 — Third 100-file authorization and scope freeze (0301–0400)
+
+- **Authorization:** the user explicitly granted exactly 100 additional source files. IDs 0301–0400 only.
+- **Pre-write branch check:** `audit/initial-review` was `938f5ff6d415887d042864e43514702341751588`; `main` was `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Pinned source revalidation:** `rustchunkedition-blip/starling-fork` commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries / 11,727 blobs / 1,189 trees; `truncated:false`.
+- **Selection:** 100 unique paths, grouped 24 client-core, 19 client-input, 15 mobile-controls, 15 world-render-path and 27 GPU-render-pipeline. Every source path, blob SHA and byte size matches the pinned tree. No path overlaps either prior frozen selection (IDs 0001–0200 or 0201–0300).
+- **Scope status at freeze:** 0/100 source contents reviewed; TSV statuses are all UNREVIEWED. This metadata-only scope freeze does not count as source review.
+- **Ledger:** continue appending to `AUDIT_LEDGER_201_400.md`; preserve all 100 records 0201–0300 unchanged.
+- **Next steps:** review exactly IDs 0301–0400 in four 25-file checkpoints; perform commit/read-back QA after each. Do not inspect IDs 0401+.
+- **Execution boundary:** no tests, builds, APK creation or device runs were performed as part of this scope-freeze step.

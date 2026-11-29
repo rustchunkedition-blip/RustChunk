@@ -117,3 +117,17 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 | 0251–0275 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `196fce962f2403bed893a7926cfe23c81d0f533f`) |
 | 0276–0300 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `d6b514ee8ae2f34dcd2e3066c6bef6eff913d3ae`) |
 | **Total** | **100** | **100** | **All 100 records COMPLETE_STATIC; checkpoints 1–4 read-back QA PASS** |
+
+
+## Third authorization — Exceptional 100 (IDs 0301–0400)
+
+User authorization issued 2026-11-29 for exactly 100 additional Starling source files. This is the second half of the same 200-ID Ledger window 0201–0400; it does not create a new Ledger.
+
+- Selection: `STARLING_REVIEW_SELECTION_0301_0400.tsv` — 100 frozen unique paths with exact pinned-tree SHA and byte size.
+- Register: `STARLING_SELECTION_REGISTER_0301_0400.md`.
+- Ledger: `AUDIT_LEDGER_201_400.md`; IDs 0201–0300 are complete and preserved; IDs 0301–0400 are the active grant.
+- Focus: client-core data structures, keyboard/gamepad input, Android touch/HUD controls, world-to-render data flow, graphics setup and GPU submission.
+- Scope freeze: 100 unique paths, none overlapping IDs 0001–0300. At this freeze commit, 0/100 source files in this grant had been read; all remain UNREVIEWED pending the four 25-file checkpoints.
+- Checkpoint boundaries: 0301–0325, 0326–0350, 0351–0375, 0376–0400.
+- Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- IDs 0401–0500 are outside authorization and must not be inspected.
