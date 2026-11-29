@@ -452,3 +452,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Static findings:** prepared-resource walker follows symlink directories and uses predictable temp-file cleanup/open behavior; paletted wire decoding does not verify declared global bits; inclusive RNG bounds do not reject reversed endpoints; ordered RNG lane guard does not publish in-flight state on panic; protocol bridge has no 1.20.1 protocol 763 adapter; session state can advance before translation success; buffer NBT reader lacks exact heap quota and writer can silently replace serialization errors with End; optional VarInt boundary arithmetic is unchecked.
 - **Execution boundary:** no Cargo tests, fuzzers, benchmarks, builds, APKs or device runs were executed. All findings are static.
 - **Disposition:** source review prepared; checkpoint commit and read-back QA pending.
+
+
+## 2026-11-29 — Checkpoint 2 read-back QA: PASS
+
+- Commit `9edc6e5183aa6027ba662d642c4f24e69e8698d6` fetched; parent, audit branch head and main branch matched expected values.
+- All five changed artifacts fetched again. Ledger has 50 sequential records 0201–0250; each has 15 ordered fields and COMPLETE_STATIC state. TSV has 100 rows; 0201–0250 COMPLETE_STATIC and 0251–0300 UNREVIEWED.
+- All 50 IDs, paths, source SHAs and byte sizes match the frozen selection and pinned source tree. Coverage ranges are contiguous through EOF. Zero schema, alignment, coverage or source-tree mismatches.
+- Index/Continuity report 50/100; only the first two 25-file checkpoints are complete.
+- Disposition: **PASS**. Proceed to checkpoint 3 (0251–0275) under the same active authorization.
