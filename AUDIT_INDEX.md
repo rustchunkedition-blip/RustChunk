@@ -94,3 +94,16 @@ For text files, every logical line must be read exactly once through EOF; files 
 ## Decision changes and corrections
 
 Never overwrite an earlier decision without an auditable correction. Add a QA event, update the Ledger, and then update this Index. Keep the Index as a compact summary, not a substitute for source evidence.
+
+## Second authorization — Exceptional 100 (IDs 0201–0300)
+
+User authorization issued 2026-11-29 for exactly 100 additional Starling source files. This authorization continues global IDs after 0200; it does not reset numbering.
+
+- Selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv` — 100 frozen unique paths with source SHA and byte size.
+- Register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
+- Sole Ledger: `AUDIT_LEDGER_201_300.md`.
+- Focus: game entry, core primitives, protocol wire/adapter, world/chunk state, items/assets.
+- Source pin remains Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Status at scope freeze: 0/100 reviewed; all 100 rows UNREVIEWED; four 25-file checkpoints planned.
+- No file content from this 100-file selection has been reviewed at scope-freeze time.
+- Previous grant 0001–0200 remains complete and globally QA PASS. Do not reopen it except for a separately logged correction.

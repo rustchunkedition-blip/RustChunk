@@ -415,3 +415,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Review state at freeze:** 0/100; all 100 UNREVIEWED. No selected source-file contents were read before this scope freeze.
 - **Checkpoint plan:** 0201–0225, 0226–0250, 0251–0275, 0276–0300. Each checkpoint requires commit, full changed-file read-back and QA before proceeding.
 - **Disposition:** scope freeze prepared; commit/read-back verification pending. No build/test/APK/device result is claimed.
+
+
+## 2026-11-29 — Exceptional 100 scope-freeze read-back QA: PASS
+
+- **Commit:** `48cae5e8b6185d6013d372b2d983c5f1035009e7`; parent `67eb23a6038b178800a8823aa95aa442300fa26b`.
+- **Read-back:** selection TSV has exactly 100 rows, IDs 0201–0300 in sequence, 100 unique paths and all statuses UNREVIEWED; register and Ledger header were read back; Protocol, Continuity and QA updates were read back.
+- **Cross-document repair:** the first freeze commit omitted the Index update. This was caught during read-back before source review began; the Index and Ledger template are being corrected in this follow-up commit. No source files have been read under this grant yet.
+- **Branch:** `audit/initial-review`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Disposition:** freeze content and source selection PASS; cross-document freeze QA remains pending until the follow-up Index/template read-back. Do not begin source review before that verification.
