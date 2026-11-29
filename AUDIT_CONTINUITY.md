@@ -51,7 +51,7 @@ Each source file receives one review record. **Exactly one Ledger file is used f
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL INVENTORY COMPLETE; CHECKPOINTS 0001–0150 QA PASS; CHECKPOINT 7 (0151–0175) READ-BACK PENDING; 25 SELECTED FILES REMAIN; FORMAL BRANCH PROTECTION WAIVED BY USER.**
+**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL INVENTORY COMPLETE; RECORDS 0001–0200 RECORDED; CHECKPOINT 8 READ-BACK AND GLOBAL QA PENDING; NO SELECTED FILES REMAIN; FORMAL BRANCH PROTECTION WAIVED BY USER.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.

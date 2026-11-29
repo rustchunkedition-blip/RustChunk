@@ -3161,3 +3161,453 @@ The filename represents the full authorization range, not the number of records 
 14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0176 — `native-mods/wrench/mixins/wrench/click.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `bb369892710f30646c0d4b99c06f68dc6f7d3f4a`
+3. **Size:** 301 bytes (pinned Git tree)
+4. **Coverage:** 1–7 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Defines the Wrench click mixin entry point and target hook.
+6. **Dependencies / cross-references:** Wrench native mod; Starling's mixin discovery and generated patch catalogue.
+7. **Implementation / logic:** Small Rust mixin declaration binds click behavior into a target class/method.
+8. **Findings:** Its exact target symbols and method signatures are upstream 26.3-specific; no 1.20.1 mapping evidence.
+9. **RustChunk relevance:** No vanilla first-milestone requirement; only a reference to extension hook mechanics.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific, License-review-required; **Reason:** Mod-specific and not transferable without new target mapping.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Keep native mod code out of vanilla scope; if mods are approved later, rebuild and map hook against 1.20.1.
+13. **RustChunk implementation mapping:** Optional mod injection.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0177 — `native-mods/wrench/mixins/wrench/horizon-mixin.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9f08c84af68bab904a08e03442e1638c48e897b0`
+3. **Size:** 2264 bytes (pinned Git tree)
+4. **Coverage:** 1–70 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Declares Wrench mixin configuration, priority and selectors.
+6. **Dependencies / cross-references:** Mixin runtime, target class/method names, mod metadata and Wrench source.
+7. **Implementation / logic:** TOML config maps mixin package, enabled classes and injection settings.
+8. **Findings:** Selectors, priority and injection contracts are tightly coupled to upstream bytecode and version; a wrong match could alter gameplay or fail loading.
+9. **RustChunk relevance:** Useful as an example of explicit patch configuration, not a vanilla engine dependency.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** No direct first-milestone use; selectors require independent mapping.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Do not transplant selector strings; create a RustChunk-owned patch manifest only after exact 1.20.1 mapping and licensing.
+13. **RustChunk implementation mapping:** Native patch configuration.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0178 — `native-mods/wrench/mixins/wrench/list.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `485ef8f278cd26edfb915d5ed6477f5128d14228`
+3. **Size:** 406 bytes (pinned Git tree)
+4. **Coverage:** 1–10 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Lists selected classes or members exposed to Wrench's patch/runtime layer.
+6. **Dependencies / cross-references:** Wrench mixin declarations and native runtime class/member lookup.
+7. **Implementation / logic:** Static target list used by the mod's patch logic.
+8. **Findings:** A static allowlist still needs verification against actual target bytecode and loader enforcement.
+9. **RustChunk relevance:** Optional mod metadata, not core vanilla behavior.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific; **Reason:** No approved mod system.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** If extension support becomes approved, prefer scoped allowlists generated and verified from pinned 1.20.1 artifacts.
+13. **RustChunk implementation mapping:** Mod target allowlist.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0179 — `native-mods/wrench/mixins/wrench/native.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `73d1a59752c9e38372c9cc2ad7f1fcd9353589ca`
+3. **Size:** 8415 bytes (pinned Git tree)
+4. **Coverage:** 1–210 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Wrench native behavior and patch callbacks.
+6. **Dependencies / cross-references:** Wrench patches, game classes, local player/world state, mod runtime, single-player/LAN context.
+7. **Implementation / logic:** Native callback and game-state access for the Wrench feature; operations are constrained to local integrated-world contexts.
+8. **Findings:** Behavior is explicitly local/integrated-world oriented, not evidence of multiplayer-server authority; reach/loading/spectator/survival checks still need adversarial tests. Native patch code carries memory and compatibility risk.
+9. **RustChunk relevance:** Not relevant to vanilla first milestone; potential reference for safe scoping only.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific, Security-sensitive, License-review-required; **Reason:** Do not ship or enable for initial Vanilla client.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Exclude from first milestone; if considered later, verify permission/licence, ABI, target symbols, game-state checks and hostile multiplayer cases.
+13. **RustChunk implementation mapping:** Optional native modification.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0180 — `native-mods/wrench/mixins/wrench/runtime.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `45ecadef8071b9f4520bb5b9773378f1ad136840`
+3. **Size:** 11897 bytes (pinned Git tree)
+4. **Coverage:** 1–335 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Wrench runtime patching, rotation/direction and machine filtering.
+6. **Dependencies / cross-references:** Wrench patch registry, target game classes, facing/rotation semantics and item/block state.
+7. **Implementation / logic:** Runtime callbacks translate game interactions into Wrench-specific machine operations.
+8. **Findings:** Game classes, machine identifiers and rotation semantics are bound to upstream 26.3; stale symbols or changed state rules can corrupt behavior.
+9. **RustChunk relevance:** No need in Vanilla first launch.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific, Security-sensitive, License-review-required; **Reason:** Extension-only logic.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Keep out of vanilla; any future port needs a 1.20.1 bytecode/state mapping plus integration tests for all rotations and invalid targets.
+13. **RustChunk implementation mapping:** Native mod runtime.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0181 — `native-mods/wrench/mixins/wrench/settings.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `54f314f44b2e285d2aff8f54e7d455d112315138`
+3. **Size:** 274 bytes (pinned Git tree)
+4. **Coverage:** 1–6 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Stores or declares Wrench runtime settings.
+6. **Dependencies / cross-references:** Wrench config schema and settings loader.
+7. **Implementation / logic:** Small declarative configuration for feature options/defaults.
+8. **Findings:** Defaults and identifiers are mod-specific; no validation that they should be global device/game settings.
+9. **RustChunk relevance:** No RustChunk first-milestone role.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific; **Reason:** Mod-only preference data.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Do not merge into core settings; isolate per-mod preferences if a later extension system is approved.
+13. **RustChunk implementation mapping:** Optional mod settings.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0182 — `native-mods/wrench/mixins/wrench/use.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ad9dde8244d48878a2609d096b16ecc97333b319`
+3. **Size:** 470 bytes (pinned Git tree)
+4. **Coverage:** 1–9 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Hooks the Wrench interaction at the game's item-use boundary.
+6. **Dependencies / cross-references:** Wrench runtime, `Game::use_item` target and mod activation/permission state.
+7. **Implementation / logic:** Mixin callback delegates interaction to native Wrench code.
+8. **Findings:** The exact method and invocation semantics are version-sensitive; callback ordering and reentrancy need target-specific tests.
+9. **RustChunk relevance:** No vanilla runtime need.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific, Security-sensitive; **Reason:** Extension-only hook.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Only consider after 1.20.1 symbol mapping, idempotence, cancellation/exception and multiplayer tests.
+13. **RustChunk implementation mapping:** Item interaction hook.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0183 — `xtask/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1724506d38b04ca27f462e3c47390d0a1b39fafd`
+3. **Size:** 639 bytes (pinned Git tree)
+4. **Coverage:** 1–18 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Defines the standalone xtask build package and its workspace dependencies.
+6. **Dependencies / cross-references:** Cargo workspace, local Rust crates, command-line packaging tasks and toolchain.
+7. **Implementation / logic:** Cargo manifest declares build-time helper package and dependencies.
+8. **Findings:** The package is tooling, not the Android game runtime; dependency graph and command assumptions are upstream-specific.
+9. **RustChunk relevance:** Build automation patterns may inform future RustChunk tooling.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Build-tooling, Version-specific; **Reason:** Use only after dependency and task-scope review.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Implement only necessary RustChunk-authored checks/tasks; audit dependency licenses and constrain filesystem side effects.
+13. **RustChunk implementation mapping:** Repository build tooling.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0184 — `xtask/src/main.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2f52218684875b739fd364f43c017fa35b565d83`
+3. **Size:** 28326 bytes (pinned Git tree)
+4. **Coverage:** 1–150; 151–300; 301–450; 451–600; 601–710 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements repository packaging, asset generation, SDK indexing and release-folder assembly.
+6. **Dependencies / cross-references:** Cargo workspace, git archive, SDK input validation, exporters, generated icons/tokens, release tools and filesystem paths.
+7. **Implementation / logic:** Dispatches xtask commands; packaging preflights inputs then recreates output folders and copies archives/runtime components.
+8. **Findings:** High-severity destructive path risk: `new_folder(out)` calls `remove_dir_all(out)` without first proving `out` is outside the checkout and not an ancestor of it. A caller-supplied output path equal to the repository root or a parent directory can delete source files before later Git archive extraction fails. This is a static code-path finding, not a reproduced exploit.
+9. **RustChunk relevance:** The packaging workflow is informative, but this exact destructive helper must not be reused.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Security-critical, Build-tooling, Destructive-side-effect; **Reason:** Do not execute or transplant `new_folder` until containment guards and tests are added.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Reject canonicalized output paths that equal, contain, or overlap the checkout; test repository root, parent, sibling, symlink and normal output cases before any deletion.
+13. **RustChunk implementation mapping:** Release packaging and generated assets.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0185 — `xtask/src/mod_api.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d426ba5cc5a1568b5f9eb4ed86fe3f6cf860e41e`
+3. **Size:** 1305 bytes (pinned Git tree)
+4. **Coverage:** 1–38 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Provides mod API reporting/documentation commands for xtask.
+6. **Dependencies / cross-references:** Mod API definitions, metadata and generated notes/coverage output.
+7. **Implementation / logic:** Collects API metadata and emits generated/reporting views.
+8. **Findings:** Reports describe declared API surface; they do not prove runtime behavior, compatibility or test execution.
+9. **RustChunk relevance:** Not required for a vanilla client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Build-tooling, Mod-only; **Reason:** Documentation/reporting utility only.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** If mods are approved, create a RustChunk-owned API inventory generated from actual 1.20.1 interfaces.
+13. **RustChunk implementation mapping:** Mod API docs tooling.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0186 — `xtask/tests/book_chapters.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b7a1efb8b26f19181ec48375f51989cb19e8c63d`
+3. **Size:** 1125 bytes (pinned Git tree)
+4. **Coverage:** 1–39 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Tests the book or documentation chapter structure.
+6. **Dependencies / cross-references:** Book source files, documentation navigation and xtask checkout context.
+7. **Implementation / logic:** Checks expected chapter/path consistency in the documentation tree.
+8. **Findings:** Test scope is docs structure only; any ignored/scheduled behavior must be separately confirmed.
+9. **RustChunk relevance:** Could inform docs CI, not game runtime.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only; **Reason:** No runtime use.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Keep only if RustChunk adopts the corresponding documentation system; wire it into ordinary CI.
+13. **RustChunk implementation mapping:** Documentation test.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0187 — `xtask/tests/packaging.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ebdb6aacff0844d75a6f62c6784388fce15022f0`
+3. **Size:** 3520 bytes (pinned Git tree)
+4. **Coverage:** 1–114 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Tests release packaging output and preflight behavior.
+6. **Dependencies / cross-references:** xtask package routines, required SDK inputs, generated release layout and filesystem fixtures.
+7. **Implementation / logic:** Exercises packaging helpers and expected bundle contents with temp fixtures.
+8. **Findings:** Some package tests are daily-ignored; they are not proof of default CI coverage. Current tests do not cover output paths overlapping the source checkout.
+9. **RustChunk relevance:** Useful test ideas, but insufficient for the discovered destructive path edge case.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Test-only, Security-sensitive; **Reason:** Must be extended before reusing packaging design.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Add path-containment and symlink tests plus interrupted/permission-failure cases; ensure all security-critical tests run in standard CI.
+13. **RustChunk implementation mapping:** Packaging test coverage.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0188 — `launcher/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3d870ec8c6e712830eaed5502333c0ff0e0b7bb6`
+3. **Size:** 7565 bytes (pinned Git tree)
+4. **Coverage:** 1–133 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Defines the desktop launcher package and its dependency/features.
+6. **Dependencies / cross-references:** Cargo workspace, desktop launcher binary, GUI/runtime dependencies, localization and platform crates.
+7. **Implementation / logic:** Manifest selects desktop-specific crates, features and platform dependencies.
+8. **Findings:** This is a desktop launcher manifest; it is not evidence that the Android NativeActivity package uses this binary.
+9. **RustChunk relevance:** Not a direct Android requirement, but illustrates a separate desktop front-end boundary.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Desktop-only, Version-specific; **Reason:** Keep platform-specific launchers separate.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Do not pull desktop GUI dependencies into Android; define a minimal Android-specific app/runtime manifest.
+13. **RustChunk implementation mapping:** Desktop launcher package.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0189 — `launcher/build.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5f008cb9ee4767553781686d4475cd3acde1fb00`
+3. **Size:** 1953 bytes (pinned Git tree)
+4. **Coverage:** 1–41 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Adds build-time platform configuration to the desktop launcher.
+6. **Dependencies / cross-references:** Cargo build script, Windows resources/icon and MSVC linker configuration.
+7. **Implementation / logic:** Applies desktop target-specific linker/resource settings.
+8. **Findings:** Build directives are host/target conditional and not a general Android NDK setup.
+9. **RustChunk relevance:** No first-milestone Android role.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Desktop-only, Build-tooling; **Reason:** Do not port Windows linker flags into Android.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Maintain isolated target-specific build scripts; validate Android NDK/linker configuration separately.
+13. **RustChunk implementation mapping:** Desktop build configuration.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0190 — `crates/horizon-client-input/src/gamepad/android.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `493a81f5afe27accf2d7cec4adb93fdeda63a1bf`
+3. **Size:** 12201 bytes (pinned Git tree)
+4. **Coverage:** 1–362 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Maps Android gamepad key and motion events into the engine's controller state.
+6. **Dependencies / cross-references:** Android InputDevice KeyEvent/MotionEvent sources, gameplay input model and active-pad state.
+7. **Implementation / logic:** Normalizes controller IDs, buttons, triggers, axes and sticks for gameplay.
+8. **Findings:** The gameplay PADS state has no visible direct removal/prune path in this file; a disconnect can leave stale active-device or pressed-button state unless another lifecycle path resets it. The launcher's separate polling path is not proof this gameplay map is cleared.
+9. **RustChunk relevance:** Important Android usability reference, but requires lifecycle and device validation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-input, Lifecycle-risk; **Reason:** Input model can inform RustChunk after event-source/ABI mapping.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Add explicit add/remove/disconnect events and clear held buttons/axes on disconnect, activity pause and source loss; test USB/Bluetooth hot-unplug and reconnect.
+13. **RustChunk implementation mapping:** Android gameplay controller input.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0191 — `crates/horizon-client-input/src/input.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f278785c80cba4b72e29b65894e149ad90410514`
+3. **Size:** 3729 bytes (pinned Git tree)
+4. **Coverage:** 1–113 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Normalizes Android input events for the client and maps them into engine input semantics.
+6. **Dependencies / cross-references:** Android key/pointer/touch events, gameplay input queue and input configuration.
+7. **Implementation / logic:** Transforms Android platform events into normalized keyboard/mouse/gamepad inputs.
+8. **Findings:** Event ordering and button-release handling depend on the downstream queue behavior; verify focus changes and overflow do not strand input state.
+9. **RustChunk relevance:** High relevance to mobile input, but upstream platform details need fresh mapping.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-input, Version-specific; **Reason:** Retain behavior ideas only after mapping to RustChunk input API.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Test touch/mouse/gamepad interleaving, focus loss, pointer capture loss, key repeat and queue overflow.
+13. **RustChunk implementation mapping:** Mobile input translation.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0192 — `crates/horizon-client-render/src/android_display.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2f6eccbc645822d54ba9cbd103a88bffe325bd2e`
+3. **Size:** 5494 bytes (pinned Git tree)
+4. **Coverage:** 1–175 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Android display/window integration for the render layer.
+6. **Dependencies / cross-references:** winit Android window, display metrics/rotation, surface lifecycle and GPU renderer.
+7. **Implementation / logic:** Maps Android display/window information to renderer configuration and viewport behavior.
+8. **Findings:** Surface recreation, rotation, safe-area changes and frame pacing require validation on actual Android API levels and GPU drivers.
+9. **RustChunk relevance:** High relevance to Android rendering.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-rendering, Device-dependent; **Reason:** Port as an adapter after architecture selection.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Test orientation changes, activity pause/resume, surface loss/recreation, refresh-rate negotiation and Vulkan/OpenGL driver variations.
+13. **RustChunk implementation mapping:** Android display integration.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0193 — `crates/horizon-client-render/src/android_runtime.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `377aa2c5161de607831ebbd9375ceaccc940bc3c`
+3. **Size:** 5846 bytes (pinned Git tree)
+4. **Coverage:** 1–166 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Android render/runtime lifecycle integration.
+6. **Dependencies / cross-references:** Android activity/window lifecycle, renderer frame state, input and runtime hooks.
+7. **Implementation / logic:** Connects Android-specific render callbacks and lifecycle changes to the client runtime.
+8. **Findings:** Static wiring cannot establish correct behavior across suspend/resume or vendor GPU drivers; device testing is mandatory.
+9. **RustChunk relevance:** High relevance to Android runtime.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-runtime, Device-dependent; **Reason:** Reuse concepts only after a controlled RustChunk lifecycle design.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Exercise pause/resume, thermal throttling, lost surface, low-memory process recreation and repeated launches on target devices.
+13. **RustChunk implementation mapping:** Android render runtime.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0194 — `crates/horizon-client-render/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d0c32c9bc3150586194ad35d6ed742e4b87f436c`
+3. **Size:** 5183 bytes (pinned Git tree)
+4. **Coverage:** 1–220 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Declares the client-render crate's modules and public integration surface.
+6. **Dependencies / cross-references:** Client rendering modules, Android display/runtime adapters and platform-specific cfg boundaries.
+7. **Implementation / logic:** Rust module declarations and exports organize rendering components.
+8. **Findings:** The module list is architectural wiring, not evidence that all declared render features compile or work on Android.
+9. **RustChunk relevance:** Useful to understand crate boundaries and feature separation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Architecture-reference, Version-specific; **Reason:** Use as a structural map, not a compatibility guarantee.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Build a RustChunk-owned module map and validate each Android target feature set with cargo check/build.
+13. **RustChunk implementation mapping:** Render crate structure.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0195 — `crates/horizon-client/src/android.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `249293f8c31476bca19ea2f19067a99314b6083b`
+3. **Size:** 65839 bytes (pinned Git tree)
+4. **Coverage:** 1–200; 201–400; 401–600; 601–800; 801–1000; 1001–1200; 1201–1400; 1401–1600; 1601–1754 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Android NativeActivity/JNI startup, storage, input, performance hints and diagnostics.
+6. **Dependencies / cross-references:** android-activity/winit/JNI, StarlingActivity Java methods, private/shared app directories, game launcher, renderer, thermal/ADPF and diagnostics.
+7. **Implementation / logic:** Owns the Android process lifecycle and bridges platform services to engine startup; configures command line/environment and installs hooks.
+8. **Findings:** Mouse event overflow: when the queue would exceed 512 entries, an incoming event batch is silently dropped, while the latest mouse-button state is updated separately; a dropped release can leave the game with a stuck button. File migration to shared storage checks copied file length but not content hash/read-back, then performs rename handling with limited failure reporting. STARTED/finish-and-exit also assume process restart semantics that need device verification.
+9. **RustChunk relevance:** One of the most relevant Android architecture references, but it is a large version-coupled file and contains identified edge risks.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-runtime, Input-risk, Storage-integrity-risk; **Reason:** Architecture reference only; not safe to port verbatim.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Add input overflow recovery/state resync and observable diagnostics; use content verification and transactional migration with explicit rollback/error reporting; test process recreation and storage failures on A22.
+13. **RustChunk implementation mapping:** Android process, storage migration, input and runtime bridge.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0196 — `crates/horizon-client/src/android_lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `cd0f365f37ecf5baf67a41d644bd0592f70ca0ac`
+3. **Size:** 9621 bytes (pinned Git tree)
+4. **Coverage:** 1–244 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Exports NativeActivity and Java JNI entry points and installs platform/mod-host hooks.
+6. **Dependencies / cross-references:** Android manifest entry function, StarlingActivity Java native declarations, engine slots, mod platform and native mod package loader.
+7. **Implementation / logic:** Defines exported entry symbols, calls android::main, installs engine/mod/render hooks and opens native libraries/packages.
+8. **Findings:** JNI symbol names/signatures must match Java declarations exactly; failure to install required hooks should fail early. Native mods remain optional and version/license constrained.
+9. **RustChunk relevance:** Useful ABI-boundary and bootstrap reference.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Android-ABI, Version-specific; **Reason:** Rebuild only the minimum bridge needed for RustChunk's chosen runtime.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Generate/verify JNI declarations and symbols; test ABI matrix, startup failure handling and absence of native mods for Vanilla.
+13. **RustChunk implementation mapping:** Android JNI bootstrap.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0197 — `crates/horizon-client/src/entry.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8ff18284e13ea4d25a148c40ed42a3a0d6a2b92a`
+3. **Size:** 21482 bytes (pinned Git tree)
+4. **Coverage:** 1–200; 201–400; 401–490 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Prepares and starts the shared game runtime after platform initialization.
+6. **Dependencies / cross-references:** Validated launch arguments/options, native mod runtime, engine hook registry, logging, crash/diagnostics and game::run_with.
+7. **Implementation / logic:** Separates prepare from start, wires code runtime and game hooks, initializes logs and then executes client/server runtime.
+8. **Findings:** Startup order and one-time global hook state are significant; failures can terminate the process rather than recover in place. This needs lifecycle and failure-path tests.
+9. **RustChunk relevance:** Core architectural reference for startup sequencing, but coupled to Horizon's engine/mod architecture.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** High-relevance, Startup-sequencing, Version-specific; **Reason:** Port the ordering principles only after defining RustChunk's engine/runtime boundary.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Test invalid args, partial hook installation, failed mod load, repeated startup, clean shutdown, and process-restart paths.
+13. **RustChunk implementation mapping:** Game runtime startup orchestration.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0198 — `crates/horizon-client/src/ha_launcher/device_runtime.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `aaf7d0faf0ae06801ff80b209ee6ee1c9d277f03`
+3. **Size:** 7837 bytes (pinned Git tree)
+4. **Coverage:** 1–217 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Manages Android display frame-rate requests, performance hint sessions and gyroscope input.
+6. **Dependencies / cross-references:** Android NDK libandroid dynamic symbols, ADPF, ANativeWindow frame rate and Android sensor subsystem.
+7. **Implementation / logic:** Dynamically resolves newer Android APIs to retain compatibility with older Android levels; tracks per-thread frame timing and device preferences.
+8. **Findings:** ADPF reporting measures CPU-side frame work/submission waits, not GPU execution time; missing/failed symbols are handled optionally. Target frame rate is a hint, not a guaranteed display mode.
+9. **RustChunk relevance:** Potential later optimization only; not necessary to establish a first playable client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Optional/future, Device-dependent; **Reason:** Do not make first boot depend on performance APIs.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Measure with/without hints on A22; compare frame-time distributions, power/thermal behavior and lifecycle cleanup across supported API levels.
+13. **RustChunk implementation mapping:** Optional Android performance adaptation.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0199 — `crates/horizon-client/src/ha_launcher/platform.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `628476b9df9effc1a8723e82aee3b0a8d3629451`
+3. **Size:** 27115 bytes (pinned Git tree)
+4. **Coverage:** 1–200; 201–400; 401–600; 601–745 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Implements Android system-service adapters for haptics, clipboard, URL opening, text input, controller polling and display metrics.
+6. **Dependencies / cross-references:** JNI/JavaVM, Android Vibrator/VibratorManager, ClipboardManager, Intent, InputDevice, activity and native IME.
+7. **Implementation / logic:** Provides platform wrappers with local-reference frames, exception handling, URL allowlisting for Microsoft sign-in and 500ms device polling.
+8. **Findings:** Controller polling updates launcher runtime state; it does not by itself prove the gameplay PADS map is pruned. Clipboard reads only text; sign-in URL validation is a useful security boundary. Device polling and service methods need lifecycle tests.
+9. **RustChunk relevance:** Useful Android platform adapter reference; parts are optional.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Android-platform, Security-boundary, Device-dependent; **Reason:** Select only services needed for the approved Vanilla first milestone.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Test JNI exception cleanup, device disconnect/reconnect, clipboard privacy, URL allowlist edge cases, haptic fallback and display metric defaults.
+13. **RustChunk implementation mapping:** Android platform services.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0200 — `crates/horizon-client/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1556762f1da73eb7b642eed46d3023024bc3b171`
+3. **Size:** 1293 bytes (pinned Git tree)
+4. **Coverage:** 1–28 EOF; exact SHA/size verified against frozen selection and pinned tree.
+5. **Purpose:** Declares the main client crate modules and Android entry/runtime modules.
+6. **Dependencies / cross-references:** Rust workspace crate graph, client modules, Android cfg and HA launcher modules.
+7. **Implementation / logic:** Module declarations, visibility and cfg boundaries for the client library.
+8. **Findings:** Module presence alone does not establish compile success, linkage or runtime compatibility.
+9. **RustChunk relevance:** Useful high-level module map only.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Architecture-reference, Version-specific; **Reason:** Structural guide, not implementation evidence.
+11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
+12. **Follow-up checks:** Generate a RustChunk-owned module/dependency map and verify Android target features by actual build.
+13. **RustChunk implementation mapping:** Client crate structure.
+14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
+15. **Completion state:** COMPLETE_STATIC
+

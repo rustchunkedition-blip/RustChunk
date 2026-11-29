@@ -360,3 +360,24 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch controls:** audit branch only; expected-parent, non-force update; `main` remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
 - **Read-back:** pending.
 
+
+## 2026-11-29 — Checkpoint 7 read-back QA: PASS
+
+- **Commit:** `a6dc6a191b2578d654799be5a2d5e4e55bffdc0a`; parent `5bdb8516a5786cc70f6ff56ad69da58999244e85`.
+- **Read-back:** all six changed files fetched again from `audit/initial-review`; branch head and commit parent matched; Ledger has exactly 175 unique sequential records; rows 0001–0175 in TSV are COMPLETE_STATIC; rows 0176–0200 remain UNREVIEWED.
+- **Alignment:** checkpoint 7 record headings match the frozen selection path order; record completion and source metadata are present. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Disposition:** **PASS**. Continue under the same active 200-file authorization with checkpoint 8; no renewed permission is required.
+
+## 2026-11-29 — Checkpoint 8 source review 0176–0200
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Scope:** final 25 frozen rows 0176–0200: Wrench native-mod implementation/configuration, xtask build and packaging tools, desktop launcher build metadata, Android gameplay input/rendering, NativeActivity/JNI startup, device runtime, platform services and client crate root.
+- **Source integrity:** all 25 blob SHAs and byte sizes match the frozen TSV. Every selected text file was read through EOF; files over 400 lines were read in consecutive non-overlapping chunks of at most 400 lines.
+- **High-severity static finding:** `xtask/src/main.rs` function `new_folder(out)` calls `remove_dir_all(out)` without checking that the canonical output path is outside and non-overlapping with the source checkout. A caller-supplied path equal to the repository root or one of its parents can therefore delete source content before later archive extraction. This was found by static control-flow inspection; no destructive command was run. Treat this helper as unsafe to reuse until path containment and symlink tests exist.
+- **Other static risks:** Android mouse queue overflow silently drops a batch while button state is updated independently, potentially losing a button-release event; shared-storage migration checks copied lengths but not content hashes/read-back and reports rename failures weakly; gameplay gamepad state has no visible disconnect-prune path in the selected input file and needs an explicit lifecycle trace/test. 64-bit Android preparation worker/heap policy remains a device-memory risk. These are static risks, not reproduced runtime failures.
+- **Execution limits:** no Cargo tests, ignored daily tests, packaging tasks, release commands, APK build/install or device run were executed. No build/runtime result is claimed.
+- **Selection state:** rows 0176–0200 marked COMPLETE_STATIC; all 200 selected files are now recorded. 11,527 non-selected blobs remain outside this authorization and unreviewed.
+- **Companion documents:** cumulative Ledger, TSV, Index, Continuity and Selection Register updated; checkpoint 8 awaits read-back QA and the subsequent global cross-document audit.
+- **Branch controls:** audit branch only; expected-parent non-force update; `main` remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
+- **Read-back:** pending.
+
