@@ -402,3 +402,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Git integrity:** this QA update is on `audit/initial-review` only; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No source files or files outside the 200-row grant were modified.
 - **Disposition:** **PASS**. The Global 200-file static-review authorization is complete. The 11,527 remaining Starling blobs stay queued and unreviewed.
 
+
+
+## 2026-11-29 — Exceptional 100 authorization and scope freeze (0201–0300)
+
+- **Authorization:** user explicitly granted exactly 100 additional source files.
+- **IDs:** globally sequential 0201–0300; no ID reset/reuse after 0001–0200. This resolves an inconsistency in earlier future-Ledger naming examples; protocol now specifies globally unique ID-span filenames.
+- **Branch preflight:** `audit/initial-review` was `67eb23a6038b178800a8823aa95aa442300fa26b`; main was `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source preflight:** `rustchunkedition-blip/starling-fork` commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12,916 entries, 11,727 blobs, 1,189 trees, `truncated:false`.
+- **Selection:** exactly 100 unique paths, none overlapping 0001–0200; every path/SHA/byte size matches the pinned tree. Group counts 7+30+20+25+18 = 100. Order is group order 01–05, then case-sensitive ordinal path order within each group.
+- **Selection artifacts:** `STARLING_REVIEW_SELECTION_0201_0300.tsv`, `STARLING_SELECTION_REGISTER_0201_0300.md`, and empty cumulative Ledger header `AUDIT_LEDGER_201_300.md`.
+- **Review state at freeze:** 0/100; all 100 UNREVIEWED. No selected source-file contents were read before this scope freeze.
+- **Checkpoint plan:** 0201–0225, 0226–0250, 0251–0275, 0276–0300. Each checkpoint requires commit, full changed-file read-back and QA before proceeding.
+- **Disposition:** scope freeze prepared; commit/read-back verification pending. No build/test/APK/device result is claimed.

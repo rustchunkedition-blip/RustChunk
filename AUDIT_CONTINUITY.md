@@ -51,7 +51,7 @@ Each source file receives one review record. **Exactly one Ledger file is used f
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FIRST 200-FILE SOURCE SCOPE COMPLETE; 200/200 STATIC RECORDS; ALL EIGHT CHECKPOINTS PASS; GLOBAL CROSS-DOCUMENT QA PASS; NO FURTHER FILES AUTHORIZED; FORMAL BRANCH PROTECTION WAIVED BY USER.**
+**FIRST 200-FILE GRANT COMPLETE; SECOND EXCEPTIONAL 100 GRANT ACTIVE (0201–0300); SCOPE FROZEN; REVIEW 0/100; FOUR CHECKPOINTS REQUIRED; FORMAL BRANCH PROTECTION WAIVED BY USER.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
@@ -87,3 +87,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - **Single Ledger:** One authorization uses one cumulative Ledger file. For the completed Global grant, all IDs 0001–0200 are in `AUDIT_LEDGER_1_200.md`; 25-file checkpoints update that same file.
 - **Assistant operating commands:** `/NO AUTOPILOT` (no unapproved scope expansion or irreversible action); `/DELIBERATE THINKING` (deliberate reasoning and sequencing); `/BLINDSPOT` (look for omissions and unsupported assumptions); `/SECONDORDER` (consider downstream consequences); `/REGRET` (prefer reversible/auditable choices); `/ANTI_ME` (do not agree blindly; correct mistakes explicitly).
 - **Memory continuity:** Keep project decisions and current progress reflected in the active conversation and durable project documentation. Do not claim account-level Saved Memory changed unless that capability actually confirms a change. Use the audit branch for external project records and leave `main` untouched until separately authorized.
+
+
+## Active authorization — Exceptional 100 (2026-11-29)
+- User explicitly authorized exactly 100 additional source files.
+- IDs continue globally: 0201–0300. No reuse or reset of 0001–0200.
+- Frozen selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv`; register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
+- One cumulative Ledger: `AUDIT_LEDGER_201_300.md`.
+- Scope freeze verified against pinned Starling tree: 100 unique paths, each with exact blob SHA and byte size; none overlaps prior 200.
+- Scope at freeze: 0/100 reviewed; 100 UNREVIEWED. Four 25-file checkpoints: 0201–0225, 0226–0250, 0251–0275, 0276–0300.
+- Selection focus: game launch, core primitives, protocol, world state, items and assets. No source content in this scope was read before the freeze.
+- Source pin unchanged; main remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
