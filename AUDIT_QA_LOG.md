@@ -542,3 +542,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Static findings:** a large portion of the inspected catalogues and persisted schemas target Starling 26.3 and must not be treated as Minecraft Java 1.20.1 data. The most reusable patterns are explicit trust provenance for text events, bounded/iterative parsing and disposal, session-scoped registry data, deterministic Java ordering where observable, layered resources, and decoupled input actions. Target-specific rule, particle, potion, block-entity, scoreboard and component definitions require reconstruction.
 - **Execution boundary:** reading source/tests does not execute them. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
 - **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0326 until PASS is independently verified.
+
+
+## 2026-11-29 — Checkpoint 1 read-back QA: PASS (IDs 0301–0325)
+
+- Review commit `5649cee82622f79f3148e55dc8f5099dd38a9069` was fetched from GitHub; its parent matched the expected scope-freeze commit `0fe3bd14f2c4a85002c0f476196aa789b98b6da2`.
+- All five changed artifacts were fetched again from `audit/initial-review`; their content blob SHAs matched the just-created commit tree.
+- The Ledger contains 125 sequential records through ID 0325. New records 0301–0325 each have exactly 15 ordered fields, matching path/source SHA/byte size, explicit EOF coverage and COMPLETE_STATIC status.
+- The 100-row selection TSV has exactly 25 COMPLETE_STATIC rows (0301–0325) and 75 UNREVIEWED rows (0326–0400). All 25 source path/SHA/size triples match the pinned Starling tree.
+- The commit parent and branch head are correct; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- No IDs beyond 0325 have been read for this authorization.
+- **Disposition:** **PASS**. Continue to checkpoint 2 (0326–0350).

@@ -133,4 +133,4 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Source records 0301–0325 have been appended to the cumulative 200-record Ledger `AUDIT_LEDGER_201_400.md`.
 - All 25 entries have 15 ordered fields, exact source paths, pinned SHA/byte size, explicit EOF coverage and COMPLETE_STATIC state.
 - Selection TSV statuses for 0301–0325 are COMPLETE_STATIC; 0326–0400 remain UNREVIEWED.
-- Independent read-back QA is pending. Do not start checkpoint 2 until that verification passes.
+- Independent read-back QA **PASS** at commit `5649cee82622f79f3148e55dc8f5099dd38a9069`. Checkpoint 2 (0326–0350) is now the next authorized range.
