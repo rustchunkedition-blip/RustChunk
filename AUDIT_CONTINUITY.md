@@ -37,14 +37,14 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 
 At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 50/200 static reviews complete; checkpoints 1 and 2 QA PASS; 150 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
 
-Each source file receives one review record. **A Ledger file may contain at most 200 records.** This capacity is independent of authorization size. Filenames must match actual record ranges and counts.
+Each source file receives one review record. **Exactly one Ledger file is used for each authorization.** For this active Global authorization, the canonical file is `AUDIT_LEDGER_1_200.md`; records 0001–0200 are appended sequentially to that same file. Each 25-file checkpoint commits an updated cumulative version of the same file. The filename states the authorized range, not the current number of records present. The maximum capacity remains 200 records.
 
 ## Completed work and limitations
 - Old study was limited to branch `starling-1.20.1-port-audit`, read-only.
 - That branch had 104 tree entries: 85 files (67 non-Ledger, 18 Ledger).
 - Non-Ledger file contents were examined. Only one Ledger sample, `AUDIT_LEDGER_3601_3800.md`, was read; it contained IDs 3601–3700 (100 records). Other Ledger contents and historical 1–3700 records were not reread.
 - Old QA evidenced the three authorization levels and 25-file checkpoints; its standalone protocol did not consolidate them accurately.
-- Two static review checkpoints cover 50 Starling files, IDs 0001–0050, in `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md`. This is not a runtime/build/test assessment. No pillar is approved or implemented.
+- Two static review checkpoints cover 50 Starling files, IDs 0001–0050, now consolidated into the single canonical `AUDIT_LEDGER_1_200.md`. Historical commits preserve the earlier split-file snapshots; the split files are removed from the active tree. This is not a runtime/build/test assessment. No pillar is approved or implemented.
 - No build, test, APK, device launch, gameplay, Forge, or multiplayer result is claimed.
 
 ## Lessons retained
@@ -59,7 +59,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The structural inventory remains metadata-only, while two subsequent source-review checkpoints now contain 50 complete static Ledger records (IDs 0001–0050).
 - Frozen first selection: 200 unique paths from 11,727 blobs; 11,527 remain queued. See `STARLING_REVIEW_SELECTION_0001_0200.tsv` and `STARLING_SELECTION_REGISTER.md`.
 - The TSV order is authoritative. Each text file must be read to EOF; files over 400 lines use exact consecutive, non-overlapping chunks of at most 400 lines. Any missing/unverifiable chunk blocks progression; no skipping or replacement.
-- The prior protocol's "one Ledger per 50-record batch" wording has been corrected: one Ledger file holds up to 200 records, independent of authorization/checkpoint boundaries.
+- The controlling Ledger layout is one file per authorization. For the active Global 200-file authorization, all records 0001–0200 remain in `AUDIT_LEDGER_1_200.md`; each of the eight 25-file checkpoints updates and commits that same cumulative file. Never split the authorization into separate Ledger files.
 - The user inspected GitHub Settings → Branches and Rulesets and found no configured protections; the user explicitly refused creating any. This decision is accepted. Never change those settings without new authorization. Operational controls in Protocol §10 are mandatory for all writes.
 - Do not propose pillars until discovery evidence is sufficient. Do not implement during discovery.
 

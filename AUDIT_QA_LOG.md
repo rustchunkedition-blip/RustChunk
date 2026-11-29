@@ -216,3 +216,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Git integrity:** correction commit parent verified; audit branch was revalidated at the correction commit before this QA event; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Branch settings:** no Rulesets or classic Branch Protection rules were created or changed, by explicit user decision.
 - **Checkpoint disposition:** **PASS** for source coverage, Ledger schema/value integrity, TSV/tree cross-checks, read-back, commit ancestry, branch state and main immutability. No workflows were executed; no build/test/APK/device/gameplay, license clearance, architecture-pillar approval or implementation is claimed.
+
+## 2026-11-29 — User correction: consolidate Global authorization into one Ledger (read-back pending)
+
+- **User instruction reaffirmed:** The Global authorization is exactly 200 source files, processed as eight consecutive checkpoints of 25. The user explicitly requires one continuous file named `AUDIT_LEDGER_1_200.md` containing records 0001–0200. Every checkpoint must commit the updated cumulative version of that same file; a checkpoint is a Git/QA boundary, not a new Ledger file or request for renewed permission.
+- **Error identified:** The first two checkpoints had been recorded in separate files `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md`. This incorrectly split one authorization into separate Ledgers.
+- **Correction in this commit:** The 50 existing record bodies (IDs 0001–0050) are consolidated, unchanged, in `AUDIT_LEDGER_1_200.md`. The split files are removed from the active tree; their prior committed versions remain in Git history as an audit trail. No record ID, source path, finding, decision or evidence value is intentionally changed by the consolidation.
+- **Current progress:** 50/200 records present; checkpoints 1 and 2 previously passed read-back QA. Records 0051–0200 remain authorized and pending; no new authorization is needed at 50, 100 or 150.
+- **Ledger validation before commit:** 50 sequential record IDs, 15 ordered fields per record, field 14 populated, no undefined/placeholders; source paths remain mapped to the frozen selection TSV.
+- **Read-back status:** Pending verification of the consolidation commit and all companion document blobs.

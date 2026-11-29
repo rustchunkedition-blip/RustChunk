@@ -50,7 +50,8 @@ A qualifier is not a primary decision. In particular, never use Reference as the
 
 
 ## Ledger file capacity and naming
-- Maximum **200 records per Ledger file**. This is a file-capacity limit, not an authorization size.
-- Split before the 201st record. An authorization may span one or more Ledger files.
-- Filename range must identify the actual first and last record IDs stored. Do not infer contents or count from an old filename.
-- At every 25-source-file checkpoint, finish and commit corresponding records, then read them back before starting the next checkpoint.
+- Use **exactly one Ledger file per authorization**. For a 200-file Global authorization, the canonical filename is `AUDIT_LEDGER_1_200.md`; all records 0001–0200 belong in this one file.
+- The same file is committed cumulatively after each 25-file checkpoint. Do not create separate checkpoint or 50-record Ledger files, and do not split one authorization across multiple Ledgers.
+- The filename identifies the full authorization span, not the number of records currently written. Actual progress is shown by the record IDs present and the Index/TSV/QA log.
+- Maximum capacity is 200 records in one Ledger file. This also ensures the full Global authorization fits in one file.
+- At every 25-source-file checkpoint, append the next 25 completed records to the same file, commit the cumulative file and companion updates, read them back, and pass QA before starting the next checkpoint.

@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0050 are now assigned to two completed static-review checkpoints; IDs 0051–0200 remain unreviewed.
+The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0050 are complete across two 25-file checkpoints; IDs 0051–0200 remain unreviewed. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
 
 ## Project and source pins
 
@@ -77,7 +77,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**Two checkpoints completed:** `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md` contain records 0001–0050, one per selected file. All are COMPLETE_STATIC; no runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0050 (50 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 50 present records are COMPLETE_STATIC; checkpoints 1 and 2 are QA PASS. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
