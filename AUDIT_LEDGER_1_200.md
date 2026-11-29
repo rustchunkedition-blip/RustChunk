@@ -962,7 +962,7 @@
 | 2 | 0026–0050 | COMPLETE_STATIC — PASS |
 | 3 | 0051–0075 | COMPLETE_STATIC — PASS |
 | 4 | 0076–0100 | COMPLETE_STATIC — PASS |
-| 5 | 0101–0125 | NOT STARTED |
+| 5 | 0101–0125 | COMPLETE_STATIC — pending read-back QA |
 | 6 | 0126–0150 | NOT STARTED |
 | 7 | 0151–0175 | NOT STARTED |
 | 8 | 0176–0200 | NOT STARTED |
@@ -1867,4 +1867,454 @@ The filename represents the full authorization range, not the number of records 
 12. **Follow-up checks:** If future modpack support is approved, trace archive/path safety, source licensing, float preservation, network import and compatibility mapping.
 13. **RustChunk implementation mapping:** Keep modpack conversion outside base resource/game startup.
 14. **Evidence required before adoption:** Review licenses/permissions for every imported mod, fuzz ZIP/path handling, verify network trust/TLS, prevent unsafe extraction and test 1.20.1 mappings.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0101 — `crates/horizon-prepare/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4eb7f57a39a5e1b530b987153109700e551098e8`
+3. **Size:** 822 bytes (pinned Git tree)
+4. **Coverage:** 1–27 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Resource preparation package: imports/checks a player's own game jars, runs pinned vanilla exporters and writes a prepared resource folder.
+6. **Dependencies / cross-references:** crc32fast, regex, SHA-1/SHA-2, ZIP; Android rustix filesystem support; Linux/macOS libc; SHA-2 build dependency; horizon-prepare binary.
+7. **Implementation / logic:** Manifest separates Android filesystem support and describes use of player-owned files; it does not demonstrate exporter correctness or a successful preparation run.
+8. **Findings:** High relevance to lawful game-file preparation, but the pins/exporters must be validated for 1.20.1.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Version-specific; License-review-required; **Qualifiers:** Use the player-owned preparation boundary as a reference, but replace version pins/exporter mapping for 1.20.1.; **Reason:** Snapshot is 26.3-labelled; no 1.20.1 outputs or compatibility are proven.
+11. **Target-version implications:** Inspect research-lock, exporter sources, JAR hashes, Java/toolchain requirements and resource layout; compare every output with 1.20.1 references.
+12. **Follow-up checks:** Game-file acquisition/preparation separated from runtime.
+13. **RustChunk implementation mapping:** Verify lawful ownership/terms and provenance; pin exact 1.20.1 artifacts; compare exporter outputs; test malformed archives, Android preparation and A22 storage.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0102 — `crates/horizon-protocol/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `90decc58f84ba06d496fe00fb1d6fdab95f0024e`
+3. **Size:** 1457 bytes (pinned Git tree)
+4. **Coverage:** 1–44 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Declares Horizon's Minecraft Java Edition 26.3 network protocol, explicitly version 777.
+6. **Dependencies / cross-references:** horizon-mod-runtime/core/world; compression, JSON, randomness, SHA-1/SHA-2, AES, socket2; Windows DNS/SRV helper; protocol probes and test helpers.
+7. **Implementation / logic:** Manifest directly names a newer Minecraft protocol and declares networking, compression, authentication/chat crypto and probe support; packet layouts and passing tests are not shown.
+8. **Findings:** Networking is central to Minecraft, but this protocol version cannot be assumed compatible with the 1.20.1 target.
+9. **RustChunk relevance:** Rewrite required
+10. **Decision:** **Primary:** Reference; Version-specific; Security-review-required; **Qualifiers:** Retain only broad separation of transport/codec/domain; implement the exact 1.20.1 protocol independently.; **Reason:** Explicit 26.3/version 777 target is a direct mismatch; no 1.20.1 packet compatibility is evidenced.
+11. **Target-version implications:** Inspect handshake, status/login/configuration/play packet tables, compression/encryption, chat signatures, registries and fixtures against 1.20.1.
+12. **Follow-up checks:** Versioned protocol adapter isolated from game-domain data and socket transport.
+13. **RustChunk implementation mapping:** Establish 1.20.1 packet oracle; review cryptography; fuzz malformed packets; test client/server interoperability and security.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0103 — `crates/horizon-relay/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f6d3edb40d3c56673e61c7233d32b8dc6c393271`
+3. **Size:** 471 bytes (pinned Git tree)
+4. **Coverage:** 1–19 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Dedicated Play-with-Friends relay executable for invite codes, host/guest introduction and relaying encrypted streams when direct connection fails.
+6. **Dependencies / cross-references:** horizon-friends, getrandom and serde_json; horizon-relay binary.
+7. **Implementation / logic:** Describes a separate networking service for upstream invitations/tunnels, not ordinary Minecraft client/server protocol.
+8. **Findings:** No first-playable role for a basic vanilla Android client.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Security-review-required; **Qualifiers:** Keep friend-invite relay outside the initial vanilla client.; **Reason:** No 1.20.1 protocol or Android runtime compatibility evidence.
+11. **Target-version implications:** No first-milestone action; future scope must trace relay authentication, expiry, abuse limits, crypto framing and server operations.
+12. **Follow-up checks:** Optional separate online service, not game core.
+13. **RustChunk implementation mapping:** Threat-model relay abuse and crypto; review hosting, licenses, privacy, authentication, rate limits and 1.20.1 interoperability.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0104 — `crates/horizon-release-sign/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `94f875baa7e03fa794030a30e8109f08028e0129`
+3. **Size:** 438 bytes (pinned Git tree)
+4. **Coverage:** 1–15 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Verifies signed release checksums for downloaded application/server releases.
+6. **Dependencies / cross-references:** ring 0.17 and base64; manifest comments identify Ed25519 and SHA-256.
+7. **Implementation / logic:** Declares a compact release-integrity component; key rotation, trust-root delivery and actual verifier call paths are not shown.
+8. **Findings:** Potentially useful later for RustChunk update integrity; not needed for first local playable.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Security-review-required; Version-specific; **Qualifiers:** Consider signed-checksum principles later, with RustChunk's own trust-root and key lifecycle.; **Reason:** No game protocol relation; implementation belongs to upstream release infrastructure.
+11. **Target-version implications:** Trace verification implementation, pinned keys/rotation, signed byte format and failure handling; inspect update callers.
+12. **Follow-up checks:** Future release/update integrity layer separate from game runtime.
+13. **RustChunk implementation mapping:** Review cryptographic design, key custody, verification failures, dependency licenses and reproducible release artifacts before use.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0105 — `crates/horizon-server-files/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `6692a74b2007f60e88bc9d80592743e38bf2aa01`
+3. **Size:** 1121 bytes (pinned Git tree)
+4. **Coverage:** 1–28 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Dedicated-server state files: server.properties, EULA, ops/whitelist/ban lists and account lookups.
+6. **Dependencies / cross-references:** horizon-core, Java-properties, horizon-protocol/world; serde/log, randomness, base64, TLS HTTP; Windows durable-file API.
+7. **Implementation / logic:** Explicitly server-side configuration and account state, not client world storage or player resource preparation.
+8. **Findings:** Not needed for the first Android client; avoid pulling server administration into the app.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Version-specific; **Qualifiers:** Keep dedicated-server data and administration outside the initial client graph.; **Reason:** Server/protocol state belongs to upstream target; no 1.20.1 client behavior is demonstrated.
+11. **Target-version implications:** No first-milestone action; future server scope should inspect file formats, atomic writes, permissions and version semantics.
+12. **Follow-up checks:** Optional dedicated-server configuration/storage module.
+13. **RustChunk implementation mapping:** Review file permissions/path safety/atomicity, account privacy, Java Properties compatibility and target-version fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0106 — `crates/horizon-server-launch/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `abbbbe1a6a88cc3e7620f8ba5f93a8b436cfca4b`
+3. **Size:** 774 bytes (pinned Git tree)
+4. **Coverage:** 1–24 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Shared dedicated-server configuration, installation layout and engine launch commands.
+6. **Dependencies / cross-references:** horizon-platform server-files feature, horizon-server-files, anticheat/chat-filter/core, TOML and Windows threading API.
+7. **Implementation / logic:** Server-focused dependencies include anticheat/chat-filter configuration and OS process management.
+8. **Findings:** No first-playable Android client role.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Version-specific; **Qualifiers:** Exclude dedicated-server launch orchestration from the initial client.; **Reason:** No evidence of 1.20.1 mobile-client startup or compatibility.
+11. **Target-version implications:** No first milestone; future server scope should trace process lifecycle, config validation, shutdown and server version rules.
+12. **Follow-up checks:** Separate server management/launch component only if later approved.
+13. **RustChunk implementation mapping:** Verify server compatibility, permissions, process termination, platform behavior, dependency licenses and integration tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0107 — `crates/horizon-server/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3e97e6e9797b8dde4deb8427958b69b96b976835`
+3. **Size:** 2763 bytes (pinned Git tree)
+4. **Coverage:** 1–54 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Dedicated headless server executable with CLI, supervisor, control API and management features.
+6. **Dependencies / cross-references:** platform/server-files/world/server-launch/MCP, anticheat/chat-filter, TLS/PKCS12/rcgen, HTTP/WebSocket, ZIP backup, Unix/Windows service APIs.
+7. **Implementation / logic:** Composes server product features, TLS credentials, panel tokens, management API, backup and service controls; not a native Android player client.
+8. **Findings:** Outside first milestone; hosting a server would be a separate product scope.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Security-review-required; License-review-required; **Qualifiers:** Do not bundle dedicated-server product code into the first vanilla Android client.; **Reason:** Manifest does not establish 1.20.1 server parity or Android suitability.
+11. **Target-version implications:** No first milestone; if server hosting is later considered, inspect TLS/key storage, API authorization, backup safety, process supervision and game version.
+12. **Follow-up checks:** Potential separate dedicated-server product, not a client pillar.
+13. **RustChunk implementation mapping:** Review dependencies/licenses, TLS/credential storage, API authorization, network exposure, backup safety and hostile-request tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0108 — `crates/horizon-shader-api/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9bbd42804c1d96aa9dfead1fcd90ceff91c33761`
+3. **Size:** 741 bytes (pinned Git tree)
+4. **Coverage:** 1–21 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Defines Horizon's own shader-pack format, stages, validation and shader tooling.
+6. **Dependencies / cross-references:** bytemuck, Naga 30 with WGSL/SPIR-V/MSL/HLSL features, PNG, serde/JSON, SHA-2, TOML and ZIP.
+7. **Implementation / logic:** Custom shader API is separate from vanilla resource semantics; declared backend features do not prove Android GPU behavior.
+8. **Findings:** Potential later rendering extension, not necessary for vanilla first playable.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Version-specific; Optional-future; **Qualifiers:** Use the format-boundary idea only if custom shaders become scoped; do not make it a baseline requirement.; **Reason:** Naga 30 and upstream custom format do not establish 1.20.1 renderer or A22 GPU compatibility.
+11. **Target-version implications:** Inspect validation, imports, backend translation, pack versioning and fallback behavior.
+12. **Follow-up checks:** Optional renderer extension behind vanilla shader interface.
+13. **RustChunk implementation mapping:** Review source/license and pack provenance; validate backends; fuzz malformed shaders; test GPU limits/fallback/memory on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0109 — `crates/horizon-shaders/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `6c1a2217c91d18499211e9ff866b7dbf9e9e9d51`
+3. **Size:** 724 bytes (pinned Git tree)
+4. **Coverage:** 1–21 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Reads additional shader packs from a shaders folder, including properties/language metadata and GLSL programs.
+6. **Dependencies / cross-references:** horizon-core, Naga 30 GLSL input, half, PNG, ZIP; dev Naga backends for tests.
+7. **Implementation / logic:** Manifest describes an additional/custom pack reader; expanded backend features are dev dependencies, not proof of runtime support.
+8. **Findings:** Optional renderer enhancement; not required for first vanilla Android milestone.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Test-only; Version-specific; **Qualifiers:** Defer non-vanilla shader-pack compatibility until vanilla rendering is stable.; **Reason:** Upstream Naga and format are version-specific; no 1.20.1/A22 runtime proof.
+11. **Target-version implications:** No first milestone; future review should trace pack loading, GLSL conversion, validation and backend tests.
+12. **Follow-up checks:** Optional shader-pack adapter separate from vanilla rendering.
+13. **RustChunk implementation mapping:** Review shader/format licenses, parser safety, 1.20.1 behavior and Android GPU support; test real packs and graceful rejection.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0110 — `crates/horizon-system/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `be4e624ab9fe44ce680b2118765bc7a9824edf7b`
+3. **Size:** 280 bytes (pinned Git tree)
+4. **Coverage:** 1–10 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Defines a system-information package described as collecting OS, CPU, memory, storage, power and GPU vendor/memory details.
+6. **Dependencies / cross-references:** No dependencies or features declared.
+7. **Implementation / logic:** Manifest description states scope only; actual collection, accuracy, permissions and data flows are not visible.
+8. **Findings:** May support later diagnostics/capability selection, but is not needed for initial playability.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Privacy-review-required; **Qualifiers:** Keep hardware inventory out of the first-milestone critical path unless a concrete need appears.; **Reason:** No Minecraft target relation; Android API/privacy behavior is not shown.
+11. **Target-version implications:** Inspect probes/callers, collected fields, units, permissions, errors, logging and whether values are uploaded.
+12. **Follow-up checks:** Optional device diagnostics/capability layer outside game logic.
+13. **RustChunk implementation mapping:** Verify accuracy/permissions; minimize device fingerprinting; test Android versions and ensure data is not uploaded/stored without policy.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0111 — `crates/horizon-telemetry-server/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a6ed4812612267762eb2bb8b8a0b001bb1a69c62`
+3. **Size:** 1411 bytes (pinned Git tree)
+4. **Coverage:** 1–35 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Separate web service receiving opt-in telemetry batches, storing in SQLite and serving aggregates.
+6. **Dependencies / cross-references:** Own workspace; horizon-telemetry, axum/tokio, bundled rusqlite, serde/JSON, ruzstd/flate2 and ureq.
+7. **Implementation / logic:** Manifest says game workspace never builds this service; separate backend/deployment/database surface.
+8. **Findings:** No Android client runtime need.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Privacy-review-required; Security-review-required; **Qualifiers:** Do not bundle telemetry ingestion server in the game app.; **Reason:** No Minecraft version compatibility; service is outside client runtime.
+11. **Target-version implications:** No first-milestone action; if approved later, inspect retention/deletion, aggregation, auth, rate limits, schema and secrets.
+12. **Follow-up checks:** Separate optional telemetry backend, never embedded in client.
+13. **RustChunk implementation mapping:** Review consent/privacy, retention/deletion, endpoint auth, abuse controls, dependency security and deployment secrets.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0112 — `crates/horizon-telemetry/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `808155a32d9e9475b6161f8e0d658c092e845487`
+3. **Size:** 1134 bytes (pinned Git tree)
+4. **Coverage:** 1–33 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Opt-in data collection subsystem with consent, payload formats, local outbox and upload/live presence features.
+6. **Dependencies / cross-references:** horizon-addresses/platform, serde/JSON, ruzstd, getrandom, optional TLS HTTP; default upload/live features; consent test target.
+7. **Implementation / logic:** Manifest defaults enable upload and live features despite opt-in description; actual consent gate behavior must be verified in source/tests, not inferred.
+8. **Findings:** Not needed for vanilla gameplay; collection adds privacy/network surface.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Privacy-review-required; Security-review-required; **Qualifiers:** Keep telemetry disabled in the first playable absent explicit scope and proven consent gating.; **Reason:** No 1.20.1 dependency; feature defaults are upstream policy.
+11. **Target-version implications:** Inspect consent state machine, payload fields, outbox, opt-out/delete, endpoints, retries and consumer feature activation.
+12. **Follow-up checks:** No core gameplay pillar; optional telemetry separated from runtime.
+13. **RustChunk implementation mapping:** Prove consent gating/default-off; review payload, retention, deletion, TLS, endpoints, opt-out and logs; run privacy tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0113 — `crates/horizon-theme/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `57932339f88fa7072b5a65d9b015019a28826ef1`
+3. **Size:** 245 bytes (pinned Git tree)
+4. **Coverage:** 1–9 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Defines Horizon design tokens, fonts and icons shared by launcher, website and game menus.
+6. **Dependencies / cross-references:** No Cargo dependencies declared.
+7. **Implementation / logic:** The manifest does not list actual assets or their notices/licenses; it does not demonstrate UI runtime behavior.
+8. **Findings:** Shared token concept may inform RustChunk UI; Horizon branding/fonts/icons are not automatically reusable.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; License-review-required; Optional-future; **Qualifiers:** Reuse design-token separation, not branding or font/icon files without review.; **Reason:** No Minecraft target implication; asset packaging/UI rendering not shown.
+11. **Target-version implications:** Inspect tokens, font/icon origins, notices and asset licenses; map relevant UI needs to RustChunk-native styling.
+12. **Follow-up checks:** Optional UI theme layer separate from simulation/renderer.
+13. **RustChunk implementation mapping:** Verify each font/icon/asset license and attribution; avoid brand confusion; test scaling, RTL/accessibility and Android rendering.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0114 — `crates/horizon-threads/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `6d86d1f23e77f58051d8bac8ee9cbfa530856963`
+3. **Size:** 1983 bytes (pinned Git tree)
+4. **Coverage:** 1–42 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Thread scheduling hints, allocator integration and OS calls used by higher crates.
+6. **Dependencies / cross-references:** horizon-guest-stack; mimalloc/libmimalloc-sys; libc for Apple/Linux/Android; Linux profiler deps; Windows system APIs; allocation/profiling/test features.
+7. **Implementation / logic:** Android is explicitly included for libc, but allocator/native build behavior is unproven; allocator and scheduling affect memory, crash behavior and battery.
+8. **Findings:** Relevant to Android stability and resource limits, but direct transplant without device measurements is risky.
+9. **RustChunk relevance:** Undetermined
+10. **Decision:** **Primary:** Reference; Version-specific; License-review-required; **Qualifiers:** Do not choose allocator/scheduling implementation until source tracing and A22 measurements.; **Reason:** Android cfg is not proof of NDK/ABI build or Galaxy A22 behavior.
+11. **Target-version implications:** Inspect initialization/teardown, priority, TLS, stack reservations, target cfg and feature graph; measure peak RAM/latency under load.
+12. **Follow-up checks:** Candidate runtime/thread/memory subsystem pending architecture and benchmarks.
+13. **RustChunk implementation mapping:** Review unsafe/native code and licenses; build supported ABIs; stress TLS/thread lifecycle; benchmark RAM, pauses, battery and crashes on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0115 — `crates/horizon-world/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `61fa5984344185f89d15d288662887448976a0bb`
+3. **Size:** 1363 bytes (pinned Git tree)
+4. **Coverage:** 1–44 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Horizon world-data crate for NBT, region files and chunk storage, with world and parity executables.
+6. **Dependencies / cross-references:** libm, serde/JSON, SHA-2, postcard, core/assets/threads, flate2/lz4, xxhash; rustix Unix and cap-std Windows.
+7. **Implementation / logic:** Declares central world formats and cross-platform file access plus parity tools; algorithms and test outcomes are not exposed by manifest.
+8. **Findings:** World/chunk/NBT are central gameplay domains, so this boundary is highly relevant.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Version-specific; License-review-required; **Qualifiers:** Study and selectively adapt the world-data boundary; validate serialization/compression/storage against vanilla 1.20.1.; **Reason:** Snapshot is 26.3-labelled; world storage, registries and generation may differ; no 1.20.1 proof.
+11. **Target-version implications:** Inspect NBT codecs, Anvil regions, chunk serialization, compression IDs, generation, atomicity and parity fixtures vs 1.20.1.
+12. **Follow-up checks:** Candidate world/persistence subsystem separate from rendering and storage UI.
+13. **RustChunk implementation mapping:** Verify source/dependency licenses; compare 1.20.1 fixtures; fuzz corrupt NBT/regions; test safe writes, roundtrips and A22 storage.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0116 — `crates/starling-account/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `65ffb123011d8b4e968584856b5896d8f890eca0`
+3. **Size:** 764 bytes (pinned Git tree)
+4. **Coverage:** 1–20 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Starling in-game Microsoft sign-in: device code, Xbox Live/XSTS, Minecraft services, ownership checks, official game-file fetch and phone-side Java runtime preparation.
+6. **Dependencies / cross-references:** ureq TLS/JSON, serde/JSON, SHA-1/SHA-2, lzma-rs, tar and getrandom.
+7. **Implementation / logic:** Authentication/ownership/download boundary; manifest does not prove token security, ownership decisions, endpoint handling or redistribution terms.
+8. **Findings:** Potentially relevant to a lawful player-owned game-file path, but separate from core runtime.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Security-review-required; License-review-required; Version-specific; **Qualifiers:** Study the ownership/preparation model; do not assume upstream flow is compatible or authorized for RustChunk.; **Reason:** File URLs/version pins may be for 26.3; 1.20.1 needs independent version and ownership verification.
+11. **Target-version implications:** Inspect token redaction, device-code polling, OAuth/XSTS validation, ownership, download integrity, cache lifetime and Java runtime extraction.
+12. **Follow-up checks:** Optional account and lawful game preparation boundary isolated from game core.
+13. **RustChunk implementation mapping:** Review platform terms; prove 1.20.1 ownership/version path; threat-model tokens; verify hashes/archive safety; never commit secrets or tokens.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0117 — `crates/starling-catalog/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `010b80a92ec90cfbd843a45e739ded3b423b8a96`
+3. **Size:** 914 bytes (pinned Git tree)
+4. **Coverage:** 1–23 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Android-side mod catalog derived from a desktop launcher browser: search, compatibility, checked downloads and installs.
+6. **Dependencies / cross-references:** horizon-mod-package index, platform, port-pack; image decoding, serde/JSON, SHA-1/SHA-2, TLS HTTP and ZIP.
+7. **Implementation / logic:** Concerns mods/catalog content, not vanilla game files; adds remote downloads, archive parsing and package trust.
+8. **Findings:** Not needed for first vanilla Android playable.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Security-review-required; License-review-required; **Qualifiers:** Keep third-party mod catalog/download outside first milestone.; **Reason:** Catalog compatibility claims are upstream-specific; no 1.20.1 vanilla evidence.
+11. **Target-version implications:** No first-milestone action; future review authenticity, publisher identity, hashes, archive limits, rollback and target-version mapping.
+12. **Follow-up checks:** Separate optional mod catalog service.
+13. **RustChunk implementation mapping:** Review endpoint/publisher trust/licenses; validate signatures/checksums, path traversal and decompression limits; consent/rollback; verify 1.20.1 support.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0118 — `packaging/android/AndroidManifest.xml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e2a80670c25fb32096f01cffc89849fd08984d5d`
+3. **Size:** 9424 bytes (pinned Git tree)
+4. **Coverage:** 1–152 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Android manifest template defining launcher/game/diagnostics activities, process boundaries, foreground service, file/update providers, intent filters and permissions.
+6. **Dependencies / cross-references:** Android package manager, NativeActivity JNI metadata for horizon_android, WorkService, UpdateProvider and GameFolderProvider.
+7. **Implementation / logic:** Declares broad storage/install/network/foreground/notification/vibration/audio permissions; requires Vulkan feature while touchscreen is optional; multiple exported components and providers need explicit security review.
+8. **Findings:** High relevance as a packaging map, but Starling's permission model is broader and its component names/platform decisions are project-specific.
+9. **RustChunk relevance:** Rewrite required
+10. **Decision:** **Primary:** Reference; Version-specific; Security-review-required; **Qualifiers:** Use activity/process/provider separation as a reference; create a least-privilege RustChunk manifest and capability fallback.; **Reason:** Vulkan requirement may exclude devices lacking the feature; SDK and permissions need validation on supported Android versions/A22.
+11. **Target-version implications:** Trace each permission/component to its caller; inspect exported components, URI grants, intent validation, foreground behavior, Vulkan fallback and scoped storage.
+12. **Follow-up checks:** Android component graph and permission policy designed for RustChunk.
+13. **RustChunk implementation mapping:** Justify every permission; test provider/intent spoofing and URI grants; verify Vulkan/OpenGL fallback and install on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0119 — `packaging/android/bedrock-controls.json`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2f97af93b8a6e96d1c36b1c2cb1a2ecfc7eb83b9`
+3. **Size:** 15723 bytes (pinned Git tree)
+4. **Coverage:** 1–400 and 401–424 EOF (consecutive, non-overlapping ranges); JSON read completely; referenced PNGs not fetched/rendered; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** JSON integrity manifest listing touch-control/UI image paths, Git blob identifiers, SHA-256 digests and byte sizes, plus a license digest.
+6. **Dependencies / cross-references:** References GUI/touch assets, an upstream revision ID, Git blob SHAs, SHA-256 values and sizes; LICENSE.md digest.
+7. **Implementation / logic:** Read completely in ranges 1–400 and 401–424. This validates manifest text only; referenced PNGs were not fetched/rendered, so visual review or image-hash verification is not claimed.
+8. **Findings:** Useful checksum-manifest pattern for touch/UI assets; actual image content and Bedrock-derived designs are not approved for reuse.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; License-review-required; Optional-future; **Qualifiers:** Use manifest integrity mechanics if needed, but source/create RustChunk touch art and inspect each asset separately.; **Reason:** Paths/revision are upstream-specific and do not demonstrate controls work in 1.20.1.
+11. **Target-version implications:** Fetch/hash each referenced image, render it, check source revision/license, trace asset loading and touch mapping.
+12. **Follow-up checks:** Optional touch/UI asset integrity catalogue.
+13. **RustChunk implementation mapping:** Verify every referenced file against Git blob and SHA-256; visually review all images; confirm ownership/license/attribution; test mapping/scaling on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0120 — `packaging/android/build-server.txt`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8f2b19fbd8903144696a7f00b0bdd9611ddcffad`
+3. **Size:** 53 bytes (pinned Git tree)
+4. **Coverage:** 1–1 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Single-line pointer to an external HTTPS build-service endpoint.
+6. **Dependencies / cross-references:** URL is starling-compile.starling-client.workers.dev.
+7. **Implementation / logic:** Only an endpoint locator; no service code, authentication, uploaded-input handling, retention, signing or trust model is described. Endpoint was not contacted.
+8. **Findings:** No first-playable need; external building would introduce supply-chain/source-exposure dependency.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Optional-future; Security-review-required; **Qualifiers:** Do not send source or secrets to this endpoint without independent trust verification.; **Reason:** Endpoint presence is not evidence of 1.20.1 support or a successful build.
+11. **Target-version implications:** If ever considered, inspect ownership, authentication, uploaded data, logging, artifact provenance, signing and reproducibility; do not invoke during audit.
+12. **Follow-up checks:** No core pillar; prefer reproducible user-controlled build infrastructure.
+13. **RustChunk implementation mapping:** Verify operator/domain ownership, source exposure, credential handling, isolation, artifact signatures and retention before any use.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0121 — `packaging/android/build_apk.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3cc95699758969ae6d189fe16a08a5569038577f`
+3. **Size:** 30659 bytes (pinned Git tree)
+4. **Coverage:** 1–400 and 401–594 EOF (consecutive, non-overlapping ranges); full script read, not executed; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Python pipeline builds Horizon Android NativeActivity library, Java launchers/assets and packages/signs an APK.
+6. **Dependencies / cross-references:** Python stdlib; Android SDK/NDK, cargo-ndk, Rust ARM64 target, JDK/javac/keytool/apksigner; horizon-android, Java launchers, optional GPU hooks/Rust dylibs.
+7. **Implementation / logic:** Read 1–400 and 401–594 EOF. Pins Starling 0.9.0, min SDK 26, target SDK 35, NDK 28.2.13676358, Build Tools 35.0.0, platform 36 and defaults ARM64. Uses 16-KB page alignment, emulated TLS/build-std flags, RUSTC_BOOTSTRAP=1 and disables incremental; includes debug-signing fallback. Script was not executed.
+8. **Findings:** Highly relevant build/packaging reference, but tightly coupled to upstream workspace, version, toolchain and native runtime.
+9. **RustChunk relevance:** Rewrite required
+10. **Decision:** **Primary:** Reference; Version-specific; Security-review-required; License-review-required; **Qualifiers:** Use build stages as a checklist, but make RustChunk's own pinned, reproducible 1.20.1 pipeline.; **Reason:** Script settings do not establish 1.20.1 build success or Galaxy A22 compatibility.
+11. **Target-version implications:** Trace cargo-ndk, NativeActivity, prepare-kit, JDK/exporter pins, API/ABI, ELF alignment, native libraries and signing; later run in controlled environment.
+12. **Follow-up checks:** Android native build, preparation, packaging and signing stages separately verified.
+13. **RustChunk implementation mapping:** Audit tool/licenses; reproduce clean build; keep keystores/passwords out of repo; verify APK/ELF/ABI/alignment/signature and test install/gameplay on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0122 — `packaging/android/java/io/github/juanluci/starling/DiagnosticsActivity.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a08a736b379cdf96f484c12af91894cc18f35364`
+3. **Size:** 17464 bytes (pinned Git tree)
+4. **Coverage:** 1–341 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Separate-process diagnostics/recovery activity: view/export/share reports, retry startup, choose graphics API and reset custom GPU driver.
+6. **Dependencies / cross-references:** Android Activity/UI/file APIs, executor, JNI makeReport into horizon_android, GameFolder/StartupRecovery and content URI provider.
+7. **Implementation / logic:** Lazy-loads native library; persistent single-thread executor is justified in comments by allocator thread-identity crashes. Reads/writes graphicsApi settings and exports diagnostic ZIPs; report contents/redaction are not established here.
+8. **Findings:** Useful recovery/diagnostics pattern, but bridge and exported diagnostics require independent privacy/security review.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Security-review-required; Privacy-review-required; **Qualifiers:** Consider isolated recovery UI, but do not reuse JNI/export behavior before inspecting report contents.; **Reason:** GPU selectors/native library hooks are upstream-specific; no 1.20.1 graphics success is evidenced.
+11. **Target-version implications:** Inspect makeReport, ZIP contents/redaction, URI grants, process lifecycle, recovery flags and allocator thread contract.
+12. **Follow-up checks:** Optional Android diagnostics/recovery outside game startup path.
+13. **RustChunk implementation mapping:** Review reports for usernames/paths/tokens/world data; test URI permissions/crashes; redact secrets; validate GPU fallback and thread lifecycle on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0123 — `packaging/android/java/io/github/juanluci/starling/DisplayPreferences.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `c22687016bab695f38ee38e215360a653a4774e6`
+3. **Size:** 8186 bytes (pinned Git tree)
+4. **Coverage:** 1–170 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Applies display preferences on UI thread: orientation, sensor rotation, display cutouts/insets and aspect-ratio fitting.
+6. **Dependencies / cross-references:** Android Activity/window/display APIs, OrientationEventListener, WindowInsets, DisplayCutout and WindowMetrics; calls StarlingActivity methods.
+7. **Implementation / logic:** SDK-guards newer window APIs; computes safe display area and adjusts window bounds/gravity for cutouts/aspect ratios. Renderer surface resize integration is elsewhere.
+8. **Findings:** Relevant display-management pattern for landscape Android game, but tied to StarlingActivity and needs device validation.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Version-specific; **Qualifiers:** Port policy concepts behind RustChunk's Android adapter; design lifecycle and native surface callbacks separately.; **Reason:** SDK-dependent display behavior; no renderer surface recreation or A22 success demonstrated.
+11. **Target-version implications:** Trace callers, config changes, surface resize, orientation modes and cutout reports; test rotation, bars, keyboard and aspect ratios.
+12. **Follow-up checks:** Android display/orientation/window adapter coordinated with native surface lifecycle.
+13. **RustChunk implementation mapping:** Test API guards, rotation/insets/cutouts, surface recreation, keyboard/scaling and renderer recovery on A22.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0124 — `packaging/android/java/io/github/juanluci/starling/GameActivity.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `75a2b5ef05b1605de430fc04c8338854897c2d5d`
+3. **Size:** 185 bytes (pinned Git tree)
+4. **Coverage:** 1–4 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Minimal named game activity component; final class extends StarlingActivity without additional methods.
+6. **Dependencies / cross-references:** StarlingActivity bridge and AndroidManifest activity declaration.
+7. **Implementation / logic:** A named subclass used for manifest/launcher wiring; no independent game/render/input logic.
+8. **Findings:** Low standalone value; matters only as an Android component identity pattern.
+9. **RustChunk relevance:** Unnecessary
+10. **Decision:** **Primary:** Reference; Version-specific; **Qualifiers:** Do not treat this wrapper as a subsystem; choose RustChunk activity boundaries on its own lifecycle.; **Reason:** Native library/JNI wiring is upstream-specific and not in this class.
+11. **Target-version implications:** Trace manifest reference, inheritance and JNI lifecycle in StarlingActivity; test cold start/resume/finish.
+12. **Follow-up checks:** No gameplay pillar; only a named activity wrapper if RustChunk requires it.
+13. **RustChunk implementation mapping:** Verify exported status, intent handling, JNI ownership, SDK compatibility and cold/resumed lifecycle on device.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0125 — `packaging/android/java/io/github/juanluci/starling/GameFolder.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `587ac00b14a85cbe4cd931cb70f8c7f1e2a8f3d5`
+3. **Size:** 10880 bytes (pinned Git tree)
+4. **Coverage:** 1–285 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
+5. **Purpose:** Maps the game directory into Android DocumentsProvider model with stable IDs across shared/private storage, player-file allow-list and create/rename/delete operations.
+6. **Dependencies / cross-references:** Android Java file/NIO APIs, GameFolderProvider, shared-folder selection, game-side allow-lists; comment references tests/test_android_game_folder.py.
+7. **Implementation / logic:** Rejects symlinks/invalid path segments, canonicalizes for containment, limits app-private root entries, avoids overwrite on rename and deletes via walkFileTree. Comment says tests run on computer; no test run in this review.
+8. **Findings:** Useful Android storage-safety pattern, but policy and provider integration are Starling-specific.
+9. **RustChunk relevance:** Adaptable
+10. **Decision:** **Primary:** Reference; Security-review-required; Version-specific; **Qualifiers:** Use as a security design reference, implementing scoped storage and path protections independently.; **Reason:** Android API behavior and player-file allow-list differ from RustChunk requirements; no device test evidence.
+11. **Target-version implications:** Inspect provider/native android.rs; test symlinks, traversal, canonicalization races, migration, delete behavior and scoped storage.
+12. **Follow-up checks:** Android game-data directory/provider boundary with explicit allow-list.
+13. **RustChunk implementation mapping:** Review TOCTOU/symlink defenses and URI grants; run traversal/property tests; test shared/private storage/world saves on A22; ensure deletes/backups cannot escape.
+14. **Evidence required before adoption:** undefined
 15. **Completion state:** COMPLETE_STATIC

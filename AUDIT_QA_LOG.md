@@ -275,3 +275,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion documents:** Index, Continuity and Selection Register show 100/200; same Ledger path remains active.
 - **Git integrity:** Audit branch ref `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Disposition:** **PASS**. Checkpoint 5 (0101–0125) may proceed under the existing Global authorization. No renewed permission is required.
+
+## 2026-11-29 — Checkpoint 5 source review 0101–0125 (read-back pending)
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Scope:** Rows 0101–0125: 17 workspace crate manifests and 8 Android packaging/Java files. Blob SHAs and byte sizes matched the frozen TSV. All source files were completely read through EOF; `bedrock-controls.json` was read in ranges 1–400 and 401–424; `build_apk.py` was read in ranges 1–400 and 401–594. No external build service was contacted, no APK build script was executed, and no referenced image assets were rendered.
+- **Ledger:** Appended records 0101–0125 to the same canonical `AUDIT_LEDGER_1_200.md`; each record has fields 1–15 in order and COMPLETE_STATIC state. Record 0119 covers manifest text only, not referenced PNG contents; record 0121 is static code review, not build evidence.
+- **Selection:** Rows 0101–0125 marked COMPLETE_STATIC; rows 0126–0200 remain UNREVIEWED. Cumulative 125/200; 75 remain; the 11,527 blobs outside this authorization remain queued.
+- **Important observations:** The protocol manifest explicitly identifies Minecraft Java 26.3 protocol version 777, not RustChunk's 1.20.1 target. The Android manifest declares broad storage/install permissions and a Vulkan requirement; RustChunk needs its own least-privilege and capability policy. The build script's pinned toolchain does not establish successful compilation or device operation.
+- **Companion documents:** Index, Continuity, Selection Register and TSV updated to 125/200; checkpoint 5 awaits read-back QA.
+- **Git controls:** Audit branch `audit/initial-review`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; commit uses expected parent and non-force ref update.
+- **Read-back:** Pending; checkpoint 6 must not start until a PASS event is recorded.

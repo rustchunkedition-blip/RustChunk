@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0100 are complete across four 25-file checkpoints; IDs 0101–0200 remain unreviewed. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
+The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0125 are complete across five 25-file checkpoints; IDs 0126–0200 remain unreviewed. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
 
 ## Project and source pins
 
@@ -44,7 +44,7 @@ The first global source-review selection is frozen in:
 
 Selection size: **200 of 11,727 blobs**. Remaining queue: **11,527 blobs**, retained in `STARLING_TREE_MANIFEST.tsv`. The selection is a focused Android build/startup/runtime tranche, not the first 200 paths in global lexical order. The TSV row order is the only authoritative order: group order first, then case-sensitive ordinal path order within each group.
 
-Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0050 have complete static-review Ledger records; rows 0051–0200 remain UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
+Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0125 have complete static-review Ledger records; rows 0126–0200 remain UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
 
 For text files, every logical line must be read exactly once through EOF; files over 400 lines use consecutive, non-overlapping chunks no larger than 400 lines, with the final chunk verified against EOF. A missing, duplicate, truncated, or unverified range is not complete. For binary files, record actual complete parser/renderer/playback coverage.
 
@@ -77,7 +77,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0100 (100 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 50 present records are COMPLETE_STATIC; checkpoints 1 and 2 are QA PASS. No runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0125 (125 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 125 present records are COMPLETE_STATIC; checkpoints 1–4 are QA PASS and checkpoint 5 is pending read-back QA. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
@@ -85,8 +85,9 @@ For text files, every logical line must be read exactly once through EOF; files 
 | 0026–0050 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `2808637d1989310a974a9c995381a9e228dc828a`) |
 | 0051–0075 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `5799b956be52820347dd4ca84afb4abdf1608f16`) |
 | 0076–0100 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`) |
-| 0101–0200 | 100 | 0 | FROZEN / UNREVIEWED |
-| **Total** | **200** | **100** | **100 complete; 100 remaining** |
+| 0101–0125 | 25 | 25 | COMPLETE_STATIC — pending read-back QA |
+| 0126–0200 | 75 | 0 | FROZEN / UNREVIEWED |
+| **Total** | **200** | **125** | **125 recorded; 75 remaining** |
 
 ## Decision changes and corrections
 
