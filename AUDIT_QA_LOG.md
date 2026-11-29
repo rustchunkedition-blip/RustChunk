@@ -424,3 +424,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Cross-document repair:** the first freeze commit omitted the Index update. This was caught during read-back before source review began; the Index and Ledger template are being corrected in this follow-up commit. No source files have been read under this grant yet.
 - **Branch:** `audit/initial-review`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Disposition:** freeze content and source selection PASS; cross-document freeze QA remains pending until the follow-up Index/template read-back. Do not begin source review before that verification.
+
+
+## 2026-11-29 — Checkpoint 1 source review 0201–0225
+
+- **Scope:** first 25 records of the active Exceptional 100 grant; game executable entry and tests, core biome seed/zoom, density graph/samplers, dimensions/game mode, geometry/movement, identifiers, JSON/NBT, NBT, and base noise/FBM/Perlin/Simplex.
+- **Source verification:** each selected blob SHA and byte size match the frozen TSV and pinned recursive tree. Text files were read through EOF; files over 400 lines were re-read in consecutive non-overlapping chunks of at most 400 lines.
+- **Coverage:** 0201–0225 recorded in the single cumulative Ledger `AUDIT_LEDGER_201_300.md`; corresponding TSV rows marked COMPLETE_STATIC.
+- **Static risks noted:** daily integration tests can silently skip when prepared resources are absent; launch_api scratch path is predictable and recursively removed; density graph codecs are incomplete and registry identifier validation is not enforced; zero gradient period and zero blended-noise factors need validation; NBT network reader `read_network` does not install the exact heap quota despite `Limits::network()` naming; SNBT typed arrays cast without explicit type/range rejection; geometry/movement require 1.20.1 differential validation; moved-block stress test runs 2,000,000 iterations in ordinary test mode.
+- **Execution boundary:** no Cargo tests, ignored daily tests, benchmarks, builds, APKs or device runs were executed. Findings are static only.
+- **Disposition:** source review prepared; checkpoint commit and read-back QA pending.

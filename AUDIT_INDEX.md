@@ -104,6 +104,16 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 - Sole Ledger: `AUDIT_LEDGER_201_300.md`.
 - Focus: game entry, core primitives, protocol wire/adapter, world/chunk state, items/assets.
 - Source pin remains Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
-- Status at scope freeze: 0/100 reviewed; all 100 rows UNREVIEWED; four 25-file checkpoints planned.
+- Status: 25/100 COMPLETE_STATIC; checkpoint 1 (0201–0225) committed, read-back QA pending; 75 rows remain UNREVIEWED. Four 25-file checkpoints planned.
 - No file content from this 100-file selection has been reviewed at scope-freeze time.
 - Previous grant 0001–0200 remains complete and globally QA PASS. Do not reopen it except for a separately logged correction.
+
+
+### Checkpoint status — Exceptional 100
+| IDs | Count | COMPLETE_STATIC | QA |
+|---|---:|---:|---|
+| 0201–0225 | 25 | 25 | Commit/read-back pending |
+| 0226–0250 | 25 | 0 | Not started |
+| 0251–0275 | 25 | 0 | Not started |
+| 0276–0300 | 25 | 0 | Not started |
+| **Total** | **100** | **25** | **Checkpoint 1 pending QA** |
