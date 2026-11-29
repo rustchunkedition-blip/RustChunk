@@ -225,3 +225,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Current progress:** 50/200 records present; checkpoints 1 and 2 previously passed read-back QA. Records 0051–0200 remain authorized and pending; no new authorization is needed at 50, 100 or 150.
 - **Ledger validation before commit:** 50 sequential record IDs, 15 ordered fields per record, field 14 populated, no undefined/placeholders; source paths remain mapped to the frozen selection TSV.
 - **Read-back status:** Pending verification of the consolidation commit and all companion document blobs.
+
+## 2026-11-29 — Single-Ledger consolidation read-back QA: PASS
+
+- **Consolidation commit:** `8f320157240ea03aaff6a421f34dbdfca6966af5`; parent `d1a602640565de8502147541bf1f77fff3869855`.
+- **Canonical Ledger:** `AUDIT_LEDGER_1_200.md`; read back in full. Blob SHA `b4d9795b1ed9cf1881b4132cab4ed73859fa5760` matches the committed blob. Verified 50 records, IDs 0001–0050 sequential and unique, every record has exactly fields 1–15 once and in order, field 14 is non-empty, and no undefined/placeholder values remain.
+- **Source-to-selection check:** All 50 Ledger IDs, source paths, source blob SHAs and byte sizes match TSV rows 0001–0050 exactly; zero mismatches. Selection TSV contains 200 unique rows: 50 COMPLETE_STATIC and 150 UNREVIEWED. The remaining 11,527 blobs outside this authorization remain queued.
+- **Companion documents:** Read-back blob SHAs match the blobs written in the consolidation commit: `AUDIT_INDEX.md` `c04090d6bca46fc90c37c93a5d365f2bcf9b0748`; `AUDIT_CONTINUITY.md` `0b567123b7cecd019d641510f9e673b2647a3d81`; `AUDIT_PROTOCOL.md` `9043cc44b74ec447fbb099cadc7b13d071aa921e`; `AUDIT_LEDGER_TEMPLATE.md` `35c8e1f8996327d9566d1d4d52eef512c2c4f9e8`; `STARLING_SELECTION_REGISTER.md` `f1a68bccba1f2ae9c30aae31a6f368db4e78f757`; `AUDIT_QA_LOG.md` pending this event at `ef80486a6fb8242c9cae1fbe0bd5186125ad96c9`.
+- **Split-file retirement:** `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md` both return 404 on the active branch. Their prior commits remain in Git history; no records were lost.
+- **Git integrity:** Audit branch ref pointed to `8f320157240ea03aaff6a421f34dbdfca6966af5`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No Rulesets or classic Branch Protection settings were created or changed, per user decision.
+- **Disposition:** **PASS** for Ledger consolidation, full-file read-back, 15-field schema, source/TSV alignment, companion-file read-back, split-file retirement, commit ancestry, branch state and main immutability. No build, test, APK, device launch, gameplay, license clearance, architecture-pillar approval or implementation is claimed.
