@@ -960,7 +960,7 @@
 |---|---|---|
 | 1 | 0001–0025 | COMPLETE_STATIC — PASS |
 | 2 | 0026–0050 | COMPLETE_STATIC — PASS |
-| 3 | 0051–0075 | NOT STARTED |
+| 3 | 0051–0075 | COMPLETE_STATIC — pending read-back QA |
 | 4 | 0076–0100 | NOT STARTED |
 | 5 | 0101–0125 | NOT STARTED |
 | 6 | 0126–0150 | NOT STARTED |
@@ -968,3 +968,453 @@
 | 8 | 0176–0200 | NOT STARTED |
 
 The filename represents the full authorization range, not the number of records currently present. Progress is determined from the actual record IDs, Index, selection TSV and QA log. Keep all records 0001–0200 in this single file.
+
+## 0051 — `crates/horizon-client-core/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ebb60626ac9a6f2dbe68ffd19b53b5476f1d3e0d`
+3. **Size:** 687 bytes (pinned Git tree)
+4. **Coverage:** 1–21 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Lowest client data layer for chat/translations, SNBT/NBT, scoreboard, boss bars, game rules, registry and particle tables.
+6. **Dependencies / cross-references:** horizon-assets, horizon-core, horizon-world; serde_json raw_value; test-language-publication.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Version-sensitive registry/NBT/game-rule schemas; manifest does not prove parser correctness.
+9. **RustChunk relevance:** Potential client-domain data layer for text/world presentation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; **Reason:** Keep boundary; rebuild/validate schemas for 1.20.1.
+11. **Target-version implications:** Snapshot is 26.3-labelled; no 1.20.1 compatibility evidence.
+12. **Follow-up checks:** Trace types/callers; compare NBT, registry, scoreboard, boss bars and game rules with 1.20.1 fixtures.
+13. **RustChunk implementation mapping:** Client-domain data separate from input and rendering.
+14. **Evidence required before adoption:** Verify provenance/licenses; compare 1.20.1 schemas; test parsers/integration and clean build; inspect artifact and A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0052 — `crates/horizon-client-input/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4e583d03d31f7ea129d4b427a94b356b2798924e`
+3. **Size:** 1033 bytes (pinned Git tree)
+4. **Coverage:** 1–32 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Input layer for key bindings, mouse, controllers, clipboard and window options.
+6. **Dependencies / cross-references:** winit 0.30.13; local macros/engine-slots/client-core; optional DualSense; dev theme; arboard only non-Android.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Manifest says no Android arboard backend; platform clipboard is used in clipboard.rs. Touch/gesture implementation is not established.
+9. **RustChunk relevance:** Directly relevant to mobile controls; phone-first path needs separate trace.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Reference; Version-specific; **Reason:** Reuse separation only; design Android touch/gesture/clipboard independently.
+11. **Target-version implications:** Dependencies do not prove Android touch support or 1.20.1 behavior.
+12. **Follow-up checks:** Inspect Android events/lifecycle, clipboard, touch/virtual controls, keyboard/controller; test A22.
+13. **RustChunk implementation mapping:** Android input adapter to game actions.
+14. **Evidence required before adoption:** Trace code/permissions; test touch, keyboard and controller; validate dependencies and APK.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0053 — `crates/horizon-client-lib/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2d3ab08b196f0f813ea1c2fbf01273f2fd40feed`
+3. **Size:** 11938 bytes (pinned Git tree)
+4. **Coverage:** 1–281 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Reusable client systems, control tool and parity probes; lib source redirects into horizon-client/client_lib.rs.
+6. **Dependencies / cross-references:** Build dep game-discovery; local client/core/render/input/world/protocol/server/mod/telemetry/preparation crates; wgpu/winit/naga and serialization/network/compression deps; OS-specific deps.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Broad graph combines client, server, mod, launcher, telemetry and tests. Feature/target gates matter; manifest does not prove all combinations build.
+9. **RustChunk relevance:** Useful map of coupling, but full dependency graph is not a RustChunk requirement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Retain useful boundaries but reduce deps for minimal 1.20.1 Android.
+11. **Target-version implications:** Modern graphics/window deps and 26.3-derived systems do not prove 1.20.1.
+12. **Follow-up checks:** Trace imports/callers; classify deps first-milestone/optional/desktop/test; inspect features/build scripts.
+13. **RustChunk implementation mapping:** Client services layer decomposed into testable modules.
+14. **Evidence required before adoption:** Create SBOM/license review; prove minimal 1.20.1 clean build; run tests/parity; inspect APK/ELF and validate A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0054 — `crates/horizon-client-render/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e42e6cde776c819c7ad32f4662eaee0b501219a0`
+3. **Size:** 5280 bytes (pinned Git tree)
+4. **Coverage:** 1–109 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Client world presentation: chunks, meshing, lighting, streaming, renderer, HUD, menus and settings; no gameplay per description.
+6. **Dependencies / cross-references:** Local client/core/input/world, assets, shader, mod, theme, item, protocol/system crates; wgpu/winit/naga; decoders and optional audio; OS target sections.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Wide graphics package declares Vulkan/Metal/WGSL, DX12 and GLES paths; not proof of Android surface creation or GPU success.
+9. **RustChunk relevance:** Rendering/chunk presentation are core concepts; backend needs separate validation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Use presentation boundary; validate renderer, formats and Android backend independently.
+11. **Target-version implications:** Upstream 26.3/wgpu 30 does not prove 1.20.1 or A22 support.
+12. **Follow-up checks:** Trace surface/swapchain, meshes, shaders, textures and screens; test Android wgpu/memory/GPU.
+13. **RustChunk implementation mapping:** Graphics layer separate from simulation and touch input.
+14. **Evidence required before adoption:** Audit asset/codec licenses; build Android renderer; test 1.20.1 fixtures, surface recreation, memory/performance on A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0055 — `crates/horizon-client/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `13680d1fe1f1d7f1381880cf0df5181b5c2d6ccf`
+3. **Size:** 12171 bytes (pinned Git tree)
+4. **Coverage:** 1–215 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Horizon native development client; aggregates client systems and platform dependencies.
+6. **Dependencies / cross-references:** Client/lib/core/input/render and related crates; Android winit NativeActivity, jni, starling-catalog/account, horizon-port-pack, url/image; build deps game-discovery/mod-api-gen.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Android cfg declares NativeActivity/JNI-related deps, not successful APK/runtime. Horizon extras, mods and account/catalog may exceed minimal vanilla scope; upstream-parallel-mobs is explicitly not to enable.
+9. **RustChunk relevance:** High-value map of upstream Android entry and launcher coupling.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Use Android composition points as discovery references; design RustChunk entry/features independently.
+11. **Target-version implications:** Android dependencies are declarations only; no 1.20.1 launch/gameplay proof.
+12. **Follow-up checks:** Trace main/android/activity/JNI, build.rs and packaging; separate offline vanilla startup from extras/account services.
+13. **RustChunk implementation mapping:** Android executable/application composition boundary.
+14. **Evidence required before adoption:** Review licenses and lawful 1.20.1 input; reproducible ARM64 build; inspect APK/ELF/signature; test lifecycle/input/render/gameplay on A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0056 — `crates/horizon-command/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fd3d3a43012ec4316314dc609b02383e15154b7f`
+3. **Size:** 566 bytes (pinned Git tree)
+4. **Coverage:** 1–17 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Vanilla-style command tree, argument types, selectors, parsing, suggestions and network tree representation.
+6. **Dependencies / cross-references:** horizon-client-core, horizon-core, horizon-items, horizon-protocol, horizon-world.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Compact boundary; registrations, argument semantics, permissions and wire encoding are not shown and are version-sensitive.
+9. **RustChunk relevance:** Useful if command parsing/suggestions are in scope, not required merely to boot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; **Reason:** Keep boundary but validate grammar/selectors/packet representation against 1.20.1.
+11. **Target-version implications:** 26.3-labelled source does not establish 1.20.1 command/protocol compatibility.
+12. **Follow-up checks:** Inspect parser, selectors, registrations, permissions and serializers against 1.20.1 fixtures.
+13. **RustChunk implementation mapping:** Optional command service behind game/world/protocol interfaces.
+14. **Evidence required before adoption:** Check license; test syntax/selectors, malformed inputs and network encoding with 1.20.1 fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0057 — `crates/horizon-core/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d00f81c969cdd700f719672bbbfab9bc63cfb21b`
+3. **Size:** 928 bytes (pinned Git tree)
+4. **Coverage:** 1–43 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Horizon simulation foundations with parity utilities.
+6. **Dependencies / cross-references:** libm 0.2.16, serde/json; six parity binaries for general, tick, geometry, noise, density and float-log.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** rng-trace records LegacyRandom call sites; parity binaries indicate comparison tooling, not passing tests or validated outputs.
+9. **RustChunk relevance:** High-value reference for simulation-core and deterministic parity strategy.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; Test-only; **Reason:** Reuse separation/testing approach, not algorithms/constants without proof.
+11. **Target-version implications:** Snapshot 26.3-labelled; RNG/numeric/world-generation behavior may differ from 1.20.1.
+12. **Follow-up checks:** Inspect algorithms, parity oracles and fixture provenance; compare authoritative 1.20.1 behavior.
+13. **RustChunk implementation mapping:** Core domain logic with isolated parity harnesses.
+14. **Evidence required before adoption:** Check license; establish 1.20.1 oracle outputs; add deterministic edge/property tests and clean builds.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0058 — `crates/horizon-cosmetics/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `be76c8d0c39acf77cdf11e3c1037818c8e618d8a`
+3. **Size:** 593 bytes (pinned Git tree)
+4. **Coverage:** 1–19 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Horizon cosmetics on player models: bone attachment, animation and fetched/cached appearance data.
+6. **Dependencies / cross-references:** horizon-addresses, base64, glam, png, serde/json, ureq TLS; MIT declaration.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Remote cosmetics add service, privacy and asset provenance questions; not vanilla gameplay.
+9. **RustChunk relevance:** Not needed first milestone; concepts may be future reference.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; License-review-required; **Reason:** Adds no requirement for initial vanilla Android playability.
+11. **Target-version implications:** Upstream model/services not mapped to 1.20.1; MIT does not clear third-party assets.
+12. **Follow-up checks:** No first-milestone action; future review endpoints, consent/cache, assets and model mapping.
+13. **RustChunk implementation mapping:** No first-playable pillar; keep remote cosmetics outside core.
+14. **Evidence required before adoption:** Check per-file/asset licenses, endpoint/TLS/consent/privacy/cache and 1.20.1 model compatibility.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0059 — `crates/horizon-discord/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `68d06f62cadf4bfb933460caeed01d5643e8232f`
+3. **Size:** 377 bytes (pinned Git tree)
+4. **Coverage:** 1–15 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Discord Rich Presence showing “Playing Horizon”.
+6. **Dependencies / cross-references:** horizon-platform, log, serde_json; native-client docs.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Ancillary social integration adds external account/platform surface; Android IPC is not declared.
+9. **RustChunk relevance:** No contribution to vanilla gameplay or basic Android launch.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; **Reason:** External Rich Presence is not first-milestone requirement.
+11. **Target-version implications:** No Minecraft-version implication; platform support/IPC unverified.
+12. **Follow-up checks:** No first-milestone action; future review IPC, permissions, offline/mobile behavior.
+13. **RustChunk implementation mapping:** Keep presence adapter outside simulation/startup-critical path.
+14. **Evidence required before adoption:** Review platform terms/support, licenses, privacy/consent, offline behavior and Android background limits.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0060 — `crates/horizon-dualsense/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9574e40ffd5ae1b469946034f1c2ddf9c63614c3`
+3. **Size:** 912 bytes (pinned Git tree)
+4. **Coverage:** 1–23 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** DualSense HID output: rumble, adaptive triggers, lightbar and player LEDs.
+6. **Dependencies / cross-references:** log; hidapi/cpal under cfg(not iOS); hidapi linux-static-hidraw and macos-shared-device.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Optional input dependency; broad non-iOS condition does not prove Android HID/audio backend or linking; unnecessary for touch baseline.
+9. **RustChunk relevance:** Optional peripheral feedback, not basic Android play requirement.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Version-specific; License-review-required; **Reason:** Defer haptics until core touch playability works.
+11. **Target-version implications:** Android is covered by cfg(not iOS), but backend/ABI support is unproven.
+12. **Follow-up checks:** Trace feature/callers; inspect hidapi/cpal support, static linking and Android linker output.
+13. **RustChunk implementation mapping:** Optional controller output adapter separate from core input events.
+14. **Evidence required before adoption:** Audit HID/audio/C licenses; compile Android ABIs; inspect ELF; test controller feedback/fallback on A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0061 — `crates/horizon-engine-slots/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5c711deb9ca8f6b204ef5533ad0bd826b75bfe68`
+3. **Size:** 433 bytes (pinned Git tree)
+4. **Coverage:** 1–19 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Engine slots package for upstream mod API/generated vocabulary.
+6. **Dependencies / cross-references:** horizon-mod-vocab, build-time horizon-mod-api-gen; listener-fixture and wasm-guest; publish=false.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Mod extension infrastructure and guest/listener fixtures, not vanilla logic.
+9. **RustChunk relevance:** Outside first milestone unless a reviewed dependency proves mandatory.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Test-only; **Reason:** Mod guest slots add complexity without minimum vanilla value.
+11. **Target-version implications:** Generated API is upstream-specific; no 1.20.1 behavior proven.
+12. **Follow-up checks:** If modding approved, inspect slot ownership, generated contracts, guest lifecycle and fixtures.
+13. **RustChunk implementation mapping:** No initial core pillar; future extension only.
+14. **Evidence required before adoption:** Audit generator/license; threat-model native/WASM boundaries; test hostile input, lifecycle and permissions.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0062 — `crates/horizon-friends/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a3885dcc3d1c24add7671a0c8c123f46c43ed43e`
+3. **Size:** 1227 bytes (pinned Git tree)
+4. **Coverage:** 1–32 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Play with Friends: invite codes, relay protocol and encrypted tunnel between integrated-server host and guests.
+6. **Dependencies / cross-references:** horizon-addresses, optional horizon-platform; spake2, chacha20poly1305, hkdf, sha2, getrandom, socket2, if-addrs, serde/json.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Adds key exchange, encrypted frames, address discovery and hooks; not equivalent to vanilla server joining; manifest cannot verify cryptographic correctness.
+9. **RustChunk relevance:** Not needed for initial client startup absent explicit integrated-host invite scope.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; License-review-required; **Reason:** Upstream extra, not minimum vanilla client capability.
+11. **Target-version implications:** No 1.20.1 protocol/security proof in dependency list.
+12. **Follow-up checks:** No first-milestone action; future review authentication, replay/expiry, relay/direct fallback, key derivation and sockets.
+13. **RustChunk implementation mapping:** Keep invite/relay separate from ordinary multiplayer protocol.
+14. **Evidence required before adoption:** Threat-model crypto, licenses, handshake fuzzing, 1.20.1 protocol, relay paths and privacy.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0063 — `crates/horizon-game-discovery/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `af7c34975d7023d8205585763c21a2f7ce6399a6`
+3. **Size:** 243 bytes (pinned Git tree)
+4. **Coverage:** 1–14 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Non-published build-time utility for parsing/discovering game-related Rust structures.
+6. **Dependencies / cross-references:** proc-macro2, quote, syn(full); publish=false.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Compile-time source-analysis dependencies; generated outputs/callers require code inspection.
+9. **RustChunk relevance:** May inform optional build tooling but not runtime game code.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Build-tool; **Reason:** Build-time isolation may be useful; do not blindly reuse upstream discovery rules.
+11. **Target-version implications:** Generated metadata may describe 26.3, not 1.20.1.
+12. **Follow-up checks:** Trace build.rs inputs/outputs, determinism, incremental rebuilds and derived data.
+13. **RustChunk implementation mapping:** Optional isolated build tooling.
+14. **Evidence required before adoption:** Review source/proc-macro licenses; prove reproducible output, path safety and target data correctness.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0064 — `crates/horizon-game/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7ab932decc66ded735f483dc3fce08b9042fc054`
+3. **Size:** 1458 bytes (pinned Git tree)
+4. **Coverage:** 1–44 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Platform-run game entry composition; declares horizon-client binary at src/main.rs.
+6. **Dependencies / cross-references:** horizon-guest-stack, horizon-client, horizon-mod-package/host; winresource; dev protocol/core/tempfile/json.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Declares binary and feature forwarding; defaults enable audio/controllers/Horizon extras. Not proof of startup or Android packaging.
+9. **RustChunk relevance:** High-value composition map for engine/client/guest stack executable.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Use composition pattern but make RustChunk entry, features and lifecycle independent.
+11. **Target-version implications:** Upstream default features/binary are 26.3-era; no 1.20.1 Android executable evidence.
+12. **Follow-up checks:** Inspect main.rs, platform registration, startup/shutdown, panic/logging, resource embedding and packaging invocation.
+13. **RustChunk implementation mapping:** Application composition boundary; isolate optional extras.
+14. **Evidence required before adoption:** Verify licenses; design minimal feature graph; build Android ARM64; inspect APK/native output; prove 1.20.1 boot/gameplay on A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0065 — `crates/horizon-guest-stack/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5ab0f447b4294285e4bfa9dfb2f63eb31f324c0b`
+3. **Size:** 306 bytes (pinned Git tree)
+4. **Coverage:** 1–13 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Package description assigns guest-stack reservations and executable startup without allocator dependencies.
+6. **Dependencies / cross-references:** libc under cfg(unix); workspace lints.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Manifest does not resolve whether guest means native stack, mod guest or another startup primitive.
+9. **RustChunk relevance:** Potential startup safety relevance, but role is unclear.
+10. **Decision:** **Primary:** Undetermined; **Qualifiers:** Reference; Version-specific; **Reason:** Do not classify/reuse until source and callers reveal contract.
+11. **Target-version implications:** Unix libc declaration does not prove Android API/ABI or 1.20.1 integration.
+12. **Follow-up checks:** Inspect stack sizes/guards, allocator/thread assumptions, ownership, cleanup and Android cfg.
+13. **RustChunk implementation mapping:** Unassigned pending inspection.
+14. **Evidence required before adoption:** Establish safety contract; test stack/guard and thread lifecycle; verify Android libc/API/ABI and A22 memory.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0066 — `crates/horizon-hdr/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `bd16669b020a256a275cd5d31769caa0974ba1a5`
+3. **Size:** 904 bytes (pinned Git tree)
+4. **Coverage:** 1–23 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** HDR metadata for graphics swapchain; isolates Vulkan calls unavailable to safe higher crates.
+6. **Dependencies / cross-references:** wgpu Vulkan, ash 0.38 non-macOS; Wayland crates only Linux.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Advanced display/unsafe boundary and Linux color-management support; not basic rendering.
+9. **RustChunk relevance:** Not required first playable; possible future renderer capability.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Version-specific; **Reason:** HDR/Wayland integration is outside minimal Android milestone.
+11. **Target-version implications:** Linux Wayland and non-macOS Vulkan declarations do not establish Android display support.
+12. **Follow-up checks:** No first milestone; later inspect unsafe calls, extension negotiation, fallback and Android surfaces.
+13. **RustChunk implementation mapping:** Optional display feature behind renderer interface.
+14. **Evidence required before adoption:** Review unsafe code/licenses; verify Android Vulkan/API; test SDR fallback and device display behavior.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0067 — `crates/horizon-heartbeat/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8c88c9ea84ee2639d53b0a286509cd3aa651b259`
+3. **Size:** 453 bytes (pinned Git tree)
+4. **Coverage:** 1–15 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Anonymous “I'm playing” ping for launcher current-player count.
+6. **Dependencies / cross-references:** horizon-platform, horizon-telemetry live feature, log.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Explicitly activates telemetry; anonymity, payload, endpoint, frequency, consent and opt-out are not visible.
+9. **RustChunk relevance:** No gameplay need; exclude to minimize network/privacy surface.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Privacy-review-required; **Reason:** Presence heartbeat is not required to launch/play vanilla Minecraft.
+11. **Target-version implications:** Not game protocol; service model unverified.
+12. **Follow-up checks:** No first milestone; future review payload, IDs, endpoint, consent, opt-out, retry and retention.
+13. **RustChunk implementation mapping:** Keep telemetry outside startup and disabled absent explicit requirement.
+14. **Evidence required before adoption:** Review endpoint/ownership, consent, payload minimization, TLS, offline handling and log identifiers.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0068 — `crates/horizon-hooks/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d7f094c3a11df1df1146a4ddf0744924362cf9c5`
+3. **Size:** 281 bytes (pinned Git tree)
+4. **Coverage:** 1–10 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Extension points above engine: hooks and platform registries.
+6. **Dependencies / cross-references:** No direct dependencies declared.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** No deps do not imply trivial API; ordering, mutation authority, lifecycle and threading are unknown.
+9. **RustChunk relevance:** Could inform decoupling, but extension bus not automatically needed for vanilla.
+10. **Decision:** **Primary:** Undetermined; **Qualifiers:** Reference; Version-specific; **Reason:** Need implementation/consumer evidence before assigning RustChunk role.
+11. **Target-version implications:** No target compatibility for hook payloads is shown.
+12. **Follow-up checks:** Inspect hook traits, registry mutation, registration, thread safety, reentrancy and callers.
+13. **RustChunk implementation mapping:** Potential internal boundary only if discovery proves need.
+14. **Evidence required before adoption:** Review ownership/threading; test ordering, reentrancy, panic isolation and no-mod mode; validate 1.20.1.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0069 — `crates/horizon-hot-paths-game/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `514a1aa25a63703bd19aba7124cff558fd557c85`
+3. **Size:** 692 bytes (pinned Git tree)
+4. **Coverage:** 1–17 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Benchmark composition for tools/hot_paths.py: game entry plus optional native mod listening to benchmark hooks.
+6. **Dependencies / cross-references:** horizon-client, guest-stack, mod-api, mod-host and mod-package; publish=false.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Specialized measurement target, not release app; manifest does not prove benchmark validity.
+9. **RustChunk relevance:** No first-playable functionality.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only; Fixture-only; **Reason:** Benchmark harness is not runtime dependency.
+11. **Target-version implications:** No 1.20.1 benchmark or Android performance result appears here.
+12. **Follow-up checks:** No first milestone; future profiling requires workload/instrumentation review.
+13. **RustChunk implementation mapping:** Keep benchmark tooling outside release graph.
+14. **Evidence required before adoption:** Validate deterministic workloads, variance, thermal conditions, runner isolation and no private assets/IDs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0070 — `crates/horizon-internals/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9aff606b6cd66924186814dbaeb29efb63887065`
+3. **Size:** 157 bytes (pinned Git tree)
+4. **Coverage:** 1–11 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Defines horizon-internals package and library target named internals.
+6. **Dependencies / cross-references:** No dependencies or features; workspace lints.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** No description/dependency graph; name alone cannot reveal API, unsafe code or platform assumptions.
+9. **RustChunk relevance:** Insufficient manifest evidence to map into a RustChunk pillar.
+10. **Decision:** **Primary:** Undetermined; **Qualifiers:** Reference; **Reason:** Do not infer behavior from crate name.
+11. **Target-version implications:** No target-version/Android information declared.
+12. **Follow-up checks:** Inspect src/lib.rs/callers; identify API, unsafe blocks, cfgs, dependency direction and reachability.
+13. **RustChunk implementation mapping:** Unassigned pending source inspection.
+14. **Evidence required before adoption:** Establish purpose/ownership; review unsafe/platform assumptions and license; test Android callers and prove 1.20.1 need.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0071 — `crates/horizon-items/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8d21f171cb63b6f92d1f05c28ad8e971c2449098`
+3. **Size:** 946 bytes (pinned Git tree)
+4. **Coverage:** 1–27 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Blocks/items client model: block facts, item stacks/data components, enchantments, cooldowns, bundles and NBT items.
+6. **Dependencies / cross-references:** horizon-mod-package, client-core/core/world; serde/json/log; mod-vocab dev dep.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Item/block registry and data-component schemas are version-specific; mod-package coupling needs review for vanilla-only operation.
+9. **RustChunk relevance:** Important gameplay concepts, but upstream schemas need 1.20.1 comparison.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; **Reason:** Keep domain separation from GUI but remap schemas/registries to 1.20.1.
+11. **Target-version implications:** 26.3-labelled; later data-component structures cannot be assumed to match 1.20.1.
+12. **Follow-up checks:** Inspect item/block structures, NBT, enchantments, cooldowns, bundles, mod callers and fixtures.
+13. **RustChunk implementation mapping:** Item/block/inventory domain separate from menus and renderer.
+14. **Evidence required before adoption:** Validate 1.20.1 schemas; audit licenses; test NBT roundtrip, malformed input, inventory protocol and A22 gameplay.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0072 — `crates/horizon-java-properties/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `27e24c9fbe0895ddc0f4a0037df4693d716ae068`
+3. **Size:** 540 bytes (pinned Git tree)
+4. **Coverage:** 1–14 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Java Properties load/store and JDK date text, deliberately standard-library-only.
+6. **Dependencies / cross-references:** No external deps; comments name server-files and mod-wasm consumers.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Keeps config parsing independent; Java escaping, duplicate-key and Unicode semantics are not shown.
+9. **RustChunk relevance:** Could support Java-style properties during preparation/configuration.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Keep zero-dependency boundary only if implementation passes Java compatibility tests.
+11. **Target-version implications:** Format generic; actual property keys/consumers need target review.
+12. **Follow-up checks:** Inspect escapes, continuations, separators, comments, duplicate keys, Unicode/date formatting and callers.
+13. **RustChunk implementation mapping:** Small config utility independent of engine/UI.
+14. **Evidence required before adoption:** Compare to Java Properties oracle; test edge cases/roundtrips and Android std; review private-data consumers.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0073 — `crates/horizon-mcp/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `520a5d88be1b76931f1dc5bb433d7ac5ccfa84d1`
+3. **Size:** 339 bytes (pinned Git tree)
+4. **Coverage:** 1–13 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** One Model Context Protocol implementation for Horizon control/server/launcher endpoints.
+6. **Dependencies / cross-references:** serde_json only; consumers named in description.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** MCP is management tooling, not Minecraft client protocol; no gameplay feature is declared.
+9. **RustChunk relevance:** No first-playable role; avoid coupling mobile client to developer tooling.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; **Reason:** Management interface is not needed for vanilla Android execution.
+11. **Target-version implications:** MCP and Minecraft protocol are distinct; no version compatibility is implied.
+12. **Follow-up checks:** No first milestone; any future scope must define transport/auth/permissions/lifecycle.
+13. **RustChunk implementation mapping:** Keep developer interface out of app core; opt-in only if needed.
+14. **Evidence required before adoption:** Review protocol version, authz, local network exposure, tool/data boundary and license.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0074 — `crates/horizon-mod-api-gen/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2208183b121ebae1324e2959ec7c24c9cbc407d7`
+3. **Size:** 1256 bytes (pinned Git tree)
+4. **Coverage:** 1–45 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Build-time generator for typed native mod API.
+6. **Dependencies / cross-references:** game-discovery, mod-point-shape/surface/source; heck, syn, proc-macro2, quote, prettyplease, serde/json, sha2, toml, wit-parser; tempfile dev.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** publish=false; horizon-stage binary and listener/mixed-output fixtures; generator expands native/guest API and WASM boundary.
+9. **RustChunk relevance:** Not required unless mod API becomes explicit scope.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; Test-only; **Reason:** Mod generation expands build/runtime surface without initial vanilla value.
+11. **Target-version implications:** Generated schema is upstream-specific and does not prove 1.20.1 behavior.
+12. **Follow-up checks:** No first milestone; future mod scope needs generator I/O, WIT/schema, determinism and ABI review.
+13. **RustChunk implementation mapping:** Keep optional codegen outside core app; fixtures test-only.
+14. **Evidence required before adoption:** Audit generator/dependency licenses; prove deterministic output; test hostile schemas/WIT and ABI/sandbox boundaries.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0075 — `crates/horizon-mod-api-macros/Cargo.toml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1d107055379f6028e16f9a4f7a41234746e740bc`
+3. **Size:** 356 bytes (pinned Git tree)
+4. **Coverage:** 1–18 EOF; complete UTF-8 Cargo manifest read; returned blob SHA matched frozen selection and pinned tree.
+5. **Purpose:** Procedural macro crate for upstream mod API.
+6. **Dependencies / cross-references:** mod-point-shape, proc-macro2, quote, syn full/visit/visit-mut; publish=false.
+7. **Implementation / logic:** Cargo metadata and declared dependencies/features/target conditions only; this manifest does not expose runtime implementation.
+8. **Findings:** Declares proc-macro target; macro semantics are in source.
+9. **RustChunk relevance:** Outside vanilla first playable; relevant only to separately approved mod API.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; **Reason:** Proc macros for mod API are not needed for minimal vanilla Android.
+11. **Target-version implications:** No 1.20.1 compatibility follows from package metadata.
+12. **Follow-up checks:** No first milestone; if modding approved inspect input validation, diagnostics, output and compile-time cost.
+13. **RustChunk implementation mapping:** Keep future macros in build-time extension tooling.
+14. **Evidence required before adoption:** Review license; fuzz parser inputs; test generated code/toolchain reproducibility and native/guest ABI.
+15. **Completion state:** COMPLETE_STATIC

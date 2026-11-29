@@ -235,3 +235,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Split-file retirement:** `AUDIT_LEDGER_0001_0025.md` and `AUDIT_LEDGER_0026_0050.md` both return 404 on the active branch. Their prior commits remain in Git history; no records were lost.
 - **Git integrity:** Audit branch ref pointed to `8f320157240ea03aaff6a421f34dbdfca6966af5`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No Rulesets or classic Branch Protection settings were created or changed, per user decision.
 - **Disposition:** **PASS** for Ledger consolidation, full-file read-back, 15-field schema, source/TSV alignment, companion-file read-back, split-file retirement, commit ancestry, branch state and main immutability. No build, test, APK, device launch, gameplay, license clearance, architecture-pillar approval or implementation is claimed.
+
+## 2026-11-29 — Checkpoint 3 source review 0051–0075 (read-back pending)
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`. Pin/tree revalidated before this checkpoint.
+- **Scope:** Rows/IDs 0051–0075, 25 unique workspace-crate Cargo manifests. Returned blob SHAs and pinned byte sizes were checked against the frozen TSV; each manifest was fully read through EOF. Longest file: 281 logical lines, below the 400-line chunk threshold.
+- **Ledger:** Appended records 0051–0075 to the one canonical `AUDIT_LEDGER_1_200.md`; no checkpoint Ledger was created. Each record has fields 1–15 in order and state COMPLETE_STATIC. Findings are manifest-only; no build/test outcome is claimed.
+- **Selection:** Rows 0051–0075 marked COMPLETE_STATIC; rows 0076–0200 remain UNREVIEWED. Total 75/200; 125 remain. The 11,527 blobs outside this authorization remain queued.
+- **Companion documents:** Index, Continuity and Selection Register report 75/200; checkpoint 3 awaits read-back QA.
+- **Git controls:** Working branch `audit/initial-review`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected-parent non-force update required.
+- **Read-back status:** Pending; do not begin checkpoint 4 until PASS is recorded.
