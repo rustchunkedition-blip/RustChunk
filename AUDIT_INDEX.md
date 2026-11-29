@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0075 are complete across three 25-file checkpoints; IDs 0076–0200 remain unreviewed. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
+The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0100 are complete across four 25-file checkpoints; IDs 0101–0200 remain unreviewed. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
 
 ## Project and source pins
 
@@ -77,15 +77,16 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0075 (75 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 50 present records are COMPLETE_STATIC; checkpoints 1 and 2 are QA PASS. No runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0100 (100 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 50 present records are COMPLETE_STATIC; checkpoints 1 and 2 are QA PASS. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
 | 0001–0025 | 25 | 25 | COMPLETE_STATIC — **PASS** |
 | 0026–0050 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `2808637d1989310a974a9c995381a9e228dc828a`) |
 | 0051–0075 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `5799b956be52820347dd4ca84afb4abdf1608f16`) |
-| 0076–0200 | 125 | 0 | FROZEN / UNREVIEWED |
-| **Total** | **200** | **75** | **75 complete; 125 remaining** |
+| 0076–0100 | 25 | 25 | COMPLETE_STATIC — pending read-back QA |
+| 0101–0200 | 100 | 0 | FROZEN / UNREVIEWED |
+| **Total** | **200** | **100** | **100 complete; 100 remaining** |
 
 ## Decision changes and corrections
 

@@ -255,3 +255,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion state:** Index, Continuity, Selection Register and TSV show 75/200; one Ledger file remains active for this authorization.
 - **Git integrity:** Audit branch revalidated at `5799b956be52820347dd4ca84afb4abdf1608f16`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Expected-parent and non-force update applied.
 - **Disposition:** **PASS**. Checkpoint 4 may proceed with rows 0076–0100 under the existing Global authorization. No new permission required.
+
+## 2026-11-29 — Checkpoint 4 source review 0076–0100 (read-back pending)
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Scope:** Selection rows/record IDs 0076–0100, 25 unique workspace-crate Cargo manifests. Returned blob SHAs and byte sizes checked against the frozen TSV; every manifest fully read through EOF. Longest file: 82 logical lines.
+- **Ledger:** Appended records 0076–0100 to the same `AUDIT_LEDGER_1_200.md`; no separate Ledger created. Each record has 15 ordered fields and COMPLETE_STATIC state. These are manifest-level findings only; no runtime/build/test outcome is claimed.
+- **Selection:** Rows 0076–0100 marked COMPLETE_STATIC; rows 0101–0200 remain UNREVIEWED. Cumulative progress 100/200; 100 remain; 11,527 other blobs stay queued.
+- **Companion docs:** Index, Continuity and Selection Register updated; checkpoint 4 awaits read-back QA.
+- **Git controls:** Working branch `audit/initial-review`; main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; expected-parent non-force update required.
+- **Read-back:** Pending; do not start checkpoint 5 until PASS.
