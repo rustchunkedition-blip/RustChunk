@@ -490,3 +490,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Static findings:** the Play packet catalogue, registry IDs, class maps, chunk DATA_VERSION and world behavior tables target Starling's newer 26.3/protocol-777 data, not RustChunk's 1.20.1/protocol-763 target. ChunkData rejects non-matching DATA_VERSION and has no data fixer. LevelAccess delegates storage, lighting, heightmaps, entities, side effects and tick ownership to a host, and its default hooks can be incorrect if not overridden. Tick queue errors are suppressed/ignored in some paths; block neighbor updates stop at a high chain cap; palette/property and data-loader casts need checked bounds. The CLI is a storage utility, not a game runtime.
 - **Execution boundary:** no Cargo tests, fuzzers, benchmarks, builds, APKs or device runs were executed. All findings are static.
 - **Disposition:** 25/25 source records prepared; checkpoint review commit and read-back QA pending. Continue only within the active authorization through ID 0300; IDs 0301–0400 remain unauthorized.
+
+
+## 2026-11-29 — Checkpoint 3 read-back QA: PASS
+
+- Commit `196fce962f2403bed893a7926cfe23c81d0f533f` fetched from GitHub; parent and audit branch head matched the expected values. `main` remained unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- All five changed artifacts were fetched again. Ledger contains 75 sequential records 0201–0275; every record has exactly 15 ordered fields and COMPLETE_STATIC state.
+- IDs 0251–0275, paths, source blob SHAs and byte sizes match all corresponding TSV entries and the pinned Starling tree. TSV has exactly 100 rows: 75 COMPLETE_STATIC and 25 UNREVIEWED (0276–0300).
+- Index and Continuity report 75/100; checkpoints 1–3 are marked PASS. No schema, sequence, selection, source-SHA, size, or branch-integrity mismatch was found.
+- **Disposition:** **PASS**. Continue to checkpoint 4 (0276–0300) under the same active 100-file authorization. IDs 0301–0400 remain unauthorized.
