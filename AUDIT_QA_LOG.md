@@ -585,3 +585,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Risk flags:** untrusted region/pack/image input and aggregate decompressed-memory budgets; stale asynchronous jobs after chunk/dimension unload; light/mesh dirty propagation; GPU in-flight resource lifetime and arena reuse; Android device-specific surface/texture limits.
 - **Execution boundary:** tests shown in the source were read as code but were not executed. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
 - **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0376 until PASS is independently verified.
+
+
+## 2026-11-29 — Checkpoint 3 read-back QA: PASS after TSV repair (IDs 0351–0375)
+
+- Review commit: `ae0de7a23f4814b7d7e5609dd93d7a61326a9c25`; TSV-only repair commit: `d7155ba30a4d55abb4511a37541196c908161e89`.
+- Initial read-back found a duplicated header in the selection TSV. No source review data or Ledger records were lost. The duplicate line was removed in the repair commit; the corrected TSV was fetched again from GitHub.
+- Final TSV read-back: exactly one header plus 100 data rows, 100 unique sequential IDs 0301–0400, 75 COMPLETE_STATIC (0301–0375) and 25 UNREVIEWED (0376–0400).
+- Ledger read-back: 175 sequential records through 0375. Records 0351–0375 each have exactly 15 ordered fields, correct path/SHA/byte size, EOF coverage and COMPLETE_STATIC status; source metadata matches the pinned recursive tree.
+- The other four checkpoint artifacts were re-read and retain the expected blob SHAs. Branch parent is correct and `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Disposition:** **PASS**. Continue to checkpoint 4 (0376–0400).
