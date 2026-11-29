@@ -95,8 +95,8 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Frozen selection: `STARLING_REVIEW_SELECTION_0201_0300.tsv`; register: `STARLING_SELECTION_REGISTER_0201_0300.md`.
 - One 200-record Ledger: `AUDIT_LEDGER_201_400.md`; this grant occupies only its first half, IDs 0201–0300.
 - Scope freeze verified against pinned Starling tree: 100 unique paths, each with exact blob SHA and byte size; none overlaps prior 200.
-- At scope freeze: 0/100 reviewed. Current reconciled progress: 75/100 COMPLETE_STATIC; checkpoints 1–3 (0251–0275) read-back QA PASS; 25 remain (0276–0300). The current grant fills only IDs 0201–0300, first half of the 200-ID Ledger 0201–0400. IDs 0301–0400 are outside the current grant and must not be read until a second explicit 100-file authorization.
-- Selection focus: game launch, core primitives, protocol, world state, items and assets. No source content in this scope was read before the freeze.
+- At scope freeze: 0/100 reviewed. Current reconciled progress: 100/100 COMPLETE_STATIC; source records for all four 25-file checkpoints committed; checkpoint 4 read-back QA pending. The 0201–0300 grant is complete; IDs 0301–0400 remain unauthorized until a separate user grant. The current grant fills only IDs 0201–0300, first half of the 200-ID Ledger 0201–0400. IDs 0301–0400 are outside the current grant and must not be read until a second explicit 100-file authorization.
+- Selection focus: game launch, core primitives, protocol, world state, items and assets. At the original scope freeze, 0/100 source contents had been reviewed; the checkpoint records below document subsequent work.
 - Source pin unchanged; main remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
 
 - Checkpoint 1 (0201–0225): all 25 selected text files read through EOF; long files were read in consecutive chunks of at most 400 lines. Ledger/TSV/QA committed at `b8e42b7f2f44d668dec6c457ba06a29095653db6`; independent read-back QA PASS. No tests/builds/APK/device execution.
@@ -105,3 +105,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - Checkpoint 3 (0251–0275): all 25 selected text files read through EOF; long files were read in consecutive non-overlapping chunks of at most 400 lines. Source records and TSV changes committed at `196fce962f2403bed893a7926cfe23c81d0f533f`; read-back QA PASS. Static review only; no Cargo tests/builds/APK/device execution.
+
+
+- Checkpoint 4 (0276–0300): all 25 selected text files read completely through EOF. Long files were read in consecutive non-overlapping chunks of at most 400 lines. The 25 source records and TSV state transitions have now been committed; independent read-back QA is pending.
+- Static review only: no Cargo tests, fuzzers, benchmarks, builds, APKs or Android device runs have been executed. The active authorization ends at ID 0300; records 0301–0400 remain outside scope.

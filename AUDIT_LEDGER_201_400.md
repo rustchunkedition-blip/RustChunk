@@ -1356,3 +1356,453 @@ This single Ledger covers the full 200-ID window 0201–0400. The current grant 
 13. **RustChunk implementation mapping:** Optional RustChunk host-side diagnostic tool only; not part of Android game launch path.
 14. **Evidence required before adoption:** CLI file-operation tests, 64 MiB limit, create-new behavior, path/region coordinate checks and real 1.20.1 region compatibility.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0276 — `crates/horizon-world/src/registry.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9ad697be3d21b072c722faff5036d024904341db`
+3. **Size:** 24992 bytes (pinned Git tree)
+4. **Coverage:** 1–400; 401–EOF; complete text read through EOF.
+5. **Purpose:** 1–400; 401–EOF
+6. **Dependencies / cross-references:** Registry construction and state-ID lookup from prepared registry/facts data.
+7. **Implementation / logic:** Registry JSON, generated facts, property schemas, DATA_VERSION, state ordering and saved chunk palette decoding.
+8. **Findings:** Validates version/alignment/defaults and caches frequent saved-state mappings in a bounded atomic table; collision-aware fallback map.
+9. **RustChunk relevance:** Unknown/missing properties can resolve to a default state, concealing corrupt saves. Cache keys are bounded but only meaningful for the exact registry version/order.
+10. **Decision:** **Primary:** Foundational to block-state and chunk decoding.; **Qualifiers:** Adapt after regenerating all data for 1.20.1.; **Reason:** Validates version/alignment/defaults and caches frequent saved-state mappings in a bounded atomic table; collision-aware fallback map.
+11. **Target-version implications:** Registry-order-critical, Data-version-gate, Lenient-fallback, Cache-boundary
+12. **Follow-up checks:** IDs, facts and DATA_VERSION belong to pinned 26.3, not 1.20.1.
+13. **RustChunk implementation mapping:** Exhaustive target state mapping; make unknown properties explicit; test collision/cache paths.
+14. **Evidence required before adoption:** Generate a compact 1.20.1 registry and checked state mapper.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0277 — `crates/horizon-world/src/registry/data.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1d434643f43d5a62138985da269cff2c62f2a260`
+3. **Size:** 997 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Small registry-state descriptor and fingerprint-to-ID lookup structures.
+7. **Implementation / logic:** Registry construction, state ordering and property fingerprints.
+8. **Findings:** Stores vectors and fingerprint indexes, with collision handling for state lookup.
+9. **RustChunk relevance:** Correctness depends on exact registry snapshot and order; fingerprints must not replace full descriptor equality when collisions occur.
+10. **Decision:** **Primary:** Moderate: generic indexing pattern for compact state maps.; **Qualifiers:** Adapt only the generic index design.; **Reason:** Stores vectors and fingerprint indexes, with collision handling for state lookup.
+11. **Target-version implications:** Registry-order-dependent, Hash-collision-risk, Generated-data
+12. **Follow-up checks:** Every value depends on later-release source data.
+13. **RustChunk implementation mapping:** Prove collision resolution compares descriptors; test deterministic generation.
+14. **Evidence required before adoption:** Generate a RustChunk-owned map with version/fingerprint metadata.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0278 — `crates/horizon-world/src/registry/json.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `834d1f205cb922bfa379f7168f64d270ce947d6d`
+3. **Size:** 4128 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Block-state JSON codec for compact/default and explicit-property representations.
+7. **Implementation / logic:** Registry state lookup, property schemas and default-state table.
+8. **Findings:** Parses block identifiers/property maps and reconstructs registry state IDs.
+9. **RustChunk relevance:** Unknown, invalid or omitted properties may silently fall back to defaults, concealing resource/data errors. Grammar and accepted properties are version-bound.
+10. **Decision:** **Primary:** Useful for resource/data ingestion.; **Qualifiers:** Adapt with strict diagnostics and target schema.; **Reason:** Parses block identifiers/property maps and reconstructs registry state IDs.
+11. **Target-version implications:** Parser-boundary, Silent-default-risk, Version-specific
+12. **Follow-up checks:** Vocabulary and IDs are pinned to later 26.3 data.
+13. **RustChunk implementation mapping:** Compare full 1.20.1 blockstate catalog; test invalid property/value cases.
+14. **Evidence required before adoption:** Implement target JSON codec on generated property descriptors.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0279 — `crates/horizon-world/src/worldgen.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d36608dac69c766c345dd2668e8b462c99d1cc32`
+3. **Size:** 10063 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Module assembly and shared decode/error helpers for noise and worldgen codecs.
+7. **Implementation / logic:** Noise JSON, biome sources, dimension settings and generator modules.
+8. **Findings:** Connects codecs and representations consumed by worldgen.
+9. **RustChunk relevance:** An assembly boundary, not a self-contained generator; registries, noise/feature/structure resources remain external.
+10. **Decision:** **Primary:** Useful subsystem inventory.; **Qualifiers:** Reference only.; **Reason:** Connects codecs and representations consumed by worldgen.
+11. **Target-version implications:** Version-specific, Resource-dependent, Architecture-map
+12. **Follow-up checks:** Codec names/fields follow newer Starling release.
+13. **RustChunk implementation mapping:** Inventory required codecs and resources for target.
+14. **Evidence required before adoption:** Build only the 1.20.1 subset required by the client.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0280 — `crates/horizon-world/src/worldgen/biome.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7847d679ba15de8d304d08213fc3a15fa8414598`
+3. **Size:** 5105 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Biome climate parameter model and multi-noise biome source.
+7. **Implementation / logic:** Biome registry, quantized climate points, dimension sampler and biome settings.
+8. **Findings:** Parses climate ranges/points and supplies inputs for multi-noise biome selection.
+9. **RustChunk relevance:** Quantization and biome data must match exact release; structure reusable, registry/presets are not.
+10. **Decision:** **Primary:** High for biome selection and world identity.; **Qualifiers:** Adapt after target data rebuild.; **Reason:** Parses climate ranges/points and supplies inputs for multi-noise biome selection.
+11. **Target-version implications:** Worldgen-data-dependency, Quantization-sensitive, Version-specific
+12. **Follow-up checks:** Biome ids/parameters are 26.3, not 1.20.1.
+13. **RustChunk implementation mapping:** Compare sample climate points and biome selections to Java 1.20.1.
+14. **Evidence required before adoption:** Regenerate target biome registry and climate data.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0281 — `crates/horizon-world/src/worldgen/biome_source.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8120b5d58d2a593985fa778347282a1e7312c793`
+3. **Size:** 3202 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Fixed, checkerboard and End biome-source implementations.
+7. **Implementation / logic:** Biome registry, source codec and world coordinate/seed inputs.
+8. **Findings:** Deterministic fixed/checkerboard/End source selection.
+9. **RustChunk relevance:** Java-style coordinate/shift behavior is useful but scales and source ids require boundary validation and target data.
+10. **Decision:** **Primary:** Useful small algorithm components.; **Qualifiers:** Adapt after target codecs/data.; **Reason:** Deterministic fixed/checkerboard/End source selection.
+11. **Target-version implications:** Worldgen-data-dependency, Integer-shift-boundary, Version-specific
+12. **Follow-up checks:** Do not reuse later-release biome IDs or presets.
+13. **RustChunk implementation mapping:** Test negative coordinates, scale extremes and deterministic seeds.
+14. **Evidence required before adoption:** Create 1.20.1 biome-source adapters preserving Java coordinate semantics.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0282 — `crates/horizon-world/src/worldgen/generator.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f26aa10831841ca71af27cd33997209ac2337a80`
+3. **Size:** 183731 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks of at most 400 lines from line 1 through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks of at most 400 lines from line 1 through EOF
+6. **Dependencies / cross-references:** Complete terrain/noise generator, read through EOF in consecutive non-overlapping chunks of at most 400 lines.
+7. **Implementation / logic:** Noise sampler, biome source, registries, block facts, aquifers, features, structures, templates, chunk access and RNG.
+8. **Findings:** Staged biome/terrain sampling, noise fill, aquifer decisions, surfaces, carvers, structure query/jigsaw helpers and feature decoration.
+9. **RustChunk relevance:** Assumes large prepared version-specific resource bundles. Several errors default/skip work; decorate processes FEATURES over a 3x3 area while structure generation is explicitly incomplete in that path. Not a complete Vanilla generator by itself.
+10. **Decision:** **Primary:** Very high for generation workload understanding; too coupled for wholesale import.; **Qualifiers:** Do not port wholesale; selectively reimplement target algorithms.; **Reason:** Staged biome/terrain sampling, noise fill, aquifer decisions, surfaces, carvers, structure query/jigsaw helpers and feature decoration.
+11. **Target-version implications:** Worldgen-critical, Resource-heavy, Error-fallback, Structure-incomplete, Version-specific
+12. **Follow-up checks:** Pinned settings/features/biomes are 26.3, not 1.20.1; exact target seed parity requires version-matched generation data/order.
+13. **RustChunk implementation mapping:** Differentially generate fixed 1.20.1 seeds at each stage; make skipped errors observable.
+14. **Evidence required before adoption:** Implement staged 1.20.1 generation only if required; otherwise use server-provided chunks first.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0283 — `crates/horizon-assets/src/bake.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8aaa29e2d75be965fdfdd247e8e64c87bd2936ea`
+3. **Size:** 25762 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Bakes model cuboids into quads, transformations, culling and lighting metadata.
+7. **Implementation / logic:** Model elements, texture atlas, renderer quad format, ambient occlusion and light sampler.
+8. **Findings:** Transforms model faces, applies rotations/display transforms, emits quads and face/AO/cull metadata.
+9. **RustChunk relevance:** Depends on external renderer/atlas/light sampling; baking alone cannot render a world. Culling/AO must match target Java.
+10. **Decision:** **Primary:** High for asset-to-mesh architecture.; **Qualifiers:** Adapt after renderer and 1.20.1 resources.; **Reason:** Transforms model faces, applies rotations/display transforms, emits quads and face/AO/cull metadata.
+11. **Target-version implications:** Render-pipeline-dependency, Geometry-sensitive, Version-specific
+12. **Follow-up checks:** Model/display semantics must come from 1.20.1 resources.
+13. **RustChunk implementation mapping:** Compare face/UV/rotation/AO with target reference models.
+14. **Evidence required before adoption:** Build a compact RustChunk quad baker for Android GPU input.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0284 — `crates/horizon-assets/src/blockstate.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1e0c304a52a178dde34579a77b9f7562c834bd3a`
+3. **Size:** 9862 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Blockstate JSON variants/multipart selection and weighted model references.
+7. **Implementation / logic:** Block registry/property keys, model resolver, resource packs and random selection.
+8. **Findings:** Parses variants and multipart predicates and chooses weighted models.
+9. **RustChunk relevance:** Resource keys are version-specific; deterministic random source needed for matching block visuals.
+10. **Decision:** **Primary:** High for connecting states to models.; **Qualifiers:** Adapt with target resource set.; **Reason:** Parses variants and multipart predicates and chooses weighted models.
+11. **Target-version implications:** Version-specific, Resource-dependent, Random-selection
+12. **Follow-up checks:** Later source model variants are not 1.20.1.
+13. **RustChunk implementation mapping:** Test all target variants, multipart predicates and missing models.
+14. **Evidence required before adoption:** Implement 1.20.1 blockstate parser using RustChunk resolver.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0285 — `crates/horizon-assets/src/item_model.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `6a68b2559b579bbbe760b6a2fe6437fbb7930381`
+3. **Size:** 82104 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks of at most 400 lines from line 1 through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks of at most 400 lines from line 1 through EOF
+6. **Dependencies / cross-references:** Large item model-tree evaluator, fully read in sequential chunks through EOF.
+7. **Implementation / logic:** Item components/registry, resolver, texture atlas, rendering context and ItemEnv.
+8. **Findings:** Evaluates conditional/select/range/dispatch nodes and special bundle/fluid/foil models using stack and environment state.
+9. **RustChunk relevance:** ItemEnv has many default false/zero/None values; host must populate them or wrong branches render. Several component/model nodes are later-version only; meaningful nonzero context is required in some branches.
+10. **Decision:** **Primary:** High for inventory/held-item rendering architecture.; **Qualifiers:** Adapt selected 1.20.1 subset only.; **Reason:** Evaluates conditional/select/range/dispatch nodes and special bundle/fluid/foil models using stack and environment state.
+11. **Target-version implications:** Version-specific, Host-context-required, Render-pipeline-dependency
+12. **Follow-up checks:** Later item model/component schema cannot be treated as 1.20.1.
+13. **RustChunk implementation mapping:** Enumerate environment fields, map target host values and test zero/missing context.
+14. **Evidence required before adoption:** Implement 1.20.1 item model subset with explicit immutable render context.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0286 — `crates/horizon-assets/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `387bc1beefb56d804e2f425c78dbacd02b1e7d1b`
+3. **Size:** 386 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Public crate module exports and boundary.
+7. **Implementation / logic:** Bake, blockstates, item models, custom loaders, models, resolver and resource sources.
+8. **Findings:** Exports public modules and forbids unsafe code.
+9. **RustChunk relevance:** Module exports do not provide renderer, GPU, atlas, asset bootstrap or Android lifecycle integration; broad module surface includes nonessential features.
+10. **Decision:** **Primary:** Useful module inventory.; **Qualifiers:** Reference only.; **Reason:** Exports public modules and forbids unsafe code.
+11. **Target-version implications:** Architecture-map, Integration-boundary
+12. **Follow-up checks:** Exports follow later release.
+13. **RustChunk implementation mapping:** Map transitive dependencies for minimal client renderer.
+14. **Evidence required before adoption:** Create narrow RustChunk asset crate.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0287 — `crates/horizon-assets/src/model.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `214548b03cc537a6c56f3fe53b91b24620f79187`
+3. **Size:** 24388 bytes (pinned Git tree)
+4. **Coverage:** 1–686 EOF; complete text read through EOF.
+5. **Purpose:** 1–686 EOF
+6. **Dependencies / cross-references:** 686 lines through EOF.
+7. **Implementation / logic:** Model JSON, cuboids/faces, vectors/matrices, texture refs, display contexts and custom loader registry.
+8. **Findings:** Parses elements/faces/transforms/display contexts and loader-specific model data; preserves inheritance/null cases.
+9. **RustChunk relevance:** Many values are clamped to broad ranges, potentially hiding malformed assets; supports NeoForge/custom loaders and newer display contexts not present in target Vanilla.
+10. **Decision:** **Primary:** High for generic JSON-to-model step.; **Qualifiers:** Adapt with strict target parser and loader allowlist.; **Reason:** Parses elements/faces/transforms/display contexts and loader-specific model data; preserves inheritance/null cases.
+11. **Target-version implications:** Parser-boundary, Numeric-clamp, Custom-loader, Version-specific
+12. **Follow-up checks:** 1.20.1 schema and loader set differ.
+13. **RustChunk implementation mapping:** Test merge/inheritance, reject out-of-range values and whitelist loaders.
+14. **Evidence required before adoption:** Reuse cuboid/face structs with 1.20.1 parser; omit mods initially.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0288 — `crates/horizon-assets/src/model_loaders.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `57143f57cc10f92823b73ec9988568b1af64a6fe`
+3. **Size:** 1937 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** 1–EOF.
+7. **Implementation / logic:** Registry of custom model loaders and extension callbacks.
+8. **Findings:** Resolver, loader identifiers, resource packs and custom model providers.
+9. **RustChunk relevance:** Stores loader implementations behind lock-protected state and dispatches by identifier.
+10. **Decision:** **Primary:** Extension framework, not needed by Vanilla; adds synchronization/callback side effects to the minimum client.; **Qualifiers:** Low initially.; **Reason:** Resolver, loader identifiers, resource packs and custom model providers.
+11. **Target-version implications:** Exclude from Vanilla MVP; future plugin boundary only.
+12. **Follow-up checks:** Mod-surface, Locking, Scope-expansion-risk
+13. **RustChunk implementation mapping:** NeoForge-era extension API is outside 1.20.1 Vanilla.
+14. **Evidence required before adoption:** Check whether any target Vanilla assets actually require custom loaders.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0289 — `crates/horizon-assets/src/resolve.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9cd763548a33966853ef824ff862c71a383e9f57`
+3. **Size:** 36889 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks through EOF
+6. **Dependencies / cross-references:** Complete resolver read through EOF in consecutive chunks.
+7. **Implementation / logic:** Model JSON, layered resources, texture aliases, custom loaders, OBJ/MTL, bake cache.
+8. **Findings:** Resolves parent inheritance/texture indirection with cycle detection; dispatches loaders and caches resolved models.
+9. **RustChunk relevance:** Composite nesting is bounded at depth 8; unknown loaders log/fallback; OBJ failures may result in no model. Cache invalidation/resource generation and missing resources need diagnostics; loader set is newer.
+10. **Decision:** **Primary:** High for dependency resolution.; **Qualifiers:** Adapt with narrow target loader set and cache hardening.; **Reason:** Resolves parent inheritance/texture indirection with cycle detection; dispatches loaders and caches resolved models.
+11. **Target-version implications:** Resource-resolution, Cycle-detection, Cache-invalidation, Custom-loader, Version-specific
+12. **Follow-up checks:** Built-in model ids and loader formats are 26.3/NeoForge.
+13. **RustChunk implementation mapping:** Test cycles, missing assets, pack overrides, depth limits and generation invalidation.
+14. **Evidence required before adoption:** Implement deterministic 1.20.1 resolver with resource-generation-aware cache keys.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0290 — `crates/horizon-assets/src/resource_source.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1be6c0ac97b38a75fc04eb616c7b660dda7c314e`
+3. **Size:** 38376 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks through EOF
+6. **Dependencies / cross-references:** Complete resource-source implementation read through EOF in consecutive chunks.
+7. **Implementation / logic:** Filesystem/ZIP sources, overlays, resource stack, fingerprints/generations and loaders.
+8. **Findings:** Provides directory/ZIP/prefix/index sources, safe relative paths, bounded reads, symlink handling, layered priority and cache generation tracking.
+9. **RustChunk relevance:** Some filesystem canonicalization/read failures are silently skipped. Path checks are strong but require fuzzing; cache generation must observe every content mutation. Strong reusable architecture.
+10. **Decision:** **Primary:** Very high for Java assets and resource packs.; **Qualifiers:** Adapt with explicit errors/mobile limits.; **Reason:** Provides directory/ZIP/prefix/index sources, safe relative paths, bounded reads, symlink handling, layered priority and cache generation tracking.
+11. **Target-version implications:** Filesystem-boundary, Cache-invalidation, Resource-budget, Error-suppression
+12. **Follow-up checks:** Android scoped storage/SAF needs host adapter; priority/schema must match 1.20.1.
+13. **RustChunk implementation mapping:** Fuzz traversal/symlink races, overlays, invalidation and propagate inaccessible-file errors; reduce budgets for A22.
+14. **Evidence required before adoption:** Use ResourceSource abstraction over APK/private files with deterministic overlays.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0291 — `crates/horizon-assets/src/zip.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9606bb5f47b93d2c38f1d30dc76cc3be01d96401`
+3. **Size:** 36859 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks through EOF
+6. **Dependencies / cross-references:** ZIP implementation read through EOF in sequential chunks.
+7. **Implementation / logic:** ZIP central directory, positional reads, Deflate decoder, CRC/path validation and ResourceSource.
+8. **Findings:** Lazy index; supports Stored/Deflate, 128 MiB per-entry and 4 GiB total advertised expansion caps.
+9. **RustChunk relevance:** ZIP64 incomplete and CRC validation absent; 4 GiB aggregate limit is excessive on mobile; some compressed data paths are materialized in memory. High resource-exhaustion risk.
+10. **Decision:** **Primary:** High for loading Java assets.; **Qualifiers:** Adapt only after hardening.; **Reason:** Lazy index; supports Stored/Deflate, 128 MiB per-entry and 4 GiB total advertised expansion caps.
+11. **Target-version implications:** Archive-parser, Resource-exhaustion, ZIP64-incomplete, Integrity-check
+12. **Follow-up checks:** Resource ZIPs need Android-sized limits; explicit ZIP64 policy required.
+13. **RustChunk implementation mapping:** Validate CRC/offsets, ZIP64 or reject clearly, cap total RAM and stream compressed data.
+14. **Evidence required before adoption:** Implement bounded Android-aware ZIP reader.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0292 — `crates/horizon-items/src/blocks.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f0bf529d89a3053d345aaffbda681f1ef5478f30`
+3. **Size:** 25895 bytes (pinned Git tree)
+4. **Coverage:** 1–EOF; complete text read through EOF.
+5. **Purpose:** 1–EOF
+6. **Dependencies / cross-references:** Complete block-facts loader through EOF.
+7. **Implementation / logic:** Block registry/state IDs, generated facts, collision shapes and world query consumers.
+8. **Findings:** Loads compact per-block solidity/air/fluid/behavior facts.
+9. **RustChunk relevance:** Narrowing numeric conversions are not uniformly checked; unknown identifiers can default to air. Requires exact registry/facts pairing.
+10. **Decision:** **Primary:** High for rendering/collision queries.; **Qualifiers:** Adapt after target data export.; **Reason:** Loads compact per-block solidity/air/fluid/behavior facts.
+11. **Target-version implications:** Generated-data-integrity, Narrowing-cast, Silent-default-risk, Version-specific
+12. **Follow-up checks:** Tables are 26.3; IDs/facts cannot be reused for 1.20.1.
+13. **RustChunk implementation mapping:** Exhaustively compare each fact to target registry/Java behavior.
+14. **Evidence required before adoption:** Generate compact facts from 1.20.1 assets.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0293 — `crates/horizon-items/src/enchant.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `49ce5a98c285dc0c280f1d427399483ea5e1ccc8`
+3. **Size:** 90597 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks through EOF
+6. **Dependencies / cross-references:** Enchantment registry/selection implementation read through EOF in consecutive chunks.
+7. **Implementation / logic:** Item defaults/registry, enchantment tags, costs/effects, predicates, damage and attributes.
+8. **Findings:** Parses definitions and weighted-compatible enchantment selection/effect metadata using supplied RNG.
+9. **RustChunk relevance:** Version-bound effect schema. Some malformed records skip/default; numeric costs/levels need bounds; recursive tag expansion has depth cap and may silently yield empty. RNG order and compatibility are critical.
+10. **Decision:** **Primary:** Useful model of enchant/loot semantics but not MVP rendering/network.; **Qualifiers:** Adapt only after target registry/schema rebuilt.; **Reason:** Parses definitions and weighted-compatible enchantment selection/effect metadata using supplied RNG.
+11. **Target-version implications:** Version-specific, RNG-sensitive, Parser-boundary, Silent-skip
+12. **Follow-up checks:** 26.3 component-oriented data differs from 1.20.1 enchantment NBT and definitions.
+13. **RustChunk implementation mapping:** Compare full 1.20.1 enchantment set/tags/costs; test cyclic/deep tags, numeric extremes and seeded selection.
+14. **Evidence required before adoption:** Build focused 1.20.1 enchantment model only where needed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0294 — `crates/horizon-items/src/equipment.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `3288b3f31a1d4a51ee68486a052c9460172ef01c`
+3. **Size:** 4868 bytes (pinned Git tree)
+4. **Coverage:** 1–141 EOF; complete text read through EOF.
+5. **Purpose:** 1–141 EOF
+6. **Dependencies / cross-references:** 141 lines through EOF.
+7. **Implementation / logic:** Equipment slot arrays and entity equipment save/load compound.
+8. **Findings:** Keeps eight slots, safe indexed get/set/take, reads/writes named NBT entries and omits empty compound.
+9. **RustChunk relevance:** Some slots represent newer body/saddle semantics; malformed/unknown item tags are ignored and become absent without diagnostics.
+10. **Decision:** **Primary:** Moderate for entity/inventory presentation.; **Qualifiers:** Adapt against target entity slot schema.; **Reason:** Keeps eight slots, safe indexed get/set/take, reads/writes named NBT entries and omits empty compound.
+11. **Target-version implications:** NBT-boundary, Slot-version-specific, Lenient-decode
+12. **Follow-up checks:** Verify which 1.20.1 entities use each slot; data encoding elsewhere is newer.
+13. **RustChunk implementation mapping:** Compare equipment NBT for players and representative 1.20.1 mobs.
+14. **Evidence required before adoption:** Use only target-required slots and strict item NBT decoder.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0295 — `crates/horizon-items/src/item_data.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4bee9de8889eafb98f5c41aad39b4fbfac4f06b9`
+3. **Size:** 151996 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks of at most 400 lines through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks of at most 400 lines through EOF
+6. **Dependencies / cross-references:** Large component codec read fully through EOF in sequential chunks.
+7. **Implementation / logic:** NBT tags, item defaults, potion/effects, enchantments, books, trims, fireworks, bundles/maps/containers, text codecs and network/save forms.
+8. **Findings:** Defines StackData and structured encode/decode for a wide range of persistent Data Components; preserves removals and canonicalizes saves.
+9. **RustChunk relevance:** This is a later Data Components schema; 1.20.1 uses older item NBT conventions. Numeric casts/durations/slots need stricter bounds; malformed optional values may skip/default and nested list limits vary. Registry/default context is required.
+10. **Decision:** **Primary:** High reference for persistence concepts, not directly compatible.; **Qualifiers:** Do not port wholesale; write target item NBT codec.; **Reason:** Defines StackData and structured encode/decode for a wide range of persistent Data Components; preserves removals and canonicalizes saves.
+11. **Target-version implications:** Item-persistence-critical, Major-version-mismatch, Narrowing-cast, Nested-resource-limit
+12. **Follow-up checks:** 1.20.1 predates this component schema; component ids/save formats cannot be copied.
+13. **RustChunk implementation mapping:** Create real 1.20.1 fixtures; test overflow and nested caps.
+14. **Evidence required before adoption:** RustChunk-specific 1.20.1 ItemStack representation; keep client visual data separate.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0296 — `crates/horizon-items/src/item_data/component_values.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ec7cbedccb63490faaeb55d9b3f4970bb372d1c8`
+3. **Size:** 5191 bytes (pinned Git tree)
+4. **Coverage:** 1–139 EOF; complete text read through EOF.
+5. **Purpose:** 1–139 EOF
+6. **Dependencies / cross-references:** 139 lines through EOF.
+7. **Implementation / logic:** Validates resource identifiers, named/direct holder sets and damage-resistant references.
+8. **Findings:** NBT Tag, identifier parser, registries/tags.
+9. **RustChunk relevance:** Checks tag/id membership in selected registry, preserves ordered direct holder sets and compares semantic identifiers.
+10. **Decision:** **Primary:** Strict membership is useful; component names and damage registry semantics are version-specific. Primitive arrays accepted only when empty; inline values rejected.; **Qualifiers:** Generic validation pattern.; **Reason:** NBT Tag, identifier parser, registries/tags.
+11. **Target-version implications:** Adapt codec pattern after target schema.
+12. **Follow-up checks:** Registry-boundary, Schema-version-specific, Strict-validation
+13. **RustChunk implementation mapping:** Damage-resistant component is newer than 1.20.1.
+14. **Evidence required before adoption:** Test empty arrays, duplicate/order rules, malformed ids and missing registry refs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0297 — `crates/horizon-items/src/item_nbt.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `57e9f69e1f1e162d538d3361db6fee7a6ea7e773`
+3. **Size:** 22216 bytes (pinned Git tree)
+4. **Coverage:** 1–300; 301–563 EOF; complete text read through EOF.
+5. **Purpose:** 1–300; 301–563 EOF
+6. **Dependencies / cross-references:** 1–300; 301–563 EOF.
+7. **Implementation / logic:** Converts item stacks and components to/from NBT save representation.
+8. **Findings:** ItemStack, StackData, NBT compound/tag codec.
+9. **RustChunk relevance:** Serializes item id/count/damage and structured component data, reconstructs typed stack values.
+10. **Decision:** **Primary:** Coupled to newer Data Components; unknown/malformed values may be lost or rejected; field widths/defaults require target-specific rules. Not a 1.20.1 migration layer.; **Qualifiers:** High architectural relevance for persistence.; **Reason:** ItemStack, StackData, NBT compound/tag codec.
+11. **Target-version implications:** Adapt codec strategy only; replace schema.
+12. **Follow-up checks:** NBT-boundary, Major-version-mismatch, Data-loss-risk
+13. **RustChunk implementation mapping:** 1.20.1 ItemStack NBT shape differs materially.
+14. **Evidence required before adoption:** Compare every serialized field with Java 1.20.1 fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0298 — `crates/horizon-items/src/items.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `be6785da0db9e0b3e9713cf9b8f784cec8390827`
+3. **Size:** 205636 bytes (pinned Git tree)
+4. **Coverage:** Consecutive non-overlapping chunks of at most 400 lines through EOF; complete text read through EOF.
+5. **Purpose:** Consecutive non-overlapping chunks of at most 400 lines through EOF
+6. **Dependencies / cross-references:** Full 205,636-byte implementation read through EOF in consecutive non-overlapping chunks.
+7. **Implementation / logic:** Item catalog/defaults, tags, loot, enchantment integration, item use/tool metadata and stack behavior.
+8. **Findings:** Item registry JSON, loot tables, enchantments, NBT, block registry/facts, RNG, overlays and host location/entity callbacks.
+9. **RustChunk relevance:** Loads item metadata and content tags, evaluates weighted/nested/dynamic loot, modifiers, equipment/tool stats, songs/instruments and item behavior.
+10. **Decision:** **Primary:** Version-bound later components/mod hooks. location_check defaults true without host callback (fail-open). Numeric conversions/ranges sometimes unchecked. max_stack accepts zero while loot split subtracts it in a loop, risking non-termination. Loot roll/candidate counts and RNG bounds need limits.; **Qualifiers:** Very high for inventory/loot understanding, but not wholesale portable.; **Reason:** Item registry JSON, loot tables, enchantments, NBT, block registry/facts, RNG, overlays and host location/entity callbacks.
+11. **Target-version implications:** Do not import wholesale; extract validated target rules.
+12. **Follow-up checks:** Item-system-critical, Major-version-mismatch, Fail-open-predicate, Unchecked-cast, Infinite-loop-risk, Resource-boundary
+13. **RustChunk implementation mapping:** 1.20.1 predates these component schemas and has different IDs/loot data. Re-extract defaults, tags and loot tables from 1.20.1; omit mod hooks.
+14. **Evidence required before adoption:** Enforce max_stack >=1; fail explicitly when location context absent; cap rolls/depth/candidates; validate casts/RNG; compare seeded loot to Java.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0299 — `crates/horizon-items/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `69875701063e85e0ab495603fae04f2f22828b9c`
+3. **Size:** 889 bytes (pinned Git tree)
+4. **Coverage:** 1–31 EOF; complete text read through EOF.
+5. **Purpose:** 1–31 EOF
+6. **Dependencies / cross-references:** 31 lines through EOF.
+7. **Implementation / logic:** Exports public modules for blocks/items, item data, NBT, equipment, enchantments, mining and related helpers.
+8. **Findings:** Item and block registries, stack codecs, components, loot, combat and extension systems.
+9. **RustChunk relevance:** Sets crate API surface and forbids unsafe code.
+10. **Decision:** **Primary:** Includes broad gameplay/mod helpers not all needed in Vanilla Android; exports do not prove dependency completeness or runtime readiness.; **Qualifiers:** Module inventory only.; **Reason:** Item and block registries, stack codecs, components, loot, combat and extension systems.
+11. **Target-version implications:** Reference only; keep RustChunk API narrow.
+12. **Follow-up checks:** Architecture-map, Scope-expansion-risk, Version-specific
+13. **RustChunk implementation mapping:** Export set follows later release.
+14. **Evidence required before adoption:** Build a minimal target dependency graph before importing crates.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0300 — `crates/horizon-items/src/mining.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `59720d750f4a515231b721046c1a29b644b8fd76`
+3. **Size:** 9539 bytes (pinned Git tree)
+4. **Coverage:** 1–248 EOF; complete text read through EOF.
+5. **Purpose:** 1–248 EOF
+6. **Dependencies / cross-references:** 248 lines through EOF.
+7. **Implementation / logic:** Pure calculations for player mining speed, block-break progress and correct-tool requirement.
+8. **Findings:** Item tool speed, block hardness/harvest, player effects/attributes, water and ground state.
+9. **RustChunk relevance:** Applies efficiency, effects, break-speed attributes, submerged factor and airborne penalty; progress uses harvest/non-harvest divisors.
+10. **Decision:** **Primary:** Compact portable math, but inputs are trusted. hardness zero intentionally yields instant progress; other negative values and NaN/Infinity are not normalized. Host must supply target attributes/effects correctly.; **Qualifiers:** High for block interaction once player/world state exists.; **Reason:** Item tool speed, block hardness/harvest, player effects/attributes, water and ground state.
+11. **Target-version implications:** Adapt with input validation and target host mapping.
+12. **Follow-up checks:** Gameplay-math, Host-input-trust, Floating-point-edge
+13. **RustChunk implementation mapping:** Confirm operation order/attribute set against Java 1.20.1.
+14. **Evidence required before adoption:** Test invalid hardness/modifiers and target break-time fixtures.
+15. **Completion state:** COMPLETE_STATIC

@@ -499,3 +499,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - IDs 0251–0275, paths, source blob SHAs and byte sizes match all corresponding TSV entries and the pinned Starling tree. TSV has exactly 100 rows: 75 COMPLETE_STATIC and 25 UNREVIEWED (0276–0300).
 - Index and Continuity report 75/100; checkpoints 1–3 are marked PASS. No schema, sequence, selection, source-SHA, size, or branch-integrity mismatch was found.
 - **Disposition:** **PASS**. Continue to checkpoint 4 (0276–0300) under the same active 100-file authorization. IDs 0301–0400 remain unauthorized.
+
+
+## 2026-11-29 — Checkpoint 4 source review 0276–0300
+
+- **Scope:** block registry/facts and saved-state codecs; worldgen codecs, biomes and terrain generator; block/item model parsing, baking, model resolution and resource sources; ZIP reader; item block facts, enchantments, equipment, data components, item NBT, item catalogue/loot and mining math.
+- **Source verification:** all 25 frozen paths 0276–0300 were read completely through EOF from the pinned Starling commit. Large files were fetched in consecutive, non-overlapping ranges of at most 400 lines. Source SHA and byte size in each record are taken from the frozen TSV/pinned Git tree.
+- **Static findings:** this worldgen/assets/items surface is versioned for 26.3 and not 1.20.1. Terrain generation assumes version-specific prepared registries/features/structures; asset resolution has external renderer/atlas dependencies; ZIP limits are excessive for the Android baseline and ZIP64/CRC handling is incomplete; item persistence uses later Data Components; item loot has fail-open location checks, unchecked casts and a potential non-terminating stack-split path if max_stack is zero. The pure mining math is small but depends on caller-supplied target-version attributes and validated inputs.
+- **Execution boundary:** no Cargo tests, fuzzers, benchmarks, builds, APKs or Android device runs were executed. All findings are static.
+- **Disposition:** 25/25 source records prepared and recorded; checkpoint 4 commit/read-back QA pending. The active grant 0201–0300 is fully reviewed. No permission exists for IDs 0301–0400.
