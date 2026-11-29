@@ -563,3 +563,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Risk flags:** all source/device/focus/touch cancellation paths must release held actions; action edge ordering and cached hit results require target-version parity; Android axis calibration needs device evidence; HUD/network image decoding needs aggregate memory and concurrency budgets, not only a per-image dimension cap.
 - **Execution boundary:** tests shown in the source were read as code but were not executed. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
 - **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0351 until PASS is independently verified.
+
+
+## 2026-11-29 — Checkpoint 2 read-back QA: PASS (IDs 0326–0350)
+
+- Review commit `a443d8669491e40b1a37cb7f903617b7f94aa15c` was fetched from GitHub; its parent matched the expected branch head `887ab5d12e26669fc68a4752f8b4bbe7976dfee9`.
+- All five changed artifacts were fetched again; their content blob SHAs matched the just-created commit tree.
+- The Ledger contains 150 sequential records through ID 0350. New records 0326–0350 each have exactly 15 ordered fields, matching path/source SHA/byte size, explicit EOF coverage and COMPLETE_STATIC status.
+- The 100-row selection TSV has exactly 50 COMPLETE_STATIC rows (0301–0350) and 50 UNREVIEWED rows (0351–0400). All 25 checkpoint source path/SHA/size triples match the pinned Starling tree.
+- Parent and branch checks passed; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- No IDs beyond 0350 have been read for this authorization.
+- **Disposition:** **PASS**. Continue to checkpoint 3 (0351–0375).
