@@ -508,3 +508,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Static findings:** this worldgen/assets/items surface is versioned for 26.3 and not 1.20.1. Terrain generation assumes version-specific prepared registries/features/structures; asset resolution has external renderer/atlas dependencies; ZIP limits are excessive for the Android baseline and ZIP64/CRC handling is incomplete; item persistence uses later Data Components; item loot has fail-open location checks, unchecked casts and a potential non-terminating stack-split path if max_stack is zero. The pure mining math is small but depends on caller-supplied target-version attributes and validated inputs.
 - **Execution boundary:** no Cargo tests, fuzzers, benchmarks, builds, APKs or Android device runs were executed. All findings are static.
 - **Disposition:** 25/25 source records prepared and recorded; checkpoint 4 commit/read-back QA pending. The active grant 0201–0300 is fully reviewed. No permission exists for IDs 0301–0400.
+
+
+## 2026-11-29 — Checkpoint 4 read-back QA: PASS; 100-file grant complete
+
+- Checkpoint source commit: `d6b514ee8ae2f34dcd2e3066c6bef6eff913d3ae`; parent `4a49ae5284c063ea26008c743e9c7b1dbe9d7fea` and branch head verified.
+- All five changed checkpoint artifacts were fetched again. Ledger contains 100 sequential records 0201–0300, each with exactly 15 ordered fields and COMPLETE_STATIC completion state.
+- Each Ledger record's ID, path, pinned source blob SHA and byte size match its corresponding frozen TSV row. TSV contains exactly 100 unique paths and all 100 statuses are COMPLETE_STATIC.
+- Index, Continuity and QA log were reconciled to show all four 25-file checkpoints PASS and the full 100-file authorization complete.
+- Source pin remains Starling `0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; no write or merge to main occurred.
+- No source IDs 0301–0400 were read or reviewed. Those records require a separate explicit user authorization.
+- **Execution boundary:** static review only. No Cargo test, fuzz, benchmark, build, APK or device execution was performed.
+- **Final disposition:** **PASS** — this 100-file authorization 0201–0300 is complete and independently verified.
