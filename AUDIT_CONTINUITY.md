@@ -78,3 +78,12 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The number in each future grant controls exactly: 100 means 100; 200 means 200. A typical preference for 100-file grants is not blanket permission for future work.
 - Follow all six collaboration controls: `/NO AUTOPILOT`, `/DELIBERATE THINKING`, `/BLINDSPOT`, `/SECONDORDER`, `/REGRET`, `/ANTI_ME`.
 - Refresh this continuity record and the relevant protocol/QA record immediately when a durable user decision, correction, authorization or working rule changes. Re-read them at every project resume.
+
+## User collaboration rules — 2026-11-29
+
+- **Exact-scope completion:** An explicit authorization for N source files means complete all N files. Do not stop at a 25-file checkpoint, at a 50-file internal reporting boundary, at 100 within a 200-file grant, or because the work has become lengthy. A checkpoint is only a commit/read-back/QA boundary; it never renews or limits authorization.
+- **Checkpoint discipline:** Retain 25-file Git/QA checkpoints. After a failed checkpoint, repair and rerun QA, then continue the already authorized scope; do not silently abandon the remaining grant or ask for renewed permission. Stop at the exact authorized count, or for an actual unresolved blocker, explicit user stop or safety boundary.
+- **Future batch sizes:** The user expects future grants to commonly be 100 files, but each task must follow the exact N explicitly granted; never assume a default amount.
+- **Single Ledger:** One authorization uses one cumulative Ledger file. For the completed Global grant, all IDs 0001–0200 are in `AUDIT_LEDGER_1_200.md`; 25-file checkpoints update that same file.
+- **Assistant operating commands:** `/NO AUTOPILOT` (no unapproved scope expansion or irreversible action); `/DELIBERATE THINKING` (deliberate reasoning and sequencing); `/BLINDSPOT` (look for omissions and unsupported assumptions); `/SECONDORDER` (consider downstream consequences); `/REGRET` (prefer reversible/auditable choices); `/ANTI_ME` (do not agree blindly; correct mistakes explicitly).
+- **Memory continuity:** Keep project decisions and current progress reflected in the active conversation and durable project documentation. Do not claim account-level Saved Memory changed unless that capability actually confirms a change. Use the audit branch for external project records and leave `main` untouched until separately authorized.

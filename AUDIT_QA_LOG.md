@@ -337,3 +337,11 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion files:** Index, Continuity, Selection Register and TSV report 150/200; single canonical Ledger path remains active.
 - **Git integrity:** Audit branch verified at `5430a33499a1bf82d50b5a64c40af97231651b90`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Expected-parent non-force update used.
 - **Disposition:** **PASS**. Checkpoint 7 (0151–0175) may proceed under the current Global 200 authorization. After PASS continue automatically; no renewed permission is required.
+
+## 2026-11-29 — Persist user collaboration and exact-scope completion rules
+
+- Stored the user's durable collaboration commands and interpretation in `AUDIT_PROTOCOL.md` and `AUDIT_CONTINUITY.md`.
+- Future authorizations must complete exactly the explicitly granted file count; 25-file checkpoints are commit/read-back/QA boundaries only and do not renew or limit the grant.
+- User expects future grants to commonly be 100 files, while the exact explicit authorization amount always controls.
+- Retained the no-autopilot, deliberate-thinking, blindspot, second-order, regret-minimization and anti-blind-agreement commands.
+- External project memory updated on `audit/initial-review`; `main` remains unchanged.
