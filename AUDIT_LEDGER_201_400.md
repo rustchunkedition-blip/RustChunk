@@ -2258,3 +2258,453 @@ This single Ledger covers the full 200-ID window 0201–0400. IDs 0201–0300 ar
 13. **RustChunk implementation mapping:** Input pillar: canonical game actions decoupled from keyboard, mouse, touch and gamepad bindings.
 14. **Evidence required before adoption:** 1.20.1 mapping table, remapping/save-load tests and device integration tests on Android.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0326 — `crates/horizon-client-input/src/clipboard.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ba9d4e9aef6e6a2fe498f2907821d8855cc666ba`
+3. **Size:** 19294 bytes (pinned Git tree)
+4. **Coverage:** 1–551 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Provides a platform-facing clipboard abstraction for reading and writing text, with asynchronous completion/error paths and UI feedback around clipboard operations.
+6. **Dependencies / cross-references:** Window/input backend, clipboard manager and OS permission/lifecycle APIs; UI notification and text-entry consumers.
+7. **Implementation / logic:** Routes clipboard reads/writes through the platform clipboard service, handles unavailable/failed operations without treating the clipboard as guaranteed, and keeps text-transfer concerns outside gameplay actions.
+8. **Findings:** Clipboard behavior is platform- and focus-dependent. Android's clipboard access can be permission/foreground sensitive and may interact with the IME; multi-line text and empty clipboard values need explicit semantics. A failed read must not be confused with an empty string, and a delayed result must not overwrite a newer text-field state.
+9. **RustChunk relevance:** Useful for chat, commands, signs and settings on Android, but not a simulation dependency.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Keep a narrow clipboard service contract; replace the desktop/windowing backend with Android-native integration.
+11. **Target-version implications:** No Minecraft 1.20.1 protocol semantics here; target runtime must honor Android clipboard lifecycle, privacy and keyboard behavior.
+12. **Follow-up checks:** Test app foreground/background, denied/restricted clipboard access, rapid copy/paste, empty/multiline/Unicode text, stale async completion and focus changes; document error vs empty-result behavior.
+13. **RustChunk implementation mapping:** Platform service interface (`read_text`/`write_text`) implemented per Android/desktop target and consumed by text-entry UI without importing winit.
+14. **Evidence required before adoption:** Android device clipboard integration tests, permission/focus lifecycle tests, Unicode round trips and failure-path tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0327 — `crates/horizon-client-input/src/gamepad.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4479590a22e37c57296a5358578d8b00058764f5`
+3. **Size:** 108858 bytes (pinned Git tree)
+4. **Coverage:** 1–2764 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines the controller domain model and input processing: button and axis state, edge detection, deadzones, camera/movement transforms, controller identification/glyph families, haptics, and persistent controller settings.
+6. **Dependencies / cross-references:** Action/key mapping tables, winit/Gilrs controller events, Android controller adapter, settings serialization, radial-menu data and UI consumers.
+7. **Implementation / logic:** Normalizes controller state into held buttons, analog sticks and triggers; detects transitions and short presses; applies configurable movement/view deadzones and sensitivity; resolves vendor/product families to glyph sets; stores controller-specific options and rumble patterns.
+8. **Findings:** The overall separation between raw-device state, normalized PadState, edge transitions and gameplay actions is reusable. However button ordinals, action set, default bindings, glyph families, vendor/product overrides, deadzone constants, rumble catalog and several options are Horizon/26.3-specific. Multi-device selection and disconnect/focus cleanup must clear held states; trigger axes and digital button reports must not double-fire. Configuration parsing/migration must retain unknown or old fields safely.
+9. **RustChunk relevance:** External Bluetooth/USB controllers are a viable Android input path and essential for robust hardware support, but this file is far too broad and version-specific to copy wholesale.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reuse the normalized-state/edge/action layering; rebuild mappings and persisted settings for RustChunk 1.20.1.
+11. **Target-version implications:** The controller action semantics must mirror the target's actual 1.20.1 key mappings and client interaction rules; later Horizon-only radial/emote/haptic features remain optional.
+12. **Follow-up checks:** Trace all button/axis consumers; compare key mappings with 1.20.1; test vendor fallback and controller disconnect/reconnect, focus loss, multiple controllers, analog/digital triggers, deadzone boundaries, NaN/infinity, short presses, and settings migration.
+13. **RustChunk implementation mapping:** Input pillar: raw platform device events → normalized PadState → edge/action state → gameplay and UI; keep Android and desktop event adapters independent.
+14. **Evidence required before adoption:** 1.20.1 action map, Android controller matrix (USB/Bluetooth and vendor variants), property tests for edges/deadzones and persistence migration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0328 — `crates/horizon-client-input/src/gamepad/radial_file.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `19ead0c4efcfdb82572eca8cea60916eac1dbf4b`
+3. **Size:** 14149 bytes (pinned Git tree)
+4. **Coverage:** 1–354 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Persists controller radial-menu pages, mode/stick preferences and rumble patterns for slot, page, wrap and unavailable actions.
+6. **Dependencies / cross-references:** PadSettings, radial page/slot definitions, button action serialization and gamepad rumble backend.
+7. **Implementation / logic:** Parses and serializes custom pages plus Hold/Toggle mode and selected stick; applies stable haptic pulses to radial navigation outcomes and defaults malformed setting values.
+8. **Findings:** This is a custom Horizon controller feature, not a Vanilla-required control. Page ids/action strings are a persisted compatibility surface; malformed or unknown actions must degrade safely. Rumble timing/strength is device dependent and should remain optional.
+9. **RustChunk relevance:** Potential future controller UX after a stable Android controller path exists; not a prerequisite for first playable build.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Defer custom radial pages and haptics until core movement, look, interact and menu controls work.
+11. **Target-version implications:** No 1.20.1 protocol dependency; any actions exposed must resolve to RustChunk's verified 1.20.1 action registry.
+12. **Follow-up checks:** If adopted later, test page-count/slot limits, invalid ids/actions, save migration, Hold vs Toggle lifecycle, stick swap and vibration absence/failure.
+13. **RustChunk implementation mapping:** Optional controller-radial extension over the canonical action registry; not part of the base input pillar.
+14. **Evidence required before adoption:** User need/UX decision, version-pinned action mappings, settings round trips and device haptic capability tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0329 — `crates/horizon-client-input/src/gameplay_guide.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5ac3a5a8c89d4bb8b93b1653dee70f4a3427c92c`
+3. **Size:** 35926 bytes (pinned Git tree)
+4. **Coverage:** 1–1065 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Derives contextual controller gameplay and menu hints from player, held-item, target, vehicle, world and screen facts, then places non-overlapping hint rows around the view.
+6. **Dependencies / cross-references:** PadSettings and action glyphs; entity/block interaction state, item-use state, player abilities/vehicle state, inventory/menu facts, screen geometry and localization resources.
+7. **Implementation / logic:** Resolves candidate actions for movement, flying/swimming/gliding/riding, attacking, interacting, item use and inventory/menu operations; applies Basic/Full/Off detail modes and lays out left/right columns around occupied HUD regions.
+8. **Findings:** The data-driven Facts→Guide split and overlap-aware placement are reusable. Hint actions depend on live facts and game-state interpretation, so stale target/item/menu snapshots can advertise impossible actions. The guide's action vocabulary, inventory operations, glyphs and contexts are Horizon 26.3-specific. Narrow screens and crowded HUD can legitimately drop rows.
+9. **RustChunk relevance:** Optional accessibility/discoverability feature for controller users; only useful after RustChunk's own 1.20.1 interaction semantics exist.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Defer the guide until core controller interactions and UI are stable.
+11. **Target-version implications:** Rebuild the facts and action vocabulary from exact 1.20.1 player abilities, item use, block/entity interactions, mounts and menus; do not infer server actions client-side.
+12. **Follow-up checks:** Test facts updated after target change, item release/active use, creative/spectator/adventure modes, boats/mounts, inventories/recipe book, narrow aspect ratios and occlusion by boss/effect bars.
+13. **RustChunk implementation mapping:** Optional UI overlay fed by an immutable per-frame `InteractionContext` derived from RustChunk's authoritative client state.
+14. **Evidence required before adoption:** 1.20.1 interaction matrix, integration fixtures for all game modes/screens and layout snapshots at phone/tablet sizes.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0330 — `crates/horizon-client-input/src/held.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ce77d3f21c9ff53fd336bf86e5b5681214751e91`
+3. **Size:** 6220 bytes (pinned Git tree)
+4. **Coverage:** 1–185 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Tracks which logical keys are held by multiple independent input sources and emits a key as released only after its final source lets go.
+6. **Dependencies / cross-references:** InputSource identity, canonical key/action ids, keyboard/controller/touch producers and gameplay key state.
+7. **Implementation / logic:** Stores source ownership for each held key; source-specific press/release updates prevent one device from releasing an action still held by another; cleanup removes a source's held keys.
+8. **Findings:** This is a small, strongly reusable invariant for mixed touch/controller/keyboard input. Cleanup paths are critical: focus loss, device disconnect, touch cancellation and screen transitions must release exactly that source. Duplicate press/release events should be idempotent. Do not rely on HashMap iteration order for observable event order.
+9. **RustChunk relevance:** Highly relevant to Android where touch and Bluetooth controller can overlap or switch dynamically.
+10. **Decision:** **Primary:** Essential; **Qualifiers:** Adaptable; **Reason:** Source-owned held state prevents stuck keys and premature releases in multi-device input.
+11. **Target-version implications:** Logical key identities and source lifecycle are RustChunk-owned; map them to 1.20.1 client actions.
+12. **Follow-up checks:** Property-test interleaved press/release from two sources, duplicate events, repeated cleanup, disconnect during hold, touchcancel, focus loss and source-id reuse.
+13. **RustChunk implementation mapping:** Shared input-state primitive below all platform adapters, with one explicit source token per device/finger/session.
+14. **Evidence required before adoption:** Deterministic state-machine tests proving no key releases while any source owns it and no source can strand a held key.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0331 — `crates/horizon-client-input/src/input_mode.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `24dc84c50a2abe43ef0391c3f649c191ef2a7233`
+3. **Size:** 5349 bytes (pinned Git tree)
+4. **Coverage:** 1–148 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Identifies touch, keyboard/mouse and controller input modes, including automatic device choice and Android-specific physical input-source/key-code classification.
+6. **Dependencies / cross-references:** Android KeyEvent/MotionEvent codes, controller backend, keyboard modifier state, settings and input-source selection.
+7. **Implementation / logic:** Distinguishes hardware keyboard/controller input from virtual-keyboard/system events, tracks a selected/automatic mode and changes the active mode on meaningful user input.
+8. **Findings:** Separating explicit mode from currently active device is useful. Android key/source numeric codes are platform contracts and must be isolated behind an adapter; system volume/back/IME events must not accidentally become game actions. Switching active modes must also release held actions owned by the previous source.
+9. **RustChunk relevance:** Important to a unified Android input layer where on-screen controls coexist with physical keyboard and controller.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Preserve the selection state machine, replace AOSP numeric event interpretation with a verified Android backend.
+11. **Target-version implications:** Gameplay action names remain RustChunk's Minecraft 1.20.1 mapping; Auto must not infer device use from virtual IME or neutral axis drift.
+12. **Follow-up checks:** Test Auto takeover, forced-mode rejection, IME typing, system keys, Back behavior, device disconnect, mode changes while buttons are held and app resume.
+13. **RustChunk implementation mapping:** Input orchestration policy between Android event adapter and source-owned HeldKeys state.
+14. **Evidence required before adoption:** Android key/source conformance tests on physical keyboard, gamepad, touchscreen, IME and system navigation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0332 — `crates/horizon-client-input/src/input_queue.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a04bd214f0fbc5d669c70dc108ad55ba1160b57f`
+3. **Size:** 5723 bytes (pinned Git tree)
+4. **Coverage:** 1–176 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Provides a bounded input-event queue with ordering, per-frame/tick processing limits, coalescing for selected click events and saturation-safe counters.
+6. **Dependencies / cross-references:** Window/input event producers, logical action queues, frame/tick update loop and diagnostic logging.
+7. **Implementation / logic:** Queues events FIFO, caps the number consumed in one update to prevent an event backlog from monopolizing a frame, selectively merges equivalent queued clicks while preserving order, and uses saturating accounting.
+8. **Findings:** The bounded-queue pattern protects frame time from event storms. Coalescing is only valid for idempotent/repeatable events; press/release edges, mouse-wheel ticks and text input must preserve required multiplicity/order. The maximum queue and per-tick cap are UX-critical policy, not universal constants; dropped/coalesced events need observability.
+9. **RustChunk relevance:** Relevant for low-power Android devices and touch/controller burst events.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Keep bounded processing but classify event semantics explicitly.
+11. **Target-version implications:** No target protocol behavior itself; queue ordering must still preserve 1.20.1 client input edge semantics.
+12. **Follow-up checks:** Stress burst input, prove press/release pairs cannot disappear, test coalescing boundaries, queue-full policy, fairness and latency under repeated events.
+13. **RustChunk implementation mapping:** Bounded event ingress at the platform/client boundary, with separate lossless edge/text queues and explicitly coalescible motion updates.
+14. **Evidence required before adoption:** Deterministic load tests, event-order invariants, queue saturation telemetry and low-end Android frame-time measurements.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0333 — `crates/horizon-client-input/src/input_source.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a9a7b7d8c99b74025e078e37013954829bbc2869`
+3. **Size:** 677 bytes (pinned Git tree)
+4. **Coverage:** 1–15 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines compact source/action provenance for haptic feedback events such as block break, explosion and totem activation.
+6. **Dependencies / cross-references:** Gameplay event producers, Android vibrator/haptic capability adapter and controller rumble backend.
+7. **Implementation / logic:** Represents the semantic cause of feedback independently from the output device; platform layer can translate each source to a device-specific effect.
+8. **Findings:** The source/output separation is a clean abstraction but this file is only an enum-like carrier; actual feedback policy, capability detection, permissions and user settings live elsewhere. Haptics should be optional and failures non-fatal.
+9. **RustChunk relevance:** Useful for Android tactile feedback later, not needed for a first functional client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Optional-future, Reference; **Reason:** Keep semantic event provenance if haptics are implemented; avoid coupling world logic to Android APIs.
+11. **Target-version implications:** Event identifiers must correspond to real RustChunk 1.20.1 gameplay outcomes and avoid later-version-only events.
+12. **Follow-up checks:** Map each event once, gate by user preference/capability, handle vibration unavailable/permission denied and prevent duplicate feedback on replays.
+13. **RustChunk implementation mapping:** Small platform-neutral `HapticCause` enum consumed by Android vibrator and controller-rumble adapters.
+14. **Evidence required before adoption:** Event-to-feedback table, Android capability tests and preference/failure-path tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0334 — `crates/horizon-client-input/src/interaction_input.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `de6274d3f4386687deee68a0e116814e55065d0d`
+3. **Size:** 14979 bytes (pinned Git tree)
+4. **Coverage:** 1–433 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Collects and orders player interaction input (attack, use, pick, release and click edges), associates it with the current hit target and tracks crosshair/interaction state.
+6. **Dependencies / cross-references:** Crosshair hit result, block/entity/item interaction adapters, input action state, per-tick cache and screen/game mode state.
+7. **Implementation / logic:** Turns raw action edges into interaction intents, controls attack/use/pick order and item-use release, avoids duplicate handling of a held click, and resolves a target against cached hit information.
+8. **Findings:** Separating event capture from per-tick interaction resolution is useful. Order is gameplay-visible: attack/use/pick and release behavior must be compared exactly with Java 1.20.1. Cached hit targets can become stale when camera/world/entity changes mid-frame; clear or recompute on world/screen transitions. Repeated click versus held attack semantics must not be conflated.
+9. **RustChunk relevance:** This is core client interaction logic and highly relevant to a playable Android build.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Reuse the intent-queue architecture, but rederive timing/order from 1.20.1 client behavior.
+11. **Target-version implications:** BLOCKED for direct semantic adoption until attack cooldown, use-item, block/entity hit and pick-block behavior match 1.20.1.
+12. **Follow-up checks:** Differential-test simultaneous inputs, long-hold vs click, target change between press and tick, screen/world switch, item release, spectator/creative and attack/use order.
+13. **RustChunk implementation mapping:** Client input-to-gameplay boundary: source-owned actions produce typed intents; a 1.20.1 interaction resolver consumes them using the current authoritative hit result.
+14. **Evidence required before adoption:** Java 1.20.1 interaction behavior matrix and deterministic replay tests for each action/target combination.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0335 — `crates/horizon-client-input/src/key_names.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `c6ba9d634bf247c73ba80a5e8f11b23a2c0b7599`
+3. **Size:** 9297 bytes (pinned Git tree)
+4. **Coverage:** 1–265 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Maps physical key and mouse identifiers to localized display names and stable translation keys for bindings/settings UI.
+6. **Dependencies / cross-references:** winit keyboard/mouse codes, input mapping table and language resources.
+7. **Implementation / logic:** Translates physical input tokens to human-readable labels, including mouse buttons and named key codes; fallback labels cover unknown values.
+8. **Findings:** Display labels are not gameplay semantics; physical key code and localized text should remain separate. The exact winit code set, names and translation table are version/backend-specific. Unknown keys need a stable non-panicking fallback and locale lookup.
+9. **RustChunk relevance:** Useful for Android external keyboard settings and desktop parity, but not required for touch-only play.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Preserve label mapping as a UI service, rebuild the key set for the selected backend.
+11. **Target-version implications:** Check the displayed binding names against RustChunk 1.20.1 action identifiers and the Android/desktop event backend.
+12. **Follow-up checks:** Test missing translations, unknown key codes, mouse buttons, left/right modifier display, locale changes and keyboard layout changes.
+13. **RustChunk implementation mapping:** Input settings presentation adapter over backend-neutral physical key descriptors.
+14. **Evidence required before adoption:** Cross-platform key-label fixture set and localization completeness checks.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0336 — `crates/horizon-client-input/src/keybinds.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d9e0553e1848ac90a2bef6044716f2a00ff5010b`
+3. **Size:** 33891 bytes (pinned Git tree)
+4. **Coverage:** 1–791 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Declares keyboard/mouse/controller keybind definitions, their persisted names, default keys, categories and device mappings through a central action table.
+6. **Dependencies / cross-references:** winit KeyCode and mouse codes, Action enumeration, gamepad Button map, keymapping state and settings serialization.
+7. **Implementation / logic:** Builds the mapping catalog from a macro/table, resolves stable names and defaults, classifies categories and connects keyboard/mouse bindings to logical actions.
+8. **Findings:** The centralized registry pattern is valuable, but the action inventory and saved names contain Horizon-specific and newer features (including controller/radial/emote and debug paths). Reusing its order or ids risks incompatible settings and incorrect gameplay. Some actions do not have a keyboard default for different reasons (pad-only, mouse-only, system/debug); that distinction must be explicit.
+9. **RustChunk relevance:** A canonical action mapping is necessary for Android touch/gamepad; physical bindings should be adapters around target-version actions.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** Rebuild the table from Minecraft Java 1.20.1 Vanilla's exact key mapping and add platform bindings separately.
+11. **Target-version implications:** BLOCKED until the complete 1.20.1 action list, default bindings, categories and serialized ids are frozen.
+12. **Follow-up checks:** Compare every key action to 1.20.1; classify unbound/pad-only/mouse-only actions; test duplicate bindings, reset, persistence migration and modded additions.
+13. **RustChunk implementation mapping:** RustChunk-owned canonical Action registry, independent of winit or Android numeric key codes.
+14. **Evidence required before adoption:** Pinned Java 1.20.1 key mapping source, saved-options fixtures and cross-device binding tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0337 — `crates/horizon-client-input/src/keymapping.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fd10c0a824868b7cf78625f02111cfd6c06c9fcd`
+3. **Size:** 24122 bytes (pinned Git tree)
+4. **Coverage:** 1–647 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements logical key mapping state, conflict contexts, modifier constraints, click/held state, toggles and activation checks for gameplay or GUI.
+6. **Dependencies / cross-references:** Keybind catalog, physical key representation, modifier state, screen/game mode context and settings storage.
+7. **Implementation / logic:** Evaluates whether a binding is down or clicked in a given context; supports toggled keys, modifier matching, conflict groups and stable textual serialization.
+8. **Findings:** The distinction between physical key, logical action and activation context is strong. Toggle and click-count semantics need strict state reset on focus loss and context changes; modifier matching can race if physical modifier state and cached event modifiers disagree. Serialization names come from the upstream mapping table.
+9. **RustChunk relevance:** Useful beyond touch-only input because Android can receive external keyboards and controllers.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference; **Reason:** Keep the logical-binding state machine but rebuild key ids/contexts and verify behavior against 1.20.1.
+11. **Target-version implications:** Exact conflict contexts and key click/toggle rules must follow target client behavior; do not import 26.3 action ids.
+12. **Follow-up checks:** Test multiple bindings to one key, modifiers pressed/released in all orders, focus loss, GUI↔world context switches, toggle reset, click queue counts and unknown serialized names.
+13. **RustChunk implementation mapping:** Backend-neutral binding evaluator over normalized physical inputs and a version-pinned RustChunk Action catalog.
+14. **Evidence required before adoption:** JVM 1.20.1 keymapping parity fixtures and property tests for down/click/toggle/context transitions.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0338 — `crates/horizon-client-input/src/lib.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1795ad2c53ef376c1995b45ed348784636bdd563`
+3. **Size:** 625 bytes (pinned Git tree)
+4. **Coverage:** 1–23 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Declares and re-exports the client-input modules as the public crate surface and forbids unsafe code.
+6. **Dependencies / cross-references:** Sibling action, gamepad, keybind, mouse, radial, held, input-mode and window modules; downstream client/render crates.
+7. **Implementation / logic:** Defines module boundaries and the subset of input types/functions exposed to other crates.
+8. **Findings:** No runtime behavior. The broad facade can make upstream-specific modules appear like mandatory dependencies; RustChunk should expose only stable input contracts and keep platform-specific implementation private where possible.
+9. **RustChunk relevance:** Useful as a crate-boundary reference, not as implementation content.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; **Reason:** Preserve a narrow safe facade, not this exact export set.
+11. **Target-version implications:** No 1.20.1 semantics within this file; public API must be RustChunk-owned and avoid exposing Horizon-only features.
+12. **Follow-up checks:** Trace actual consumers, inspect transitive dependencies and ensure Android platform modules do not leak into pure action-state code.
+13. **RustChunk implementation mapping:** Small `client-input` crate facade exposing normalized input types and core state machines only.
+14. **Evidence required before adoption:** Dependency graph, cargo feature matrix and API boundary review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0339 — `crates/horizon-client-input/src/modifiers.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f5e183660f04ceabc63923e5c4ddcfa5f0daae65`
+3. **Size:** 8020 bytes (pinned Git tree)
+4. **Coverage:** 1–232 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Normalizes modifier-key state from keyboard events and controller-held actions, including left/right variants and stale modifier reconciliation.
+6. **Dependencies / cross-references:** Physical keyboard events, OS-reported modifier flags, keymapping modifier bits and controller mappings.
+7. **Implementation / logic:** Combines event modifier state with currently held physical modifiers and exposes a consistent modifier mask for shortcut matching.
+8. **Findings:** Reconciliation of OS flags and physical key state helps prevent stuck modifiers. The exact winit key variants and modifier semantics are backend-specific; stale-state recovery must handle lost key-up events and focus changes. Avoid treating a modifier reported by the OS as an independently pressed gameplay action unless target rules require it.
+9. **RustChunk relevance:** Supports hardware keyboard use on Android and desktop without affecting touchscreen controls directly.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Keep the normalization idea with an Android/desktop physical-key adapter.
+11. **Target-version implications:** No wire-format relevance; shortcut and modifier activation rules must match RustChunk's 1.20.1 UI/keymapping model.
+12. **Follow-up checks:** Test simultaneous left/right modifiers, missing key-up, OS flag mismatch, controller modifier keys, IME shortcuts and focus loss.
+13. **RustChunk implementation mapping:** Modifier-state service feeding the backend-neutral keybinding evaluator.
+14. **Evidence required before adoption:** Cross-platform event traces and state-machine tests including focus-loss recovery.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0340 — `crates/horizon-client-input/src/mouse.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `7e60b81c16afed63139f36ec416bd1a4f0791c57`
+3. **Size:** 19239 bytes (pinned Git tree)
+4. **Coverage:** 1–568 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements mouse input transformations for camera yaw/pitch, sensitivity, smooth movement, scroll, spectator speed, zoom and pointer/window behavior.
+6. **Dependencies / cross-references:** Window scale and focus, winit mouse events, camera controller, game options and spectator state.
+7. **Implementation / logic:** Accumulates mouse deltas, applies sensitivity/invert/smoothing curves, clamps pitch, routes wheel input and zoom, and handles cursor grab/visibility and state resets.
+8. **Findings:** The input-processing stages are architecturally useful but the exact sensitivity function, smoothing and camera constants are Vanilla-version-sensitive. High-DPI scaling and GUI/framebuffer coordinate conversions must not be mixed; deltas should be cleared on focus loss or pointer recapture. Wheel normalization differs by backend and device.
+9. **RustChunk relevance:** Desktop/external mouse support; secondary to touch gestures and controller look on Android.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Platform-specific, Reference; **Reason:** Reimplement against 1.20.1 camera formulas and platform event normalization.
+11. **Target-version implications:** Compare sensitivity, invert, pitch clamp, spectator speed and scroll behavior exactly with Java 1.20.1.
+12. **Follow-up checks:** Differential-test sensitivity endpoints, smoothing on/off, high-DPI, wheel line/pixel units, pointer recapture, focus loss, pitch bounds and extreme/nonfinite deltas.
+13. **RustChunk implementation mapping:** Mouse adapter produces normalized look/scroll intents; camera transform remains in the gameplay/client layer.
+14. **Evidence required before adoption:** 1.20.1 mouse/camera source fixtures and desktop/Android external-mouse integration traces.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0341 — `crates/horizon-client-input/src/radial.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `c68fa1e383b46be293aa1619e3c09dc19b73a567`
+3. **Size:** 84510 bytes (pinned Git tree)
+4. **Coverage:** 1–2141 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines custom controller radial-menu pages, selectable slots/actions and built-in General, Camera, Hotbar and Emote pages, with serialization and input-state handling.
+6. **Dependencies / cross-references:** Gamepad PadSettings/PadState, canonical action table, localized labels, controller glyphs and UI/render feedback.
+7. **Implementation / logic:** Parses and migrates page definitions, caps configured pages/slots, switches/holds/toggles menus, resolves selected slots and dispatches mapped action tokens.
+8. **Findings:** The page parser and separation of radial selection from action dispatch can be reused as a future extension. But built-in pages, emotes, token names, slot limits and migration identifiers are custom Horizon features. Parsing a token does not guarantee its action is valid for the target runtime; unknown/stale action references need a safe no-op and visible diagnostics.
+9. **RustChunk relevance:** Optional enhancement for hardware-controller navigation on Android; not needed to launch or play with standard controls.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Exclude from the initial Vanilla 1.20.1 implementation scope.
+11. **Target-version implications:** Any future action token must resolve against RustChunk's pinned 1.20.1 registry; do not ship the Horizon Emote feature by implication.
+12. **Follow-up checks:** If adopted later, test malformed/oversized pages, unknown actions, hold/toggle release, screen changes during menu, page wrap and config migration.
+13. **RustChunk implementation mapping:** Optional controller UI extension layered over the shared input Action registry and radial overlay renderer.
+14. **Evidence required before adoption:** Explicit UX approval, version-frozen action ids, fuzzed settings parser and end-to-end controller navigation tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0342 — `crates/horizon-client-input/src/snap.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `45e3683a31d908c03276949640410f6727881986`
+3. **Size:** 7283 bytes (pinned Git tree)
+4. **Coverage:** 1–202 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Provides controller cursor target snapping, short-flick neighbor selection, cursor-follow after layout changes and eased gliding to a target.
+6. **Dependencies / cross-references:** Controller pointer coordinates, GUI hit-target centers, inventory/menu layout and animation clock.
+7. **Implementation / logic:** Finds nearest target within a tunable radius; ignores short wobble, commits directed flicks using a heading cone/progress threshold, follows groups of targets that move together and eases the final glide.
+8. **Findings:** The algorithm is compact and deterministic, and its separation from screen hit-testing is useful. Public Tuning and target coordinates accept floats; zero/negative glide duration, NaN/infinite positions/radius or empty target sets can produce odd ranking or movement. Validate all config/geometry at the boundary.
+9. **RustChunk relevance:** Optional controller UX for inventory/menu interaction; not necessary for touch-only or first launch.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Optional-future, Reference; **Reason:** Retain the pure geometry algorithm only after validating input bounds and proving it improves controller navigation.
+11. **Target-version implications:** No Minecraft protocol dependence; target geometry/hit-testing must use RustChunk GUI scale and 1.20.1 screen layout.
+12. **Follow-up checks:** Property-test degenerate/overlapping targets, nonfinite floats, zero glide time, moving menus, directional tie-breaking and device-scale invariance.
+13. **RustChunk implementation mapping:** Optional GUI-navigation helper consuming validated screen-space target centers.
+14. **Evidence required before adoption:** Input sanitization tests, menu navigation traces and usability testing on controller + Android.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0343 — `crates/horizon-client-input/src/window.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `71da85ed9dc98e6c6aff2f82283976c0509bd0ad`
+3. **Size:** 39151 bytes (pinned Git tree)
+4. **Coverage:** 1–1112 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Models GUI scale/coordinate conversion, window focus and inactivity throttling, vsync present-mode selection, fullscreen/window state and frame pacing.
+6. **Dependencies / cross-references:** Framebuffer dimensions, window backend, renderer surface capabilities, clock/sleep abstraction, focus and last-input timestamps.
+7. **Implementation / logic:** Computes GUI scale and scaled coordinates; chooses throttle reason from iconified/focused/AFK/menu/world state; selects a supported present mode; uses an injectable clock and bounded park intervals for frame limiting.
+8. **Findings:** Injectable time and platform-neutral present-mode policy are useful. Scale policy and GUI coordinate rounding must match 1.20.1; u32→i32 framebuffer casts can overflow at extreme dimensions and zero screen/scale needs a guard. Clock subtraction assumes monotonic timestamps. The sleep-vs-spin tradeoff matters on Android battery/thermal budgets.
+9. **RustChunk relevance:** Important for viewport/UI correctness and battery-friendly Android rendering, but must be integrated with a platform lifecycle-aware event loop.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Platform-specific, Reference; **Reason:** Reuse testable policy seams; replace desktop window lifecycle and tune frame pacing for Android.
+11. **Target-version implications:** Revalidate GUI scale rounding, AFK thresholds and vsync behavior against Java 1.20.1; Android swapchain modes differ from desktop.
+12. **Follow-up checks:** Test tiny/zero/very large framebuffers, unicode scale parity, timestamp wrap/negative deltas, app pause/resume, thermal/battery throttling and supported surface modes.
+13. **RustChunk implementation mapping:** Platform window/surface adapter publishes framebuffer/focus/present capabilities; pure GUI metrics and frame policy live in client core.
+14. **Evidence required before adoption:** 1.20.1 GUI-scale fixtures, Android lifecycle tests, surface capability matrix and power/frame-time measurements.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0344 — `crates/horizon-client-render/src/android_controls.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e98a45bc185f816bb5fd47931d8550dd8588b660`
+3. **Size:** 117638 bytes (pinned Git tree)
+4. **Coverage:** 1–3027 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements the Android touch-control runtime: multi-finger movement/look/buttons, virtual joystick and D-pad, tap/crosshair modes, item-aware actions, safe insets and control rendering.
+6. **Dependencies / cross-references:** Android touch events, `InputSource`/HeldKeys, input actions and interaction state, player movement/held-item facts, layout settings/custom controls, HUD sprites and haptic adapter.
+7. **Implementation / logic:** Assigns each active pointer to a control role; tracks movement/look/button captures and per-finger held actions; supports floating/fixed joystick, look drag, tap/hold interaction, sprint/jump/sneak/swim/fly and custom controls; applies safe-area movement and draws touch UI.
+8. **Findings:** The per-pointer ownership model and explicit separation of movement/look/action captures are strong patterns for Android. It is highly coupled to Horizon 26.3 state and custom UX, including item heuristics and menu assumptions. A pointer-cancel, app pause, rotation, screen replacement or dropped motion event must release every action it owns. Heuristic item categories can drift from 1.20.1 or modded content; the target item-use API should decide tap/hold semantics. Multi-touch ordering and simultaneous attack/use need a clear resolver.
+9. **RustChunk relevance:** Directly relevant to the user's Android objective, but must be decomposed and reimplemented against RustChunk's own input, player and screen models.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Version-specific, Reference; **Reason:** Reuse pointer-role ownership, safe-area and input-mode concepts; do not transplant upstream gameplay heuristics.
+11. **Target-version implications:** BLOCKED for direct behavior copy until 1.20.1 action mappings, block/entity/item interactions and player movement semantics are integrated.
+12. **Follow-up checks:** Build an Android touch matrix: 1–5 fingers, move+look+button concurrency, long press/tap, pointer cancel, app pause/resume, rotation, cutout/gesture insets, inventory/chat/screens and held-item changes mid-gesture.
+13. **RustChunk implementation mapping:** Android touch adapter maps raw MotionEvents to source-owned logical actions; gesture state machine is independent from rendering and 1.20.1 interaction resolver.
+14. **Evidence required before adoption:** Instrumented Android touch tests, lifecycle/focus cancellation tests, 1.20.1 interaction parity fixtures and real-device latency/ergonomics measurements.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0345 — `crates/horizon-client-render/src/android_controls/custom.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e86488805a617125dcfc16567684c2ecedce7d68`
+3. **Size:** 25723 bytes (pinned Git tree)
+4. **Coverage:** 1–649 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines user-configurable touch buttons with up to several mapped actions, visibility/labels/geometry, hold/repeat behavior and rendering.
+6. **Dependencies / cross-references:** Android touch pointer ownership, canonical input actions, layout/profile settings, button sprites and control editor.
+7. **Implementation / logic:** Parses and sanitizes custom-button definitions, determines visible/active state, tracks held mapped tokens and repeat/latch/passthrough behavior, and renders button labels/icons.
+8. **Findings:** This is a Horizon-specific customization layer. Multiple actions per button and per-finger ownership need careful release bookkeeping: releasing one custom button must not release an action still held by another finger/button/source. ASCII/legacy action tokens and preset format are compatibility surfaces. Header documents MIT adaptation from an upstream commit; preserve license/provenance if any portions are reused.
+9. **RustChunk relevance:** Potential accessibility/customization feature after standard touch controls work; not needed for the minimum playable client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, License-review-required, Reference; **Reason:** Defer custom controls and do not copy code/assets until license/provenance review is recorded.
+11. **Target-version implications:** Actions must be validated against RustChunk's 1.20.1 logical action registry, not the Horizon token set.
+12. **Follow-up checks:** Fuzz config parsing, test overlapping buttons/fingers sharing one action, cancellation/disconnect, repeat timing, unknown tokens, profile migration and MIT notice preservation.
+13. **RustChunk implementation mapping:** Optional data-driven overlay built atop source-owned HeldKeys, with reference counts/ownership per button token.
+14. **Evidence required before adoption:** License/provenance approval, config schema tests, multi-source state-machine tests and Android editor/runtime integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0346 — `crates/horizon-client-render/src/android_controls/editor.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `28b5c4a4b7565248a3b0b0ded6c6695cd502578b`
+3. **Size:** 37427 bytes (pinned Git tree)
+4. **Coverage:** 1–1002 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements an on-screen touch-control layout editor with selection, drag/resize, action capture, preview, undo/redo history and save/delete/create preset flows.
+6. **Dependencies / cross-references:** Touch layouts/settings store, control definitions, button/action registry, localization, pointer capture, filesystem profile persistence and HUD rendering.
+7. **Implementation / logic:** Captures editor pointers so they do not leak into gameplay, edits positions/scales/visibility, chooses actions, tracks undo/redo snapshots and confirms preset operations.
+8. **Findings:** Editor pointer isolation and reversible edits are useful. The entire editor is optional product UI; ASCII-only action capture may not support IME composition or localized/unicode labels. History snapshots can consume substantial memory with many custom controls. Save failures, interrupted rename and stale selected preset must be surfaced, not silently reported as success.
+9. **RustChunk relevance:** Nice-to-have customization, not a prerequisite for basic Android control layout.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Reference; **Reason:** Build the minimal default controls first and defer full editor UI.
+11. **Target-version implications:** No direct 1.20.1 protocol dependence; editor presets may expose only the verified target actions.
+12. **Follow-up checks:** Test multi-touch capture, undo/redo limits/memory, IME Unicode, screen rotation during drag, disk-full/permission failures and delete/replace confirmation.
+13. **RustChunk implementation mapping:** Future standalone touch-layout editor over a versioned settings schema; keep it separate from gameplay input dispatch.
+14. **Evidence required before adoption:** Usability tests on several phone aspect ratios, robust persistence tests and input-isolation integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0347 — `crates/horizon-client-render/src/android_controls/layout.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a11c2507201917d5febbe7b8deac8b1cde13df82`
+3. **Size:** 93819 bytes (pinned Git tree)
+4. **Coverage:** 1–2506 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Defines Android control layout/settings persistence, built-in styles, default button geometry, migration from older control counts and separate MCPE/GoyControl preset stores.
+6. **Dependencies / cross-references:** Touch control runtime/editor, JSON serialization, filesystem, control action ids, screen size/safe insets and per-style preset catalog.
+7. **Implementation / logic:** Loads and sanitizes settings, migrates 10/12/14-control layouts, persists joystick/touch mode/input selection/virtual mouse and vibration options, handles preset CRUD/copy/switch, applies safe insets and writes via temporary-file rename.
+8. **Findings:** Versioned settings migration, safe-area math and separate preset namespaces are useful. The format is Horizon's custom data, not Vanilla's config schema. Filesystem failures need complete propagation; rename without directory fsync is not crash-durable on every filesystem. Floating-point geometry must be sanitized before use; migration must not overwrite a user's custom profile or contaminate one control system's directory.
+9. **RustChunk relevance:** Core architecture if RustChunk creates configurable Android touch controls; the included MCPE/GoyControl presets themselves are optional and have independent provenance.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** Reuse safe migration/atomic-write concepts after defining a RustChunk-owned minimal schema; separately review preset provenance.
+11. **Target-version implications:** No direct 1.20.1 protocol semantics, but action ids and default layout must map to the target controls. Preserve original user settings during migration.
+12. **Follow-up checks:** Test old schema versions, corrupt/truncated JSON, out-of-range/NaN coordinates, duplicate ids, profile switch isolation, interrupted writes, permission/disk-full, safe insets and device rotation.
+13. **RustChunk implementation mapping:** Versioned RustChunk Android input settings service with atomic writes and migration adapters; do not import upstream MCPE/Goy presets by default.
+14. **Evidence required before adoption:** Schema specification, migration golden files, crash/failure injection, provenance review and Android layout screenshot/interaction tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0348 — `crates/horizon-client-render/src/android_gamepad.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `8ede578e1807cdfda5ac965050572936d6f2e6c7`
+3. **Size:** 12967 bytes (pinned Git tree)
+4. **Coverage:** 1–378 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Translates Android controller KeyEvent codes and MotionEvent axes into normalized PadState, tracks multiple device ids and chooses the active input mode.
+6. **Dependencies / cross-references:** Android OS event adapter, gamepad Button/PadState, trigger/hat axes, Settings/InputMode and frame polling.
+7. **Implementation / logic:** Maps standard buttons and stick/trigger/hat axes; inverts Android Y axes; merges analog and digital triggers and key/hat D-pad; preserves brief presses until one poll; ignores neutral drift as takeover and clears disconnected devices.
+8. **Findings:** Pure normalization code is a good platform boundary. Android axis layouts vary among controllers; current standard indices cover common devices but should be probed/capability-aware. Device-id reuse, trigger axis ranges (some report 0..1, others -1..1), duplicate Back mapping and lifecycle disconnects need real-device verification. Nonfinite values are sanitized.
+9. **RustChunk relevance:** Directly relevant to USB/Bluetooth controller support on Android, with a much smaller surface than the full upstream gamepad subsystem.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Reuse event-to-state approach but verify Android axis calibration and map to RustChunk actions.
+11. **Target-version implications:** Controller buttons must resolve to 1.20.1 actions; Android Back/System handling must not conflict with game navigation.
+12. **Follow-up checks:** Test common Xbox/PlayStation/generic USB/Bluetooth devices, axis range calibration, hats plus digital D-pad, trigger formats, device add/remove/reuse, app focus, brief press and volume/system key exclusion.
+13. **RustChunk implementation mapping:** Android-specific event translator emits normalized device states; shared input layer handles action resolution and multi-source ownership.
+14. **Evidence required before adoption:** Real Android controller corpus, per-device axis calibration tests and disconnect/short-press instrumented tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0349 — `crates/horizon-client-render/src/controller_ui.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1ee711e6acb9fa963f58d8f42cfdf7e8a6950b7a`
+3. **Size:** 45498 bytes (pinned Git tree)
+4. **Coverage:** 1–1129 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Implements the controller settings screen with pages for general/device/bindings, navigable focus, remapping capture, option controls and localized descriptions.
+6. **Dependencies / cross-references:** PadSettings and Action/KeyMapping, controller glyphs/device info, input events, language resources, UI/HUD rendering and settings persistence.
+7. **Implementation / logic:** Builds option rows and page navigation, moves focus by directional inputs, captures a controller button for a binding, resets changed bindings, and displays option values/device metadata.
+8. **Findings:** The navigable UI state machine and binding-capture separation are reusable patterns. All option groups/glyph rows and labels are Horizon's custom settings. Binding capture must cancel on disconnect/focus loss and must not capture system keys; saved values must round-trip via the actual settings schema. Every user-visible string requires locale coverage.
+9. **RustChunk relevance:** Optional after physical controller input works; not part of the first launch path.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-future, Version-specific, Reference; **Reason:** Defer the settings screen and first expose only essential input mode/sensitivity options.
+11. **Target-version implications:** Any visible action/binding must match the pinned 1.20.1 key map; upstream controller options cannot be assumed vanilla.
+12. **Follow-up checks:** Test focus traversal, capture/cancel/reset, disconnect during capture, duplicate bindings, localization and settings save/load round trip.
+13. **RustChunk implementation mapping:** Future input-settings UI consumes a stable `ControllerSettings` service and backend-neutral action catalog.
+14. **Evidence required before adoption:** UI navigation tests, locale coverage, persistence compatibility fixtures and physical controller integration tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0350 — `crates/horizon-client-render/src/hud.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e67abc4fdce2aba0eac9321d3bb1d2b5f37a3915`
+3. **Size:** 256721 bytes (pinned Git tree)
+4. **Coverage:** 1–6154 EOF; complete UTF-8 text read through consecutive, non-overlapping chunks of at most 400 logical lines; pinned blob SHA matched.
+5. **Purpose:** Builds the HUD texture atlas and sprite registry, animation/font data, GUI geometry batches and WGPU renderer, including Android atlas fitting and resource-pack compatibility.
+6. **Dependencies / cross-references:** ResourceSource/pack layering, PNG/metadata decoders, fonts/text components, sprite/animation registry, OptiFine CIT/random/emissive/trim helpers, touch assets, WGPU device/queue, HUD shaders and render pipeline.
+7. **Implementation / logic:** Collects and decodes texture resources, creates atlas placements under GPU texture limits, preserves logical GUI dimensions when shrinking static sprites, reserves dynamic slots/glyph rows, patches animated sprites/fonts, builds batched quads/text/inline objects, clips geometry, groups blend/depth runs and submits multiple WGPU pipelines.
+8. **Findings:** Strong reusable seams include logical atlas rects separate from pixel resolution, mobile fallback that protects glyph/runtime slots, bounded image-header checks before decode, incremental font patches, preserving blend runs during clipping and distinct depth/glint passes. The implementation is heavily tied to Starling 26.3 asset schemas, CIT/OptiFine/trim/Horizon extras and wgpu API; it must not be transplanted wholesale. Remote images capped at 4096² still represent about 64 MiB RGBA before temporary copies; aggregate memory, concurrent decode, zip expansion and timeouts need budgets. CRC is intentionally tolerated in PNG decode, so structural/size checks remain essential. `clip_since` assumes complete six-vertex quads; callers/tests should guard incomplete geometry and blend-range alignment. Global `LAST_GUI_SCALE` legacy compatibility state can leak scale between views. Non-finite GUI/depth values need validation.
+9. **RustChunk relevance:** A minimal renderer/HUD and small texture atlas are essential for Android; the full asset compatibility/OptiFine pipeline is far beyond the first playable milestone.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** Extract the atlas/batch/pipeline architecture only; rebuild a small 1.20.1 renderer and defer advanced pack/mod features.
+11. **Target-version implications:** All sprites, GUI definitions, fonts, animation metadata, item/entity textures and shader behavior need to match Minecraft Java 1.20.1; 26.3 additions and Horizon-specific texture layers are not valid assumptions.
+12. **Follow-up checks:** Audit atlas dimensions/overflow, aggregate decoded-memory cap, hostile PNG/ZIP expansion, concurrent decode limit, animated strip bounds, GUI logical-vs-texel sizing, dynamic slot immutability, clip/blend invariants, multi-view GUI scale, resize/reload lifecycle and low-end Android GPU limits.
+13. **RustChunk implementation mapping:** Renderer pillar: staged minimal texture atlas + explicit sprite metadata + batched GUI primitives/text, with platform GPU adapter; add pack/CIT/animation features only after vanilla 1.20.1 baseline.
+14. **Evidence required before adoption:** 1.20.1 vanilla resource corpus, image/ZIP adversarial tests, geometry/property tests, Naga/WGSL validation, GPU capability matrix and measured Android memory/frame-time data.
+15. **Completion state:** COMPLETE_STATIC

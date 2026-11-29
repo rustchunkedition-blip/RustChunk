@@ -553,3 +553,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - The commit parent and branch head are correct; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - No IDs beyond 0325 have been read for this authorization.
 - **Disposition:** **PASS**. Continue to checkpoint 2 (0326–0350).
+
+
+## 2026-11-29 — Checkpoint 2 source review 0326–0350 (read-back pending)
+
+- **Scope:** clipboard abstraction; controller state/actions/deadzones/glyphs/haptics and radial persistence; contextual controller gameplay/menu guide; multi-source held-key ownership; Android input mode and event queue; interaction intent ordering; physical key labels, keybind/keymapping/modifier models; mouse/camera input; radial menu and cursor snapping; window/GUI scale/frame pacing; Android multi-touch controls, custom controls/editor/layout presets; Android controller event translation; controller settings UI; HUD atlas, text geometry and WGPU rendering.
+- **Source verification:** all 25 frozen source paths 0326–0350 were read through EOF from `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`. Long files were read in consecutive, non-overlapping ranges of at most 400 logical lines. Each fetched blob SHA matched the TSV and pinned tree; byte sizes come from the pinned tree.
+- **Static findings:** source-owned held-key tracking, normalized device state, bounded event ingress, pointer-role ownership, safe-inset geometry, per-frame interaction intents and incremental HUD atlas/batch design are the most transferable seams. Radial pages, detailed controller guide/settings, custom button editor, MCPE/GoyControl presets and the extensive OptiFine/CIT asset stack are optional Horizon features. Input action tables, GUI assets and other catalogues are 26.3-bound and must be rebuilt against Java 1.20.1.
+- **Risk flags:** all source/device/focus/touch cancellation paths must release held actions; action edge ordering and cached hit results require target-version parity; Android axis calibration needs device evidence; HUD/network image decoding needs aggregate memory and concurrency budgets, not only a per-image dimension cap.
+- **Execution boundary:** tests shown in the source were read as code but were not executed. No Cargo tests, fuzzers, benchmarks, builds, APK creation or Android device runs were performed.
+- **Disposition:** 25/25 records are appended with all 15 ordered fields and COMPLETE_STATIC status. Checkpoint commit/read-back QA is pending; do not proceed to 0351 until PASS is independently verified.

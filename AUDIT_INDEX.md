@@ -144,3 +144,16 @@ User authorization issued 2026-11-29 for exactly 100 additional Starling source 
 | **New grant total** | **100** | **25** | **25/100 reviewed; checkpoint 1 PASS, three checkpoints remain** |
 
 The 25 source files 0301–0325 were read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; the checkpoint's independent GitHub read-back QA is pending.
+
+
+### Checkpoint 2 — IDs 0326–0350 (review prepared; read-back pending)
+
+| IDs | Selected | COMPLETE_STATIC | QA |
+|---|---:|---:|---|
+| 0301–0325 | 25 | 25 | PASS |
+| 0326–0350 | 25 | 25 | Review records committed; read-back QA pending |
+| 0351–0375 | 25 | 0 | UNREVIEWED |
+| 0376–0400 | 25 | 0 | UNREVIEWED |
+| **New grant total** | **100** | **50** | **50/100 reviewed; two checkpoints remain** |
+
+The 25 source files 0326–0350 have been read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; independent GitHub read-back QA is pending.
