@@ -327,3 +327,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Companion docs:** Index, Continuity, Selection Register and TSV updated to 150/200; checkpoint 6 awaits read-back QA.
 - **Git controls:** Working branch `audit/initial-review`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; commit uses expected parent and non-force ref update.
 - **Read-back:** Pending; checkpoint 7 must not start until checkpoint 6 passes QA.
+
+## 2026-11-29 — Checkpoint 6 read-back QA: PASS
+
+- **Checkpoint commit:** `5430a33499a1bf82d50b5a64c40af97231651b90`; parent `e66d0d5164a817da74aff70d7d56644038ea6e13`.
+- **Canonical Ledger:** `AUDIT_LEDGER_1_200.md` fully read back. Exactly 150 unique sequential records 0001–0150; all records have fields 1–15 exactly once and in order, field 14 populated, and COMPLETE_STATIC state. No duplicate IDs.
+- **Source/selection alignment:** All 150 IDs, paths, source SHAs and byte sizes match TSV rows 0001–0150. Zero mismatches. TSV contains 150 COMPLETE_STATIC and 50 UNREVIEWED rows.
+- **Checkpoint 6 coverage:** 25 files 0126–0150 read through EOF; blob SHAs and byte sizes match frozen TSV and pinned Starling tree. Large sources were read in consecutive chunks; the 4302-line native-hooks JSON parsed completely. No source/build scripts were executed.
+- **Companion files:** Index, Continuity, Selection Register and TSV report 150/200; single canonical Ledger path remains active.
+- **Git integrity:** Audit branch verified at `5430a33499a1bf82d50b5a64c40af97231651b90`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Expected-parent non-force update used.
+- **Disposition:** **PASS**. Checkpoint 7 (0151–0175) may proceed under the current Global 200 authorization. After PASS continue automatically; no renewed permission is required.
