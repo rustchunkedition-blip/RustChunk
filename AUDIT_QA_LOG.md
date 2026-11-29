@@ -345,3 +345,18 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - User expects future grants to commonly be 100 files, while the exact explicit authorization amount always controls.
 - Retained the no-autopilot, deliberate-thinking, blindspot, second-order, regret-minimization and anti-blind-agreement commands.
 - External project memory updated on `audit/initial-review`; `main` remains unchanged.
+
+## 2026-11-29 — Checkpoint 7 source review 0151–0175
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Scope:** exactly 25 frozen rows 0151–0175: Android shortcut and WASM example files, the selected horizon-prepare source/test tranche, and native-mod inventory metadata.
+- **Source integrity:** all 25 source blob SHAs match the frozen TSV. Recorded byte sizes match the TSV. Every text file was read through EOF; files exceeding 400 lines were reviewed in consecutive non-overlapping chunks no larger than 400 lines.
+- **Ledger:** appended records 0151–0175 to the sole canonical `AUDIT_LEDGER_1_200.md`; each record contains all 15 ordered fields, populated evidence field 14, and COMPLETE_STATIC. No checkpoint-specific Ledger was created.
+- **Important static observations:** artifact preparation has uneven atomicity/integrity depth; panorama validation is header/dimension-level rather than full PNG validation; the Android heap/single-worker guard applies to 32-bit Android, not generally to 64-bit Android; JSON numeric equality can lose precision for large integer-versus-float comparisons. These are static findings, not reproduced failures.
+- **Target boundary:** source snapshot is Starling/Horizon for Minecraft 26.3. Its preparation and mapping logic does not establish 1.20.1 compatibility.
+- **Execution limits:** no Cargo tests, daily ignored integration tests, Java workers, scripts, APK build/install or device run were executed. No build/runtime result is claimed.
+- **Selection state:** rows 0151–0175 marked COMPLETE_STATIC; rows 0176–0200 remain UNREVIEWED. Total 175/200; 25 remain; 11,527 other blobs remain outside this authorization.
+- **Companion documents:** cumulative Ledger, TSV, Index, Continuity and Selection Register updated; checkpoint 7 awaits commit read-back QA.
+- **Branch controls:** audit branch only; expected-parent, non-force update; `main` remains da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
+- **Read-back:** pending.
+
