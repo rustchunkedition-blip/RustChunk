@@ -294,3 +294,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Schema precheck:** 25 records; exact ordered labels 1–15; non-empty field 14; no undefined/placeholder values.
 - **Audit history:** The faulty source-review commit remains in Git history, followed by this correction commit. Checkpoint 5 is not PASS until the corrected complete Ledger and TSV alignment are read back.
 - **Read-back status:** Pending; checkpoint 6 remains gated.
+
+## 2026-11-29 — User operating-rule correction and checkpoint 5 reconciliation (PASS pending)
+
+- User instruction: an explicit authorization for N source files commits the work to all N. The active Global grant remains 200. Checkpoints of 25 are only durable commit/read-back/QA boundaries; they are not stop points, renewal boundaries, or reasons to ask the user to issue the next instruction. After each PASS, continue automatically under the same grant until the authorized total is complete.
+- Future grant sizing: the next authorization amount is the exact number the user states. The user says future grants will usually be 100 at a time; this is a preference for upcoming explicit grants, not blanket permission beyond a specific grant.
+- Collaboration controls: `/NO AUTOPILOT`, `/DELIBERATE THINKING`, `/BLINDSPOT`, `/SECONDORDER`, `/REGRET`, and `/ANTI_ME` are durable project rules; definitions are recorded in Protocol §13 and Continuity.
+- Assistant failure acknowledged: prior responses incorrectly treated a passed checkpoint as a stopping point and ended with a proposed next step instead of continuing the active authorization. A later response also claimed checkpoint 5 PASS before correct final read-back verification. Those premature claims are superseded by this entry.
+- Ledger defect found and repaired in this commit: full read-back showed two headings for record 0125; the second was a duplicate with field 14 equal to `undefined`. The first record 0125 is complete and valid. The duplicate has been removed from the active Ledger; historical faulty commits remain in Git history.
+- Current status: 125 unique records 0001–0125 are present; checkpoint 5 remains subject to complete post-reconciliation read-back before PASS. Checkpoint 6 (0126–0150) must not start until checkpoint 5 has a verified PASS event.
+- Memory synchronization: these durable rules are written to the canonical GitHub project documents. ChatGPT account-level Saved Memory cannot be directly edited by this execution environment; no such write is claimed.

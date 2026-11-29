@@ -2260,20 +2260,3 @@ The filename represents the full authorization range, not the number of records 
 13. **RustChunk implementation mapping:** Android game-data directory/provider boundary with explicit allow-list.
 14. **Evidence required before adoption:** Review TOCTOU/symlink defenses and URI grants; run traversal/property tests; test shared/private storage/world saves on A22; ensure deletes/backups cannot escape.
 15. **Completion state:** COMPLETE_STATIC
-## 0125 — `packaging/android/java/io/github/juanluci/starling/GameFolder.java`
-
-1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
-2. **Source SHA:** `587ac00b14a85cbe4cd931cb70f8c7f1e2a8f3d5`
-3. **Size:** 10880 bytes (pinned Git tree)
-4. **Coverage:** 1–285 EOF; complete source text read; returned blob SHA and byte size matched the frozen selection and pinned tree.
-5. **Purpose:** Maps the game directory into Android DocumentsProvider model with stable IDs across shared/private storage, player-file allow-list and create/rename/delete operations.
-6. **Dependencies / cross-references:** Android Java file/NIO APIs, GameFolderProvider, shared-folder selection, game-side allow-lists; comment references tests/test_android_game_folder.py.
-7. **Implementation / logic:** Rejects symlinks/invalid path segments, canonicalizes for containment, limits app-private root entries, avoids overwrite on rename and deletes via walkFileTree. Comment says tests run on computer; no test run in this review.
-8. **Findings:** Useful Android storage-safety pattern, but policy and provider integration are Starling-specific.
-9. **RustChunk relevance:** Adaptable
-10. **Decision:** **Primary:** Reference; Security-review-required; Version-specific; **Qualifiers:** Use as a security design reference, implementing scoped storage and path protections independently.; **Reason:** Android API behavior and player-file allow-list differ from RustChunk requirements; no device test evidence.
-11. **Target-version implications:** Inspect provider/native android.rs; test symlinks, traversal, canonicalization races, migration, delete behavior and scoped storage.
-12. **Follow-up checks:** Android game-data directory/provider boundary with explicit allow-list.
-13. **RustChunk implementation mapping:** Review TOCTOU/symlink defenses and URI grants; run traversal/property tests; test shared/private storage/world saves on A22; ensure deletes/backups cannot escape.
-14. **Evidence required before adoption:** undefined
-15. **Completion state:** COMPLETE_STATIC

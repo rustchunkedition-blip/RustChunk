@@ -35,7 +35,7 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 | Exceptional | 100 | 4 × 25 |
 | Global | 200 | 8 × 25 |
 
-At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 125/200 static reviews recorded; checkpoints 1–4 QA PASS; checkpoint 5 read-back QA pending; 75 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
+At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current progress: 125/200 unique source records are present; checkpoints 1–4 QA PASS; checkpoint 5 is undergoing duplicate-record/schema reconciliation before PASS; 75 remain. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop at the full granted boundary, or earlier for a blocker, failed QA, material decision, or explicit stop.
 
 Each source file receives one review record. **Exactly one Ledger file is used for each authorization.** For this active Global authorization, the canonical file is `AUDIT_LEDGER_1_200.md`; records 0001–0200 are appended sequentially to that same file. Each 25-file checkpoint commits an updated cumulative version of the same file. The filename states the authorized range, not the current number of records present. The maximum capacity remains 200 records.
 
@@ -51,7 +51,7 @@ Each source file receives one review record. **Exactly one Ledger file is used f
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
 ## Current stage
-**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL INVENTORY COMPLETE; CHECKPOINTS 0001–0125 STATIC REVIEW RECORDED; 75 SELECTED FILES REMAIN; FORMAL BRANCH PROTECTION WAIVED BY USER.**
+**FIRST 200-FILE SOURCE SCOPE FROZEN; STRUCTURAL INVENTORY COMPLETE; 125 UNIQUE RECORDS PRESENT; CHECKPOINT 5 QA RECONCILIATION IN PROGRESS; 75 SELECTED FILES REMAIN; FORMAL BRANCH PROTECTION WAIVED BY USER.**
 - Method: `ARCHITECTURE_DISCOVERY.md`.
 - Inventory summary: `STARLING_SOURCE_INVENTORY.md`.
 - Full path/type/SHA/size manifest: `STARLING_TREE_MANIFEST.tsv`.
@@ -69,3 +69,12 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 3. Re-verify Starling source pin and tree.
 4. Check `AUDIT_QA_LOG.md` for the last event.
 5. Continue only within the user's active authorization.
+## User operating rules — durable
+
+- An explicit grant of N files means complete all N. The active grant is Global 200; after 125 valid records, continue through 200.
+- Each 25-file checkpoint is a mandatory Git commit/read-back/QA boundary, not a permission boundary or stop signal. Following PASS, proceed automatically to the next 25 files without asking the user again.
+- If QA fails, repair that same checkpoint, log the correction, re-read and pass QA, then continue the same authorization. Do not skip ahead or claim PASS before verification.
+- End only when the exact authorized count is complete, the user explicitly stops, or an unresolved blocker genuinely prevents safe/accurate work. A routine checkpoint is not a blocker.
+- The number in each future grant controls exactly: 100 means 100; 200 means 200. A typical preference for 100-file grants is not blanket permission for future work.
+- Follow all six collaboration controls: `/NO AUTOPILOT`, `/DELIBERATE THINKING`, `/BLINDSPOT`, `/SECONDORDER`, `/REGRET`, `/ANTI_ME`.
+- Refresh this continuity record and the relevant protocol/QA record immediately when a durable user decision, correction, authorization or working rule changes. Re-read them at every project resume.

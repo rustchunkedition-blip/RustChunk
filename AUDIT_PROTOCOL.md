@@ -125,7 +125,7 @@ Every decision must have a reason tied to inspected evidence. An Index row and i
 - The TSV's sequence positions 0001–0200 are planned review order, not proof of review. When a row is actually processed, its sequence position becomes its stable new record ID. Keep IDs aligned with the row order; never skip, swap, reuse, or silently renumber a row.
 - **Exactly one Ledger file per authorization.** The file contains the entire authorized range and is updated cumulatively as checkpoints complete. For this active Global authorization, the exact canonical path is `AUDIT_LEDGER_1_200.md`; all 200 records 0001–0200 must remain in this one file.
 - Use the matching authorization-range name for future grants: `AUDIT_LEDGER_1_50.md` for Ordinary 50 and `AUDIT_LEDGER_1_100.md` for Exceptional 100. Do not create one Ledger per 25-file checkpoint or split at 50.
-- The filename identifies the full authorized range, not the currently completed record count. At present `AUDIT_LEDGER_1_200.md` has records 0001–0050; after each checkpoint, append the next 25 records to this same file. The Index, selection TSV and QA log—not the filename—state the actual completion count.
+- The filename identifies the full authorized range, not the currently completed record count. At the current reconciled state, `AUDIT_LEDGER_1_200.md` contains records 0001–0125; after each checkpoint, append the next 25 records to this same file. The Index, selection TSV and QA log—not the filename—state the actual completion count.
 - The authorization-wide file capacity is capped at **200 records**. This Global authorization therefore fits in one Ledger file without splitting.
 - At every 25-source-file checkpoint, finish the next records in the same Ledger file and update relevant companion documents, commit the cumulative state, read it back, and pass QA before starting the next checkpoint.
 - Never mix raw Git tree order with a different selection order. For the first 200, the selection TSV's row order is definitive. For a later authorization, freeze a new explicit selected set and ordering rule before assigning IDs.
@@ -162,7 +162,11 @@ Exactly three review authorizations exist:
 
 One reviewed source file produces one review record. Divide each authorization into consecutive checkpoints of **25 files**. At the end of every checkpoint, complete Ledger records and relevant Index/QA/Continuity/Protocol/Media updates, commit to GitHub, then read back every changed file. Verify commit/parent, blob SHAs, byte sizes, field labels and values, source evidence, EOF/coverage, Index/Ledger consistency, and branch state. Begin the next 25 files only after read-back QA passes.
 
-A 25-file checkpoint is a mandatory registration/verification boundary, not a new-authorization boundary. A 50-file boundary inside an active 100/200 authorization is internal reporting only and does not cancel the larger grant. Stop for fresh authorization only after the full granted amount (50, 100, or 200 files), or earlier for a blocker, material decision, failed checkpoint, or explicit user stop. Never inspect beyond the active authorization.
+**An authorization is a completion obligation, not a discretionary stopping limit.** When the user grants 50, 100, or 200 source files, complete exactly that many files before treating the task as finished. Do not stop, ask for renewed approval, or end with only a proposed next step at a 25-file checkpoint, a 50-file reporting boundary, or any other partial point. Immediately continue to the next checkpoint after its QA PASS, until the full active authorization is complete. A 25-file checkpoint exists only to save verified progress and protect against interruption; it never closes the work session by itself.
+
+If checkpoint QA fails, do not proceed to the next source file. Repair the affected checkpoint in the same authorization, append a correction event, re-read and re-verify it, then resume the remaining authorized files. A failed QA is a temporary quality gate, not permission to abandon the authorization. Only an explicit user stop, an unresolved blocker that genuinely prevents safe/accurate work, or completion of the full authorized count may end the run. Report a material decision/blocker accurately and preserve all verified records. Never inspect beyond the active authorization.
+
+A 50-file boundary inside an active 100/200 authorization is internal reporting only and does not cancel the larger grant. Future grants use the exact number the user explicitly states; a usual preference for 100-file grants does not create standing authorization beyond a specific grant.
 
 There is exactly one Ledger file for the active authorization. Each checkpoint appends to and commits the same cumulative file; a 25-file boundary never creates a new Ledger. The filename identifies the authorization range, while the Index/TSV/QA log track how many records are actually complete. Maximum capacity is 200 records.
 
@@ -201,3 +205,17 @@ Keep private inputs outside Git and record only lawful provenance, metadata, has
 The foundation stage is ready only when this protocol and companion documents pass read-back QA; the user-approved branch-safety decision and its operational controls are recorded (formal GitHub protections remain absent by choice); Minecraft 1.20.1 Vanilla and the Galaxy A22 4G / 6 GB RAM / 128 GB baseline are recorded; Starling source pin and provenance boundaries are recorded; complete source inventory and architecture-discovery method are ready without importing Old records; and the initial architecture-pillar proposal is grounded in discovery evidence and ready for user review.
 
 Pillar design may begin only after the foundation is declared ready. Implementation begins only after the pillar map and each implementation scope are explicitly approved.
+## 13. Operating commands and collaboration controls
+
+The following user-issued controls apply to all RustChunk work and must be followed together:
+
+- `/NO AUTOPILOT`: do not expand scope, choose an unapproved architecture, change repositories/branches, or take irreversible action without authorization. Execute the full scope already explicitly authorized; do not use this rule as a reason to under-deliver or stop at an internal checkpoint.
+- `/DELIBERATE THINKING`: reason carefully, sequence work, check source/repository state, and verify before claiming completion.
+- `/BLINDSPOT`: look for missing evidence, hidden assumptions, incomplete fields, gaps and edge cases.
+- `/SECONDORDER`: assess downstream effects of decisions and corrections before acting.
+- `/REGRET`: prefer reversible, auditable actions and avoid unnecessary future cost.
+- `/ANTI_ME`: do not agree automatically with the user or prior assistant output; respectfully challenge incorrect assumptions and correct assistant mistakes.
+
+Progress updates and checkpoint commits are allowed during a grant, but they do not replace completion. Do not end at a checkpoint and ask the user to prompt the next one. After checkpoint QA PASS, continue automatically under the same grant.
+
+Durable user decisions, corrections and operating-rule changes must be reflected promptly in the canonical external project records (`AUDIT_PROTOCOL.md`, `AUDIT_CONTINUITY.md`, and `AUDIT_QA_LOG.md`, as applicable). At every resume, re-read these records and follow the latest verified state. Do not claim ChatGPT account-level saved memory was edited unless that capability actually confirms the write.

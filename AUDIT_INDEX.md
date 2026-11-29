@@ -77,7 +77,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0125 (125 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 125 present records are COMPLETE_STATIC; checkpoints 1–4 are QA PASS and checkpoint 5 is pending read-back QA. No runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0125 (125 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. Records 0001–0125 are present; checkpoints 1–4 are QA PASS and checkpoint 5 is undergoing duplicate-record/schema reconciliation before PASS. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
