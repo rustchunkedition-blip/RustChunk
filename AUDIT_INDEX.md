@@ -77,7 +77,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 
 ## Active records
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0125 (125 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. Records 0001–0125 are present; checkpoints 1–4 are QA PASS and checkpoint 5 is undergoing duplicate-record/schema reconciliation before PASS. No runtime/test claim is made.
+**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It currently contains records 0001–0125 (125 records) in sequence. The same file will receive records 0051–0200 at successive checkpoints. All 125 present records are COMPLETE_STATIC; checkpoints 1–5 are QA PASS; 75 selected files remain. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|
@@ -85,7 +85,7 @@ For text files, every logical line must be read exactly once through EOF; files 
 | 0026–0050 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `2808637d1989310a974a9c995381a9e228dc828a`) |
 | 0051–0075 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `5799b956be52820347dd4ca84afb4abdf1608f16`) |
 | 0076–0100 | 25 | 25 | COMPLETE_STATIC — **PASS** (read-back verified at `4a2759923ddffc39a0ab12d83c34c3d5d418c84b`) |
-| 0101–0125 | 25 | 25 | COMPLETE_STATIC — pending read-back QA |
+| 0101–0125 | 25 | 25 | COMPLETE_STATIC — **PASS** (post-correction read-back verified at `fef24d4622468acf708f3f892ffbd6983b7c662c`) |
 | 0126–0200 | 75 | 0 | FROZEN / UNREVIEWED |
 | **Total** | **200** | **125** | **125 recorded; 75 remaining** |
 

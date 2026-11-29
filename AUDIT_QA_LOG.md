@@ -304,3 +304,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Ledger defect found and repaired in this commit: full read-back showed two headings for record 0125; the second was a duplicate with field 14 equal to `undefined`. The first record 0125 is complete and valid. The duplicate has been removed from the active Ledger; historical faulty commits remain in Git history.
 - Current status: 125 unique records 0001–0125 are present; checkpoint 5 remains subject to complete post-reconciliation read-back before PASS. Checkpoint 6 (0126–0150) must not start until checkpoint 5 has a verified PASS event.
 - Memory synchronization: these durable rules are written to the canonical GitHub project documents. ChatGPT account-level Saved Memory cannot be directly edited by this execution environment; no such write is claimed.
+
+## 2026-11-29 — Checkpoint 5 final read-back QA after duplicate removal: PASS
+
+- **Reconciliation commit:** `fef24d4622468acf708f3f892ffbd6983b7c662c`; parent `7917ebace206c2446150274cec0e8a5c5ef47b5a`.
+- **Canonical Ledger:** `AUDIT_LEDGER_1_200.md` fully re-read after repair. Exactly 125 records, IDs 0001–0125, unique and sequential. The duplicate record 0125 was removed; the retained record 0125 has 15 ordered fields and a valid non-empty field 14.
+- **Schema and source alignment:** All 125 records contain fields 1–15 exactly once and in order, with non-empty field 14 and COMPLETE_STATIC state. All record IDs, paths, source SHAs and byte sizes match the selection TSV; zero mismatches.
+- **Selection state:** 125 COMPLETE_STATIC; 75 UNREVIEWED. The frozen authorization remains 200 source files total.
+- **Protocol/memory correction:** The complete-grant rule and the six user collaboration controls have been written to `AUDIT_PROTOCOL.md` and `AUDIT_CONTINUITY.md`. A checkpoint is solely a commit/read-back/QA boundary; after PASS the work must continue automatically to the full granted count.
+- **Git integrity:** Audit branch was `fef24d4622468acf708f3f892ffbd6983b7c662c`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No force update and no main write.
+- **Disposition:** **PASS**. Checkpoint 6 (0126–0150) is cleared. Continue under the existing Global authorization; do not pause for renewed permission at any checkpoint or internal 50-file boundary.
