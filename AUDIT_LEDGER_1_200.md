@@ -954,7 +954,7 @@
 | 3 | 0051–0075 | COMPLETE_STATIC — PASS |
 | 4 | 0076–0100 | COMPLETE_STATIC — PASS |
 | 5 | 0101–0125 | COMPLETE_STATIC — PASS |
-| 6 | 0126–0150 | NOT STARTED |
+| 6 | 0126–0150 | COMPLETE_STATIC — pending read-back QA |
 | 7 | 0151–0175 | NOT STARTED |
 | 8 | 0176–0200 | NOT STARTED |
 
@@ -2259,4 +2259,454 @@ The filename represents the full authorization range, not the number of records 
 12. **Follow-up checks:** Inspect provider/native android.rs; test symlinks, traversal, canonicalization races, migration, delete behavior and scoped storage.
 13. **RustChunk implementation mapping:** Android game-data directory/provider boundary with explicit allow-list.
 14. **Evidence required before adoption:** Review TOCTOU/symlink defenses and URI grants; run traversal/property tests; test shared/private storage/world saves on A22; ensure deletes/backups cannot escape.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0126 — `packaging/android/java/io/github/juanluci/starling/GameFolderProvider.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `0716f977a7a8434748abca7de88f38c2dcb6ed73`
+3. **Size:** 9420 bytes (pinned Git tree)
+4. **Coverage:** 1–237 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Android DocumentsProvider adapter exposing the game folder to Files/system pickers for browse, open, copy, rename and delete.
+6. **Dependencies / cross-references:** DocumentsProvider/Contracts/ParcelFileDescriptor; GameFolder path policy; StarlingActivity.sharedFolder; manifest authority; Horizon provider attribution.
+7. **Implementation / logic:** Resolves GameFolder on every call, publishes root/children and MIME data, sets CRUD flags, opens existing files and delegates mutations to GameFolder; closes of writable descriptors notify child listing.
+8. **Findings:** The manifest comment says MANAGE_DOCUMENTS restricts binding to system; player selects files via system UI. Path containment and symlink/race safety are delegated to GameFolder, not established here.
+9. **RustChunk relevance:** Useful Android document-provider boundary for optional user-controlled game-data access; path policy needs separate audit.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Security-review-required; Version-specific; License-review-required; **Reason:** Reuse platform picker separation, not Starling authority or unverified storage policy.
+11. **Target-version implications:** Android glue only; no Minecraft protocol or 1.20.1 logic. Must validate Android API behavior on A22.
+12. **Follow-up checks:** Review GameFolder and manifest provider declaration; test grants/revocation, traversal, symlink/TOCTOU, rename/delete and scoped storage.
+13. **RustChunk implementation mapping:** Optional RustChunk DocumentsProvider adapter in front of an independently audited path service.
+14. **Evidence required before adoption:** Audit GameFolder/provider together; test malicious paths, URI grants/revocation and file lifecycle on target Android APIs; review Horizon-derived code provenance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0127 — `packaging/android/java/io/github/juanluci/starling/HorizonImport.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `4d42e4d2b81ee29c680a064c6cff5b8332ca733a`
+3. **Size:** 11402 bytes (pinned Git tree)
+4. **Coverage:** 1–271 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Imports user-selected worlds/resource packs from Horizon Android's DocumentsProvider to Starling's import inbox, ZIP-compressing selected folders.
+6. **Dependencies / cross-references:** ContentResolver/DocumentsContract; Horizon document authority; private import-inbox; WorkService; downstream Rust importer.
+7. **Implementation / logic:** Verifies authority/document-ID shape, lists profile/worlds/packs, skips session.lock, copies packs or recursively ZIPs folders and uses `.part` temporary files then rename.
+8. **Findings:** Top-level filename sanitation and unique temp naming exist. Inner ZIP entry names come from provider children without visible canonical path validation; no item/depth/expanded-size/time limits are explicit; mkdir result unchecked.
+9. **RustChunk relevance:** Optional user-selected migration convenience, not needed for first vanilla boot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Security-review-required; Version-specific; **Reason:** Reuse consent-driven picker and temporary-file pattern; redesign ZIP and extraction validation.
+11. **Target-version implications:** Horizon-to-Starling migration does not establish 1.20.1 world/resource-pack compatibility.
+12. **Follow-up checks:** Inspect downstream importer; test ZIP path normalization, duplicate names, bombs, limits, cleanup and 1.20.1 fixtures.
+13. **RustChunk implementation mapping:** Optional import service feeding validated inbox; archive parsing outside UI code.
+14. **Evidence required before adoption:** Test hostile provider names, ZIP traversal/bombs, oversized entries, partial copies, revoked grants, low storage and downstream importer.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0128 — `packaging/android/java/io/github/juanluci/starling/LauncherActivity.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `ffdd5623c1b8fdf24a4091c4eb6fe7393e707bf8`
+3. **Size:** 15240 bytes (pinned Git tree)
+4. **Coverage:** 1–340 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Separate launcher/restart Activity receiving files through intents, staging them and coordinating NativeActivity start/restart.
+6. **Dependencies / cross-references:** Android Activity/ContentResolver/Intent/DocumentsContract/process APIs; inbox; StartupRecovery; StarlingActivity; `/proc/<pid>`; RestartView.
+7. **Implementation / logic:** Handles document/view/send intents, sanitizes names, copies streams via `.part` then rename, presents recovery/restart UI and waits for earlier game process before relaunch.
+8. **Findings:** Name-derived temporary file has no visible size cap/digest or concurrency-safe unique creation. Process wait is bounded and cannot guarantee old process exit. No concurrency test run.
+9. **RustChunk relevance:** Useful launcher/process boundary, but file handoff and synchronization need redesign and tests.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Security-review-required; Version-specific; **Reason:** Keep launcher separate from native game process; redesign staging and restart coordination.
+11. **Target-version implications:** No 1.20.1 game logic; Activity is Starling-package-specific.
+12. **Follow-up checks:** Test concurrent SEND intents, large/empty streams, failed writes/renames, process timeout, task recreation and process death.
+13. **RustChunk implementation mapping:** Android launcher shell with transactional inbox and process lifecycle coordinator.
+14. **Evidence required before adoption:** Prove atomic/collision-safe staging, size bounds, URI grants, validation and deterministic process handoff on A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0129 — `packaging/android/java/io/github/juanluci/starling/NativeMods.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `30d7c46dc06572c0708a75ffa9227a8a86e26b05`
+3. **Size:** 7392 bytes (pinned Git tree)
+4. **Coverage:** 1–182 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Manages optional native-mod selection/loading, build metadata, startup failures and Android permission declarations.
+6. **Dependencies / cross-references:** PackageManager, SharedPreferences, files/NIO, dynamic native library loading, build.json, custom builder UI.
+7. **Implementation / logic:** Checks stored build metadata against app version/update time, loads selected .so, tracks failures and successful first frame, extracts permissions and accepts custom HTTPS builder.
+8. **Findings:** Native `.so` executes with app privileges. Metadata checks do not establish cryptographic signature/provenance; permission list comes from limited scan; server trust is delegated to user.
+9. **RustChunk relevance:** Native mods add a major supply-chain surface and are not vanilla first-playable requirements.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Security-review-required; Version-specific; **Reason:** Exclude dynamic third-party native code and custom builder trust from first vanilla app.
+11. **Target-version implications:** ABI/API metadata are 26.3-era; no 1.20.1 compatibility.
+12. **Follow-up checks:** If scoped later, inspect build.json, path containment, signature, rollback, crash counters, permission coverage and builder trust.
+13. **RustChunk implementation mapping:** Keep initial runtime free of native-mod loading; future plugins require separate trust and opt-in capability model.
+14. **Evidence required before adoption:** Require signed provenance, reproducible builds, ABI/version binding, rollback protection, sandbox and adversarial tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0130 — `packaging/android/java/io/github/juanluci/starling/StarlingActivity.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b51c9fcc4af3356a22ee08b000b52c3f3d0430f7`
+3. **Size:** 47164 bytes (pinned Git tree)
+4. **Coverage:** 1–400, 401–800, 801–1101 (consecutive chunks through EOF); blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Main Android NativeActivity bridge for native game startup/lifecycle, input, display, keyboard, file picking, foreground work, secrets and optional mods.
+6. **Dependencies / cross-references:** NativeActivity/JNI, window/display/insets, IME/TextMirror, clipboard, sensors/vibrator, PackageManager, AndroidKeyStore AES-GCM, WorkService, recovery, launcher, NativeMods and native library.
+7. **Implementation / logic:** Sets native environment, loads native library, manages bars/landscape/safe areas/rotation, forwards input/sensors/clipboard/keyboard, pause/resume/restart, documents/URLs, foreground work and JNI callbacks.
+8. **Findings:** Primarily Android platform glue; game logic is native. Supports broad shared-folder access and optional in-process libraries. Source alone proves neither JNI/lifecycle correctness nor secure token/runtime behavior.
+9. **RustChunk relevance:** High-value map of Android Activity/JNI surface, but too large and coupled to Starling for direct port.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Reference; Version-specific; Security-review-required; License-review-required; **Reason:** Use callback/lifecycle inventory as reference; design a smaller independent RustChunk platform contract.
+11. **Target-version implications:** No Minecraft compatibility proven; NDK/API/rendering and Android lifecycle must be rebuilt for 1.20.1/A22.
+12. **Follow-up checks:** Trace all JNI symbols; test thread/lifecycle/surface recreation, IME, sensors, clipboard and storage; review KeyStore and permissions.
+13. **RustChunk implementation mapping:** RustChunk Android/JNI boundary; separate display/input/storage/foreground services from game core.
+14. **Evidence required before adoption:** Produce JNI contract, least-privilege policy, token/native library threat review, supported ABI builds and A22 lifecycle/input/gameplay tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0131 — `packaging/android/java/io/github/juanluci/starling/StartupRecovery.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1c35bed686462463dcf64cb8eb84eba46f3571c0`
+3. **Size:** 2474 bytes (pinned Git tree)
+4. **Coverage:** 1–49 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Records native startup attempts and detects interrupted phases so launcher can offer recovery/diagnostics.
+6. **Dependencies / cross-references:** Android Context/filesDir, AtomicFile, performance/current-session.json, first-frame callback.
+7. **Implementation / logic:** Writes startup marker, removes it on first frame, atomically sets recovery_offered and treats selected phases without clean_exit as interrupted.
+8. **Findings:** JSON reader performs a single InputStream.read into fixed 16 KiB rather than complete bounded loop; partial/oversized content may fail and catch returns false. Begin marker itself is not AtomicFile.
+9. **RustChunk relevance:** Useful crash-recovery state machine, but marker durability and full bounded parsing need hardening.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Reliability-review-required; Version-specific; **Reason:** Reuse phase marker/first-frame clearing; implement complete bounded read and atomic marker updates.
+11. **Target-version implications:** Phase names are Starling-specific; RustChunk needs its own 1.20.1 startup phases.
+12. **Follow-up checks:** Test kill at each phase, partial/corrupt/oversized JSON, failed writes, repeated offers and clean-exit transitions.
+13. **RustChunk implementation mapping:** Small Android recovery state machine independent of renderer/game logic.
+14. **Evidence required before adoption:** Prove crash-consistent marker writes, bounded complete parsing, recovery-once semantics and kill/restart behavior.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0132 — `packaging/android/java/io/github/juanluci/starling/TextMirror.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `06c46b53382981b64bc0da6174f3a91ae4845f0d`
+3. **Size:** 13224 bytes (pinned Git tree)
+4. **Coverage:** 1–336 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Invisible EditText mirror allowing Android IMEs to edit the game's focused text field with suggestions, autocorrect, clipboard, selection and password behavior.
+6. **Dependencies / cross-references:** EditText/InputConnection/InputMethodManager/TextWatcher/KeyEvent; JNI text callbacks; StarlingActivity; native text_mirror.rs/android_lib.rs.
+7. **Implementation / logic:** Synchronizes text/cursor/anchor using Unicode code-point indices, max length, flags and generations; suppresses update feedback and batches edits before returning to native.
+8. **Findings:** Explicitly distinguishes code points from UTF-16 and handles composition spans. Correctness still depends on IME composition/selection and UI-thread order; no tests run.
+9. **RustChunk relevance:** Relevant Android IME pattern for a native game drawing its own chat/command UI.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; Test-required; **Reason:** Reuse adapter concept, not Starling JNI names or assumptions across all keyboards.
+11. **Target-version implications:** Starling field flags/lengths are app-specific; RustChunk maps chat/command/sign editing to neutral contract.
+12. **Follow-up checks:** Test Gboard/other IMEs, multiline Enter, passwords, autocorrect, composition, emoji/surrogates, cursor, max lengths, generations and hardware keys.
+13. **RustChunk implementation mapping:** Android IME bridge to RustChunk text editing state.
+14. **Evidence required before adoption:** Prove Unicode/selection round trips, composition, password privacy and UI-thread safety on supported APIs/A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0133 — `packaging/android/java/io/github/juanluci/starling/UpdateProvider.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f564a65403f43acf4c54386008200ccf9101a9aa`
+3. **Size:** 3411 bytes (pinned Git tree)
+4. **Coverage:** 1–90 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Read-only ContentProvider exposing update APKs and diagnostic ZIP reports through granted content URIs.
+6. **Dependencies / cross-references:** ContentProvider/ParcelFileDescriptor/OpenableColumns/Uri; files/updates and files/performance; manifest authority and URI grants.
+7. **Implementation / logic:** Restricts APK/diagnostic filenames by regex under fixed directories, opens read-only and rejects insert/delete/update.
+8. **Findings:** Safe path/read-only pattern; security depends on manifest grants, callers and signature verification before APK enters updates. getType alone is not path validation.
+9. **RustChunk relevance:** Only potentially needed for future in-app updates/diagnostics, not first offline playable.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Security-review-required; Version-specific; **Reason:** Reuse narrow read-only provider pattern; design update integrity/permissions independently.
+11. **Target-version implications:** Authority/name conventions are Starling-specific; no 1.20.1 updater validated.
+12. **Follow-up checks:** Inspect manifest and URI callers; verify APK signatures/version/downgrade; test path spoofing/traversal/missing/revoked URIs.
+13. **RustChunk implementation mapping:** Optional least-privilege provider for signed updates and approved diagnostics.
+14. **Evidence required before adoption:** Verify exported/grantUriPermissions, signature/downgrade policy, URI failure cases and diagnostic privacy.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0134 — `packaging/android/java/io/github/juanluci/starling/WorkService.java`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5dcf3bd4c3b849a21e68e39ff3c0673ab665294d`
+3. **Size:** 4380 bytes (pinned Git tree)
+4. **Coverage:** 1–115 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Foreground Android service keeping app active during long-running sign-in and game-file download operations.
+6. **Dependencies / cross-references:** Android Service/Notification/NotificationChannel/foreground APIs; static synchronized REASONS map; manifest service declaration.
+7. **Implementation / logic:** Adds/removes work reasons, starts/stops service, creates low-importance notification, uses DATA_SYNC on API 29+ and catches service-start exceptions.
+8. **Findings:** Has race handling for tasks ending before onStartCommand. If Android refuses startup, task may continue without foreground protection; manifest/API restrictions and process-local state matter.
+9. **RustChunk relevance:** Could support future user-visible preparation/download; not needed for normal offline gameplay.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; Reliability-review-required; **Reason:** Reuse only for an approved long task; do not copy assumptions unchanged.
+11. **Target-version implications:** Foreground-service types/permissions vary by Android API; A22 behavior not tested.
+12. **Follow-up checks:** Review manifest and Android 13/14+ restrictions; test refused background start, overlap, quick completion, recreation and shutdown races.
+13. **RustChunk implementation mapping:** Optional foreground-work coordinator for visible download/preparation.
+14. **Evidence required before adoption:** Prove type/permissions, notification, reason lifecycle and failure behavior across supported APIs/A22.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0135 — `packaging/android/mod_build_gateway.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5283430a3047d72e50dc6595f449342b0d506c9e`
+3. **Size:** 39128 bytes (pinned Git tree)
+4. **Coverage:** 1–400, 401–600, 601–800, 801–1010 (consecutive chunks through EOF); blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Gateway for native-mod build service, waking/deallocating Azure VM, proxying requests, dispatching GitHub Actions and caching native libraries.
+6. **Dependencies / cross-references:** Python HTTP/JSON/ZIP/threading; Azure managed identity/ARM; systemd LoadCredential github-token; GitHub Actions; backend/Caddy HTTPS.
+7. **Implementation / logic:** Applies request/day/per-address limits, tracks jobs, wakes VM, proxies, dispatches workflow and downloads artifacts with redirect token protection; checks returned library SHA-256 and size.
+8. **Findings:** Remote mod infrastructure, not client runtime. No application auth visible at POST /v1/build; forwarded headers drive rate limits; holds GitHub workflow token and accepts user mod data. Hash/size come from build status, not independently signed attestation.
+9. **RustChunk relevance:** Not needed for vanilla first playable; adds source upload, native supply-chain, cloud credentials, cost and trust surface.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Security-review-required; Privacy-review-required; Supply-chain-review-required; **Reason:** Do not use or reproduce a remote native-mod build service for initial vanilla client.
+11. **Target-version implications:** Azure/GitHub workflow/output are Starling-specific; no 1.20.1 trust or build established.
+12. **Follow-up checks:** Threat-model proxy/header trust, authentication, token scopes, runner permissions, artifact signing/provenance, retention, source exposure and abuse.
+13. **RustChunk implementation mapping:** No first milestone; future separately operated service only.
+14. **Evidence required before adoption:** Require verified ownership, authenticated requests, least-privilege credentials, isolated reproducible runners, signed attestations, independent artifact verification, privacy controls and opt-in.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0136 — `packaging/android/mod_build_once.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1c6f116e6d95310edd4f2bf22d32681ad037390d`
+3. **Size:** 2762 bytes (pinned Git tree)
+4. **Coverage:** 1–70 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** One-shot CI runner adapter validating/unpacking native-mod bundles, invoking sandbox build and writing status/library output.
+6. **Dependencies / cross-references:** Python pathlib/json/shutil/subprocess; mod_build_server.py; mod_build_sandbox.sh; MOD_BUILD_ROOT and Actions workflow.
+7. **Implementation / logic:** Reuses bundle validation, calls sandbox with timeout, captures logs, writes status.json and moves native library on success; mod failures become job status.
+8. **Findings:** CI orchestration, not vanilla APK packaging. Does not independently attest output provenance; trust depends on workflow/repository permissions/gateway.
+9. **RustChunk relevance:** Outside first vanilla app; relevant only if native mods and remote builds later approved.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; Security-review-required; **Reason:** Do not include mod-build runner infrastructure in vanilla client.
+11. **Target-version implications:** Builds Starling native mods at pinned upstream commit; no 1.20.1 compatibility proven.
+12. **Follow-up checks:** Test malicious bundles, timeout/cleanup, artifact integrity, workflow permissions and log/source retention if ever scoped.
+13. **RustChunk implementation mapping:** Separate CI-only tool, never runtime dependency.
+14. **Evidence required before adoption:** Require isolated runners, bounded resources, signed/provenanced output, license review and adversarial input tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0137 — `packaging/android/mod_build_sandbox.sh`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2abbd7aa2ad3e7951eb776b2e61330f6b005f565`
+3. **Size:** 3119 bytes (pinned Git tree)
+4. **Coverage:** 1–87 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Linux sandbox compiling native mods using private mount/network/PID namespaces and restricted build user.
+6. **Dependencies / cross-references:** bash, sudo, timeout, unshare, mount/overlayfs, setpriv, Rust/Android toolchains and per-job directories.
+7. **Implementation / logic:** Checks out detached source commit, creates namespaces, mounts inputs read-only, per-job overlay cache/output writable, disables Cargo network and drops groups/capabilities.
+8. **Findings:** Comments describe isolation but no execution/escape test. Security depends on kernel namespaces, sudo, mounts, overlay and runner config. MOD_BUILD_BASE=1 is trusted-mod exception.
+9. **RustChunk relevance:** Not required for vanilla Android; security-critical only to optional mod compilation service.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Security-review-required; Build-tool; **Reason:** Do not add privileged Linux mod-build orchestration to first mobile client.
+11. **Target-version implications:** Linux host script; no Android on-device sandbox or 1.20.1 behavior.
+12. **Follow-up checks:** Audit mounts/cleanup; test escape, network denial, symlinks, overlay, capability dropping and trusted base cache if future scoped.
+13. **RustChunk implementation mapping:** No first milestone; possible server-side isolated build tool.
+14. **Evidence required before adoption:** Demonstrate hostile build script containment, credential/source isolation, verified restrictions, cleanup and reproducibility with adversarial tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0138 — `packaging/android/mod_build_server.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `317c8053a58864fdccee755f5af4138180cf2b3a`
+3. **Size:** 13930 bytes (pinned Git tree)
+4. **Coverage:** 1–349 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** HTTP service accepts native-mod ZIP bundles, validates/queues, compiles against pinned Starling version and serves result artifacts.
+6. **Dependencies / cross-references:** Python HTTP/ZIP/hash/subprocess/threading; versions.json; sandbox/native_build scripts; job/result directories.
+7. **Implementation / logic:** Caps body/expanded data/mod count/entries; rejects traversal/backslashes/dot segments/nonregular modes; validates mod manifest; queue max 8 and one bounded build at a time.
+8. **Findings:** Binds 0.0.0.0 and no app auth in handler; relies on gateway-only reachability and X-Real-IP; ZIP checks do not prove sandbox or artifact provenance safety.
+9. **RustChunk relevance:** Optional third-party native-mod infrastructure, not vanilla runtime.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Security-review-required; Supply-chain-review-required; **Reason:** Do not expose native-mod compilation or bundle services in first playable app.
+11. **Target-version implications:** Bundle/version/API tied to Starling/Horizon 26.3; no 1.20.1 support shown.
+12. **Follow-up checks:** Audit firewall/gateway access, trusted X-Real-IP, ZIP bombs, queue abuse, output checksums, mod identity and sandbox escapes.
+13. **RustChunk implementation mapping:** No first milestone; separate server-side build service only.
+14. **Evidence required before adoption:** Require authenticated gateway isolation, archive limits, adversarial sandbox testing, signed outputs and third-party native-code threat model.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0139 — `packaging/android/native-hooks-0.8.json`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `12163a3bb5551046fe622f959b382e61556fbecc`
+3. **Size:** 123749 bytes (pinned Git tree)
+4. **Coverage:** Complete 4302-line JSON parsed and schema counts checked; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Versioned catalog of native-mod injection hooks/helpers mapping names to Horizon/Starling Rust targets and mod API contracts.
+6. **Dependencies / cross-references:** JSON helper/hook records; targets under horizon_client; listen/collect/cancel/replace contracts; NeoForge event names and side/cancellable annotations.
+7. **Implementation / logic:** Full JSON parsed: 113 helpers, 386 unique hooks, all hook version 1; contracts 225 listen,36 collect,100 cancel,25 replace; sides 223 server,33 client,4 both,126 unspecified; 236 NeoForge annotations; 66 cancellable true and 33 false.
+8. **Findings:** Extensive native-mod API map for upstream 26.3, not vanilla capability. Metadata does not validate target signatures, hook ordering, thread safety or actual implementation.
+9. **RustChunk relevance:** Potential source map only if native-mod API later scoped; no vanilla first-playable need.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Version-specific; Security-review-required; **Reason:** Keep native-mod metadata and extension obligations out of vanilla first architecture.
+11. **Target-version implications:** Targets belong to pinned Starling 26.3 tree; not proven present/equivalent in 1.20.1.
+12. **Follow-up checks:** If modding approved, validate targets/signatures, contract/cancellation semantics, side labels, hook order, thread ownership and version negotiation.
+13. **RustChunk implementation mapping:** No first pillar; future catalog must be generated from RustChunk 1.20.1 source.
+14. **Evidence required before adoption:** Require authoritative 1.20.1 source map, contract tests, version negotiation, side/thread rules, sandbox and provenance/license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0140 — `packaging/android/native/java_launcher.c`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `746233c33abd3af4a2f1bcf26d1eca1c1cad4dc3`
+3. **Size:** 2953 bytes (pinned Git tree)
+4. **Coverage:** 1–71 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Native java/javac launcher stubs for Android resource preparation, dynamically invoking JLI_Launch from phone-downloaded JDK.
+6. **Dependencies / cross-references:** C stdlib, dlfcn, /proc/self/exe readlink, libc++_shared.so, STARLING_JAVA_HOME/lib/libjli.so and account/runtime preparation.
+7. **Implementation / logic:** Finds executable folder, loads libc++_shared.so and libjli.so, resolves JLI_Launch and invokes java or javac; shared source compiled with JAVAC define; version strings fixed at 25.
+8. **Findings:** Preparation-time Java bridge, not JVM hosting game. Assumes procfs, runtime layout, JLI symbol and matching ABI; fixed Java/runtime Starling-specific.
+9. **RustChunk relevance:** Potential reference if 1.20.1 preparation exporters require JDK on device; not proof game requires Java.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Study preparation/game-runtime separation; choose toolchain only after 1.20.1 requirements are known.
+11. **Target-version implications:** Java 25 does not establish correct 1.20.1 preparation toolchain.
+12. **Follow-up checks:** Inspect JDK provenance/license, exporter Java requirements, ABI dependencies, JLI flags/path and secure runtime download.
+13. **RustChunk implementation mapping:** Optional preparation-only Java/Javac adapter isolated from game runtime.
+14. **Evidence required before adoption:** Verify JDK provenance/license, exporter requirements, Android ABI/JLI deps and download hashes; controlled A22 prep tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0141 — `packaging/android/native_build.sh`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `244c4381e6607526e6ea3ec6f2ced41711f8018f`
+3. **Size:** 8486 bytes (pinned Git tree)
+4. **Coverage:** 1–168 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Builds Starling native-mod Android library via staged source, module materialization, mod adaptation and horizon-mixins.
+6. **Dependencies / cross-references:** Git archive, pinned horizon-mixins, Cargo tools, mod API generator, Python adapters and build_apk.
+7. **Implementation / logic:** Checks ABI/variant, installs pinned tool, copies source at commit, modifies manifests for planning, materializes modules, rewrites paths, adapts bundles, injects hooks and builds lib/APK plus build.json metadata.
+8. **Findings:** Mutates staged copies and pins mixins revision, but fetches tools/dependencies and compiles third-party native code. Optional mod infrastructure, not base vanilla APK pipeline; not executed.
+9. **RustChunk relevance:** Not needed for vanilla first playable; general stage separation may inform later build system.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; Security-review-required; Version-specific; **Reason:** Do not add native-mod compile/injection to initial vanilla client.
+11. **Target-version implications:** Workspace/API assumptions match Starling 26.3; no 1.20.1 build proven.
+12. **Follow-up checks:** Audit toolchain provenance, pinned revisions, shell safety, source-copy integrity, mod trust, cache and signing.
+13. **RustChunk implementation mapping:** No first-milestone module; general reproducible-build concepts only after independent validation.
+14. **Evidence required before adoption:** Verify tool provenance, reproduce 1.20.1 build, isolate untrusted build code, test tampering/failures and signed artifact provenance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0142 — `packaging/android/native_mixins_source.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5b5c905cd4ffded1b584a5c74309a7e3e6dfd813`
+3. **Size:** 4828 bytes (pinned Git tree)
+4. **Coverage:** 1–103 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Normalizes staged Rust source for horizon-mixins by relocating parent-relative module files and stripping unsupported attribute marker.
+6. **Dependencies / cross-references:** Python pathlib/regex/filesystem rename; client source subtree; native build script and mixins parser.
+7. **Implementation / logic:** Scans `#[path]` targets, resolves within game subtree, checks duplicate moves/nested modules/collisions, renames and updates attributes, removes exact replaceable marker lines.
+8. **Findings:** Runs against staged copy, uses line/regex parsing rather than Rust AST and assumes module/cfg layout; partial mutations before failure require tests.
+9. **RustChunk relevance:** Build-time tool for optional mods, not runtime or vanilla gameplay.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; Version-specific; **Reason:** Vanilla client does not need mixin planning or source rewriting.
+11. **Target-version implications:** Encodes Starling/Horizon 26.3 module layout; not portable to 1.20.1 without new rules.
+12. **Follow-up checks:** Test nested cfg/path, duplicate/missing files, symlinks, partial failure and idempotence with syntax-aware resolution.
+13. **RustChunk implementation mapping:** No first module; future isolated staging helper only.
+14. **Evidence required before adoption:** Prove compiler/parser equivalence, path containment, atomic staging, deterministic output and provenance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0143 — `packaging/android/native_mod_adapt.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `58befd37e3317e76cfc5708691a6d09eaf919e6a`
+3. **Size:** 41803 bytes (pinned Git tree)
+4. **Coverage:** 1–400, 401–800, 801–877 (consecutive chunks through EOF); blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Compatibility rewriter maps legacy Horizon mod manifests/helpers to Starling's changed crates, hooks and API shapes.
+6. **Dependencies / cross-references:** Python JSON/path/regex; root/module maps; hook catalogs; materialized modules; mod mixin manifests/helpers.
+7. **Implementation / logic:** Builds simplified module/function/method map; relocates files/targets; merges hooks; rewrites crate/API/signatures, parameters, includes and helper return/content-root code.
+8. **Findings:** Regex/simplified parser, not full Rust AST/type-aware migration; ambiguous targets may be missed and false positives alter behavior. Compiler catches syntax/types but not parity; edits staged bundles.
+9. **RustChunk relevance:** Only a future mod compatibility system, not vanilla 1.20.1 first playable.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Build-tool; Security-review-required; Version-specific; **Reason:** Do not add broad source rewriting/native-mod migration to initial client.
+11. **Target-version implications:** Rules are for Starling 26.3 and not applicable to 1.20.1 without a new compatibility model.
+12. **Follow-up checks:** If modding approved, structural parsing, migration fixtures, ambiguity reports, idempotence, diff review, compiler/runtime parity.
+13. **RustChunk implementation mapping:** No first pillar; future standalone tooling after approval.
+14. **Evidence required before adoption:** Require migration corpus, AST validation, deterministic/idempotent rewrites, diff audit, runtime tests, sandbox and 1.20.1 mod API.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0144 — `packaging/android/native_mod_permissions.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `b043eccdf8fa7ec2ce0e1412dfc8c356180382e9`
+3. **Size:** 2255 bytes (pinned Git tree)
+4. **Coverage:** 1–57 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Heuristically infers Android permissions for native mods by scanning source for API identifiers.
+6. **Dependencies / cross-references:** Python regex/pathlib; Rust/C/C++/header/Java/Kotlin file suffixes; microphone/audio-input mapping.
+7. **Implementation / logic:** Recursively scans source for cpal input, AAudio, OpenSL ES, AudioRecord and MediaRecorder patterns and returns inferred permissions.
+8. **Findings:** Only microphone mapped. Regex misses aliases/wrappers/indirect/generated/unlisted APIs and can flag unused code; not complete capability analysis/security boundary.
+9. **RustChunk relevance:** No first-milestone need because mods excluded; should not govern plugin permissions.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future; Security-review-required; Test-only; **Reason:** Do not rely on regex source scanning to govern app permissions.
+11. **Target-version implications:** Single permission heuristic is Starling-specific and unrelated to Minecraft 1.20.1.
+12. **Follow-up checks:** If extension support scoped, explicit capability manifests plus runtime OS checks and positive/negative fixtures.
+13. **RustChunk implementation mapping:** No baseline module; future capability/runtime permission layer.
+14. **Evidence required before adoption:** Require complete permission mapping, auditable capabilities, runtime enforcement, false-positive/negative tests and least-privilege consent.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0145 — `packaging/android/release-notes.md`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `220fa9a20e5800df1583ba374a5460da5e9f3e76`
+3. **Size:** 4763 bytes (pinned Git tree)
+4. **Coverage:** 1–64 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Human-facing Starling 0.9.0 release notes describing ABIs, launcher, cosmetics, graphics, touch, diagnostics, native mods and reported fixes.
+6. **Dependencies / cross-references:** Starling APK names/ABIs; Horizon/Modrinth catalog; Microsoft skin/cape features; diagnostics ZIP; issue/Discord links.
+7. **Implementation / logic:** Lists intended user features, common arm64 distribution, separate 32-bit/x86 builds, optional GPU drivers/ray tracing, native mods and unofficial-project disclaimer.
+8. **Findings:** Release prose is not implementation/test/compatibility evidence. Claims concern Starling 0.9.0/26.3; MIT statement does not clear every asset/dependency/third-party license.
+9. **RustChunk relevance:** Upstream product-scope list only; not architecture evidence or proof of feature correctness.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; Version-specific; License-review-required; **Reason:** Do not expand RustChunk vanilla milestone based on upstream marketing scope.
+11. **Target-version implications:** Release notes identify Starling 0.9.0; no Minecraft 1.20.1 support shown.
+12. **Follow-up checks:** Cross-check claims against source/build/device evidence; review code/assets/dependencies separately; avoid branding reuse.
+13. **RustChunk implementation mapping:** No first-milestone module; possible future release checklist.
+14. **Evidence required before adoption:** Require verifiable 1.20.1 implementation/build/device evidence and itemized code/asset/dependency license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0146 — `packaging/android/release_assets.py`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `49de32baa084f5535a1d884db0616f90e38eb816`
+3. **Size:** 944 bytes (pinned Git tree)
+4. **Coverage:** 1–25 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Release helper checking architecture APK filenames exist before packaging shared visual assets into StarlingVisuals.zip.
+6. **Dependencies / cross-references:** Python argparse/pathlib; build_apk ROOT/TARGETS/zip_folder; shaderpacks visuals.
+7. **Implementation / logic:** Strips leading v, checks APK files for every target and ZIPs visual assets; only checks presence, not signature or contents.
+8. **Findings:** File presence is not artifact integrity: no hashes, signatures or provenance.
+9. **RustChunk relevance:** Generic release hygiene may help later; multi-ABI assets not needed for first local playable.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference; Build-tool; Optional/future; **Reason:** Do not develop multi-ABI release tooling before target-device build works.
+11. **Target-version implications:** ABI list/visual bundle is Starling-specific; no 1.20.1 compatibility evidence.
+12. **Follow-up checks:** If later used, verify signatures, ABI/version metadata and deterministic ZIP manifest/hash.
+13. **RustChunk implementation mapping:** Optional CI release check outside game runtime.
+14. **Evidence required before adoption:** Prove expected artifacts, ABI/version/signature/hash integrity and deterministic ZIP contents in release CI.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0147 — `packaging/android/res/values-v31/themes.xml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e009fd3b8005a5f9192bb62bef3c8b0b7de510c6`
+3. **Size:** 503 bytes (pinned Git tree)
+4. **Coverage:** 1–9 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Android API 31+ splash theme overlay with dark background and app icon until game first frame.
+6. **Dependencies / cross-references:** Android values-v31 qualifier; fullscreen black theme; splash background and mipmap icon.
+7. **Implementation / logic:** Declares Starling.Game fullscreen black style with splash background #FF16161C and launcher icon.
+8. **Findings:** Presentation resource only; comment says Activity holds splash until first frame but resource does not prove frame gating/fallback/device behavior.
+9. **RustChunk relevance:** Small splash-theme pattern may be adapted after native startup lifecycle stabilizes.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Version-specific; Optional/future; **Reason:** Recreate using RustChunk-owned licensed icon/colors.
+11. **Target-version implications:** v31 applies Android 12+; A22 API/target behavior needs validation.
+12. **Follow-up checks:** Verify base/v31 theme resolution, splash behavior, icon and release after first frame; test cold start/recovery.
+13. **RustChunk implementation mapping:** Android resource layer only.
+14. **Evidence required before adoption:** Validate resource merge/API behavior, splash-to-first-frame and recovery; use RustChunk-owned licensed art.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0148 — `packaging/android/res/values/diagnostics.xml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `877260537f84808a8cc72f46ea9a932733f7eddc`
+3. **Size:** 1615 bytes (pinned Git tree)
+4. **Coverage:** 1–22 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** String resources for diagnostics/recovery UI, log viewing/export, GPU-driver reset and next-start graphics API selection.
+6. **Dependencies / cross-references:** Android XML; DiagnosticsActivity; format tokens such as `%1$s`.
+7. **Implementation / logic:** Defines English labels/messages for diagnostics, interrupted startup, log view, ZIP export/share, driver reset, try-start, error and Auto/Vulkan/OpenGL ES choices.
+8. **Findings:** UI copy only; it implements no diagnostics, redaction, GPU reset or graphics fallback. Only base English file is present in selected path.
+9. **RustChunk relevance:** Optional recovery UX reference; diagnostics export/GPU controls not needed for first playable.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Optional/future; **Reason:** Reuse recovery-copy pattern only if corresponding RustChunk actions are implemented.
+11. **Target-version implications:** Graphics options are Starling renderer settings; strings themselves have no 1.20.1 runtime compatibility.
+12. **Follow-up checks:** Trace keys; verify `%1$s` format/argument pairs; localize only when scoped; review report privacy.
+13. **RustChunk implementation mapping:** Android diagnostics strings separate from game runtime.
+14. **Evidence required before adoption:** Ensure every string matches a real action, each format token has matching argument, accessibility/localization and report privacy are tested.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0149 — `packaging/android/res/values/folders.xml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `df72f7b6e950ad21913fe886144aac69b33663ee`
+3. **Size:** 163 bytes (pinned Git tree)
+4. **Coverage:** 1–3 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Single Android UI message explaining how to open game folder through Files if no file manager opens it directly.
+6. **Dependencies / cross-references:** Android open_folder_failed string; StarlingActivity folder-opening fallback.
+7. **Implementation / logic:** Defines one static string only; no folder-opening implementation.
+8. **Findings:** Wording is Starling-specific and assumes Files fallback; not all Android file managers behave identically.
+9. **RustChunk relevance:** Generic fallback may be useful if RustChunk implements a game-folder shortcut.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Optional/future; **Reason:** Reuse UX idea but adapt directory wording and test on target file managers.
+11. **Target-version implications:** No Minecraft-version behavior; file-manager intents are platform/vendor-specific.
+12. **Follow-up checks:** Test folder-opening intents and no-handler fallback on A22; verify message matches actual UI.
+13. **RustChunk implementation mapping:** Optional Android storage/folder-help string.
+14. **Evidence required before adoption:** Verify intent resolution and Files navigation on device; localize to chosen RustChunk storage model.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0150 — `packaging/android/res/values/themes.xml`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e5ed0b8c627d200b19b471324299da438ce98917`
+3. **Size:** 236 bytes (pinned Git tree)
+4. **Coverage:** 1–5 EOF; complete file read; blob SHA and exact byte size match frozen selection TSV and pinned tree.
+5. **Purpose:** Base Android game window theme: fullscreen black window without title bar.
+6. **Dependencies / cross-references:** Android values resource; Starling.Game style and Theme.Black.NoTitleBar.Fullscreen.
+7. **Implementation / logic:** Declares one base style using platform fullscreen black no-title-bar parent; API31+ splash override is separate.
+8. **Findings:** Declarative resource only; actual fullscreen/insets/orientation/cutout/splash behavior depends on manifest and Activity lifecycle.
+9. **RustChunk relevance:** Minimal fullscreen-theme reference, not game architecture component.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference; Optional/future; **Reason:** Can be recreated if fullscreen gameplay chosen, coordinated with window-inset/cutout policy.
+11. **Target-version implications:** No Minecraft 1.20.1 behavior; window behavior depends on Android API/Activity.
+12. **Follow-up checks:** Inspect manifest theme assignment/values-v31; test system bars, cutouts, gesture navigation, splash and keyboard insets.
+13. **RustChunk implementation mapping:** Android base-theme resource only.
+14. **Evidence required before adoption:** Validate resource qualifiers, fullscreen/insets policy, contrast/accessibility and device behavior across supported APIs.
 15. **Completion state:** COMPLETE_STATIC

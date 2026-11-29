@@ -314,3 +314,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Protocol/memory correction:** The complete-grant rule and the six user collaboration controls have been written to `AUDIT_PROTOCOL.md` and `AUDIT_CONTINUITY.md`. A checkpoint is solely a commit/read-back/QA boundary; after PASS the work must continue automatically to the full granted count.
 - **Git integrity:** Audit branch was `fef24d4622468acf708f3f892ffbd6983b7c662c`; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No force update and no main write.
 - **Disposition:** **PASS**. Checkpoint 6 (0126–0150) is cleared. Continue under the existing Global authorization; do not pause for renewed permission at any checkpoint or internal 50-file boundary.
+
+## 2026-11-29 — Checkpoint 6 source review 0126–0150 (read-back pending)
+
+- **Source pin:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Scope:** 25 frozen rows 0126–0150: 9 Android Java bridge/provider files, 4 native-mod build/service scripts, a native-hooks JSON catalog, C launcher glue, build/adaptation helpers, release notes/assets helper and 4 Android XML resources.
+- **Source integrity:** All 25 blob SHAs and byte sizes match the frozen TSV/pinned tree. Every text file was read through EOF. StarlingActivity (1101 lines), mod_build_gateway.py (1010) and native_mod_adapt.py (877) were read in consecutive non-overlapping chunks; native-hooks JSON (4302 lines) was parsed and schema counts checked.
+- **Ledger:** Appended records 0126–0150 to the same canonical `AUDIT_LEDGER_1_200.md`; all records have 15 ordered fields, populated field 14 and COMPLETE_STATIC. No separate checkpoint Ledger was created.
+- **Static-only limits:** No Python/shell/C code was executed; no mod bundle was built; no external build service/workflow was contacted; no APK was generated or installed; no images were rendered. No build/runtime test result is claimed.
+- **Security/target observations:** These files include optional native-mod build infrastructure and in-process native libraries; these are high-risk extension infrastructure, not vanilla requirements. Hook catalog and Java bridge are Starling/Horizon 26.3-era and do not demonstrate 1.20.1 compatibility.
+- **Selection:** Rows 0126–0150 marked COMPLETE_STATIC; rows 0151–0200 remain UNREVIEWED. Total 150/200; 50 remain; 11,527 other blobs remain queued outside this authorization.
+- **Companion docs:** Index, Continuity, Selection Register and TSV updated to 150/200; checkpoint 6 awaits read-back QA.
+- **Git controls:** Working branch `audit/initial-review`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; commit uses expected parent and non-force ref update.
+- **Read-back:** Pending; checkpoint 7 must not start until checkpoint 6 passes QA.
