@@ -1,5 +1,4 @@
 sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
-sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
 0301	01-client-core	929	2e24857763a6d03586d11a97c54bdfb050f17921	crates/horizon-client-core/examples/nbt_path_reader_probe.rs	COMPLETE_STATIC
 0302	01-client-core	45685	538f67adf124ae16f549f27f650b9f0b6d84700d	crates/horizon-client-core/src/block_entity_nbt.rs	COMPLETE_STATIC
 0303	01-client-core	12368	edc386b0d00e89f6aae532e2e3e02715c0222e8d	crates/horizon-client-core/src/block_entity_types.rs	COMPLETE_STATIC
