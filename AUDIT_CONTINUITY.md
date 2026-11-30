@@ -210,3 +210,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Large files were fetched in contiguous, non-overlapping chunks no greater than 400 logical lines: entity_skin.rs; frame_gen.rs; interpolation.rs/wgsl; optical_flow.rs/wgsl; gpu_culling.rs (3,554 lines); gpu_culling.wgsl; hdr.rs (2,308 lines); hdr_written_tests.rs (1,230 lines); hud_coverage.rs.
 - Ledger has 50 records (0401–0450); TSV status 50 COMPLETE_STATIC and 50 UNREVIEWED (0451–0500). 0501–0600 remain unauthorized.
 - Read-back QA pending. Embedded test source was not executed; no tests/builds/APKs/installs/device gameplay are claimed.
+
+
+- **Checkpoint 2 read-back QA PASS — 2026-11-30:** IDs 0426–0450 complete. Cumulative grant 0401–0450 = 50/100. Ledger 50 records, each 15 fields; TSV first 50 COMPLETE_STATIC, last 50 pending; source evidence verified. Main unchanged. Next checkpoint 0451–0475.

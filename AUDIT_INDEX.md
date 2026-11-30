@@ -231,3 +231,6 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 - Selection status: IDs 0401–0450 COMPLETE_STATIC (50); 0451–0500 UNREVIEWED (50). IDs 0501–0600 remain unauthorized.
 - Findings: CPU/GPU entity-skin path and CPU fallback; GPU culling depends on exact ABI/features; FSR 3.1 and HDR are advanced optional systems; HUD coverage is strictly capability-gated with a plain-path fallback.
 - Independent read-back QA pending. No PASS is recorded until the commit and all changed artifacts are re-fetched and checked.
+
+
+- **Checkpoint 2 (0426–0450): PASS.** 25/25 static reviews, 15-field records, TSV mapping, source SHA/size, read-back and branch ancestry verified at content commit `3d0acd90da90cbf7b832f94f117ac028a72b8d3e`.

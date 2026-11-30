@@ -671,3 +671,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Long files used adjacent non-overlapping ranges of at most 400 logical lines; final ranges reached EOF.
 - **Read-back QA pending.** Verify changed artifacts, record heading/path mapping, all field counts, TSV state and commit ancestry before marking PASS.
 - Static review only; test code was not run, no build/APK/device run.
+
+
+## 2026-11-30 — Checkpoint 2 read-back QA PASS (0426–0450)
+
+- **Content commit:** `3d0acd90da90cbf7b832f94f117ac028a72b8d3e`, parent `48d3b4060e09e8ecd8fc97b7c560d7753831b1f5`; changed exactly five expected artifacts: Ledger, selection TSV, Index, Continuity and QA log.
+- **Source review:** 25/25 selected blobs 0426–0450 read through EOF in contiguous, non-overlapping chunks of at most 400 lines where needed; source SHA and exact byte size match the frozen selection and pinned tree.
+- **Ledger:** 50 sequential headings 0401–0450; paths match TSV; exactly 15 ordered fields per record; statuses COMPLETE_STATIC.
+- **TSV:** one header, 100 unique sequential rows; 0401–0450 COMPLETE_STATIC (50), 0451–0500 UNREVIEWED (50); all first 50 SHA/size entries match the pinned recursive tree.
+- **Read-back:** all five changed artifacts independently fetched; retrieved Git blob SHA values match commit file SHAs. Commit parent and file change set verified.
+- **Branch guard:** audit HEAD was `3d0acd90da90cbf7b832f94f117ac028a72b8d3e` immediately before recording this QA result; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Proceed to checkpoint 3 (0451–0475) under the active exceptional 100-file grant.
+- Embedded GPU tests were inspected but not run. No build, APK, install or gameplay/device run is claimed.
