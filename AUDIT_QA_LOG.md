@@ -812,3 +812,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - The batch covers shader-pack post-processing regression tests, shadow-target allocation/clearing, vanilla-sky geometry supplied to pack stages, custom texture upload/binding, and optional GPU timing/counter instrumentation.
 - Test-only files were reviewed as source; embedded tests were not run. No build, APK, installation, device run or gameplay is claimed.
 - **Read-back QA pending.** Independently verify the content commit, exact file change set, parent, all 25 source tuples, Ledger/TSV schemas and branch/main refs before recording PASS.
+
+
+## 2026-11-30 — Checkpoint 4 read-back QA PASS (0576–0600)
+
+- **Content commit:** `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`; parent `4e34cb6586759da4d2a7cafde0968ca13b5e63ac`; exact five changed artifacts: `AUDIT_LEDGER_401_600.md`, `STARLING_REVIEW_SELECTION_0501_0600.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, `AUDIT_QA_LOG.md`.
+- **Source evidence:** all 25 sources 0576–0600 were independently fetched from immutable Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`. Every actual Git blob SHA and exact UTF-8 byte size matches the frozen TSV. The long source `pack_timing.rs` was read in contiguous ranges 1–400, 401–800, 801–1200, 1201–1600 and 1601–2000; range 2001–2400 was empty, confirming EOF before line 2001.
+- **Ledger:** `AUDIT_LEDGER_401_600.md` independently reads back as 200 sequential records 0401–0600. The 25 new headings match TSV paths and each record has exactly 15 ordered, nonempty fields; source SHA, byte size and `COMPLETE_STATIC` status match.
+- **Grant TSV:** exactly 100 sequential unique rows 0501–0600; all 100 are `COMPLETE_STATIC`, with no pending rows.
+- **Global selection uniqueness:** the five selection manifests contain 600 total rows, 600 unique IDs and 600 unique paths. No duplicate ID or path exists across 0001–0600.
+- **Read-back:** the five changed artifacts were fetched independently from the branch; their Git blob SHAs match the five blobs in the content commit. Exact changed-file set and parent ancestry were checked.
+- **Branch guard:** audit branch HEAD before this QA entry is `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** **PASS.** Exceptional authorization 0501–0600 is complete. Further source IDs require a new explicit authorization; do not extend beyond 0600 automatically.
+- Static review only. Embedded tests were inspected but not executed; no build, APK, installation, device run or gameplay is claimed.

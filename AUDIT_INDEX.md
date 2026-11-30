@@ -319,3 +319,13 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - These files document Horizon/Starling shader-pack and client-render behavior, not proof of Vanilla 1.20.1 parity. Preserve optional shader-pack behavior as an isolated layer; re-derive vanilla rendering, resource formats and target-version interfaces from authoritative 1.20.1 sources.
 - **Checkpoint read-back QA pending.** The 100-file authorization 0501–0600 is not complete until IDs 0576–0600 pass independent GitHub read-back.
 - Static review only; embedded tests were not executed; no build/APK/install/device gameplay.
+
+
+## Exceptional authorization 0501–0600 — COMPLETE
+
+- Checkpoint 4 (0576–0600) read-back QA: **PASS**. Content commit: `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`.
+- Grant ledger: 200 sequential records 0401–0600. Grant TSV: 100/100 COMPLETE_STATIC.
+- Global selection manifests: 600 IDs and 600 paths, all unique and without overlap.
+- Branch `audit/initial-review` only. Main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- No authorization beyond ID 0600 is active; a new explicit grant is required before further source review.
+- Static review only; tests/build/APK/device execution not performed.

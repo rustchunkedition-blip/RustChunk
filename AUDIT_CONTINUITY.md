@@ -307,3 +307,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Ledger is expected to contain 200 sequential records 0401–0600 after this content commit. Current grant TSV is expected to show 100 COMPLETE_STATIC rows once the checkpoint commit is applied.
 - **Checkpoint 4 read-back QA pending.** Do not mark the grant complete until independent verification of commit ancestry, changed artifacts, source metadata, Ledger field schema and unchanged main.
 - Static review only; no tests/build/APK/install/device/gameplay.
+
+
+## Exceptional 100-file authorization 0501–0600 — COMPLETE, checkpoint 4 read-back QA PASS (2026-11-30)
+
+- Checkpoint 4 IDs 0576–0600 passed independent read-back QA. Content commit `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`, parent `4e34cb6586759da4d2a7cafde0968ca13b5e63ac`; exact five-file change set verified.
+- All 25 new sources match the frozen Starling commit SHA and exact UTF-8 byte size. The long timing module was range-read through EOF.
+- Ledger now contains 200 sequential records 0401–0600; each new record contains 15 ordered, populated fields matching the TSV and source metadata.
+- Grant TSV 0501–0600: 100/100 COMPLETE_STATIC. Across all selection manifests 0001–0600: 600 unique IDs and 600 unique paths, no duplicates.
+- QA PASS is independently read back in the QA log, index and continuity records. Audit branch before this QA entry: `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`. Main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- No new ID is authorized after 0600. Wait for a new explicit user authorization before beginning another range.
+- Static review only; no tests/build/APK/install/device/gameplay.
