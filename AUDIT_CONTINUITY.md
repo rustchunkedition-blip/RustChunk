@@ -242,3 +242,16 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Four checkpoint PASS entries: 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
 - Content commit `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80`; expected parent is prior CP3 PASS `02664d12b301cc14c333e62d9d11c12034444331`. Branch `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469` unchanged.
 - Only static source review was performed; no tests/build/APK/install/gameplay were executed.
+
+
+## New exceptional authorization registered — 2026-11-30 (IDs 0501–0600)
+
+- User grant: exactly 100 additional files, exceptional tier, IDs 0501–0600.
+- Pre-write branch guard: `audit/initial-review` HEAD `778e7f92d458733991b54b6142f91e1122e80074`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; tree `6acb102d50d80693b093ea955441659e2e438a09`, 12,916 entries, not truncated.
+- Previous selections: exactly 500 sequential IDs and 500 unique source paths; every prior path/SHA/byte-size triple was rechecked against the pinned tree with zero mismatch.
+- Selection scope expands from `src/gfx/**` to `crates/horizon-client-render/src/**`, taking the next 100 unreviewed paths in ordinal order after excluding the prior 500 paths. The remaining 60 gfx files are included before broader client-render source modules according to path order.
+- New artifacts: `STARLING_REVIEW_SELECTION_0501_0600.tsv`, `STARLING_SELECTION_REGISTER_0501_0600.md`.
+- Ledger remains `AUDIT_LEDGER_401_600.md`; this grant fills only 0501–0600, second half of the 200-ID window.
+- All 100 rows initially UNREVIEWED; four checkpoints 0501–0525, 0526–0550, 0551–0575, 0576–0600.
+- IDs 0601 onward remain unauthorized.

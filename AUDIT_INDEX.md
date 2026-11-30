@@ -259,3 +259,16 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 
 - **100/100 COMPLETE_STATIC; 4/4 checkpoints PASS.** IDs 0401–0425, 0426–0450, 0451–0475 and 0476–0500 independently passed source/ledger/TSV/read-back checks. Final content commit: `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80`; final PASS entry is committed separately.
 - Ledger: `AUDIT_LEDGER_401_600.md` contains exactly IDs 0401–0500 so far. IDs 0501–0600 remain unauthorized.
+
+
+## Fifth authorization — Exceptional 100 (IDs 0501–0600)
+
+User authorization issued 2026-11-30 for exactly 100 additional source files. This fills the second half of the 200-ID Ledger window `AUDIT_LEDGER_401_600.md`.
+
+- Frozen selection: `STARLING_REVIEW_SELECTION_0501_0600.tsv` — 100 unique paths, SHA and exact byte-size values from the immutable source tree.
+- Register: `STARLING_SELECTION_REGISTER_0501_0600.md`.
+- Selection rule: first 100 unreviewed blob paths in ordinal order under `crates/horizon-client-render/src/**`, excluding all previous 500 selected paths. The previous grant left 60 paths in `src/gfx/**`; this tranche therefore continues through the remaining gfx paths and broadens to other client-render modules.
+- Group: `01-client-integration`; status at freeze 0/100 reviewed, all UNREVIEWED.
+- Checkpoints: 0501–0525, 0526–0550, 0551–0575, 0576–0600.
+- Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- This authorization does not extend beyond ID 0600, does not alter `main`, and does not authorize implementation.

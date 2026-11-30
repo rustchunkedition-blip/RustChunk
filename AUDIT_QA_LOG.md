@@ -726,3 +726,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Result:** PASS. Exceptional authorization 0401–0500 is complete: four checkpoints PASS — 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
 - **Scope boundary:** IDs 0501–0600 remain unauthorized. No new authorization has been inferred.
 - Static source review only. Embedded tests were not executed; no build, APK, install, benchmark or gameplay/device run is claimed.
+
+
+## 2026-11-30 — Fifth exceptional 100-file selection frozen (0501–0600)
+
+- User grant: IDs 0501–0600, exactly 100 source files.
+- Pre-write refs: audit branch `778e7f92d458733991b54b6142f91e1122e80074`, main `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- The four earlier selection TSVs contain 500 sequential IDs and 500 unique paths; all 500 source metadata rows match the pinned recursive tree.
+- Pinned source tree: 12,916 entries, `truncated:false`. New selection: first 100 ordinal paths remaining under `crates/horizon-client-render/src/**` after subtracting the prior 500 paths; 100 unique, disjoint paths. The selected SHA and size are copied from the pinned tree.
+- Selection and register artifacts created with every row initially UNREVIEWED. The review scope expands to the enclosing client-render source crate because only 60 unreviewed files remained in the narrower gfx subtree.
+- This is scope-freeze metadata only; no source-content review is counted complete here.
