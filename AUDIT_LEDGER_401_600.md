@@ -4,7 +4,7 @@
 
 This is one 200-record window. The current exceptional grant authorizes only IDs 0401–0500; IDs 0501–0600 remain unauthorized. Static source review only.
 
-## 0401 — ``
+## 0401 — `crates/horizon-client-render/src/gfx/adreno.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `f533c275fdaff59dff18506f992edeb3486f6a73`
@@ -22,7 +22,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** license review, A22 device/driver matrix, frame-time comparison and render/fallback tests
 15. **Completion state:** COMPLETE_STATIC
 
-## 0402 — ``
+## 0402 — `crates/horizon-client-render/src/gfx/animate.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `2929a1a1e336c1afe658c5989eae8019dd33d56a`
@@ -40,7 +40,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 fixtures, deterministic CPU reference, texel parity, malformed-size tests, allocation limits and A22 profiling
 15. **Completion state:** COMPLETE_STATIC
 
-## 0403 — ``
+## 0403 — `crates/horizon-client-render/src/gfx/animate.wgsl`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `8998a1aa1c69ad4ad428969f9b330ce2e9d17676`
@@ -58,7 +58,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** shader validation, 1.20.1 CPU/GPU texel parity, malformed-bound tests and device capability checks
 15. **Completion state:** COMPLETE_STATIC
 
-## 0404 — ``
+## 0404 — `crates/horizon-client-render/src/gfx/arena/source_tests.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `ca64dcf0f78bbcd7aa52542aef51f706ff088b5d`
@@ -76,7 +76,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** host tests, GPU readback tests on target backends and proof reuse waits for submitted commands
 15. **Completion state:** COMPLETE_STATIC
 
-## 0405 — ``
+## 0405 — `crates/horizon-client-render/src/gfx/block_entity_positions.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `411fd52218597aa9291b7ebc0dfe09738b2f1fd9`
@@ -94,7 +94,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** deterministic add/remove/move/light-only tests plus unload races and stale worker completion tests
 15. **Completion state:** COMPLETE_STATIC
 
-## 0406 — ``
+## 0406 — `crates/horizon-client-render/src/gfx/block_light.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `cac568d3c973725e37a65d5788d32843a3d842e8`
@@ -112,7 +112,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** explicit feature approval, 1.20.1 pack spec, memory/performance budget and GPU image validation
 15. **Completion state:** COMPLETE_STATIC
 
-## 0407 — ``
+## 0407 — `crates/horizon-client-render/src/gfx/capture.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `c857236bb11b4f39eafd0c433dd42dc1869c11bb`
@@ -130,7 +130,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** bounded parser and corrupt-file tests, round-trip fixtures and reproducibility against a 1.20.1 frame
 15. **Completion state:** COMPLETE_STATIC
 
-## 0408 — ``
+## 0408 — `crates/horizon-client-render/src/gfx/census.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `a83060332c4e2d452b7267fead735bab847cf47b`
@@ -148,7 +148,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** known-allocation tests, backend reconciliation and long-world soak measurement on A22
 15. **Completion state:** COMPLETE_STATIC
 
-## 0409 — ``
+## 0409 — `crates/horizon-client-render/src/gfx/core_lines.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `5ff4682f44693a6b3729e4a2b9276b0c11f6f11a`
@@ -166,7 +166,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** shader translator tests, malformed uniform rejection, image parity and license/pack policy review
 15. **Completion state:** COMPLETE_STATIC
 
-## 0410 — ``
+## 0410 — `crates/horizon-client-render/src/gfx/core_sky.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `9a02f62f06a0f8094ddc4254b17c54d4f051cfd1`
@@ -184,7 +184,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** target-version resource screenshots, ABI tests, device render tests and fallback checks
 15. **Completion state:** COMPLETE_STATIC
 
-## 0411 — ``
+## 0411 — `crates/horizon-client-render/src/gfx/core_text.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `010566824cce842ce9a1ae7439bf59e022771f2d`
@@ -202,7 +202,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 shader fixtures, vertex ABI and pixel tests for light/depth/fallback
 15. **Completion state:** COMPLETE_STATIC
 
-## 0412 — ``
+## 0412 — `crates/horizon-client-render/src/gfx/core_text/tests/mod.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `68923fc3b8cb1cf5afae1fb1a8e07b07529a1482`
@@ -220,7 +220,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** passing 1.20.1 CPU translation and GPU pixel tests on supported backends
 15. **Completion state:** COMPLETE_STATIC
 
-## 0413 — ``
+## 0413 — `crates/horizon-client-render/src/gfx/crumbling_tests.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `e31ceeb3708abba2c739d3303d75b95b567eb16c`
@@ -238,7 +238,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 resource-backed fixtures and executable CPU/GPU sampling checks
 15. **Completion state:** COMPLETE_STATIC
 
-## 0414 — ``
+## 0414 — `crates/horizon-client-render/src/gfx/cull.wgsl`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `ccc6b6185c223960ab446e0e29ed47ed8f8dcda5`
@@ -256,7 +256,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** shader validation, CPU/GPU equivalence, conservative visibility tests and A22 profiling
 15. **Completion state:** COMPLETE_STATIC
 
-## 0415 — ``
+## 0415 — `crates/horizon-client-render/src/gfx/custom_sky.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `f07f6c23ad8032211cbc17cce1ec38ac4bce882e`
@@ -274,7 +274,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** explicit approval, format/license review, hostile texture tests and pixel-exact blend/HDR checks
 15. **Completion state:** COMPLETE_STATIC
 
-## 0416 — ``
+## 0416 — `crates/horizon-client-render/src/gfx/custom_sky.wgsl`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `b6b291a13e97d35b1189d2c2c8792ac2420228f4`
@@ -292,7 +292,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** WGSL validation, paired ABI tests, alpha/HDR GPU pixel comparison
 15. **Completion state:** COMPLETE_STATIC
 
-## 0417 — ``
+## 0417 — `crates/horizon-client-render/src/gfx/displace.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `0104100c3d2950957b86baf8125deddf0b84ecbd`
@@ -310,7 +310,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** approved feature scope, target pack spec, shader validation, geometry tests and Android profiling
 15. **Completion state:** COMPLETE_STATIC
 
-## 0418 — ``
+## 0418 — `crates/horizon-client-render/src/gfx/dx12_compiler.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `65c61d1daf34b6110a202867741039e0fab98a3b`
@@ -328,7 +328,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** separate desktop approval, DLL/license validation and compiler/device benchmarks
 15. **Completion state:** COMPLETE_STATIC
 
-## 0419 — ``
+## 0419 — `crates/horizon-client-render/src/gfx/emissive_lookup.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `a6e6678c725746f9250cf6577b1879bedea49e07`
@@ -346,7 +346,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 fixtures, GLES/Vulkan capability checks and CPU/texture lookup equivalence
 15. **Completion state:** COMPLETE_STATIC
 
-## 0420 — ``
+## 0420 — `crates/horizon-client-render/src/gfx/end_sky.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `d74e053df3cd380a2676a747e3bd4866aa225c4c`
@@ -364,7 +364,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 resource-backed geometry fixture, image comparison and lifecycle tests
 15. **Completion state:** COMPLETE_STATIC
 
-## 0421 — ``
+## 0421 — `crates/horizon-client-render/src/gfx/end_sky/tests.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `65acbf515649d21665b6c56410c56e76d20a2271`
@@ -382,7 +382,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** source-provenanced fixtures, passing CPU checks and GPU image readback on Android/control backend
 15. **Completion state:** COMPLETE_STATIC
 
-## 0422 — ``
+## 0422 — `crates/horizon-client-render/src/gfx/entity_batch.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `adeced226f3def3b39055dbc3577f8353f2c983e`
@@ -400,7 +400,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 render-type inventory, pixel order tests, randomized property tests and A22 timing
 15. **Completion state:** COMPLETE_STATIC
 
-## 0423 — ``
+## 0423 — `crates/horizon-client-render/src/gfx/entity_outline.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `d7d8d805a47248e51d897aff17bde9cbd4bb7518`
@@ -418,7 +418,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** 1.20.1 render-type mapping, pixel fixtures, resize tests and Android profiling
 15. **Completion state:** COMPLETE_STATIC
 
-## 0424 — ``
+## 0424 — `crates/horizon-client-render/src/gfx/entity_outline.wgsl`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `bd723f11eed7a844cceb6a1939929b1c6f61d9ff`
@@ -436,7 +436,7 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 14. **Evidence required before adoption:** WGSL validation, CPU filter reference and GPU pixel parity against 1.20.1 captures
 15. **Completion state:** COMPLETE_STATIC
 
-## 0425 — ``
+## 0425 — `crates/horizon-client-render/src/gfx/entity_pixel_test.rs`
 
 1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
 2. **Source SHA:** `7edaf55aa6d9d7e213c68676f0d388fac7c63723`

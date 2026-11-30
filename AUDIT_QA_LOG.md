@@ -643,3 +643,10 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - 25 records with 15 fields and COMPLETE_STATIC state appended; TSV rows 0401–0425 updated. Rows 0426–0500 remain UNREVIEWED.
 - **Read-back status:** pending independent post-commit fetch; do not count this checkpoint as PASS until the changed artifacts, parent, branch and unchanged main are verified.
 - Static source review only; no tests/builds/APKs/device runs.
+
+
+## 2026-11-30 — Checkpoint 1 ledger heading correction
+
+- First post-commit read-back found that the 25 record headings were blank even though record bodies and the 15-field schema were present.
+- Corrected all 25 headings directly from the frozen TSV path for each ID; no record ID, source metadata, body, TSV status or source content changed.
+- This correction is a QA repair. Checkpoint 1 remains pending until the repaired ledger and all companion artifacts are independently read back.

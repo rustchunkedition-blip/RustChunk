@@ -196,3 +196,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Long files read as consecutive non-overlapping chunks no larger than 400 lines: 0402 (1067 lines), 0407 (586), 0409 (489), 0410 (437), 0415 (889), 0417 (711), 0422 (739), 0425 (1104). All final chunks reached EOF.
 - Ledger `AUDIT_LEDGER_401_600.md` now has 25 records in the 200-ID window; TSV statuses 0401–0425 COMPLETE_STATIC and 0426–0500 UNREVIEWED.
 - Checkpoint read-back QA is pending. No tests/builds/APKs/installs/device runs are claimed.
+
+
+- QA repair before checkpoint 1 PASS: post-commit read-back detected blank Ledger headings; all 25 headings were rebuilt from the frozen ID-to-path TSV mapping and must be re-read before PASS.
