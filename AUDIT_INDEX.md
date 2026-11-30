@@ -185,3 +185,14 @@ The 25 source files 0351–0375 were read completely from the pinned source comm
 The final 25 records cover renderer binding cache, boot/surface setup, compositing/culling, flat draw submission, frame/output policy, frustum and in-flight tracking, output configuration, screenshot readback, resident sections, pipeline reuse and specialized terrain paths, upload staging, camera/world-view support, native world primitives, Android custom GPU drivers and graphics settings. All 25 selected files were read through EOF in non-overlapping chunks of at most 400 logical lines; every fetched source SHA matches the frozen selection and pinned Starling tree. Static review only: no tests, builds, APKs or device runs are claimed.
 
 **Current scope boundary:** IDs 0401–0500 are not authorized and were not inspected. Keep main unchanged; work remains on audit/initial-review.
+
+
+### Final reconciled status — 2026-11-30
+
+| Window | Selected | COMPLETE_STATIC | Read-back QA |
+|---|---:|---:|---|
+| 0201–0300 | 100 | 100 | All four checkpoints PASS |
+| 0301–0400 | 100 | 100 | All four checkpoints PASS; checkpoint 4 verified at review commit `d62d9bd345a3c758da2f7b33e45f384abbebe5e1` |
+| **Ledger 0201–0400** | **200** | **200** | **Global structural and TSV cross-check PASS** |
+
+The cumulative Ledger has 200 sequential 15-field records; both frozen TSVs have 100 unique COMPLETE_STATIC rows and 200 distinct source paths combined. No IDs beyond 0400 were reviewed. Static review only; no tests/build/APK/device execution.

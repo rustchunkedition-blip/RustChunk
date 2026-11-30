@@ -162,3 +162,15 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Checkpoint 4 patterns: range-aware binding identity, capability-driven surface setup, dense resident section indexing/column culling, bounded staging/readback and transactional surface configuration. Advanced mod views, HDR, GPU culling/flattening, driver injection and vendor-specific pipelines remain deferred.
 - Static review only. No tests, fuzzing, benchmarks, build, APK, install or Android device/gameplay run is claimed.
 - Do not inspect IDs 0401–0500 without a new explicit user grant. Keep main untouched; do not create branch protections/rulesets.
+
+
+## Final verified state — 2026-11-30, 100-file grant 0301–0400 complete
+
+- Active working repository/branch: `rustchunkedition-blip/RustChunk`, `audit/initial-review`. Checkpoint 4 review commit: `d62d9bd345a3c758da2f7b33e45f384abbebe5e1`, parent `9a056889855e4315380e909ff1bee660bb9ec564`; the following QA documentation commit records the independent PASS.
+- `main` remains at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Old repository remains read-only. No branch rulesets/protection were created or changed.
+- Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Third 100-file grant IDs 0301–0400: **100/100 COMPLETE_STATIC**. Checkpoints 0301–0325, 0326–0350, 0351–0375 and 0376–0400 all passed read-back QA.
+- Cumulative 200-ID Ledger `AUDIT_LEDGER_201_400.md`: exactly 200 sequential records 0201–0400, each with 15 ordered fields and COMPLETE_STATIC. Frozen selections for 0201–0300 and 0301–0400 each contain 100 unique rows; combined path set is 200 unique sources and every row matches its Ledger path/SHA/size.
+- Key architectural disposition from checkpoint 4: reuse general patterns like range-aware bind caching, capability-driven surface setup, resident section indexing, bounded staging/in-flight work and transactional reconfiguration; defer GPU occlusion/flattening, mod world views, HDR, custom GPU-driver loading and vendor-specific fast paths until a stable 1.20.1 baseline and device measurements justify them.
+- Static review only: no Cargo tests, fuzzing, benchmark, build, APK, install or Android device/gameplay run is claimed. Mobile defaults measured/reported for Snapdragon 8 Gen 2 are not evidence for Galaxy A22.
+- Do not inspect IDs 0401–0500 without a new explicit user authorization. Implementation remains unauthorized; do not modify `main` before the full audit and explicit approval.

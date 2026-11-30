@@ -606,3 +606,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Risk flags:** Android surface loss/recreation and renderer handoff; unsupported surface-format assumptions; stale async occlusion/readback; buffer-size/coordinate overflow; pipeline-cache key stability; GPU in-flight resource reuse; ZIP/ELF driver-package attack surface; retained high-water buffers; shader source rewriting by string offsets.
 - **Execution boundary:** tests/benchmarks in source were inspected but not executed. No Cargo tests, fuzzers, benchmarks, builds, APK creation, Android install or gameplay/device run was performed.
 - **Disposition:** 25/25 source records 0376–0400 are prepared with 15 ordered fields and COMPLETE_STATIC. Ledger/TSV/index/continuity changes are committed; independent GitHub read-back QA pending.
+
+
+## 2026-11-30 — Checkpoint 4 read-back QA: PASS (IDs 0376–0400)
+
+- **Source review:** all 25 files 0376–0400 were read to EOF from the pinned Starling source commit. Every fetched blob SHA matched the frozen selection; long files used consecutive, non-overlapping chunks of at most 400 logical lines.
+- **Review commit:** `d62d9bd345a3c758da2f7b33e45f384abbebe5e1`, parent `9a056889855e4315380e909ff1bee660bb9ec564`. The update used a non-force, expected-HEAD guard.
+- **Independent read-back:** all five changed artifacts were fetched again from GitHub and their blob SHAs matched the created blobs: Ledger `1c95b72fceb36a6d9b0ce6c42ad9a285dd803dd1`; selection TSV `8ec715c44c31d138e15156729703bb1a4a6ce7b7`; Index `320d3bc3d1441e25c112d8e853903f90cf2efe75`; QA log `83a92f4a08e4c307b828732212070c46dd12aa20`; Continuity `d2c2c9490706359ff14137368b4d4d2379791f0f`.
+- **Cumulative cross-ledger QA:** `AUDIT_LEDGER_201_400.md` contains exactly 200 sequential record headings 0201–0400. Every record contains exactly 15 ordered fields, ends in COMPLETE_STATIC, and its path/source SHA/byte size matches its frozen selection row. Both 100-row TSVs have one header, 100 sequential unique rows, 100 COMPLETE_STATIC states each, and 200 distinct paths across the combined window.
+- **Checkpoint disposition:** 0376–0400 is **PASS**. The full third authorization 0301–0400 is **100/100 COMPLETE_STATIC**, with all four 25-file checkpoints passing read-back QA.
+- **Branch safety:** audit branch was at the review commit above before this QA-log commit; parent chain is correct. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469` and was not modified. No branch protection/ruleset changes were made.
+- **Execution boundary:** source-level tests were read but not run. No Cargo tests, fuzzers, benchmarks, builds, APKs, installs or Android device/gameplay runs were performed.
+- **Scope boundary:** IDs 0401–0500 remain unauthorized and were not inspected.
