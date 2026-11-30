@@ -746,3 +746,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - 25 records appended with correct heading paths, 15 ordered fields, populated evidence/decision/follow-up values and COMPLETE_STATIC status. TSV rows 0501–0525 updated; 0526–0600 remain UNREVIEWED.
 - **Read-back QA pending.** Do not record PASS until Ledger/TSV/Index/Continuity/QA are independently fetched, schemas/counts/source metadata/parent and unchanged main are verified.
 - Static review only; selected test sources were not run; no build/APK/install/device gameplay.
+
+
+## 2026-11-30 — Checkpoint 1 read-back QA PASS (0501–0525)
+
+- **Content commit:** `847f478bb2ee98fe389868012441336361acc3a8`; parent `bd355a84c7350fcc7d4c88bd6237a9f02e4fce67`; exactly five expected files changed: Ledger, selection TSV, Index, Continuity and QA log.
+- **Source evidence:** all 25 selected files 0501–0525 were read completely through EOF; each source SHA and exact byte size matches frozen TSV and pinned tree `6acb102d50d80693b093ea955441659e2e438a09` (12,916 entries, not truncated).
+- **Ledger:** 125 sequential records 0401–0525; all 25 new headings match TSV paths; every record has 15 ordered, nonempty fields; no undefined/TODO/TBD values found.
+- **TSV:** one header, 100 unique sequential rows 0501–0600; 0501–0525 COMPLETE_STATIC (25), 0526–0600 UNREVIEWED (75).
+- **Read-back:** all five changed artifacts independently fetched; Git blob SHA for each matches the commit's changed-file SHA. Exact five-file change list verified.
+- **Branch guard:** audit branch HEAD was `847f478bb2ee98fe389868012441336361acc3a8` before QA entry; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Proceed to checkpoint 2 (0526–0550) under the active 100-file grant.
+- Test source was inspected only; no test/build/APK/install/device gameplay was run.

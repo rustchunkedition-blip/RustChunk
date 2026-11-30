@@ -264,3 +264,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Ledger now contains 125 consecutive records 0401–0525 in `AUDIT_LEDGER_401_600.md`; current grant TSV rows 0501–0525 COMPLETE_STATIC (25), 0526–0600 UNREVIEWED (75).
 - Test code in selected files was inspected only, not executed. No build/APK/install/device run.
 - Checkpoint 1 read-back QA pending.
+
+
+- **Checkpoint 1 read-back QA PASS — 2026-11-30:** IDs 0501–0525 complete; current grant cumulative 25/100. Ledger has 125 sequential records 0401–0525 with 15 populated fields each; TSV has 25 COMPLETE_STATIC and 75 pending. Source metadata and five changed artifact SHAs verified. Main unchanged. Next checkpoint 0526–0550.

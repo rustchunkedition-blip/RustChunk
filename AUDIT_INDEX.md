@@ -282,3 +282,6 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Findings: Android input state/reset; borrowed lifecycle contexts; versioned asset registry/render-store split; bounded atlas handling; async audio/auth; Unicode shaping; biome persistence; generation-safe block entity leases and attachment lifecycle; section-local render caching and direct/cache parity tests.
 - CEM/OptiFine paths, 26.3 registry data and shader/render ABI remain optional or version-specific and are not assumed Vanilla 1.20.1 behavior.
 - Checkpoint read-back QA pending until independent fetch validates all five changed files and commit ancestry.
+
+
+- **Checkpoint 1 of grant 0501–0600 (0501–0525): PASS.** 25/25 files read through EOF, Ledger fields/paths and TSV verified, pinned source SHA/byte sizes matched, and independent read-back passed at content commit `847f478bb2ee98fe389868012441336361acc3a8`.
