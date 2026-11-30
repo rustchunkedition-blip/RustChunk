@@ -633,3 +633,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Checkpoint plan:** 0401–0425, 0426–0450, 0451–0475 and 0476–0500. No source file in this grant is counted complete at scope freeze.
 - **Manifest note:** the pinned source tree is the authority used for selected path/SHA/size checks. Fetching the 1.29 MB repository-side `STARLING_TREE_MANIFEST.tsv` returned an empty content payload even for a line-range request; therefore no claim is made that its file contents were independently re-read in this step. This does not affect direct verification against the complete pinned recursive Git tree.
 - **Execution boundary:** selection freeze is metadata work, not source-content review; no tests, builds, APKs, installs or device runs are claimed.
+
+
+## 2026-11-30 — Exceptional 100 grant, checkpoint 1 content commit (0401–0425)
+
+- User grant: 0401–0500, exceptional tier; this checkpoint: 0401–0425.
+- Source pin: `starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- All 25 blobs read through EOF; SHA and exact byte size match the selection TSV and pinned source tree. Long sources were read in adjacent, non-overlapping chunks of at most 400 lines.
+- 25 records with 15 fields and COMPLETE_STATIC state appended; TSV rows 0401–0425 updated. Rows 0426–0500 remain UNREVIEWED.
+- **Read-back status:** pending independent post-commit fetch; do not count this checkpoint as PASS until the changed artifacts, parent, branch and unchanged main are verified.
+- Static source review only; no tests/builds/APKs/device runs.

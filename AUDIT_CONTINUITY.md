@@ -188,3 +188,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - New 200-ID Ledger: `AUDIT_LEDGER_401_600.md`; only IDs 0401–0500 are currently authorized. IDs 0501–0600 remain unauthorized.
 - Checkpoints: 0401–0425, 0426–0450, 0451–0475, 0476–0500. Scope freeze means 0/100 source reviews complete; do not report the files as reviewed until their records pass source EOF and QA checks.
 - This authorization follows the completed 100/100 grant 0301–0400. It does not authorize changes to `main`, GitHub rulesets/protection, the old repository, or the pinned Starling source.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 1 staged (2026-11-30)
+
+- IDs 0401–0425: 25 files read completely through EOF, blob SHA and byte size verified against the frozen TSV and pinned source tree.
+- Long files read as consecutive non-overlapping chunks no larger than 400 lines: 0402 (1067 lines), 0407 (586), 0409 (489), 0410 (437), 0415 (889), 0417 (711), 0422 (739), 0425 (1104). All final chunks reached EOF.
+- Ledger `AUDIT_LEDGER_401_600.md` now has 25 records in the 200-ID window; TSV statuses 0401–0425 COMPLETE_STATIC and 0426–0500 UNREVIEWED.
+- Checkpoint read-back QA is pending. No tests/builds/APKs/installs/device runs are claimed.

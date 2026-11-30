@@ -211,3 +211,12 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 - Checkpoints: 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
 - Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
 - Historical boundary notes saying 0401–0500 were unauthorized describe the state before this new grant and are superseded by this entry.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 1 (0401–0425)
+
+- Scope: 25/100 source files statically read through EOF; source SHA and byte size matched the pinned tree.
+- Ledger: `AUDIT_LEDGER_401_600.md`, the one 200-ID window 0401–0600; currently 25 records 0401–0425 only.
+- TSV: 0401–0425 COMPLETE_STATIC; 0426–0500 remain UNREVIEWED. IDs 0501–0600 remain outside current authorization.
+- Findings: CPU fallback and bounded GPU work, explicit section invalidation revisions, reusable scratch, diagnostic/pixel-test patterns; shader packs/HDR/OptiFine effects and material tables remain optional or version-bound.
+- Long files were read in consecutive chunks of at most 400 logical lines through EOF. Read-back QA is pending the post-commit verification.
