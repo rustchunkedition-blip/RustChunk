@@ -285,3 +285,12 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 
 
 - **Checkpoint 1 of grant 0501–0600 (0501–0525): PASS.** 25/25 files read through EOF, Ledger fields/paths and TSV verified, pinned source SHA/byte sizes matched, and independent read-back passed at content commit `847f478bb2ee98fe389868012441336361acc3a8`.
+
+
+## Fifth exceptional authorization 0501–0600 — checkpoint 2 (0526–0550)
+
+- IDs 0526–0550: 25 additional sources read completely through EOF; path/SHA/exact byte sizes matched frozen TSV and pinned Starling tree.
+- Ledger `AUDIT_LEDGER_401_600.md` now contains 150 consecutive records 0401–0550 in the same 200-ID window.
+- Grant TSV: 0501–0550 COMPLETE_STATIC (50); 0551–0600 UNREVIEWED (50).
+- Core candidates: block-state snapshots, border and break decal rendering, brewing/potions, chat/command UI, chunk entity schema, collision/containers/clouds. Optional/version-bound systems: BlueMap, CIT/OptiFine and CTM, carrier-transfer fences, shader-pack GLSL conversion. 1.20.1 data/protocol parity remains blocked pending authoritative target evidence.
+- Checkpoint read-back QA pending until five artifact SHAs/content, ledger fields/paths, source metadata, commit ancestry and main are independently verified.

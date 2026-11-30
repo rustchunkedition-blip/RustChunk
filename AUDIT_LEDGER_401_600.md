@@ -2253,3 +2253,453 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 13. **RustChunk implementation mapping:** 1.20.1 block sprite lookup
 14. **Evidence required before adoption:** authoritative assets, UV fixtures and rotation/GPU sampling tests
 15. **Completion state:** COMPLETE_STATIC
+
+## 0526 — `crates/horizon-client-render/src/block_states.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fa3212e8350d6a05943e8349e82f899dd25cdfe9`
+3. **Size:** 9,946 bytes
+4. **Coverage:** lines 1–247; EOF
+5. **Purpose:** exposes immutable facts and visual sprite data for each block state to worker-thread clients
+6. **Dependencies / cross-references:** BlockFacts, BlockCollisionRegistry, BlockStateId, FluidState, WorkerContext, BlockSprites and sprite texture layers
+7. **Implementation / logic:** copies registry facts by state ID, computes fluid/waterlogged/emission/outline/map color/collision flags, retains worker context and resolves per-state sprites/textures
+8. **Findings:** snapshot is Send+Sync and independent of mutable game tables, but IDs/facts remain version-bound; sprite split/index arithmetic and resource generation need consistency
+9. **RustChunk relevance:** useful read-only snapshot for async renderer/map tooling; not a replacement for authoritative world state
+10. **Decision:** Adaptable; Reference, Version-specific; retain snapshot/lifetime pattern, rebuild fact schema
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; state IDs, block names, map colors, render shapes and fluid facts must come from 1.20.1
+12. **Follow-up checks:** test stale snapshot after resource reload, state count/ID bounds, split overflow, missing sprites and worker lifetime
+13. **RustChunk implementation mapping:** read-only block-state snapshot for renderer workers and diagnostics
+14. **Evidence required before adoption:** 1.20.1 registry fixtures, reload-generation tests, texture index bounds and equality with authoritative state facts
+15. **Completion state:** COMPLETE_STATIC
+
+## 0527 — `crates/horizon-client-render/src/bluemap.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b1afc89211f67e214f2cd2884a56a73a593e4029`
+3. **Size:** 81,429 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200, 1201–1600, 1601–2000, 2001–2109; EOF
+5. **Purpose:** integrates remote BlueMap tiles into far-terrain visualization with memory/disk cache and a worker queue
+6. **Dependencies / cross-references:** BlueMap web settings and tile endpoints, PNG decoder, per-world/server cache, map palette, LOD widths, queue/backoff and chunk renderer
+7. **Implementation / logic:** samples cached tile images into height/color/light columns, selects reduced LOD by distance, queues bounded misses, batches changed areas and prunes old disk tiles; server chunk geometry remains the primary path
+8. **Findings:** optional third-party map integration; remote PNG/JSON and storage need hard limits; cache invalidation, retry/backoff and map/server identity must not mix worlds
+9. **RustChunk relevance:** not needed for basic Vanilla gameplay; bounded cache, LOD fallback and non-authoritative map overlay are useful patterns
+10. **Decision:** Unnecessary for initial Vanilla milestone; Optional-future, External-service, High-complexity
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; BlueMap API/tile schema is not part of Vanilla 1.20.1 and can change independently
+12. **Follow-up checks:** bound HTTP response, decoded image dimensions, total disk/RAM and queue; validate map identity, paths and stale cache on server/world changes
+13. **RustChunk implementation mapping:** future optional external map overlay, isolated from authoritative terrain/chunk state
+14. **Evidence required before adoption:** explicit feature approval, URL/SSRF review, hostile image tests, cache-budget tests and A22 performance profiling
+15. **Completion state:** COMPLETE_STATIC
+
+## 0528 — `crates/horizon-client-render/src/bluemap_detect.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fc0390b8f7b0068db3531174e3f967733dfe6eb5`
+3. **Size:** 15,990 bytes
+4. **Coverage:** chunks 1–400, 401–452; EOF
+5. **Purpose:** auto-detects a server's BlueMap web app through conservative address probes and remembers results
+6. **Dependencies / cross-references:** BlueMap settings.json, server address/port, URL candidate builder, 4-second probe timeout, 256 KiB response cap, per-server detected.txt cache
+7. **Implementation / logic:** only active when auto-detect is enabled; prefers player-specified map; probes a small ordered list of host/map addresses with 500 ms spacing; caches negative result 24 h and found result 7 days
+8. **Findings:** external HTTP(S) requests from user-controlled server hostname create SSRF/privacy surface; shared-host rules reduce but do not eliminate risk; plain HTTP used for IP literals
+9. **RustChunk relevance:** no role in Vanilla core; illustrates opt-in, bounded probing and cache TTL
+10. **Decision:** Unnecessary for initial milestone; Optional-future, External-network, Security-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; BlueMap detection is not a Minecraft protocol requirement
+12. **Follow-up checks:** restrict private/link-local/loopback targets and redirects, validate DNS rebinding, cap response/time and avoid cross-server remembered URL reuse
+13. **RustChunk implementation mapping:** optional external service discovery module
+14. **Evidence required before adoption:** security review, network sandbox tests, redirect/DNS-rebind cases, timeout and cache-expiry tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0529 — `crates/horizon-client-render/src/border.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d9d767a1d40002e28054a5da31b4f48da4af3792`
+3. **Size:** 1,217 bytes
+4. **Coverage:** lines 1–35; EOF
+5. **Purpose:** WGSL shader for scrolling/tinted world-border forcefield wall
+6. **Dependencies / cross-references:** BorderRenderState/BorderTransforms from border_render.rs, camera view-projection, forcefield texture and sampler
+7. **Implementation / logic:** camera-relative vertex transform adds model offset and common texture translation; fragment samples forcefield, discards zero alpha and multiplies border status tint
+8. **Findings:** very small shader; exact blend/depth/pipeline state is supplied by paired renderer and must match border pass
+9. **RustChunk relevance:** world border is visible Vanilla behavior; shader is straightforward but must be integrated with target pipeline
+10. **Decision:** Rewrite required; Core rendering, Version-specific pipeline state
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; shader binding layout and entry points are Starling-specific even though the visual concept exists in 1.20.1
+12. **Follow-up checks:** verify binding ABI, texture sampling, scrolling, alpha discard, depth/blend and color-space output
+13. **RustChunk implementation mapping:** world-border render shader
+14. **Evidence required before adoption:** 1.20.1 border reference screenshots and GPU image parity on Android
+15. **Completion state:** COMPLETE_STATIC
+
+## 0530 — `crates/horizon-client-render/src/border_render.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ff3e7c8b3b611ac76c21bfc26a52de2d8ead2794`
+3. **Size:** 9,875 bytes
+4. **Coverage:** lines 1–289; EOF
+5. **Purpose:** calculates world-border fade/color, nearest side order and cached wall geometry
+6. **Dependencies / cross-references:** WorldBorder interpolation/status, camera position, render distance, Java-compatible floating compare, 16-vertex wall buffer and texture transform
+7. **Implementation / logic:** extracts interpolated bounds and alpha^4 fade; stable-sorts four sides by distance; rebuilds four wall quads only when bounds change; updates camera/model/texture transforms per frame
+8. **Findings:** pure CPU state is separated from GPU for parity tests; Java Double.compare/NaN ordering and floor/ceil edge cases are intentional; cache invalidation must include resource reload
+9. **RustChunk relevance:** directly relevant Vanilla client behavior and a good CPU/GPU separation design
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Version-specific, Floating-point parity-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; exact world border movement, warning distance, status colors and interpolation must match 1.20.1
+12. **Follow-up checks:** test NaN/infinity, camera on border, negative coordinates, bounds change, texture reload and vertex parity
+13. **RustChunk implementation mapping:** world-border state extraction and static geometry cache
+14. **Evidence required before adoption:** 1.20.1 reference-source comparison, deterministic CPU fixtures and Android pixel tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0531 — `crates/horizon-client-render/src/breaking.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ba056ab17b993e350069807105b3c5a39bed2084`
+3. **Size:** 7,360 bytes
+4. **Coverage:** lines 1–203; EOF
+5. **Purpose:** projects baked block/model faces into destroy-stage crack decal geometry
+6. **Dependencies / cross-references:** BakedModel faces/cull groups, Direction, JOML-compatible quaternion math, mesh Vertex and per-stage atlas UV
+7. **Implementation / logic:** projects model-space positions into face-oriented decal UVs; packs two normalized UV coordinates into light bytes; preserves all six cull groups plus unculled faces; handles block-entity quads similarly
+8. **Findings:** UV projection is sensitive to face orientation, non-cube geometry and float rounding; stage source is encoded through a field otherwise used as light
+9. **RustChunk relevance:** block-breaking overlay is core gameplay; keep exact target UV geometry and use tests as parity oracle
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Version-specific, Geometry-parity-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; destroy-stage sprite coordinates and shader vertex ABI must derive from 1.20.1
+12. **Follow-up checks:** test slabs, stairs, rotated models, translucent faces, block entities, all six directions and UV round-trip
+13. **RustChunk implementation mapping:** block-breaking overlay geometry
+14. **Evidence required before adoption:** 1.20.1 baked-model fixtures, CPU vertex oracle and GPU pixel parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0532 — `crates/horizon-client-render/src/brewing.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3feaf1c4ceb61b81ba50e1c8d061d1bb09c8bd22`
+3. **Size:** 40,672 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1017; EOF
+5. **Purpose:** implements potion/effect registries, potion contents, colors/tooltips and brewing-stand ticking
+6. **Dependencies / cross-references:** Potion/effect tables, ItemStack/Items, data-pack brewing recipes, providers, NBT tags, BrewingStand and remainder callbacks
+7. **Implementation / logic:** resolves potion/custom effects, names/colors/durations; loads brewing recipe definitions; matches reagent/input; consumes fuel, advances brew time, transforms bottles and drops remainders
+8. **Findings:** tables and effect list include newer content; recipe data shape and custom provider semantics need source verification; amplifier/duration parsing and unknown effects need safe bounds
+9. **RustChunk relevance:** potions and brewing are core gameplay, but this implementation blends registry, UI and server-tick logic and must be split/rebuilt for 1.20.1
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Data-version-specific, Simulation-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; potion/effect registry and brewing rules differ by version; verify whether this brewing recipe format exists in 1.20.1 before adoption
+12. **Follow-up checks:** compare all potion IDs/colors/effect flags, brewing inputs/reagents/fuel/remainders, tick counts, custom effects and NBT round-trip to 1.20.1
+13. **RustChunk implementation mapping:** potion/effect data layer and brewing-stand simulation
+14. **Evidence required before adoption:** authoritative 1.20.1 registry/recipe fixtures, deterministic tick tests, NBT round-trip and edge-case item remainder tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0533 — `crates/horizon-client-render/src/carrier_fences.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1150992c354a4d059689a005d5768be712f7598d`
+3. **Size:** 3,040 bytes
+4. **Coverage:** lines 1–84; EOF
+5. **Purpose:** locks world cells and carrier identities while a transactional carrier transfer is prepared/committed
+6. **Dependencies / cross-references:** world positions, carrier UUIDs, piston/container/edit/mod write gates and transfer recovery
+7. **Implementation / logic:** tracks cell/carrier lock sets; blocks piston movement touching locked cells; after post-prepare failure marks world transfer-broken and refuses further transfers until reopen
+8. **Findings:** issue-specific carrier-transfer feature, not normal Vanilla behavior; fail-closed recovery is important, but fence release and crash recovery must be atomic
+9. **RustChunk relevance:** not required for base Vanilla; transferable transaction/fence safety for a future extension
+10. **Decision:** Unnecessary for initial Vanilla milestone; Optional-future, Concurrency-sensitive, Extension-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; carrier transfer/fences are project extension behavior and not a 1.20.1 base game rule
+12. **Follow-up checks:** review durable intent log, fence cleanup, world-open recovery, lock ordering and overflow/4096 retention paths
+13. **RustChunk implementation mapping:** future transactional carrier/structure transfer feature
+14. **Evidence required before adoption:** failure-injection tests at every phase, crash/reopen recovery, lock contention and save consistency
+15. **Completion state:** COMPLETE_STATIC
+
+## 0534 — `crates/horizon-client-render/src/chat.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a5644f897e01d2f1d900bbb94ae6bc282a21071b`
+3. **Size:** 90,227 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200, 1201–1600, 1601–2000, 2001–2403; EOF
+5. **Purpose:** implements chat screen/editor, message history/filtering, command suggestions and server completion lifecycle
+6. **Dependencies / cross-references:** ChatVisibility, signed/filtered messages, command parser, UTF-16 offsets, suggestion provider/server request IDs, history and UI input state
+7. **Implementation / logic:** maintains bounded sent history and drafts; handles local completions and generation-tagged server replies; normalizes command input to Java UTF-16 length rules; delays removal/replacement of signed messages and supports filtered display
+8. **Findings:** UTF-16 vs UTF-8 byte mapping is critical; stale server suggestion response must not overwrite newer input; signed-chat deletion/filter semantics are protocol-sensitive; file includes 26.3-specific APIs
+9. **RustChunk relevance:** chat and command UI are important but must match exact 1.20.1 packet and client behavior
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Protocol-sensitive, Unicode-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; chat signing/filtering, command tree and suggestion packet semantics must be checked against Vanilla 1.20.1
+12. **Follow-up checks:** test UTF-16 surrogate pairs, rapid typing/out-of-order responses, message deletion, signed/filtered visibility, history and 256-unit boundary
+13. **RustChunk implementation mapping:** chat UI/model and command suggestion coordinator
+14. **Evidence required before adoption:** 1.20.1 protocol fixtures, server integration, Unicode property tests and UI behavior parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0535 — `crates/horizon-client-render/src/chat_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `de5a9a455910d72c7be456dff13d37fbd85b1df4`
+3. **Size:** 53,041 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200, 1201–1421; EOF
+5. **Purpose:** tests chat/editor, server suggestion, history, message filtering and scrolling behavior
+6. **Dependencies / cross-references:** ChatScreen/editor state, suggestion source/request IDs, UTF-16 mapping, ChatVisibility and filtered/signature messages
+7. **Implementation / logic:** tests draft/history, local-vs-server completion, delayed/obsolete responses, UTF-16 boundaries, filter masking, deletion, double-click and scroll anchors
+8. **Findings:** test-only; some expectations and UI interactions reflect Starling 26.3; no tests executed in this audit
+9. **RustChunk relevance:** strong acceptance-test inventory for a chat/command port
+10. **Decision:** Adaptable; Test-only, Protocol-sensitive, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; expected packet/data and component structures need 1.20.1 fixtures
+12. **Follow-up checks:** separate CPU state tests from UI/packet integration, include Persian/emoji and out-of-order network response tests
+13. **RustChunk implementation mapping:** chat regression suite
+14. **Evidence required before adoption:** 1.20.1 protocol fixtures, Unicode property tests and Android UI automation
+15. **Completion state:** COMPLETE_STATIC
+
+## 0536 — `crates/horizon-client-render/src/chunk/block_entity.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0d534bf4fb14b7f2620c0dc86b8e6e3585b14ee3`
+3. **Size:** 21,863 bytes
+4. **Coverage:** chunks 1–400, 401–601; EOF
+5. **Purpose:** defines chunk block-entity data records and NBT-related types used by chunk storage
+6. **Dependencies / cross-references:** block entity registry IDs, block positions/state, NBT payloads, chunk serialization and item stacks
+7. **Implementation / logic:** models typed block entity variants and common persisted fields for chunk save/load and client render
+8. **Findings:** variant list contains later block types/features beyond 1.20.1; serialized keys and defaults are version-dependent
+9. **RustChunk relevance:** authoritative chunk/block entity data is core, but schema must be narrowed to 1.20.1
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Data-version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; do not carry Starling 26.3 variant list or field names directly into 1.20.1
+12. **Follow-up checks:** compare every entity ID/field/default to 1.20.1 NBT and packet sources; unknown IDs must be preserved or safely handled per protocol
+13. **RustChunk implementation mapping:** 1.20.1 chunk block-entity schema
+14. **Evidence required before adoption:** version-pinned NBT fixtures, save/load round-trip and unknown-ID migration tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0537 — `crates/horizon-client-render/src/chunk/block_entity/mod_models.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `104e3e666703197f93b6f8785d697ccc973e913d`
+3. **Size:** 10,252 bytes
+4. **Coverage:** lines 1–256; EOF
+5. **Purpose:** provides mod block entity field storage with immutable type identity and revision tracking
+6. **Dependencies / cross-references:** ModBlockEntity, ModBlockEntityFields, numeric type registry, runtime identity allocator and one-shot client update fields
+7. **Implementation / logic:** every DerefMut advances per-entity revision; immutable string/numeric type ID resolved at creation; clone gets new identity; update tag only increments on changed values; one-shot client fields live separately and drop with entity
+8. **Findings:** extension-only; revision-on-any-mut access may over-invalidate; wraparound/overflow and one-shot field ownership are key; not Vanilla storage model
+9. **RustChunk relevance:** not needed for no-loader Vanilla; revision identity pattern can inform internal cache invalidation
+10. **Decision:** Unnecessary for initial milestone; Optional-future, Mod-API-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; numeric mod type IDs and update field channel are Starling extension protocol
+12. **Follow-up checks:** test revision overflow, clone identity, callback snapshots, tag merge, drop/unload and concurrent update fields
+13. **RustChunk implementation mapping:** future optional mod block-entity data adapter
+14. **Evidence required before adoption:** mod API approval, identity/revision stress tests and packet/lifecycle tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0538 — `crates/horizon-client-render/src/cit.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e208e8c8ff0f044b834e0b84a8521208417bf5ad`
+3. **Size:** 31,970 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–853; EOF
+5. **Purpose:** implements OptiFine CIT rule parsing and item-stack matching for custom textures/models
+6. **Dependencies / cross-references:** CIT property files, ItemStack/NBT/enchantments/damage/name/hand, item tags, resource source and rule cache
+7. **Implementation / logic:** loads rules, evaluates item/enchantment/damage/hand/name predicates and resolves matching texture/model overrides with priority and fallback
+8. **Findings:** third-party CIT grammar and item/component schema are versioned; regex and NBT inputs need bounded complexity; not Vanilla core
+9. **RustChunk relevance:** only useful if OptiFine-like compatibility is separately approved
+10. **Decision:** Unnecessary for initial Vanilla milestone; Optional-future, Third-party-format, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; 1.20.1 item component data and any CIT grammar must be independently specified
+12. **Follow-up checks:** bound rule count, regex time, property file/stack NBT size, path access and matching cache invalidation
+13. **RustChunk implementation mapping:** isolated CIT compatibility module
+14. **Evidence required before adoption:** explicit feature approval, format/license audit, adversarial regex/NBT and version-pinned fixtures
+15. **Completion state:** COMPLETE_STATIC
+
+## 0539 — `crates/horizon-client-render/src/cit_armor.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4fd382248f00f162b0ffececb35cc247e097ffdd`
+3. **Size:** 12,334 bytes
+4. **Coverage:** lines 1–319; EOF
+5. **Purpose:** applies CIT texture rules to armor/elytra and equipment layer names
+6. **Dependencies / cross-references:** CIT rules, armor item stacks, equipment layer paths, elytra/cape overrides and renderer texture selection
+7. **Implementation / logic:** maps custom CIT armor texture names to armor layers and special elytra assets; resolves per-item overrides
+8. **Findings:** asset naming and armor layer model changed across game versions; third-party OptiFine conventions
+9. **RustChunk relevance:** not required in Vanilla first milestone
+10. **Decision:** Unnecessary; Optional-future, Third-party-format, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; armor/equipment render assets must use 1.20.1 names and models
+12. **Follow-up checks:** compare all armor/elytra layers with 1.20.1 and validate resource path/case behavior
+13. **RustChunk implementation mapping:** optional CIT armor adapter
+14. **Evidence required before adoption:** target resource fixtures and explicit format/license approval
+15. **Completion state:** COMPLETE_STATIC
+
+## 0540 — `crates/horizon-client-render/src/cit_assets.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `557d6666c8828612e351a38fa7cdfd5c73915850`
+3. **Size:** 13,538 bytes
+4. **Coverage:** lines 1–344; EOF
+5. **Purpose:** resolves and loads CIT model/texture assets from resource roots while enforcing asset path rules
+6. **Dependencies / cross-references:** CIT namespace, ResourceSource, model JSON, parent resolution and texture sprite loader
+7. **Implementation / logic:** reserves a namespace, resolves relative model parents with max depth 16, creates sprites and validates names/paths
+8. **Findings:** third-party model references need depth/count/image-size caps; resource path containment must hold after normalization/symlink resolution
+9. **RustChunk relevance:** path containment and bounded model recursion are generally reusable; full CIT loader is optional
+10. **Decision:** Adaptable; Reference, Security-sensitive, Third-party-format
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; format and item model data do not define Vanilla 1.20.1 core assets
+12. **Follow-up checks:** test traversal, symlink escape, parent cycles/depth, huge textures, duplicate IDs and missing parents
+13. **RustChunk implementation mapping:** future optional resource-pack model resolver
+14. **Evidence required before adoption:** adversarial path tests, recursion budget and image decompression caps
+15. **Completion state:** COMPLETE_STATIC
+
+## 0541 — `crates/horizon-client-render/src/cit_glint.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2b88f647618d483e7ab301da81a409d0faef3956`
+3. **Size:** 16,139 bytes
+4. **Coverage:** lines 1–398; EOF
+5. **Purpose:** builds custom CIT enchantment glint layers from matched rules
+6. **Dependencies / cross-references:** CIT rules, enchantment IDs, item stacks, hand/slot, texture layers and glint shader
+7. **Implementation / logic:** selects/combines matching glint rules by priority/layer/hand; preserves native glint when no custom rule remains
+8. **Findings:** layer selection and enchantment property identifiers are OptiFine/CIT contracts; cache keys must include hand and item context
+9. **RustChunk relevance:** optional visual extension only
+10. **Decision:** Unnecessary; Optional-future, Third-party-format
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; enchantment registry and component data must match 1.20.1 if future CIT layer added
+12. **Follow-up checks:** test main/off hand cache separation, multiple enchantments, missing texture fallback and rule removal
+13. **RustChunk implementation mapping:** future CIT glint adapter
+14. **Evidence required before adoption:** version-pinned item/enchantment fixtures and GPU image parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0542 — `crates/horizon-client-render/src/client_resources.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0c55e475b81fca89b18bfac98f76c5b096cc93de`
+3. **Size:** 5,534 bytes
+4. **Coverage:** lines 1–143; EOF
+5. **Purpose:** exposes loaded client resource tree and decoded PNG pixels to worker-thread clients
+6. **Dependencies / cross-references:** resource overlay root, prepared_files reader, atlas texture path resolver, PNG decode and resource reload generations
+7. **Implementation / logic:** reads only plain paths under assets/, resolves namespaced textures, returns top-first unpremultiplied RGBA pixels; caller must request a new tree after reload
+8. **Findings:** resource reads occur from disk and may race a reload; API notes possible mixed pack versions until generation signal changes; decoded dimensions/bytes need caps
+9. **RustChunk relevance:** useful bounded asset-reader interface, but public native-mod API is not needed in Vanilla-only port
+10. **Decision:** Adaptable; Reference, Mod-API-specific, Resource-lifecycle-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; pack overlay precedence and texture data must be reconstructed from 1.20.1
+12. **Follow-up checks:** bind reads to immutable generation snapshots, cap bytes/dimensions, test reload race and path traversal/symlink containment
+13. **RustChunk implementation mapping:** internal versioned client resource reader
+14. **Evidence required before adoption:** 1.20.1 overlay fixtures, path security and generation-consistency tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0543 — `crates/horizon-client-render/src/clouds.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `af76ba8c6741e19816bf3718d188ceebc9482c27`
+3. **Size:** 21,158 bytes
+4. **Coverage:** chunks 1–400, 401–630; EOF
+5. **Purpose:** renders vanilla-style cloud layers with cached tessellation and movement offsets
+6. **Dependencies / cross-references:** weather/cloud settings, camera, dimension height/fog, color and cloud mesh cache
+7. **Implementation / logic:** builds fancy volumetric or fast flat cloud geometry; caches when snapped camera origin/settings unchanged; updates texture/model offset as cloud layer drifts
+8. **Findings:** cloud style, dimension/fog and mesh ordering are version-specific; vertex count and far clip require bounds
+9. **RustChunk relevance:** clouds are visible Vanilla rendering and this CPU cache strategy is useful
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Version-specific, Performance-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; cloud height/style/fog/time/texture rules must be verified for 1.20.1
+12. **Follow-up checks:** test fast/fancy parity, negative camera coordinates, resource reload, fog/dimension transitions and buffer budget
+13. **RustChunk implementation mapping:** cloud renderer and cached geometry builder
+14. **Evidence required before adoption:** 1.20.1 reference scenes, CPU mesh fixtures and Android GPU pixel/performance tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0544 — `crates/horizon-client-render/src/collisions.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `99416c267577ddb9385c46d7912e1aa637cbcfc5`
+3. **Size:** 48,411 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200; EOF
+5. **Purpose:** provides collision and movement shape queries for block states and contextual entities
+6. **Dependencies / cross-references:** BlockCollisionRegistry, world/chunk state, AABB/voxel shapes, pistons, border, fluids, entities and collision context
+7. **Implementation / logic:** queries local and translated voxel boxes, applies contextual collision exceptions and entity-specific movement rules, caps candidate volumes and uses section palette fast paths
+8. **Findings:** collision is simulation-critical; 26.3 block/state inventory and special-case rules may differ; non-finite/out-of-bounds AABBs must not leak into movement
+9. **RustChunk relevance:** core gameplay and physics; exact 1.20.1 parity mandatory
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Simulation-critical, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; rebuild from 1.20.1 block collision/outline/interaction source and state registry; do not assume all current specials existed
+12. **Follow-up checks:** test negative coordinates, chunk boundaries, pistons, border, fluids, entities, powder snow, ladders, open/closed shulkers and NaN/infinite shapes
+13. **RustChunk implementation mapping:** collision query service used by movement and block interaction
+14. **Evidence required before adoption:** authoritative 1.20.1 shape fixtures, randomized movement parity and edge-case stress tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0545 — `crates/horizon-client-render/src/command_block.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `381bbdb55355feec2eb836405da8dd6f4ce1ce5c`
+3. **Size:** 9,662 bytes
+4. **Coverage:** lines 1–259; EOF
+5. **Purpose:** stores and simulates command block NBT, mode mapping and scheduling predicates
+6. **Dependencies / cross-references:** CommandBlock entity fields, NBT tags, scoreboard/text components and command packet mode ordinal
+7. **Implementation / logic:** loads/saves command, output, execution fields and flags; maps impulse/repeating/chain modes; defines tick/repeat/power-edge predicates
+8. **Findings:** core data is relatively small but execution permission, redstone scheduling and packet ordinals are protocol/gameplay sensitive; command execution engine is separate
+9. **RustChunk relevance:** command blocks are Vanilla gameplay but can be staged after world/chunk basics
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Protocol-sensitive
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; mode ordinal, NBT field names and scheduling semantics must match 1.20.1 exactly
+12. **Follow-up checks:** test malformed NBT, unknown ordinals, rising/falling power, conditional/chain behavior and command output visibility
+13. **RustChunk implementation mapping:** command block entity model and tick-state logic
+14. **Evidence required before adoption:** 1.20.1 command block tests, NBT round-trip, redstone sequence simulation and protocol packet tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0546 — `crates/horizon-client-render/src/connected.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `34603fa69d289687313d84a6dc483b4419fdb084`
+3. **Size:** 54,267 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200, 1201–1401; EOF
+5. **Purpose:** implements OptiFine connected-texture rule matching and face adjacency selection
+6. **Dependencies / cross-references:** OptiFine CTM properties, block/state IDs, model faces, neighbor positions, sprite lookup and texture atlases
+7. **Implementation / logic:** loads connection rules, evaluates block/face neighbors and chooses replacement sprite/overlay according to CTM method
+8. **Findings:** large optional third-party rule grammar; block registry/state IDs and orientation rules are Starling-specific; matching cost and resource limits need bounds
+9. **RustChunk relevance:** not part of Vanilla core; useful only for OptiFine compatibility
+10. **Decision:** Unnecessary for initial Vanilla milestone; Optional-future, Third-party-format, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; CTM is not a Vanilla 1.20.1 rule and should not contaminate base mesher
+12. **Follow-up checks:** cap rules and matches, test all adjacency/method modes, reload invalidation, priority and malformed property files
+13. **RustChunk implementation mapping:** isolated OptiFine CTM adapter
+14. **Evidence required before adoption:** explicit extension approval, grammar/license audit and target-version fixture matrix
+15. **Completion state:** COMPLETE_STATIC
+
+## 0547 — `crates/horizon-client-render/src/containers.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `382a2754c4c97690b96b696148eb28c2a33f2f7e`
+3. **Size:** 46,050 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1131; EOF
+5. **Purpose:** manages container/block entity menu state, slots, pairing and specialized rendering/interaction flags
+6. **Dependencies / cross-references:** Container block entities, item stacks, inventory slots, menu data, double chest pairing and newer block-specific variants
+7. **Implementation / logic:** maps chest/trapped chest/ender chest, furnace/smoker/blast furnace, hopper, dispenser/dropper, brewing, barrel, shulker, crafter and other menu-bearing blocks into data used by UI/render
+8. **Findings:** variant list includes 26.3 additions; slot layout, sided inventory and menu semantics are server-authoritative and must not be inferred from renderer table
+9. **RustChunk relevance:** containers are core gameplay but exact inventory and interaction behavior must come from 1.20.1
+10. **Decision:** Primary Rewrite required; Qualifiers Core, Data-version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; Crafter and post-1.20.1 block variants must be excluded from 1.20.1 base; slot fields must match target menu protocol
+12. **Follow-up checks:** test each target container inventory size, NBT, double-chest split, sided slots, open/close state and menu packet sync
+13. **RustChunk implementation mapping:** container entity data plus UI/menu adapter
+14. **Evidence required before adoption:** 1.20.1 container registry/NBT/menu fixtures and server-client slot synchronization tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0548 — `crates/horizon-client-render/src/core_shader.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `31d6b9d5850881484dafcdca11e1187bae0447a2`
+3. **Size:** 44,061 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1008; EOF
+5. **Purpose:** loads/rewrites core resource-pack GLSL shaders into the renderer's WGSL pipeline
+6. **Dependencies / cross-references:** GLSL source parser/fixups, Naga, shader source includes, pipeline metadata, vanilla core shader definitions and bindings
+7. **Implementation / logic:** collects and preprocesses pack shader source, injects compatibility helpers and adapts declarations/entry points before Naga/WGSL validation
+8. **Findings:** shader translation is high complexity; parser correctness, bounded input and backend-specific GLSL constructs are risks; not required for vanilla core shaders if target source is native
+9. **RustChunk relevance:** not needed for a no-loader Vanilla first milestone; retain only if custom shader pack support is prioritized
+10. **Decision:** Unnecessary for initial Vanilla milestone; Optional-future, Shader-pack-specific, High-complexity
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; GLSL versions, shader names and uniform ABI are Starling/pack-specific and do not define 1.20.1 game rules
+12. **Follow-up checks:** cap source/expanded bytes, include depth, functions/samplers/arrays and specialization count; fuzz syntax and fail atomically to native pipeline
+13. **RustChunk implementation mapping:** future isolated shader-pack compatibility translator
+14. **Evidence required before adoption:** explicit feature approval, licensed format scope, shader corpus, fuzz tests, Naga validation and Android driver matrix
+15. **Completion state:** COMPLETE_STATIC
+
+## 0549 — `crates/horizon-client-render/src/core_shader/glsl_fixups.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5cedb1cf19ea4dab83e7b8d5ce9491a3efb7ac07`
+3. **Size:** 27,882 bytes
+4. **Coverage:** chunks 1–400, 401–712; EOF
+5. **Purpose:** rewrites selected GLSL constructs for Naga/WGSL compatibility using bounded source transformations
+6. **Dependencies / cross-references:** core_shader parser/scanner, sampler functions, GLSL array constructors and token/brace/parenthesis spans
+7. **Implementation / logic:** specializes sampler-taking helper overloads by actual sampler arguments, sizes supported unsized arrays and reverts entire source when edits overlap or exceed work budget
+8. **Findings:** good defensive rule: refuse partial rewrite and return original shader; scanners and 64-variant/256-array limits must be tested against adversarial syntax
+9. **RustChunk relevance:** general bounded-rewrite/fail-closed technique is reusable; feature itself belongs to optional shader pack layer
+10. **Decision:** Adaptable; Reference, Security-sensitive, Shader-pack-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; must not rewrite native 1.20.1 shader contracts without approved translator
+12. **Follow-up checks:** fuzz nested comments/macros/overloads, UTF-8 offsets, overlapping spans, large inputs and fallback behavior
+13. **RustChunk implementation mapping:** future optional shader source preprocessor
+14. **Evidence required before adoption:** property/fuzz tests, golden translation corpus, no-partial-edit invariant and Naga validation
+15. **Completion state:** COMPLETE_STATIC
+
+## 0550 — `crates/horizon-client-render/src/core_shader/glsl_fixups/tests/mod.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3f701307844c778c3e3e97aec1af3d289c35824c`
+3. **Size:** 15,899 bytes
+4. **Coverage:** lines 1–358; EOF
+5. **Purpose:** tests GLSL fixup rewrites, sampler overload specialization, array sizing and failure fallback
+6. **Dependencies / cross-references:** glsl_fixups.rs scanner, sampler helper examples, GLSL source snippets and expected transformed text
+7. **Implementation / logic:** asserts supported syntax transforms exactly and unsupported/ambiguous inputs remain unchanged
+8. **Findings:** test-only; grammar corpus is specific to current translator; not executed
+9. **RustChunk relevance:** strong golden-test pattern for source transformations and atomic fallback
+10. **Decision:** Adaptable; Test-only, Reference, Shader-pack-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; fixture GLSL constructs and Naga behavior are translator-version-specific
+12. **Follow-up checks:** port only after translator approved; add adversarial nesting, malformed delimiters and size limits
+13. **RustChunk implementation mapping:** shader translator conformance tests
+14. **Evidence required before adoption:** golden source/expected pairs, fuzz corpus, Naga validation and Android backend compilation
+15. **Completion state:** COMPLETE_STATIC

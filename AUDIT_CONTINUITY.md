@@ -267,3 +267,12 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - **Checkpoint 1 read-back QA PASS — 2026-11-30:** IDs 0501–0525 complete; current grant cumulative 25/100. Ledger has 125 sequential records 0401–0525 with 15 populated fields each; TSV has 25 COMPLETE_STATIC and 75 pending. Source metadata and five changed artifact SHAs verified. Main unchanged. Next checkpoint 0526–0550.
+
+
+## Exceptional 100-file authorization 0501–0600 — checkpoint 2 staged (2026-11-30)
+
+- IDs 0526–0550: all 25 sources read through EOF. Long files used sequential, non-overlapping chunks <=400 lines: bluemap.rs (2,109), bluemap_detect.rs (452), brewing.rs (1,017), chat.rs (2,403), chat_tests.rs (1,421), collisions.rs (1,200), connected.rs (1,401), containers.rs (1,131), core_shader.rs (1,008), glsl_fixups.rs (712); CIT, assets, block-entity model and tests also reached EOF.
+- All 25 source SHA and exact bytes match TSV and pinned source tree.
+- Ledger now contains 150 sequential records 0401–0550; current grant TSV first 50 COMPLETE_STATIC and last 50 UNREVIEWED.
+- Embedded tests were inspected but not executed; no test/build/APK/install/device gameplay.
+- Checkpoint 2 read-back QA pending.
