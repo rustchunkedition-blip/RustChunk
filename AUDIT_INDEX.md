@@ -294,3 +294,6 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Grant TSV: 0501–0550 COMPLETE_STATIC (50); 0551–0600 UNREVIEWED (50).
 - Core candidates: block-state snapshots, border and break decal rendering, brewing/potions, chat/command UI, chunk entity schema, collision/containers/clouds. Optional/version-bound systems: BlueMap, CIT/OptiFine and CTM, carrier-transfer fences, shader-pack GLSL conversion. 1.20.1 data/protocol parity remains blocked pending authoritative target evidence.
 - Checkpoint read-back QA pending until five artifact SHAs/content, ledger fields/paths, source metadata, commit ancestry and main are independently verified.
+
+
+- **Checkpoint 2 of grant 0501–0600 (0526–0550): PASS.** 25/25 files read through EOF; Ledger paths/15-field schema, TSV states, source SHA/byte size, exact file change list, parent and independent read-back verified at content commit `dd3a8a69281710f12e96c39908017affea6e9a66`.

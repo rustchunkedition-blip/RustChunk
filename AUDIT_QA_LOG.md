@@ -767,3 +767,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Added 25 correctly headed records, each with 15 ordered and populated fields. TSV rows 0526–0550 changed to COMPLETE_STATIC; 0551–0600 remain UNREVIEWED.
 - **Read-back QA pending.** Verify five changed artifacts, record sequence/path/field count, TSV, pinned source metadata, parent and unchanged main before recording PASS.
 - Static review only; embedded tests not executed, no build/APK/install/device gameplay.
+
+
+## 2026-11-30 — Checkpoint 2 read-back QA PASS (0526–0550)
+
+- **Content commit:** `dd3a8a69281710f12e96c39908017affea6e9a66`; parent `b428075f46f01ac951bced2044d160b11cd53d9e`; exactly five expected artifacts changed: Ledger, selection TSV, Index, Continuity and QA log.
+- **Source evidence:** all 25 selected files 0526–0550 were read through EOF; SHA and exact byte size matched the frozen TSV and pinned Starling tree `6acb102d50d80693b093ea955441659e2e438a09` (12,916 entries, not truncated).
+- **Ledger:** 150 sequential records 0401–0550; new headings match TSV paths; each new record contains 15 ordered, nonempty fields with the exact field labels.
+- **TSV:** exactly one header and 100 unique sequential rows 0501–0600; IDs 0501–0550 COMPLETE_STATIC (50), IDs 0551–0600 UNREVIEWED (50).
+- **Read-back:** all five changed files independently fetched; each returned Git blob SHA matches the commit's changed-file SHA. Exact five-file change list verified.
+- **Branch guard:** audit branch HEAD was `dd3a8a69281710f12e96c39908017affea6e9a66` before QA entry; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Proceed to checkpoint 3 (0551–0575) under the active exceptional 100-file grant.
+- Static source review only; embedded tests were not run; no build/APK/install/device gameplay.

@@ -276,3 +276,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Ledger now contains 150 sequential records 0401–0550; current grant TSV first 50 COMPLETE_STATIC and last 50 UNREVIEWED.
 - Embedded tests were inspected but not executed; no test/build/APK/install/device gameplay.
 - Checkpoint 2 read-back QA pending.
+
+
+- **Checkpoint 2 read-back QA PASS — 2026-11-30:** IDs 0526–0550 complete; cumulative current grant 50/100. Ledger has 150 sequential records 0401–0550; TSV has 50 COMPLETE_STATIC and 50 pending. Pinned source metadata and all five artifact SHA values verified. Main unchanged. Next checkpoint 0551–0575.
