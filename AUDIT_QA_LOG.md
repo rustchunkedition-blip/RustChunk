@@ -618,3 +618,18 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch safety:** audit branch was at the review commit above before this QA-log commit; parent chain is correct. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469` and was not modified. No branch protection/ruleset changes were made.
 - **Execution boundary:** source-level tests were read but not run. No Cargo tests, fuzzers, benchmarks, builds, APKs, installs or Android device/gameplay runs were performed.
 - **Scope boundary:** IDs 0401–0500 remain unauthorized and were not inspected.
+
+
+
+## 2026-11-30 — Fourth exceptional 100-file authorization frozen (IDs 0401–0500)
+
+- **User grant:** exactly 100 source files, exceptional tier, IDs 0401–0500.
+- **Branch guard:** pre-write `audit/initial-review` HEAD `0d9560e8c3acbdaaa324a61b8ac9b0855c3334b6`; pre-write `main` HEAD `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Scope-freeze commit is expected to be a child of the stated audit HEAD; main must remain unchanged.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; commit tree exactly `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Tree verification:** recursive tree returned 12,916 entries with `truncated:false`. The three earlier selection TSVs have 400 sequential IDs 0001–0400 and 400 unique paths; every row's path/SHA/byte size was cross-checked with the pinned tree.
+- **New deterministic scope:** first 100 case-sensitive ordinal paths remaining under `crates/horizon-client-render/src/gfx/**` after excluding all prior 400 selected paths. Exactly 100 unique text-source blobs; path, SHA and byte size match the pinned recursive tree. Group: `01-gpu-render-core`.
+- **Selection artifacts:** `STARLING_REVIEW_SELECTION_0401_0500.tsv` and `STARLING_SELECTION_REGISTER_0401_0500.md`; one header, IDs 0401–0500, initial state UNREVIEWED.
+- **Ledger window:** `AUDIT_LEDGER_401_600.md`; this grant fills only IDs 0401–0500. Do not start IDs 0501–0600 without a separate user grant.
+- **Checkpoint plan:** 0401–0425, 0426–0450, 0451–0475 and 0476–0500. No source file in this grant is counted complete at scope freeze.
+- **Manifest note:** the pinned source tree is the authority used for selected path/SHA/size checks. Fetching the 1.29 MB repository-side `STARLING_TREE_MANIFEST.tsv` returned an empty content payload even for a line-range request; therefore no claim is made that its file contents were independently re-read in this step. This does not affect direct verification against the complete pinned recursive Git tree.
+- **Execution boundary:** selection freeze is metadata work, not source-content review; no tests, builds, APKs, installs or device runs are claimed.

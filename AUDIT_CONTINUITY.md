@@ -174,3 +174,17 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Key architectural disposition from checkpoint 4: reuse general patterns like range-aware bind caching, capability-driven surface setup, resident section indexing, bounded staging/in-flight work and transactional reconfiguration; defer GPU occlusion/flattening, mod world views, HDR, custom GPU-driver loading and vendor-specific fast paths until a stable 1.20.1 baseline and device measurements justify them.
 - Static review only: no Cargo tests, fuzzing, benchmark, build, APK, install or Android device/gameplay run is claimed. Mobile defaults measured/reported for Snapdragon 8 Gen 2 are not evidence for Galaxy A22.
 - Do not inspect IDs 0401–0500 without a new explicit user authorization. Implementation remains unauthorized; do not modify `main` before the full audit and explicit approval.
+
+
+
+## New exceptional authorization registered — 2026-11-30 (IDs 0401–0500)
+
+- User authorization: exactly 100 files, exceptional tier; scope is IDs 0401–0500 only.
+- RustChunk branch before scope-freeze write: `audit/initial-review` HEAD `0d9560e8c3acbdaaa324a61b8ac9b0855c3334b6`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`, unchanged.
+- Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12,916 entries and not truncated.
+- Three prior selection TSVs contain exactly 400 sequential IDs and 400 unique source paths. All 400 prior rows were rechecked against the pinned tree.
+- New frozen set: 100 next unreviewed blobs under `crates/horizon-client-render/src/gfx/**`, case-sensitive ordinal order after subtracting all prior paths. Selected path/SHA/byte-size values match the pinned recursive tree; no duplicates or overlap.
+- Selection artifacts: `STARLING_REVIEW_SELECTION_0401_0500.tsv` and `STARLING_SELECTION_REGISTER_0401_0500.md`.
+- New 200-ID Ledger: `AUDIT_LEDGER_401_600.md`; only IDs 0401–0500 are currently authorized. IDs 0501–0600 remain unauthorized.
+- Checkpoints: 0401–0425, 0426–0450, 0451–0475, 0476–0500. Scope freeze means 0/100 source reviews complete; do not report the files as reviewed until their records pass source EOF and QA checks.
+- This authorization follows the completed 100/100 grant 0301–0400. It does not authorize changes to `main`, GitHub rulesets/protection, the old repository, or the pinned Starling source.

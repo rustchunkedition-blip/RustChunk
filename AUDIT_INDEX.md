@@ -196,3 +196,18 @@ The final 25 records cover renderer binding cache, boot/surface setup, compositi
 | **Ledger 0201–0400** | **200** | **200** | **Global structural and TSV cross-check PASS** |
 
 The cumulative Ledger has 200 sequential 15-field records; both frozen TSVs have 100 unique COMPLETE_STATIC rows and 200 distinct source paths combined. No IDs beyond 0400 were reviewed. Static review only; no tests/build/APK/device execution.
+
+
+
+## Fourth authorization — Exceptional 100 (IDs 0401–0500)
+
+User authorization issued 2026-11-30 for exactly 100 additional Starling source files at the exceptional tier. This starts the next 200-ID Ledger window after the completed 0201–0400 window.
+
+- Selection: `STARLING_REVIEW_SELECTION_0401_0500.tsv` — 100 frozen unique paths with exact pinned-tree SHA and byte size.
+- Register: `STARLING_SELECTION_REGISTER_0401_0500.md`.
+- Ledger: `AUDIT_LEDGER_401_600.md`; this grant authorizes only IDs 0401–0500, the first half of the 200-ID window.
+- Focus: remaining GPU render-core sources under `crates/horizon-client-render/src/gfx/**`, using the next 100 unreviewed blobs in case-sensitive ordinal path order after subtracting all prior 400 selected paths.
+- Scope freeze: 100 unique paths, disjoint from IDs 0001–0400; at this freeze commit, 0/100 files have been source-reviewed and all are UNREVIEWED.
+- Checkpoints: 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
+- Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Historical boundary notes saying 0401–0500 were unauthorized describe the state before this new grant and are superseded by this entry.
