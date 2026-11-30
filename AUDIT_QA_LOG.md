@@ -683,3 +683,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit HEAD was `3d0acd90da90cbf7b832f94f117ac028a72b8d3e` immediately before recording this QA result; main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** PASS. Proceed to checkpoint 3 (0451–0475) under the active exceptional 100-file grant.
 - Embedded GPU tests were inspected but not run. No build, APK, install or gameplay/device run is claimed.
+
+
+## 2026-11-30 — Exceptional 100 grant, checkpoint 3 content commit (0451–0475)
+
+- Grant IDs 0401–0500; checkpoint 0451–0475. All 25 files read through EOF; source SHA and byte size matched the frozen TSV and pinned source tree.
+- Added 25 Ledger records; each has 15 ordered fields, correct path heading and COMPLETE_STATIC status. TSV rows 0451–0475 changed to COMPLETE_STATIC.
+- Long files were read in adjacent, non-overlapping chunks up to 400 logical lines. Final chunk reached EOF for each.
+- **Read-back QA pending.** Do not mark PASS until all five artifacts are independently fetched, record schema/heading paths and TSV counts are checked, and parent/main are verified.
+- Static review only: embedded test code was not executed; no builds/APKs/install/device runs.

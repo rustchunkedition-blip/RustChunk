@@ -213,3 +213,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - **Checkpoint 2 read-back QA PASS — 2026-11-30:** IDs 0426–0450 complete. Cumulative grant 0401–0450 = 50/100. Ledger 50 records, each 15 fields; TSV first 50 COMPLETE_STATIC, last 50 pending; source evidence verified. Main unchanged. Next checkpoint 0451–0475.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 3 source review staged (2026-11-30)
+
+- IDs 0451–0475: 25 sources read completely through EOF, SHA and exact byte size match frozen selection and pinned source tree.
+- Large sources read in contiguous non-overlapping ranges no larger than 400 lines: late_sky/tests.rs, lightning/tests/mod.rs, linear_blend_tests.rs, lod.rs, mod_pipelines.rs, native_material.rs, native_pack.rs, native_post.rs, native_shadow.rs, occlusion.rs, oit.rs, pack_atlas.rs, fade/midpoint/source-ownership tests, pack_center_depth.rs.
+- Cumulative Ledger records 0401–0475 (75/200 window and 75/100 grant); TSV 75 COMPLETE_STATIC, 25 pending. IDs 0501–0600 remain unauthorized.
+- Read-back QA pending. Tests in source were inspected, not executed; no build/APK/install/device gameplay was performed.
