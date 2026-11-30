@@ -221,3 +221,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Large sources read in contiguous non-overlapping ranges no larger than 400 lines: late_sky/tests.rs, lightning/tests/mod.rs, linear_blend_tests.rs, lod.rs, mod_pipelines.rs, native_material.rs, native_pack.rs, native_post.rs, native_shadow.rs, occlusion.rs, oit.rs, pack_atlas.rs, fade/midpoint/source-ownership tests, pack_center_depth.rs.
 - Cumulative Ledger records 0401–0475 (75/200 window and 75/100 grant); TSV 75 COMPLETE_STATIC, 25 pending. IDs 0501–0600 remain unauthorized.
 - Read-back QA pending. Tests in source were inspected, not executed; no build/APK/install/device gameplay was performed.
+
+
+- **Checkpoint 3 read-back QA PASS — 2026-11-30:** IDs 0451–0475 complete; grant cumulative 75/100. Ledger 75 sequential records and 15 fields each; TSV 75 COMPLETE_STATIC and 25 pending; pinned source metadata and changed artifact read-back match. Main unchanged. Next 0476–0500.

@@ -242,3 +242,6 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 - TSV: IDs 0401–0475 COMPLETE_STATIC (75); 0476–0500 UNREVIEWED (25).
 - Architectural findings: deterministic lightning geometry/cache, resource handoff and visibility-graph patterns; shader-pack mod pipelines/material/post/shadow/sky, LOD, OIT and depth readback remain optional/version-bound. Atlas stitch/midpoint/ownership tests offer resource-loading test patterns but require 1.20.1 fixtures.
 - Checkpoint read-back QA pending until independent fetch verifies source SHA/size, headings, 15-field records, TSV and commit ancestry.
+
+
+- **Checkpoint 3 (0451–0475): PASS.** 25/25 source files complete, 15-field Ledger/path/TSV checks pass, source metadata and independent read-back verified at `4adf7040015823307362fc8bf1b7535f45f253d3`.

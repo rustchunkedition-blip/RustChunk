@@ -692,3 +692,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Long files were read in adjacent, non-overlapping chunks up to 400 logical lines. Final chunk reached EOF for each.
 - **Read-back QA pending.** Do not mark PASS until all five artifacts are independently fetched, record schema/heading paths and TSV counts are checked, and parent/main are verified.
 - Static review only: embedded test code was not executed; no builds/APKs/install/device runs.
+
+
+## 2026-11-30 — Checkpoint 3 read-back QA PASS (0451–0475)
+
+- **Content commit:** `4adf7040015823307362fc8bf1b7535f45f253d3`, parent `1abadf352808c71e038d9ee71d0018a78cb73991`; exactly five expected files changed: Ledger, TSV, Index, Continuity and QA log.
+- **Source evidence:** all 25 files 0451–0475 were read through EOF in consecutive, non-overlapping ranges (no range larger than 400 logical lines); every source SHA and exact byte size matched frozen TSV and pinned source tree.
+- **Ledger:** 75 sequential headings 0401–0475; all paths exactly match TSV; each record has 15 ordered fields; all entries COMPLETE_STATIC.
+- **TSV:** one header and 100 unique sequential rows; 0401–0475 COMPLETE_STATIC (75), 0476–0500 UNREVIEWED (25); all first 75 source paths/SHA/bytes match pinned recursive tree.
+- **Read-back:** all five changed artifacts independently fetched and file SHA values match commit file SHA values. Commit parent and changed-file list verified.
+- **Branch guard:** audit branch HEAD was `4adf7040015823307362fc8bf1b7535f45f253d3` before QA entry; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Proceed to checkpoint 4 (0476–0500) under the same exceptional 100-file grant.
+- Test sources were inspected but not executed; no build, APK, install or gameplay/device run is claimed.
