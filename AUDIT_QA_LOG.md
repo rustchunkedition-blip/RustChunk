@@ -736,3 +736,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Pinned source tree: 12,916 entries, `truncated:false`. New selection: first 100 ordinal paths remaining under `crates/horizon-client-render/src/**` after subtracting the prior 500 paths; 100 unique, disjoint paths. The selected SHA and size are copied from the pinned tree.
 - Selection and register artifacts created with every row initially UNREVIEWED. The review scope expands to the enclosing client-render source crate because only 60 unreviewed files remained in the narrower gfx subtree.
 - This is scope-freeze metadata only; no source-content review is counted complete here.
+
+
+## 2026-11-30 — Exceptional 100 grant 0501–0600, checkpoint 1 content commit (0501–0525)
+
+- User grant: IDs 0501–0600; checkpoint 1: IDs 0501–0525.
+- Source pin: `starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`; complete recursive tree has 12,916 entries and is not truncated.
+- All 25 blobs read through EOF; exact source SHA and byte size match frozen TSV and pinned source tree.
+- 25 records appended with correct heading paths, 15 ordered fields, populated evidence/decision/follow-up values and COMPLETE_STATIC status. TSV rows 0501–0525 updated; 0526–0600 remain UNREVIEWED.
+- **Read-back QA pending.** Do not record PASS until Ledger/TSV/Index/Continuity/QA are independently fetched, schemas/counts/source metadata/parent and unchanged main are verified.
+- Static review only; selected test sources were not run; no build/APK/install/device gameplay.

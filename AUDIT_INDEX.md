@@ -272,3 +272,13 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Checkpoints: 0501–0525, 0526–0550, 0551–0575, 0576–0600.
 - Source pin remains `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09`.
 - This authorization does not extend beyond ID 0600, does not alter `main`, and does not authorize implementation.
+
+
+## Fifth exceptional authorization 0501–0600 — checkpoint 1 (0501–0525)
+
+- 25/25 files (0501–0525) read completely through EOF; source path/SHA/byte-size match frozen TSV and pinned Starling tree.
+- Added 25 records to the existing 200-ID window `AUDIT_LEDGER_401_600.md`; cumulative ledger now contains 125 records, IDs 0401–0525.
+- Selection TSV `STARLING_REVIEW_SELECTION_0501_0600.tsv`: 0501–0525 COMPLETE_STATIC; 0526–0600 remain UNREVIEWED.
+- Findings: Android input state/reset; borrowed lifecycle contexts; versioned asset registry/render-store split; bounded atlas handling; async audio/auth; Unicode shaping; biome persistence; generation-safe block entity leases and attachment lifecycle; section-local render caching and direct/cache parity tests.
+- CEM/OptiFine paths, 26.3 registry data and shader/render ABI remain optional or version-specific and are not assumed Vanilla 1.20.1 behavior.
+- Checkpoint read-back QA pending until independent fetch validates all five changed files and commit ancestry.

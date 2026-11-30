@@ -255,3 +255,12 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Ledger remains `AUDIT_LEDGER_401_600.md`; this grant fills only 0501–0600, second half of the 200-ID window.
 - All 100 rows initially UNREVIEWED; four checkpoints 0501–0525, 0526–0550, 0551–0575, 0576–0600.
 - IDs 0601 onward remain unauthorized.
+
+
+## Exceptional 100-file authorization 0501–0600 — checkpoint 1 staged (2026-11-30)
+
+- IDs 0501–0525: all 25 selected files fully read through EOF. Long files used contiguous, non-overlapping chunks <=400 lines: assets.rs (699), atlas_sources.rs (715), audio.rs (3,457), auth.rs (1,014), ban_notice.rs (407), biome.rs (1,264), block_entities.rs (1,392), block_entity_anim.rs (1,050), block_entity_cem.rs (644), block_entity_render.rs (about 4,950), block_entity_render_tests.rs (1,570); other files fit one range.
+- Every source blob SHA and exact byte size matches the frozen TSV and pinned recursive tree.
+- Ledger now contains 125 consecutive records 0401–0525 in `AUDIT_LEDGER_401_600.md`; current grant TSV rows 0501–0525 COMPLETE_STATIC (25), 0526–0600 UNREVIEWED (75).
+- Test code in selected files was inspected only, not executed. No build/APK/install/device run.
+- Checkpoint 1 read-back QA pending.
