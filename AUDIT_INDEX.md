@@ -245,3 +245,11 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 
 
 - **Checkpoint 3 (0451–0475): PASS.** 25/25 source files complete, 15-field Ledger/path/TSV checks pass, source metadata and independent read-back verified at `4adf7040015823307362fc8bf1b7535f45f253d3`.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 4 (0476–0500)
+
+- IDs 0476–0500: 25/25 source files read completely through EOF and added to `AUDIT_LEDGER_401_600.md`; the 200-ID window now contains exactly 100 consecutive entries 0401–0500 (the current exceptional grant's full 100).
+- Selection TSV: IDs 0401–0500 COMPLETE_STATIC (100); no rows remain pending. IDs 0501–0600 remain unauthorized.
+- Findings: entity/native-vs-pack separation, per-entity motion and hand/item runs; bounded image/target formats; post-processing clear/flip/depth/mip and buffer ownership; GPU feature limits should disable optional features without discarding core paths. Most pack_post and Iris/OptiFine compatibility tests are not Vanilla APIs.
+- Checkpoint 4 read-back QA pending; append PASS only after independent retrieval and cross-check of all 100 records/TSV/source metadata/commit parent/main.

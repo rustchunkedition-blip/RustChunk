@@ -704,3 +704,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit branch HEAD was `4adf7040015823307362fc8bf1b7535f45f253d3` before QA entry; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** PASS. Proceed to checkpoint 4 (0476–0500) under the same exceptional 100-file grant.
 - Test sources were inspected but not executed; no build, APK, install or gameplay/device run is claimed.
+
+
+## 2026-11-30 — Exceptional 100 grant, checkpoint 4 content commit (0476–0500)
+
+- Grant IDs 0401–0500; checkpoint 0476–0500. All 25 selected sources were read through EOF; SHA and byte size match frozen TSV and pinned source tree.
+- Added 25 records with correct path headings, 15 ordered fields and COMPLETE_STATIC state. TSV rows 0476–0500 changed to COMPLETE_STATIC.
+- Long sources were read in continuous, non-overlapping chunks of at most 400 logical lines: pack_entities.rs (1,874), pack_images.rs (644), pack_post.rs (6,709), depth_test.rs (949) and destination_tests.rs (567).
+- **Read-back QA pending.** Confirm ledger has 100 consecutive records, each exactly 15 fields; TSV one header/100 unique rows/all COMPLETE_STATIC; every path/SHA/size matches pinned source tree; exact changed-file list, parent and unchanged main before writing PASS.
+- Static review only. Source tests were not executed, no build/APK/install/device gameplay is claimed.

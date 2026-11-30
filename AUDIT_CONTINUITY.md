@@ -224,3 +224,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - **Checkpoint 3 read-back QA PASS — 2026-11-30:** IDs 0451–0475 complete; grant cumulative 75/100. Ledger 75 sequential records and 15 fields each; TSV 75 COMPLETE_STATIC and 25 pending; pinned source metadata and changed artifact read-back match. Main unchanged. Next 0476–0500.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 4 source review staged (2026-11-30)
+
+- IDs 0476–0500: all 25 sources read fully through EOF; each selected SHA and exact byte size matches the frozen TSV and pinned recursive source tree.
+- Long files: pack_entities.rs 1–1874; pack_images.rs 1–644; pack_post.rs 1–6709 (16 consecutive chunks, max 400 lines); depth_test.rs 1–949; destination_tests.rs 1–567. Other source files fit a single complete fetch (or were read in consecutive chunks where applicable).
+- Ledger now contains 100 records 0401–0500 in the one 200-ID window 0401–0600. TSV statuses: 100 COMPLETE_STATIC; 0 UNREVIEWED. IDs 0501–0600 remain outside current authorization.
+- Checkpoint 4 read-back QA pending. Test source was inspected only; no build, test, APK, install or device gameplay is claimed.

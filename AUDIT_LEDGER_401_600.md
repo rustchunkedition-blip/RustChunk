@@ -1353,3 +1353,453 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 13. **RustChunk implementation mapping:** future optional shader-pack draw queue
 14. **Evidence required before adoption:** 1.20.1 source fixtures only if extension is approved, alignment tests and GPU draw-order parity
 15. **Completion state:** COMPLETE_STATIC
+
+## 0476 — `crates/horizon-client-render/src/gfx/pack_entities.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `40facb393acc23f77496efe91cb45f788226f1a1`
+3. **Size:** 72,393 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1200, 1201–1600, 1601–1874; EOF
+5. **Purpose:** separates native entity geometry from shader-pack geometry, builds pack entity draw runs and motion history
+6. **Dependencies / cross-references:** Frame entity spans, pack_entities inputs, shader programs, entity vertex buffers, uniform slots, shadow caster flags, entity IDs and motion vectors
+7. **Implementation / logic:** keeps untagged/native geometry on native draw path; packs custom entities into per-program batches; writes per-run uniform slots; tracks per-entity prior vertex ranges by stable ID and links current vertices to previous frame; grows GPU buffers geometrically
+8. **Findings:** source contains many specific overlay/stage IDs and pack-only uniforms; motion history intentionally returns no velocity when model vertex count changes; hidden skin jobs still require output capacity; identity reuse/stale history need careful lifecycle
+9. **RustChunk relevance:** separation of renderer-owned and extension-owned geometry is a strong boundary; motion history and bounded geometric growth are useful later; the complete pack path is outside no-loader Vanilla goal
+10. **Decision:** Adaptable; Reference, Version-specific; do not port overlay IDs, vertex ABI or pack routing as core
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; all entity layer IDs, shader attributes, item/entity IDs and draw contracts must be derived independently from Vanilla 1.20.1
+12. **Follow-up checks:** test entity spawn/despawn/ID reuse, model count changes, hidden jobs, culling, shadow caster routing, dimension changes and stale previous-frame links
+13. **RustChunk implementation mapping:** future entity renderer with isolated optional pack extension; CPU/native path remains authoritative
+14. **Evidence required before adoption:** 1.20.1 entity/render-type fixtures, stale-ID tests, bounded buffer tests and image parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0477 — `crates/horizon-client-render/src/gfx/pack_entities/material_route_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b802d3c741628207b25a47b95529ec3a87f68733`
+3. **Size:** 1,712 bytes
+4. **Coverage:** lines 1–62; one complete fetch
+5. **Purpose:** tests stable contiguous routing between native material and shader-pack material draws
+6. **Dependencies / cross-references:** pack_entities material route classifier and generated spans/material metadata
+7. **Implementation / logic:** asserts routing is grouped into contiguous material-type runs and is not inferred solely from alpha/transparency; checks transitions between native and pack-owned material spans
+8. **Findings:** test-only; no production renderer code and not executed
+9. **RustChunk relevance:** good test invariant for draw ownership and preserving order while routing independent material systems
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; material classes and ownership must be mapped to the target renderer; the tested table is Starling-specific
+12. **Follow-up checks:** rebuild property tests from the actual 1.20.1 render-layer inventory and include mixed translucent/opaque inputs
+13. **RustChunk implementation mapping:** future render queue ownership/routing tests
+14. **Evidence required before adoption:** target-derived material fixtures, randomized run-boundary tests and native/extension fallback tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0478 — `crates/horizon-client-render/src/gfx/pack_hand.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5449c2a7d7195fe630cac76d5cfad5e340bacfc7`
+3. **Size:** 14,068 bytes
+4. **Coverage:** lines 1–371; one complete fetch
+5. **Purpose:** renders first-person arm and held items through an optional shader-pack hand program
+6. **Dependencies / cross-references:** pack_entities input layout, hand projection/inverse uniforms, per-item IDs, hand vertex buffer, opaque/translucent runs and wgpu draw slots
+7. **Implementation / logic:** uses separate hand projection with depth scaling; feeds zero previous-frame velocity for hand; reorders opaque quads before translucent quads while retaining per-item IDs; grows vertex/index capacity geometrically; transmits separate draw slots for each item run
+8. **Findings:** hard-codes hand depth factor and shader-pack `currentRenderedItemId`; projection and attribute ABI are pack conventions; only eight uniform slots are retained with last slot shared; hand data differs from world entity data
+9. **RustChunk relevance:** first-person hand and item rendering are core game features eventually, but this is only the optional shader-pack adapter; the opaque-before-translucent split is worth examining against Vanilla draw rules
+10. **Decision:** Rewrite required for base hand renderer; shader-pack adapter unnecessary for first Vanilla milestone
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; the hand projection, depth scale, item IDs, and translucent layer IDs must be derived from Vanilla 1.20.1 sources
+12. **Follow-up checks:** compare base hand FOV/bob/depth against 1.20.1; test translucent item ordering, slot overflow, buffer growth and hand-vs-world projection
+13. **RustChunk implementation mapping:** future native first-person hand renderer; optional pack bridge kept separate
+14. **Evidence required before adoption:** 1.20.1 hand/item fixtures, projection math tests, transparent ordering property tests and Android pixel tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0479 — `crates/horizon-client-render/src/gfx/pack_images.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `40754638456ad07d6000eb3b7767b1391ff33891`
+3. **Size:** 24,199 bytes
+4. **Coverage:** chunks 1–400 and 401–644; EOF
+5. **Purpose:** manages shader-pack-created image textures and storage buffers with resize/recreate and device capability checks
+6. **Dependencies / cross-references:** pack manifest/image declarations, wgpu storage/sampled texture formats, device limits, clear/update/copy paths, frame dimensions
+7. **Implementation / logic:** validates image format/dimensions against device limits, allocates supported texture usages and bind groups, tracks resize generation, copies/clears image content and supports optional image/storage access; unsupported cases are refused or downgraded rather than used blindly
+8. **Findings:** untrusted pack image dimensions and array layers can cause large allocations; exact format usage and storage support differ by backend; image lifecycle and group rebuild must be synchronized
+9. **RustChunk relevance:** bounded dimensions, explicit format capability gating and recreate/reset discipline transfer; the full image API is shader-pack-specific
+10. **Decision:** Adaptable; Optional-future, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; no Vanilla 1.20.1 core renderer requirement for user-created pack images; current wgpu feature flags are version-specific
+12. **Follow-up checks:** test overflow/zero dimensions, total GPU memory budget, resize generation, stale bind groups, copy bounds and unsupported storage formats
+13. **RustChunk implementation mapping:** future isolated resource-pack image subsystem
+14. **Evidence required before adoption:** adversarial manifest/image tests, GPU allocation budget, backend feature matrix and resize/loss tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0480 — `crates/horizon-client-render/src/gfx/pack_lines.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `be1d0e0bac31c7df25482484687149a071a78e13`
+3. **Size:** 3,480 bytes
+4. **Coverage:** lines 1–72; one complete fetch
+5. **Purpose:** provides shader-pack line rendering stage and its native-compatible pipeline setup
+6. **Dependencies / cross-references:** pack shader line input, vertex layout, line render pipeline, depth/blend settings and pack stage draw queue
+7. **Implementation / logic:** builds a specialized pipeline and prepares line spans with renderer-provided matrices and depth behavior
+8. **Findings:** line ABI, line width assumptions, stage names and shader source are coupled to the current pack translator
+9. **RustChunk relevance:** ordinary debug/block lines may be relevant later; custom pack line stage is not needed for launch
+10. **Decision:** Unnecessary; Optional-future, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target line primitive behavior and shader pipeline must be derived from 1.20.1; no pack layer is authorized
+12. **Follow-up checks:** map Vanilla debug/block line paths first; only revisit if optional pack support is approved
+13. **RustChunk implementation mapping:** future isolated shader-pack line stage
+14. **Evidence required before adoption:** 1.20.1 line fixtures, pixel/depth parity and supported backend checks
+15. **Completion state:** COMPLETE_STATIC
+
+## 0481 — `crates/horizon-client-render/src/gfx/pack_material_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2082fc5146e1885316c45b8006225b2bff163ace`
+3. **Size:** 11,371 bytes
+4. **Coverage:** lines 1–261; complete single fetch
+5. **Purpose:** GPU regression tests for material-map and terrain material parameter transport
+6. **Dependencies / cross-references:** native_material shader generation, synthetic atlas/material-map textures, vertex inputs, offscreen wgpu rendering and pixel readback
+7. **Implementation / logic:** builds tiny controlled terrain/material fixtures and checks that source channels and material properties arrive at shader output correctly, including defaults and mapping behavior
+8. **Findings:** test-only; test fixtures and material slots belong to Starling's shader-pack API; no execution during audit
+9. **RustChunk relevance:** retains useful methodology for material input/output correctness and CPU/GPU oracle testing
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; no material channel or shader-pack API from these tests is authoritative for Vanilla 1.20.1
+12. **Follow-up checks:** rebuild test inputs from target texture/model/material semantics; include absent-map defaults and malformed-map handling
+13. **RustChunk implementation mapping:** future terrain material/pixel regression tests
+14. **Evidence required before adoption:** 1.20.1-derived fixtures, CPU oracle, GPU readback and malformed resource tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0482 — `crates/horizon-client-render/src/gfx/pack_paged_maps_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `62420d549f19679bf1f39e432879924bf6044fec`
+3. **Size:** 7,909 bytes
+4. **Coverage:** lines 1–211; complete fetch
+5. **Purpose:** tests paged normal/specular material maps and default behavior for missing pages
+6. **Dependencies / cross-references:** paged texture atlas, sprite rectangles, material-map page IDs, generated probe shader and offscreen wgpu readback
+7. **Implementation / logic:** creates small synthetic page textures, samples selected sprite rectangles and checks mapping; missing normal page resolves to flat normal and missing specular page to neutral/default values
+8. **Findings:** ignored/adapter-dependent GPU tests are not executed; page ID and texture packing are Starling pack contracts, not Vanilla registry data
+9. **RustChunk relevance:** default-map semantics and explicit page ownership can inform a later material system, but full paged map feature is optional
+10. **Decision:** Adaptable; Test-only, Reference, Optional-future
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; material-map page identifiers and semantics must be rebuilt from 1.20.1 resource source; no direct compatibility claim
+12. **Follow-up checks:** test page index overflow, sprite bounds, absent page defaults, reload invalidation and mip bleed
+13. **RustChunk implementation mapping:** future optional material-map atlas and tests
+14. **Evidence required before adoption:** 1.20.1 resource fixtures, invalid-page tests and GPU pixel readback
+15. **Completion state:** COMPLETE_STATIC
+
+## 0483 — `crates/horizon-client-render/src/gfx/pack_post.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b6b455949e7f3f65f75fe1c3a6212d2ac209caeb`
+3. **Size:** 270,907 bytes
+4. **Coverage:** chunks 1–400 through 6401–6709, consecutive; EOF
+5. **Purpose:** implements shader-pack post-processing runtime: program compilation, named targets, shadow/depth, clear/flip, mipmaps, compositing and frame scheduling
+6. **Dependencies / cross-references:** horizon_shaders pack parser, WGSL/GLSL translation, pipelines, named colortex/depth/shadow buffers, bind groups, ping-pong images, async center-depth readback and shadow cache
+7. **Implementation / logic:** validates and builds optional post programs; groups setup/shadow/deferred/composite/final; binds named inputs and typed uniforms; manages A/B sides, clear=false retained content, lazy mip generation and odd-size downsample; imports world/depth with GL row/depth conversion; caps attachment and sample budgets; caches shadow only with composite scene/light/camera/settings/revision/time key; releases targets and rebuilds groups on resize
+8. **Findings:** 270 KB source includes parser/runtime/test contracts; very high complexity and resource attack surface; caches and history must invalidate on world/surface/size changes; async reads require slot/generation handling; many embedded tests are Iris/OptiFine probes, not universal compatibility and were not executed
+9. **RustChunk relevance:** use resource budgets, exact reset/lifecycle, fallback and deterministic pass-order concepts; the full shader-pack runtime is not required for Vanilla launch
+10. **Decision:** Unnecessary for first Vanilla renderer; Optional-future, Shader-pack-specific, High-complexity, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; post stages, uniforms, buffers and Iris compatibility are not part of Vanilla 1.20.1 baseline API
+12. **Follow-up checks:** bound pack zip sizes, program count, target dimensions, attachment/sample count, shader storage and decompressed image bytes; test reset on dimension/surface/device loss, async readback reuse and clear/flip combinations
+13. **RustChunk implementation mapping:** later isolated resource-pack post-processing engine, after native renderer is playable
+14. **Evidence required before adoption:** approved extension scope, adversarial archive/parser tests, memory budgets, target-version shader fixtures, pixel oracle and lifecycle stress tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0484 — `crates/horizon-client-render/src/gfx/pack_post.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0f7d4221a7c7b38702417392bdbbeb8a421d9c36`
+3. **Size:** 3,748 bytes
+4. **Coverage:** lines 1–101; complete fetch
+5. **Purpose:** full-screen shader helper for copy/blit, world/depth conversion and mip downsample in post pipeline
+6. **Dependencies / cross-references:** paired pack_post.rs, source/destination textures, samplers, depth convention and mip target formats
+7. **Implementation / logic:** samples/copies color or depth; applies vertical row flip and reverse-Z depth conversion; downsamples odd-sized mip levels with weighted neighbourhood filtering
+8. **Findings:** all coordinate/depth choices are coupled to the pack post API and target formats; not a Vanilla shader source
+9. **RustChunk relevance:** useful as a reference for careful row/depth conversion and odd mip handling only
+10. **Decision:** Adaptable; Reference, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; 1.20.1 depth/texture convention must be independently sourced for any target shader
+12. **Follow-up checks:** compare depth conversion and row orientation to target renderer, test odd mip dimensions and edge weights
+13. **RustChunk implementation mapping:** future generic fullscreen copy/downsample utility if needed
+14. **Evidence required before adoption:** CPU sampling oracle, odd-size mip fixtures and GPU image parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0485 — `crates/horizon-client-render/src/gfx/pack_post/atlas_mip_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `53dccfdab67306b713cc9ddbf0ba1b52ffb59de9`
+3. **Size:** 4,103 bytes
+4. **Coverage:** lines 1–110; complete fetch
+5. **Purpose:** tests selecting/interpolating mip levels when sampling pack atlas sprites
+6. **Dependencies / cross-references:** pack_post runtime, atlas texture, LOD sample behavior and offscreen GPU readback
+7. **Implementation / logic:** builds synthetic black/white mip levels and samples intermediate fractional LOD values, asserting expected blended texel outputs
+8. **Findings:** test-only GPU regression; pack atlas mip semantics and fixture values are specific; not run
+9. **RustChunk relevance:** good test for fractional mip LOD and color interpolation once native mip handling exists
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target sprite mip rules and sampler behavior must be reconstructed for 1.20.1
+12. **Follow-up checks:** test mip-chain generation, fractional LOD, odd dimensions, filtering and sprite edge bleed
+13. **RustChunk implementation mapping:** future texture atlas mip tests
+14. **Evidence required before adoption:** 1.20.1 asset fixtures, CPU LOD oracle and GPU texture samples
+15. **Completion state:** COMPLETE_STATIC
+
+## 0486 — `crates/horizon-client-render/src/gfx/pack_post/atlas_name_post_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d9293142548e139d653a417550d04cabc55fee21`
+3. **Size:** 3,513 bytes
+4. **Coverage:** lines 1–75; complete fetch
+5. **Purpose:** tests shader-pack sampler aliases for named atlas/post textures
+6. **Dependencies / cross-references:** post sampler binding resolver and Iris-compatible aliases (`gtexture`, `tex`, `texture`)
+7. **Implementation / logic:** creates probe programs that read alternate sampler names and checks that each maps to expected atlas/post input
+8. **Findings:** observed behavior is attributed to Iris 1.11.7 probe packs; it is not a guaranteed general shader API rule
+9. **RustChunk relevance:** useful evidence only if an optional pack compatibility layer is explicitly added
+10. **Decision:** Unnecessary; Test-only, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; no impact on Vanilla 1.20.1 no-loader renderer
+12. **Follow-up checks:** keep out of base renderer; if pack support approved, document compatibility source and regression fixtures
+13. **RustChunk implementation mapping:** future pack sampler alias compatibility tests
+14. **Evidence required before adoption:** reproducible Iris/OptiFine version matrix and pack fixtures
+15. **Completion state:** COMPLETE_STATIC
+
+## 0487 — `crates/horizon-client-render/src/gfx/pack_post/celestial_blend_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8ca74884eaf46f89b3d0806b01b125ceca539da6`
+3. **Size:** 3,555 bytes
+4. **Coverage:** lines 1–100; complete fetch
+5. **Purpose:** tests preserving celestial overlay alpha while a sky stage writes other render targets
+6. **Dependencies / cross-references:** pack sky stage, colortex outputs, blend directives and GPU pixel readback
+7. **Implementation / logic:** synthetic sky shader writes separate outputs and verifies sun/sky coverage values remain independent through blending
+8. **Findings:** test-only and GPU dependent; color/alpha rules correspond to the tested pack pipeline and not guaranteed universal behavior
+9. **RustChunk relevance:** separation of coverage from color can inform a layered sky compositor
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; Vanilla 1.20.1 celestial rendering order/assets need independent evidence
+12. **Follow-up checks:** verify alpha and blend semantics against target sky/star renderer; test transparent and opaque scenes
+13. **RustChunk implementation mapping:** future celestial composition regression tests
+14. **Evidence required before adoption:** target-derived sky fixtures and pixel-level alpha/blend oracle
+15. **Completion state:** COMPLETE_STATIC
+
+## 0488 — `crates/horizon-client-render/src/gfx/pack_post/clear_budget_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1256ff0a2c8fa702057d46d123e6fa6da865d2a8`
+3. **Size:** 5,049 bytes
+4. **Coverage:** lines 1–146; complete fetch
+5. **Purpose:** tests grouping/limiting render-target clears under device color attachment and bytes-per-sample limits
+6. **Dependencies / cross-references:** wgpu adapter limits, RGBA16F/RGBA8 targets, clear batching and post attachment groups
+7. **Implementation / logic:** creates synthetic multi-target configurations and validates clear groups remain within max color attachments and bytes-per-sample budget
+8. **Findings:** test-only and adapter-dependent; no test was run; per-format limits vary across devices
+9. **RustChunk relevance:** directly useful principle: calculate attachment and memory budgets against actual adapter capabilities
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; wgpu limits/version differ, but device-budget check is generic
+12. **Follow-up checks:** create table-driven budget planner, test maximum attachments, mixed formats and partial/unsupported targets
+13. **RustChunk implementation mapping:** future renderer target-budget tests
+14. **Evidence required before adoption:** adapter capability reports, boundary matrices and memory accounting
+15. **Completion state:** COMPLETE_STATIC
+
+## 0489 — `crates/horizon-client-render/src/gfx/pack_post/clear_false_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7aadbe62008fa49c95cd812e60c792e4c4cddc99`
+3. **Size:** 4,824 bytes
+4. **Coverage:** lines 1–112; complete fetch
+5. **Purpose:** tests retained image content when a post target uses `clear=false`
+6. **Dependencies / cross-references:** post ping-pong buffers, frame clear policy, partial writes/discard and blending
+7. **Implementation / logic:** renders multiple frames with/without clear, partial fragments and blend; checks untouched pixels retain prior buffer data while cleared buffers start with reset contents
+8. **Findings:** test-only GPU behavior, tied to double-buffer flip ordering and explicit clear semantics; not executed
+9. **RustChunk relevance:** important reminder that implicit target contents and discard behavior must never be assumed
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target pipeline's frame target lifetime and clear policy must be specified independently
+12. **Follow-up checks:** test every load/clear/discard branch, both sides of ping-pong and frame-to-frame persistence
+13. **RustChunk implementation mapping:** future renderer render-target lifecycle tests
+14. **Evidence required before adoption:** deterministic frame sequences, clear/partial-write tests and GPU pixel checks
+15. **Completion state:** COMPLETE_STATIC
+
+## 0490 — `crates/horizon-client-render/src/gfx/pack_post/colortex_mip_blend_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6a26f9f069938b8ca3f3c572ed5f29c2653a6b05`
+3. **Size:** 2,668 bytes
+4. **Coverage:** lines 1–62; complete fetch
+5. **Purpose:** tests fractional mip-level blending for post color textures
+6. **Dependencies / cross-references:** colortex mip generation, sampler LOD and GPU output fixture
+7. **Implementation / logic:** samples synthetic levels at 1.5 and 1.25 and asserts expected blended values
+8. **Findings:** test-only; exact LOD interpolation is sampler/device path specific; not run
+9. **RustChunk relevance:** valuable focused mip sampling oracle
+10. **Decision:** Adaptable; Test-only, Reference
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target mip format/filter and 1.20.1 asset mip rules remain to be verified
+12. **Follow-up checks:** test fractional LOD and min/mag filtering on chosen Android backend
+13. **RustChunk implementation mapping:** future texture sampling tests
+14. **Evidence required before adoption:** CPU reference values and GPU readback on target formats
+15. **Completion state:** COMPLETE_STATIC
+
+## 0491 — `crates/horizon-client-render/src/gfx/pack_post/const_offset_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ae84e75fa657c25690df44074caf7cc24bbdd3d9`
+3. **Size:** 2,904 bytes
+4. **Coverage:** lines 1–71; complete fetch
+5. **Purpose:** tests GLSL translator acceptance of constant local texture offsets
+6. **Dependencies / cross-references:** horizon_shaders GLSL-to-WGSL translator, `textureLodOffset`, local constant vector and texture sampler
+7. **Implementation / logic:** synthesizes shader using local `ivec2` constant offset and verifies translator/runtime build accepts it
+8. **Findings:** translator-specific syntax compatibility; test-only and tied to pack pipeline
+9. **RustChunk relevance:** not relevant to vanilla implementation unless optional GLSL pack translation is adopted
+10. **Decision:** Unnecessary; Test-only, Shader-pack-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; Vanilla 1.20.1 does not require this pack translator feature
+12. **Follow-up checks:** only add to a future translator conformance suite if that subsystem is approved
+13. **RustChunk implementation mapping:** future GLSL translation conformance
+14. **Evidence required before adoption:** translator version matrix and known-good source fixture
+15. **Completion state:** COMPLETE_STATIC
+
+## 0492 — `crates/horizon-client-render/src/gfx/pack_post/custom_type_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `553f7969535fba3b4a84e7b5b1c13bfdcd006915`
+3. **Size:** 3,416 bytes
+4. **Coverage:** lines 1–77; complete fetch
+5. **Purpose:** tests shader-pack custom uniform type mismatch behavior
+6. **Dependencies / cross-references:** custom uniform declarations, pack property configuration and generated shader bindings
+7. **Implementation / logic:** checks exact type reads configured value while mismatched type resolves to zero/default and bool conversions follow explicit rules
+8. **Findings:** test-only pack contract; behavior observed for specific translator/runtime version
+9. **RustChunk relevance:** good explicit type-safety/fail-closed pattern for external configuration
+10. **Decision:** Adaptable; Test-only, Reference, Shader-pack-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a Vanilla game rule; only relevant to later extension parser
+12. **Follow-up checks:** test mismatched declarations, defaulting, integer/float width and bool conversion if pack layer exists
+13. **RustChunk implementation mapping:** future external uniform validation tests
+14. **Evidence required before adoption:** typed parser tests and hostile/malformed uniform fixtures
+15. **Completion state:** COMPLETE_STATIC
+
+## 0493 — `crates/horizon-client-render/src/gfx/pack_post/depth_copy_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `aa8f3cfdafa9ffa809961cbb67543a9d624bfbff`
+3. **Size:** 11,932 bytes
+4. **Coverage:** lines 1–303; complete fetch
+5. **Purpose:** tests depth texture copy for Depth32Float including array-layer handling after multisample pass
+6. **Dependencies / cross-references:** wgpu depth attachments, multisample resolve, Depth32Float textures, texture copy and readback
+7. **Implementation / logic:** renders controlled depth samples, copies depth texture to destination, maps readback and asserts expected values for 2D and array variants
+8. **Findings:** GPU-dependent fixture; API/format support depends on wgpu/backend; test code not executed
+9. **RustChunk relevance:** useful exact test pattern for preserving depth data during resource copies
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; wgpu version and backend copy support differ; 1.20.1 semantics are not encoded here
+12. **Follow-up checks:** verify sample count, layer index, copy aspects, alignment and mobile format support
+13. **RustChunk implementation mapping:** future renderer depth-copy tests
+14. **Evidence required before adoption:** target backend GPU tests, known depth fixtures and array-layer boundary checks
+15. **Completion state:** COMPLETE_STATIC
+
+## 0494 — `crates/horizon-client-render/src/gfx/pack_post/depth_test.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `57ba10f2eb8a798a80df31ec285c955e000f9fb5`
+3. **Size:** 32,833 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–949; EOF
+5. **Purpose:** original GPU regressions for depth textures and `depthtex0/1/2` across fragment, deferred and compute/post stages
+6. **Dependencies / cross-references:** independent fixed 16×16 depth/color fixtures, pack parser, fragment/deferred/composite shader stages, terrain/water/hand draw fixtures and wgpu readback
+7. **Implementation / logic:** builds synthetic pack shaders reading depth textures through different stages and world/terrain/water/hand scenes; seeds reverse-Z world depth, runs post pipeline and compares output pixels against independent expected values
+8. **Findings:** source explicitly labels tests as original depth-buffer regressions with no pack assets; GPU may be absent and tests can early-return; source was inspected but not run; depth conventions and pipeline stage timing are critical
+9. **RustChunk relevance:** valuable independent pixel-oracle approach for depth texture lifecycle and render-stage ordering; not production implementation
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; reverse-Z and the depth texture stage contract need to be sourced from Vanilla 1.20.1 and chosen Android backend
+12. **Follow-up checks:** verify depth clear value, fragment vs deferred visibility, compute ordering, terrain/water/hand depth writes, row orientation and GPU skip reporting
+13. **RustChunk implementation mapping:** future renderer depth semantics and post-stage regression suite
+14. **Evidence required before adoption:** 1.20.1 depth source, CPU reference values, GPU readback and actual Android API tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0495 — `crates/horizon-client-render/src/gfx/pack_post/destination_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5252ea3588862f4e2461190efb8e05c12c5fdc7f`
+3. **Size:** 20,473 bytes
+4. **Coverage:** chunks 1–400 and 401–567; EOF
+5. **Purpose:** tests post-processing destination routing, MRT output slots, partial writes, discard, scale and clear/flip history
+6. **Dependencies / cross-references:** pack output directives, colortex ping-pong, MRT mapping, shader stage names, optional shadow targets and wgpu pixel readback
+7. **Implementation / logic:** builds synthetic packs writing selected target indices; tests partial regions/discard, vertex scale, MRT and keep-main behavior across resize; checks clear=true and clear=false histories over multiple frames
+8. **Findings:** test-only GPU fixture uses public shader format and probe observations; multi-target flips and partial coverage are subtle; not run
+9. **RustChunk relevance:** preserve exact destination ownership, previous-side semantics and defined clear behavior in any future render graph
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; destination numbering/flip rules belong to optional shader-pack runtime, not base Vanilla rendering
+12. **Follow-up checks:** test all target indices, holes, MRT attachment limits, discard, scissor/scale, resize, clear and retained-history transitions
+13. **RustChunk implementation mapping:** future renderer attachment routing/clear lifecycle tests
+14. **Evidence required before adoption:** CPU render-graph oracle, deterministic multi-frame GPU tests and target backend limits
+15. **Completion state:** COMPLETE_STATIC
+
+## 0496 — `crates/horizon-client-render/src/gfx/pack_post/end_fan_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4a95b67eb40bb8117809b958a8e2203bd33f1421`
+3. **Size:** 6,575 bytes
+4. **Coverage:** lines 1–159; complete fetch
+5. **Purpose:** tests a shader-pack sky fan at the End during dragon world-fog rendering
+6. **Dependencies / cross-references:** pack `gbuffers_skybasic`, End dimension/fog frame fields, colortex color/position outputs and GPU framebuffer readback
+7. **Implementation / logic:** constructs synthetic sky shader writing color and vertex position, calculates expected fan-plane intersections and compares pixels; verifies no fan when dragon fog is absent
+8. **Findings:** behavior is attributed to Iris 1.11.7 probe pack observations; test-only GPU requirement; does not define native Vanilla End sky
+9. **RustChunk relevance:** useful pixel-geometry test approach for sky/fog composition; exact fan is pack behavior
+10. **Decision:** Unnecessary; Test-only, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; Vanilla End sky/fog rules and boss fog geometry must come from 1.20.1 source, not the pack probe
+12. **Follow-up checks:** map native End sky and dragon fog source; preserve separation between sky geometry and fog pass
+13. **RustChunk implementation mapping:** future End sky/fog regression tests
+14. **Evidence required before adoption:** 1.20.1 scene fixtures, analytic ray/plane oracle and GPU pixel comparisons
+15. **Completion state:** COMPLETE_STATIC
+
+## 0497 — `crates/horizon-client-render/src/gfx/pack_post/float_into_integer_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6ef19a909c91ef29e464944d7aa9af7c1d4c0661`
+3. **Size:** 2,728 bytes
+4. **Coverage:** lines 1–68; complete fetch
+5. **Purpose:** tests writing floating point fragment outputs into an integer render target and reading their bit patterns
+6. **Dependencies / cross-references:** RGBA32UI colortex, float shader outputs, unsigned sampler and wgpu pixel readback
+7. **Implementation / logic:** writes float literals to an integer buffer, samples it as uint and compares exact IEEE-754 bit patterns, while another output retains normalized color
+8. **Findings:** comment records behavior measured with Iris 1.11.7 on NVIDIA 615.78.08; vendor/version-specific, test-only and not executed
+9. **RustChunk relevance:** valuable warning that cross-format output conversion behavior needs measured tests; do not assume this is portable
+10. **Decision:** Adaptable; Test-only, Reference, Device-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a Vanilla game behavior and not proof for Android GPU drivers
+12. **Follow-up checks:** validate render target numeric formats and cross-type writes independently on selected mobile backend; prefer spec-defined behavior
+13. **RustChunk implementation mapping:** future format/typed-attachment conformance tests
+14. **Evidence required before adoption:** format conformance references, multiple GPU vendors and A22 readback tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0498 — `crates/horizon-client-render/src/gfx/pack_post/forced_flip_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f07e4647266800e8e9023221725a8f012a35cf3b`
+3. **Size:** 3,147 bytes
+4. **Coverage:** lines 1–74; complete fetch
+5. **Purpose:** tests explicit shader-pack flip directives on buffers also written by same pass
+6. **Dependencies / cross-references:** Iris-style `flip.<program>.<buffer>` property, ping-pong colortex, multiple composite passes and additive blending
+7. **Implementation / logic:** builds a small synthetic pack that forces flips after writes, reads alternate buffer side and checks two-frame output against measured Iris 1.11.7 values
+8. **Findings:** test-only measured compatibility behavior; forced flip semantics depend on exact pack runtime and double-buffer lifecycle
+9. **RustChunk relevance:** useful test pattern for explicit ping-pong state transitions, but no base Vanilla use
+10. **Decision:** Unnecessary; Test-only, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; does not define native 1.20.1 render target semantics
+12. **Follow-up checks:** only port to optional pack compatibility tests with version-pinned fixtures; verify both frames and all written targets
+13. **RustChunk implementation mapping:** future pack ping-pong conformance tests
+14. **Evidence required before adoption:** Iris/OptiFine version matrix, CPU state model and two-frame GPU readback
+15. **Completion state:** COMPLETE_STATIC
+
+## 0499 — `crates/horizon-client-render/src/gfx/pack_post/full_outputs_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e3f4e72732a2a36dc159628b969891cd4d51bb56`
+3. **Size:** 4,290 bytes
+4. **Coverage:** lines 1–113; complete fetch
+5. **Purpose:** tests shader inter-stage output limit handling for shadow programs while retaining water shadow rendering
+6. **Dependencies / cross-references:** shadow vertex/fragment shader, GPU `max_inter_stage_shader_variables`, game terrain input and optional water patch varying
+7. **Implementation / logic:** constructs shader using full available varying slots; when one extra water-patch varying cannot fit, keeps the shadow program and drops only optional patch feature; with room, retains it
+8. **Findings:** specific to water-patch extension and shader-pack shadow program; test-only GPU behavior, not executed
+9. **RustChunk relevance:** excellent graceful feature degradation pattern when a GPU limit blocks an optional varying
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target renderer may have different shader stages/feature counts; water patch isn't a default Vanilla requirement
+12. **Follow-up checks:** create capability-tier tests that preserve core pass and disable only optional feature rather than rejecting whole pipeline
+13. **RustChunk implementation mapping:** future shader capability/fallback tests
+14. **Evidence required before adoption:** A22 compiler/varying limit report, target shader tests and required-vs-optional feature policy
+15. **Completion state:** COMPLETE_STATIC
+
+## 0500 — `crates/horizon-client-render/src/gfx/pack_post/higher_shadowcolor_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `16da0bf79099e40f357d12b545c68a1218945cb1`
+3. **Size:** 3,451 bytes
+4. **Coverage:** lines 1–83; complete fetch
+5. **Purpose:** tests extended shader-pack shadow color buffers 2–7 for write/read/clear behavior
+6. **Dependencies / cross-references:** HIGHER_SHADOWCOLOR optional feature, shadowcomp render targets, texture samplers, clear-color directives and Iris 1.11.7 probe fixtures
+7. **Implementation / logic:** writes to shadowcolor2/7, reads higher buffer from another shadow program, checks configured clear color and white default for untouched higher slot across two frames
+8. **Findings:** requires explicit HIGHER_SHADOWCOLOR pack feature; behavior measured on Iris 1.11.7 probe packs; test-only GPU fixture not executed
+9. **RustChunk relevance:** not required for Vanilla or RustChunk base shadowing; useful only as example of testing optional attachment families
+10. **Decision:** Unnecessary; Test-only, Shader-pack-specific, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; higher shadowcolor target set is not vanilla 1.20.1 core API
+12. **Follow-up checks:** if future pack layer exists, validate attachment count, clear defaults, slot reuse, frame persistence and unsupported feature refusal
+13. **RustChunk implementation mapping:** future shader-pack shadow target compatibility tests
+14. **Evidence required before adoption:** version-pinned probe fixture, GPU pixel readback and attachment-limit matrix
+15. **Completion state:** COMPLETE_STATIC
