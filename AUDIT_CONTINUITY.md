@@ -279,3 +279,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - **Checkpoint 2 read-back QA PASS — 2026-11-30:** IDs 0526–0550 complete; cumulative current grant 50/100. Ledger has 150 sequential records 0401–0550; TSV has 50 COMPLETE_STATIC and 50 pending. Pinned source metadata and all five artifact SHA values verified. Main unchanged. Next checkpoint 0551–0575.
+
+
+## Exceptional 100-file authorization 0501–0600 — checkpoint 3 staged (2026-11-30)
+
+- IDs 0551–0575: all 25 selected sources were read completely through EOF. Long files used contiguous, non-overlapping chunks <=400 lines: crash.rs (994), datapack.rs (2,220), effects.rs (987), environment.rs (1,583), extras.rs (1,005), extras_ui.rs (571), fog.rs (911), font.rs (1,986), fusion.rs (648); fluid_models.rs (499) and other sources reached EOF as well.
+- Each source SHA and byte size matched the frozen TSV and pinned Starling tree. The final five sources are tests/format helper files under pack_post; their embedded test code was inspected, not run.
+- Ledger now contains 175 sequential records 0401–0575; current grant TSV statuses: 75 COMPLETE_STATIC, 25 UNREVIEWED.
+- No test/build/APK/install/device run is claimed. Checkpoint 3 read-back QA pending.

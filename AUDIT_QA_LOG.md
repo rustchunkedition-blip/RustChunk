@@ -779,3 +779,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit branch HEAD was `dd3a8a69281710f12e96c39908017affea6e9a66` before QA entry; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** PASS. Proceed to checkpoint 3 (0551–0575) under the active exceptional 100-file grant.
 - Static source review only; embedded tests were not run; no build/APK/install/device gameplay.
+
+
+## 2026-11-30 — Exceptional 100 grant 0501–0600, checkpoint 3 content commit (0551–0575)
+
+- Grant IDs 0501–0600; checkpoint 3: IDs 0551–0575.
+- All 25 files read through EOF; every path/SHA/exact byte-size tuple matches the frozen TSV and pinned recursive tree.
+- Added 25 correctly headed records, each with 15 ordered and populated fields; TSV rows 0551–0575 changed to COMPLETE_STATIC. IDs 0576–0600 remain UNREVIEWED.
+- Long files were read in consecutive, non-overlapping ranges of at most 400 lines; final ranges reached EOF.
+- **Read-back QA pending.** Validate all five artifacts, record field labels/paths, TSV statuses/source metadata, parent and unchanged main before recording PASS.
+- Static review only; selected tests were not run; no build/APK/install/device gameplay.

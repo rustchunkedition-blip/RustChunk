@@ -297,3 +297,12 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 
 
 - **Checkpoint 2 of grant 0501–0600 (0526–0550): PASS.** 25/25 files read through EOF; Ledger paths/15-field schema, TSV states, source SHA/byte size, exact file change list, parent and independent read-back verified at content commit `dd3a8a69281710f12e96c39908017affea6e9a66`.
+
+
+## Fifth exceptional authorization 0501–0600 — checkpoint 3 (0551–0575)
+
+- IDs 0551–0575: 25 additional sources read completely through EOF; paths/SHA/exact byte sizes match frozen selection and pinned source tree.
+- The same 200-ID ledger `AUDIT_LEDGER_401_600.md` now contains 175 sequential records 0401–0575.
+- Current grant TSV: 0501–0575 COMPLETE_STATIC (75); 0576–0600 UNREVIEWED (25).
+- Findings: crash diagnostics, dimension/environment/fog transitions, deterministic effect ticks, entity shader/font provider paths, optional Fusion/Polytone/dynamic light/fluid extensions and pack-post image-format/history tests. 1.20.1 simulation/render data must be re-derived; optional pack features remain isolated.
+- Checkpoint read-back QA pending until five artifacts, record fields/paths, TSV/source metadata, commit ancestry and main are independently verified.
