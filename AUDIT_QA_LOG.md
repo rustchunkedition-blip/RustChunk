@@ -650,3 +650,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - First post-commit read-back found that the 25 record headings were blank even though record bodies and the 15-field schema were present.
 - Corrected all 25 headings directly from the frozen TSV path for each ID; no record ID, source metadata, body, TSV status or source content changed.
 - This correction is a QA repair. Checkpoint 1 remains pending until the repaired ledger and all companion artifacts are independently read back.
+
+
+## 2026-11-30 — Checkpoint 1 read-back QA PASS (0401–0425)
+
+- **Repair commit:** `29057af5649e90e3caa90184bdbd061e9874de95`, parent `4f8b05de56d64253ea14db44410c934da079ee02`; exactly three documentation files changed: Ledger headings, QA log and continuity.
+- **Source evidence:** 25/25 selected files were read fully through EOF; each source SHA and exact byte size matched the frozen selection TSV and pinned recursive tree. Multi-chunk files used consecutive, non-overlapping chunks of at most 400 lines.
+- **Ledger schema:** 25 headings 0401–0425 match TSV paths; exactly 15 sequential fields per record; every record ends COMPLETE_STATIC.
+- **TSV:** exactly one header and 100 unique ordered rows; 0401–0425 COMPLETE_STATIC (25), 0426–0500 UNREVIEWED (75); all 25 reviewed paths/SHA/size values match the pinned tree.
+- **Read-back:** repaired Ledger, TSV, Index, Continuity and QA artifacts independently fetched; all relevant SHA values/content checks passed. Repair commit's parent and three-file change set were verified.
+- **Branch guard:** audit branch HEAD was `29057af5649e90e3caa90184bdbd061e9874de95` immediately before this QA entry; `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Proceed to checkpoint 2 (0426–0450) under the existing exceptional 100-file grant.
+- Static source review only; no tests/builds/APKs/installation/device gameplay was executed.

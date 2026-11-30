@@ -220,3 +220,6 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 - TSV: 0401–0425 COMPLETE_STATIC; 0426–0500 remain UNREVIEWED. IDs 0501–0600 remain outside current authorization.
 - Findings: CPU fallback and bounded GPU work, explicit section invalidation revisions, reusable scratch, diagnostic/pixel-test patterns; shader packs/HDR/OptiFine effects and material tables remain optional or version-bound.
 - Long files were read in consecutive chunks of at most 400 logical lines through EOF. Read-back QA is pending the post-commit verification.
+
+
+- **Checkpoint 1 (0401–0425): PASS.** 25/25 files complete static review, 25 valid 15-field Ledger records and source SHA/size verified; read-back and branch guard passed at commit `29057af5649e90e3caa90184bdbd061e9874de95`.

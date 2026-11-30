@@ -199,3 +199,6 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - QA repair before checkpoint 1 PASS: post-commit read-back detected blank Ledger headings; all 25 headings were rebuilt from the frozen ID-to-path TSV mapping and must be re-read before PASS.
+
+
+- **Checkpoint 1 read-back QA PASS — 2026-11-30:** IDs 0401–0425 are COMPLETE_STATIC, 25 fifteen-field records with headings matching TSV, all source SHA/byte sizes match the pinned tree; 0426–0500 remain pending. Main remains unchanged. Proceed to 0426–0450.
