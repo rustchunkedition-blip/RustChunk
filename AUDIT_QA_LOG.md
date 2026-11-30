@@ -802,3 +802,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit branch HEAD before this QA entry is `0b0476daf6aa646d1753534481b70a5ec2bdd752`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** **PASS.** Proceed to checkpoint 4 (0576–0600) under the active 100-file authorization.
 - Static source review only. Embedded tests were inspected but not executed; no build, APK, installation, device run or gameplay is claimed.
+
+
+## 2026-11-30 — Exceptional 100 grant 0501–0600, checkpoint 4 content commit (0576–0600)
+
+- Grant IDs 0501–0600; checkpoint 4: IDs 0576–0600.
+- All 25 selected sources were fetched from the pinned Starling commit and read through EOF. Source blob SHA and exact UTF-8 byte size were checked against the frozen selection metadata.
+- Added 25 correctly headed Ledger records with 15 ordered, populated fields each; TSV rows 0576–0600 changed to COMPLETE_STATIC. Checkpoint read-back QA is pending.
+- The batch covers shader-pack post-processing regression tests, shadow-target allocation/clearing, vanilla-sky geometry supplied to pack stages, custom texture upload/binding, and optional GPU timing/counter instrumentation.
+- Test-only files were reviewed as source; embedded tests were not run. No build, APK, installation, device run or gameplay is claimed.
+- **Read-back QA pending.** Independently verify the content commit, exact file change set, parent, all 25 source tuples, Ledger/TSV schemas and branch/main refs before recording PASS.

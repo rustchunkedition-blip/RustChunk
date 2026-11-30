@@ -310,3 +310,12 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 
 - **Checkpoint 3 of grant 0501–0600 (0551–0575): PASS.** All 25 source SHAs and byte sizes, Ledger paths and 15-field records, TSV states, unique/disjoint selection paths, exact five-file content commit, parent and independent read-back were verified. Content commit: `0b0476daf6aa646d1753534481b70a5ec2bdd752`.
 - **Current grant progress:** 75/100 COMPLETE_STATIC; IDs 0576–0600 (25 files) remain UNREVIEWED. Main remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+
+
+## Fifth exceptional authorization — checkpoint 4 (0576–0600)
+
+- IDs 0576–0600: 25 sources reviewed through EOF; metadata matches the pinned Starling tree. Ledger checkpoint content has been staged in `AUDIT_LEDGER_401_600.md`.
+- Coverage includes shader-pack regression contracts for packed/SNORM formats, sky/weather/depth, terrain parts and sampler fallbacks; implementation modules for shadow targets, sky geometry, custom textures and GPU timing.
+- These files document Horizon/Starling shader-pack and client-render behavior, not proof of Vanilla 1.20.1 parity. Preserve optional shader-pack behavior as an isolated layer; re-derive vanilla rendering, resource formats and target-version interfaces from authoritative 1.20.1 sources.
+- **Checkpoint read-back QA pending.** The 100-file authorization 0501–0600 is not complete until IDs 0576–0600 pass independent GitHub read-back.
+- Static review only; embedded tests were not executed; no build/APK/install/device gameplay.

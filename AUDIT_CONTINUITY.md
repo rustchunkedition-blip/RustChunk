@@ -297,3 +297,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Grant TSV: 100 unique sequential IDs 0501–0600; 75 COMPLETE_STATIC and 25 UNREVIEWED. The 100 current paths are unique and disjoint from the previous 500 selected paths.
 - Audit branch HEAD before the QA entry: `0b0476daf6aa646d1753534481b70a5ec2bdd752`. Main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Static review only; no tests/build/APK/install/device/gameplay. Next: checkpoint 4, IDs 0576–0600, under the existing authorization.
+
+
+## Exceptional 100-file authorization 0501–0600 — checkpoint 4 staged (2026-11-30)
+
+- IDs 0576–0600: all 25 sources read through EOF from Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`; source SHA and exact UTF-8 bytes match the frozen selection metadata.
+- IDs 0576–0596 are primarily shader-pack regression fixtures. They cover attachment sizing/format conversion, sampler fallback, sky/weather/depth behavior, terrain routing, render-target replacement, GLSL uniform typing and compute dispatch limits. Embedded tests were inspected but not run.
+- IDs 0597–0600 are implementation modules: shadow resource allocation/clear lifecycle; vanilla sky geometry and per-frame celestial uniforms; custom texture format conversion/upload and stage binding; asynchronous GPU timestamp/statistics capture with bounded samples.
+- Ledger is expected to contain 200 sequential records 0401–0600 after this content commit. Current grant TSV is expected to show 100 COMPLETE_STATIC rows once the checkpoint commit is applied.
+- **Checkpoint 4 read-back QA pending.** Do not mark the grant complete until independent verification of commit ancestry, changed artifacts, source metadata, Ledger field schema and unchanged main.
+- Static review only; no tests/build/APK/install/device/gameplay.
