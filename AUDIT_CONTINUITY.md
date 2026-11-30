@@ -287,3 +287,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Each source SHA and byte size matched the frozen TSV and pinned Starling tree. The final five sources are tests/format helper files under pack_post; their embedded test code was inspected, not run.
 - Ledger now contains 175 sequential records 0401–0575; current grant TSV statuses: 75 COMPLETE_STATIC, 25 UNREVIEWED.
 - No test/build/APK/install/device run is claimed. Checkpoint 3 read-back QA pending.
+
+
+## Exceptional 100-file authorization 0501–0600 — checkpoint 3 read-back QA PASS (2026-11-30)
+
+- Content commit `0b0476daf6aa646d1753534481b70a5ec2bdd752`, parent `cb4733abef483baadce83a7dface6883d77e5adf`; its exact five-file change set and all five read-back blob SHAs were verified.
+- IDs 0551–0575: 25 source blob SHAs and exact UTF-8 byte sizes independently matched the frozen TSV at Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`.
+- Ledger: 175 sequential records 0401–0575; all 25 new records match TSV paths and contain 15 ordered, populated fields with matching source SHA, size and COMPLETE_STATIC status.
+- Grant TSV: 100 unique sequential IDs 0501–0600; 75 COMPLETE_STATIC and 25 UNREVIEWED. The 100 current paths are unique and disjoint from the previous 500 selected paths.
+- Audit branch HEAD before the QA entry: `0b0476daf6aa646d1753534481b70a5ec2bdd752`. Main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Static review only; no tests/build/APK/install/device/gameplay. Next: checkpoint 4, IDs 0576–0600, under the existing authorization.

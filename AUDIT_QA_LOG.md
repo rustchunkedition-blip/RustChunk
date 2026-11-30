@@ -789,3 +789,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Long files were read in consecutive, non-overlapping ranges of at most 400 lines; final ranges reached EOF.
 - **Read-back QA pending.** Validate all five artifacts, record field labels/paths, TSV statuses/source metadata, parent and unchanged main before recording PASS.
 - Static review only; selected tests were not run; no build/APK/install/device gameplay.
+
+
+## 2026-11-30 — Checkpoint 3 read-back QA PASS (0551–0575)
+
+- **Content commit:** `0b0476daf6aa646d1753534481b70a5ec2bdd752`; parent `cb4733abef483baadce83a7dface6883d77e5adf`; exactly five expected artifacts changed: `AUDIT_LEDGER_401_600.md`, `STARLING_REVIEW_SELECTION_0501_0600.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, and `AUDIT_QA_LOG.md`.
+- **Source evidence:** all 25 sources 0551–0575 were fetched from the immutable Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976`. Every actual source blob SHA and UTF-8 byte size matched the frozen TSV exactly. Prior source-reading coverage records each file through EOF; long-file ranges were contiguous and non-overlapping.
+- **Ledger:** `AUDIT_LEDGER_401_600.md` contains 175 sequential records 0401–0575. The 25 new headings match their TSV paths; each new record has exactly 15 ordered, nonempty fields. Source SHA, byte size and `COMPLETE_STATIC` status match the TSV.
+- **TSV:** exactly one header and 100 sequential unique rows 0501–0600; 0501–0575 are `COMPLETE_STATIC` (75) and 0576–0600 are `UNREVIEWED` (25).
+- **Selection uniqueness:** the previous 500 selections are unique; the current 100 are unique and have no path overlap with those previous 500.
+- **Read-back:** the five changed artifacts were independently fetched from the branch. Their Git blob SHAs match the five file SHAs in the content commit; exact changed-file set and parent ancestry were verified.
+- **Branch guard:** audit branch HEAD before this QA entry is `0b0476daf6aa646d1753534481b70a5ec2bdd752`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** **PASS.** Proceed to checkpoint 4 (0576–0600) under the active 100-file authorization.
+- Static source review only. Embedded tests were inspected but not executed; no build, APK, installation, device run or gameplay is claimed.

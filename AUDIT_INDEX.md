@@ -306,3 +306,7 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Current grant TSV: 0501–0575 COMPLETE_STATIC (75); 0576–0600 UNREVIEWED (25).
 - Findings: crash diagnostics, dimension/environment/fog transitions, deterministic effect ticks, entity shader/font provider paths, optional Fusion/Polytone/dynamic light/fluid extensions and pack-post image-format/history tests. 1.20.1 simulation/render data must be re-derived; optional pack features remain isolated.
 - Checkpoint read-back QA pending until five artifacts, record fields/paths, TSV/source metadata, commit ancestry and main are independently verified.
+
+
+- **Checkpoint 3 of grant 0501–0600 (0551–0575): PASS.** All 25 source SHAs and byte sizes, Ledger paths and 15-field records, TSV states, unique/disjoint selection paths, exact five-file content commit, parent and independent read-back were verified. Content commit: `0b0476daf6aa646d1753534481b70a5ec2bdd752`.
+- **Current grant progress:** 75/100 COMPLETE_STATIC; IDs 0576–0600 (25 files) remain UNREVIEWED. Main remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
