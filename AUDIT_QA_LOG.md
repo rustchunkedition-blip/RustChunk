@@ -662,3 +662,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit branch HEAD was `29057af5649e90e3caa90184bdbd061e9874de95` immediately before this QA entry; `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** PASS. Proceed to checkpoint 2 (0426–0450) under the existing exceptional 100-file grant.
 - Static source review only; no tests/builds/APKs/installation/device gameplay was executed.
+
+
+## 2026-11-30 — Exceptional 100 grant, checkpoint 2 content commit (0426–0450)
+
+- Grant 0401–0500; checkpoint 0426–0450. All 25 selected sources were read through EOF and SHA/byte sizes matched frozen selection data and the pinned source tree.
+- 25 Ledger records appended, each with 15 sequential fields and COMPLETE_STATIC status. TSV rows 0426–0450 changed to COMPLETE_STATIC.
+- Long files used adjacent non-overlapping ranges of at most 400 logical lines; final ranges reached EOF.
+- **Read-back QA pending.** Verify changed artifacts, record heading/path mapping, all field counts, TSV state and commit ancestry before marking PASS.
+- Static review only; test code was not run, no build/APK/device run.

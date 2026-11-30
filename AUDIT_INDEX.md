@@ -223,3 +223,11 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 
 
 - **Checkpoint 1 (0401–0425): PASS.** 25/25 files complete static review, 25 valid 15-field Ledger records and source SHA/size verified; read-back and branch guard passed at commit `29057af5649e90e3caa90184bdbd061e9874de95`.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 2 (0426–0450)
+
+- 25 sources (0426–0450) read fully through EOF and appended to `AUDIT_LEDGER_401_600.md`; ledger now has 50 consecutive records in the 200-ID window 0401–0600.
+- Selection status: IDs 0401–0450 COMPLETE_STATIC (50); 0451–0500 UNREVIEWED (50). IDs 0501–0600 remain unauthorized.
+- Findings: CPU/GPU entity-skin path and CPU fallback; GPU culling depends on exact ABI/features; FSR 3.1 and HDR are advanced optional systems; HUD coverage is strictly capability-gated with a plain-path fallback.
+- Independent read-back QA pending. No PASS is recorded until the commit and all changed artifacts are re-fetched and checked.

@@ -202,3 +202,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 
 - **Checkpoint 1 read-back QA PASS — 2026-11-30:** IDs 0401–0425 are COMPLETE_STATIC, 25 fifteen-field records with headings matching TSV, all source SHA/byte sizes match the pinned tree; 0426–0500 remain pending. Main remains unchanged. Proceed to 0426–0450.
+
+
+## Exceptional authorization 0401–0500 — checkpoint 2 source review staged (2026-11-30)
+
+- IDs 0426–0450: all 25 files completely read through EOF; source SHA and byte size match frozen TSV/pinned source.
+- Large files were fetched in contiguous, non-overlapping chunks no greater than 400 logical lines: entity_skin.rs; frame_gen.rs; interpolation.rs/wgsl; optical_flow.rs/wgsl; gpu_culling.rs (3,554 lines); gpu_culling.wgsl; hdr.rs (2,308 lines); hdr_written_tests.rs (1,230 lines); hud_coverage.rs.
+- Ledger has 50 records (0401–0450); TSV status 50 COMPLETE_STATIC and 50 UNREVIEWED (0451–0500). 0501–0600 remain unauthorized.
+- Read-back QA pending. Embedded test source was not executed; no tests/builds/APKs/installs/device gameplay are claimed.

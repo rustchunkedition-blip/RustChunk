@@ -453,3 +453,453 @@ This is one 200-record window. The current exceptional grant authorizes only IDs
 13. **RustChunk implementation mapping:** future graphics regression harness for entity/HUD and CPU/GPU parity
 14. **Evidence required before adoption:** deterministic target fixtures, documented software adapter, expected images and actual Android GPU tests
 15. **Completion state:** COMPLETE_STATIC
+
+## 0426 — `crates/horizon-client-render/src/gfx/entity_skin.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b3d359c5a47e8b37066b9c4910a5317bbfa06c9a`
+3. **Size:** 30,580 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–EOF; complete read through EOF
+5. **Purpose:** GPU entity skinning with CPU expansion fallback
+6. **Dependencies / cross-references:** entity_skin.wgsl; model/part/job word arrays; wgpu compute/storage buffers
+7. **Implementation / logic:** uploads model geometry once, registers per-frame jobs, grows output buffer geometrically; uses compute only when enabled/supported and falls back to CPU `expand()` after disable/error
+8. **Findings:** strict Rust/WGSL word ABI; CPU/GPU byte-parity test exists; subset of model types only; tests not run
+9. **RustChunk relevance:** retain CPU baseline and optional acceleration architecture
+10. **Decision:** Adaptable; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; entity model inventory/transforms must be reconstructed from Vanilla 1.20.1; A22 support unknown
+12. **Follow-up checks:** validate ABI, bounds, float parity, buffer growth and GPU loss
+13. **RustChunk implementation mapping:** future optional entity animation/skinning
+14. **Evidence required before adoption:** 1.20.1 fixtures, CPU oracle, GPU parity and A22 profiling
+15. **Completion state:** COMPLETE_STATIC
+
+## 0427 — `crates/horizon-client-render/src/gfx/entity_skin.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3fc7b99468840b0508604cb622af2e4663e4b66e`
+3. **Size:** 5,886 bytes
+4. **Coverage:** lines 1–143; complete read through EOF
+5. **Purpose:** compute shader expands skin jobs into transformed entity vertices
+6. **Dependencies / cross-references:** paired Rust ABI: 7-word model, 25-word part, 16-word job, 11-word output vertex
+7. **Implementation / logic:** 64-thread workgroup applies part transform and UV/scroll/glint data; `keep` sequencing protects CPU float parity
+8. **Findings:** strict offsets and float arithmetic; relies on valid indices and exact CPU pairing
+9. **RustChunk relevance:** optional only after CPU entity rendering
+10. **Decision:** Rewrite; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; ABI and UV semantics are Starling-specific
+12. **Follow-up checks:** check index bounds, transform order, FMA and backend parity
+13. **RustChunk implementation mapping:** optional entity skin compute path
+14. **Evidence required before adoption:** WGSL validation and CPU/GPU parity over 1.20.1 fixtures
+15. **Completion state:** COMPLETE_STATIC
+
+## 0428 — `crates/horizon-client-render/src/gfx/entity_source.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `72271a47ccd3c47ac0630ca52cf74cff7600a225`
+3. **Size:** 2,152 bytes
+4. **Coverage:** lines 1–53; complete read through EOF
+5. **Purpose:** lowering for legacy Adreno/GLES shader compiler behavior
+6. **Dependencies / cross-references:** entity WGSL; older Adreno 3xx compiler issue; source credits and MIT notice
+7. **Implementation / logic:** replaces dynamic white-overlay lookup with explicit conditional selections
+8. **Findings:** vendor workaround only; derived-source notices/license must be preserved
+9. **RustChunk relevance:** pattern for isolating driver workarounds
+10. **Decision:** Adaptable; Reference, Version-specific, License-review-required
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; legacy driver evidence does not establish A22 behavior
+12. **Follow-up checks:** preserve attribution; reproduce only after current compiler diagnostics
+13. **RustChunk implementation mapping:** optional backend shader lowering
+14. **Evidence required before adoption:** license review and actual device/backend compilation tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0429 — `crates/horizon-client-render/src/gfx/external.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3f3deb67be25d792d6d341b29401f5373c141ecf`
+3. **Size:** 7,712 bytes
+4. **Coverage:** lines 1–151; complete read through EOF
+5. **Purpose:** external shader-system hooks at renderer stages
+6. **Dependencies / cross-references:** stage enum, renderer settings, shadow camera and culling policy
+7. **Implementation / logic:** default no-op; custom implementation can request shadows/draw at selected fixed stages while renderer owns shared camera/cull context
+8. **Findings:** private internal hook, not a stable mod ABI; external passes complicate frame/resource lifecycle
+9. **RustChunk relevance:** outside Vanilla first milestone
+10. **Decision:** Unnecessary; Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; does not define Vanilla 1.20.1 rendering stages or public API
+12. **Follow-up checks:** separate explicit extension ABI and isolate pack failures
+13. **RustChunk implementation mapping:** future resource-pack boundary
+14. **Evidence required before adoption:** approved scope, API versioning and hostile-pack/fallback tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0430 — `crates/horizon-client-render/src/gfx/flatten.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d722d7b9fc7bb4967047260b1a8d78c63003962f`
+3. **Size:** 2,605 bytes
+4. **Coverage:** lines 1–76; complete read through EOF
+5. **Purpose:** flatten sorted solid draw ranges for phase-two GPU culling
+6. **Dependencies / cross-references:** paired flat.rs/cull.rs and indirect draw buffers
+7. **Implementation / logic:** compute copies ordered per-draw quad indices to contiguous GPU list
+8. **Findings:** strict paired data layout and ordering assumptions
+9. **RustChunk relevance:** possible optimization only after CPU culling works
+10. **Decision:** Adaptable; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; draw representation must derive from 1.20.1 renderer
+12. **Follow-up checks:** validate index arithmetic, resets and parity
+13. **RustChunk implementation mapping:** future optional GPU culling preprocessing
+14. **Evidence required before adoption:** CPU/GPU draw-list equality and bounded index tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0431 — `crates/horizon-client-render/src/gfx/fluid.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `bf93d64e6d3d2fddff33ec4114df762ae660ff2f`
+3. **Size:** 2,686 bytes
+4. **Coverage:** lines 1–69; complete read through EOF
+5. **Purpose:** fluid render pipeline and sampler configuration
+6. **Dependencies / cross-references:** fluid WGSL, texture sampler, reversed depth and alpha blend state
+7. **Implementation / logic:** nearest texel sampling with linear mip filtering; back-face cull, GreaterEqual reversed depth and depth writes
+8. **Findings:** tied to current fluid mesh winding, sorting and depth semantics
+9. **RustChunk relevance:** fluids are core gameplay eventually but need a target-specific rewrite
+10. **Decision:** Rewrite; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; 1.20.1 water/lava geometry and transparency rules not verified
+12. **Follow-up checks:** inspect fluid meshes, blend order, filtering and depth behavior
+13. **RustChunk implementation mapping:** base fluid renderer
+14. **Evidence required before adoption:** 1.20.1 fixtures, overlap tests and target GPU image parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0432 — `crates/horizon-client-render/src/gfx/frame_gen.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e205068e7a3f3985bb3dc777fc9e30110dc3dbe0`
+3. **Size:** 21,506 bytes
+4. **Coverage:** chunks 1–400 and 401–EOF; complete read through EOF
+5. **Purpose:** orchestrates FSR 3.1 frame generation and asynchronous presentation
+6. **Dependencies / cross-references:** FSR interpolation/optical flow, separate present thread, surface generation, motion/depth history
+7. **Implementation / logic:** queues generated frame pairs, bounded in-flight history, resets on surface changes and pauses/falls back to normal present when disabled/failing
+8. **Findings:** default off; complex sync/memory/latency; third-party license obligations
+9. **RustChunk relevance:** not required to get Minecraft running
+10. **Decision:** Unnecessary; Optional-future, High-complexity, Third-party
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not Vanilla behavior and no target Android support proof
+12. **Follow-up checks:** defer; review license, pacing, surface loss and memory only if approved
+13. **RustChunk implementation mapping:** future optional presentation subsystem
+14. **Evidence required before adoption:** license audit, device matrix, frame pacing and visual artifact tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0433 — `crates/horizon-client-render/src/gfx/frame_gen/interpolation.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2cf5d9de5593e8599af94542e39d0cfab6724672`
+3. **Size:** 34,360 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–EOF; complete read through EOF
+5. **Purpose:** FSR frame reconstruction orchestration
+6. **Dependencies / cross-references:** interpolation.wgsl, depth/color/history, jitter, motion vectors and reactive masks
+7. **Implementation / logic:** staged temporal reconstruction and blending with disocclusion handling and reset logic
+8. **Findings:** algorithm assumes current camera/depth conventions; substantial GPU storage and passes
+9. **RustChunk relevance:** no baseline value; defer entire FSR stack
+10. **Decision:** Unnecessary; Optional-future, Third-party, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a 1.20.1 game rule or required renderer behavior
+12. **Follow-up checks:** only revisit after stable renderer and license audit; test ghosts/disocclusions
+13. **RustChunk implementation mapping:** future isolated frame generation backend
+14. **Evidence required before adoption:** motion, temporal history, artifacts, performance and license validation
+15. **Completion state:** COMPLETE_STATIC
+
+## 0434 — `crates/horizon-client-render/src/gfx/frame_gen/interpolation.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6aa3cc60fbd79705583663a0e8c0ff12299b4211`
+3. **Size:** 31,593 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–EOF; complete read through EOF
+5. **Purpose:** WGSL compute stages for FSR interpolation
+6. **Dependencies / cross-references:** paired interpolation.rs; depth/color/history textures, motion/jitter and reactive data
+7. **Implementation / logic:** temporal reconstruction, YCoCg logic, disocclusion/reactive masks and generated-frame blend
+8. **Findings:** strict paired ABI/dispatch bounds and heavy compute; third-party shader provenance
+9. **RustChunk relevance:** not part of initial rendering
+10. **Decision:** Unnecessary; Optional-future, Third-party, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not Vanilla 1.20.1 rendering semantics
+12. **Follow-up checks:** license, WGSL validation, dispatch bounds and texture format audit if revisited
+13. **RustChunk implementation mapping:** future FSR shader package
+14. **Evidence required before adoption:** shader validation, motion fixtures and Android profiling
+15. **Completion state:** COMPLETE_STATIC
+
+## 0435 — `crates/horizon-client-render/src/gfx/frame_gen/motion.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `205c5d4c3e8126e843116b7746ec11cdf1d4a108`
+3. **Size:** 12,029 bytes
+4. **Coverage:** complete single fetch through EOF; complete read through EOF
+5. **Purpose:** tracks entity/object motion history for frame generation
+6. **Dependencies / cross-references:** entity identity/transform history and motion.wgsl
+7. **Implementation / logic:** records previous/current object positions for temporal motion vectors
+8. **Findings:** must synchronize spawn/despawn/teleport/dimension changes; history reuse can become stale
+9. **RustChunk relevance:** only applicable if FSR stack adopted
+10. **Decision:** Unnecessary; Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; entity identifiers and transform lifecycle are source-specific
+12. **Follow-up checks:** test ID reuse, teleport, unload and reset if ever implemented
+13. **RustChunk implementation mapping:** future frame generation history
+14. **Evidence required before adoption:** deterministic lifecycle and motion-vector tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0436 — `crates/horizon-client-render/src/gfx/frame_gen/motion.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `300ffc470021120285eed695b6dd514ac2a941dd`
+3. **Size:** 2,434 bytes
+4. **Coverage:** complete single fetch through EOF; complete read through EOF
+5. **Purpose:** GPU object motion-vector generation
+6. **Dependencies / cross-references:** paired motion.rs and entity history buffers
+7. **Implementation / logic:** converts current/previous object state into interpolation motion data
+8. **Findings:** coordinate space and struct ABI are strict paired assumptions
+9. **RustChunk relevance:** no baseline use without frame generation
+10. **Decision:** Unnecessary; Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a 1.20.1 compatibility artifact
+12. **Follow-up checks:** validate clip-space, indexing and out-of-range handling if adopted
+13. **RustChunk implementation mapping:** future frame-gen shader
+14. **Evidence required before adoption:** shader validation and CPU reference tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0437 — `crates/horizon-client-render/src/gfx/frame_gen/optical_flow.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `dca53ce70f4759a6bce9d463a62bdf84595be903`
+3. **Size:** 27,144 bytes
+4. **Coverage:** chunks 1–400 and 401–EOF; complete read through EOF
+5. **Purpose:** FSR optical-flow estimation
+6. **Dependencies / cross-references:** AMD FidelityFX SDK 1.1.4 FSR 3.1, optical_flow.wgsl and Rg32Sint output
+7. **Implementation / logic:** seven-level luminance pyramid, scene-cut detection, motion search/filter and output scaling
+8. **Findings:** third-party MIT provenance; format/compute limits and GPU cost; tests require GPU and were not run
+9. **RustChunk relevance:** advanced optional feature only
+10. **Decision:** Unnecessary; Third-party, Optional-future, High-complexity
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; no Vanilla rule or A22 format support established
+12. **Follow-up checks:** retain notices; validate storage format, cut resets and resource bounds if approved
+13. **RustChunk implementation mapping:** future FSR optical-flow backend
+14. **Evidence required before adoption:** license audit, shift/cut fixtures and actual target device tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0438 — `crates/horizon-client-render/src/gfx/frame_gen/optical_flow.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `34ecccc8af97954b70711168efe8353dd82fc5ec`
+3. **Size:** 21,013 bytes
+4. **Coverage:** chunks 1–400 and 401–EOF; complete read through EOF
+5. **Purpose:** WGSL optical-flow search/filter kernels
+6. **Dependencies / cross-references:** paired optical_flow.rs, luminance pyramid, signed vector buffers
+7. **Implementation / logic:** SAD-like patch search, scene-cut clearing, neighbour vector filtering and scaling
+8. **Findings:** search radius, pyramid sizes, workgroups and signed ranges are paired contracts
+9. **RustChunk relevance:** skip for baseline renderer
+10. **Decision:** Unnecessary; Third-party, Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not Minecraft 1.20.1 rendering
+12. **Follow-up checks:** check license, edge bounds, dispatch and vector limits only if feature chosen
+13. **RustChunk implementation mapping:** future FSR optical-flow shader
+14. **Evidence required before adoption:** WGSL validation, motion-shift/cut tests and device profiling
+15. **Completion state:** COMPLETE_STATIC
+
+## 0439 — `crates/horizon-client-render/src/gfx/frame_policy_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c031146411916009fc61356559eac6086b6aafe9`
+3. **Size:** 5,163 bytes
+4. **Coverage:** lines 1–137; complete read through EOF
+5. **Purpose:** tests HDR frame-format and layered HUD capability policies
+6. **Dependencies / cross-references:** wgpu downlevel flags, format usage/features and renderer fallback logic
+7. **Implementation / logic:** table-driven 128 combinations check when layered output is enabled or rejected
+8. **Findings:** test code only; no actual Android adapter feature report; not executed
+9. **RustChunk relevance:** good approach for capability/fallback matrix tests
+10. **Decision:** Adaptable; Test-only, Reference
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; API/version feature flags will differ in RustChunk
+12. **Follow-up checks:** create chosen-backend capability matrix and fail closed when unsupported
+13. **RustChunk implementation mapping:** renderer capability tests
+14. **Evidence required before adoption:** table-driven policy tests and real adapter reports
+15. **Completion state:** COMPLETE_STATIC
+
+## 0440 — `crates/horizon-client-render/src/gfx/gpu_culling.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4572ccf3f76a933ce5b9b19c33bcb6961620f7a6`
+3. **Size:** 156,596 bytes
+4. **Coverage:** chunks 1–400 through 3201–3554, contiguous EOF; complete read through EOF
+5. **Purpose:** GPU section culling, conservative frustum/reach tests and indirect draw compaction
+6. **Dependencies / cross-references:** gpu_culling.wgsl, flat/cull, MULTI_DRAW_INDIRECT_COUNT, resident records, reach graph and async stats
+7. **Implementation / logic:** integerized frustum math, apply/cull/scan/scatter, bounded growable buffers, deterministic draw order and CPU fallback for invalid/unsupported conditions
+8. **Findings:** large coupled subsystem; exact ABI, cave generations and adapter feature requirements; many embedded GPU tests not executed
+9. **RustChunk relevance:** architecture is informative; start with CPU culling and oracle
+10. **Decision:** Adaptable; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; section bounds/depth semantics and Android indirect-count support unverified
+12. **Follow-up checks:** test false negatives, stale generations, overflow, record reuse and in-flight GPU lifetime
+13. **RustChunk implementation mapping:** future optional GPU culling behind CPU path
+14. **Evidence required before adoption:** 1.20.1 CPU oracle, randomized GPU parity, adapter matrix and A22 profiling
+15. **Completion state:** COMPLETE_STATIC
+
+## 0441 — `crates/horizon-client-render/src/gfx/gpu_culling.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6f38a3663e001b6f858e3870268b51b2975f7b77`
+3. **Size:** 20,796 bytes
+4. **Coverage:** chunks 1–400 and 401–EOF; complete read through EOF
+5. **Purpose:** GPU compute WGSL for frustum, reach/cave and ordered draw compaction
+6. **Dependencies / cross-references:** paired Rust Params/Section/Update layout, result stamps, run lists and occlusion
+7. **Implementation / logic:** applies updates, conservative bounds, face-run filtering and deterministic scan/scatter
+8. **Findings:** word offsets, flags, integer scales, atomic ranges and capacities must exactly match Rust; not reusable standalone
+9. **RustChunk relevance:** only after stable CPU visibility logic
+10. **Decision:** Adaptable; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; target depth and section conventions are not yet derived
+12. **Follow-up checks:** verify ABI, scan totals, stamps, run indexes and CPU/GPU draw ordering
+13. **RustChunk implementation mapping:** future optional GPU culling kernel
+14. **Evidence required before adoption:** WGSL validation, fuzzed coordinates and exact CPU parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0442 — `crates/horizon-client-render/src/gfx/gpu_occlusion.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ea5a629653f0bf1b1b06a1b037d9fc2d57775486`
+3. **Size:** 4,009 bytes
+4. **Coverage:** lines 1–104; complete read through EOF
+5. **Purpose:** phase-two GPU depth occlusion test for draw candidates
+6. **Dependencies / cross-references:** paired count/scan/scatter buffers, depth target and visibility stamps
+7. **Implementation / logic:** early-depth box fragment writes visible stamp, then compaction stages retain draws
+8. **Findings:** requires specific early-depth and reversed-depth behavior; includes Adreno compiler workaround
+9. **RustChunk relevance:** not required before frustum culling
+10. **Decision:** Unnecessary; Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; device shader compiler and depth semantics unknown
+12. **Follow-up checks:** test false negatives and stale stamps after simpler culling is stable
+13. **RustChunk implementation mapping:** optional GPU occlusion pass
+14. **Evidence required before adoption:** device compiler, depth-edge and CPU/GPU visibility tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0443 — `crates/horizon-client-render/src/gfx/hdr.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e940fcb38d6f3b8272250314326c13f78689fd29`
+3. **Size:** 97,652 bytes
+4. **Coverage:** chunks 1–400 through 2001–2308, EOF; complete read through EOF
+5. **Purpose:** HDR10/PQ or scRGB output, layered world/HUD, tone mapping and screenshots
+6. **Dependencies / cross-references:** hdr.wgsl/hdr_light, hud_coverage, surface color spaces, multiple full-screen textures and capture
+7. **Implementation / logic:** float/compatibility frame; world retention, hand/HUD coverage, tone curve, HDR capture and SDR screenshot; HDR starts disabled and checks offered output color spaces
+8. **Findings:** high memory and pipeline complexity; shader packs may supply own light; display output/capture/calibration coupled; tests not run
+9. **RustChunk relevance:** not needed to start a Vanilla game
+10. **Decision:** Unnecessary; Optional-future, High-complexity
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a game-version rule; Android HDR surface/format support unknown
+12. **Follow-up checks:** defer; measure target memory, format support, resize/release and output recovery only if approved
+13. **RustChunk implementation mapping:** future optional display output subsystem
+14. **Evidence required before adoption:** explicit scope approval, adapter/surface matrix, pixel oracle and A22 HDR test
+15. **Completion state:** COMPLETE_STATIC
+
+## 0444 — `crates/horizon-client-render/src/gfx/hdr_dither_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `dbf09b699bcd6df60467dad5ed025cb691f7b753`
+3. **Size:** 13,556 bytes
+4. **Coverage:** lines 1–324; complete read through EOF
+5. **Purpose:** GPU regression suite for HDR10 PQ dithering and banding
+6. **Dependencies / cross-references:** HDR output/capture, PQ ST2084 calculations, 64x1024 slow ramp and GPU readback
+7. **Implementation / logic:** compares dithered live output to undithered screenshot; measures run lengths, local means, near-black and peak precision
+8. **Findings:** adapter-specific tolerances; some precision test explicitly skips CPU/software adapter; not executed
+9. **RustChunk relevance:** useful general output-quantization test method if HDR later exists
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; depends on Starling HDR10 presentation path
+12. **Follow-up checks:** port statistical ramp and deterministic screenshot checks only after HDR approval
+13. **RustChunk implementation mapping:** future HDR output tests
+14. **Evidence required before adoption:** GPU ramps across adapters and screenshot determinism
+15. **Completion state:** COMPLETE_STATIC
+
+## 0445 — `crates/horizon-client-render/src/gfx/hdr_icc.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5b4f3f5c00d0ffc6173b4df4717b9d2bea45412b`
+3. **Size:** 8,003 bytes
+4. **Coverage:** lines 1–210; complete read through EOF
+5. **Purpose:** creates HDR screenshot cLLI metadata and ICC v2 matrix-shaper profile
+6. **Dependencies / cross-references:** PNG cLLI, ST2084 PQ, BT.2020 primaries adapted to D50 and 4096 point TRC
+7. **Implementation / logic:** scans 16-bit BE RGB for MaxCLL/MaxFALL and generates fixed-point XYZ/transfer tags with shared curve
+8. **Findings:** trailing bytes not forming six-byte pixels are ignored; empty image protected; profile mainly helps clients ignoring PNG cICP
+9. **RustChunk relevance:** not needed unless HDR screenshot export is approved
+10. **Decision:** Unnecessary; Optional-future, Reference
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not part of game runtime or Vanilla rules
+12. **Follow-up checks:** validate malformed input, size/overflow and independent ICC parser compatibility
+13. **RustChunk implementation mapping:** future screenshot metadata encoder
+14. **Evidence required before adoption:** PNG/ICC conformance, truncated input and profile consumer tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0446 — `crates/horizon-client-render/src/gfx/hdr_light_reference.txt`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `05f3525bebbb1b6943743744c3ccf4ba3b75852c`
+3. **Size:** 3,091 bytes
+4. **Coverage:** lines 1–64; complete read through EOF
+5. **Purpose:** independent WGSL reference for Starling's HDR mark/tier math
+6. **Dependencies / cross-references:** paired HDR shader, world alpha marks, tiers, peak and debug flags
+7. **Implementation / logic:** computes per-mark gain, emissive tier and optional easing/clamp for parity tests
+8. **Findings:** reference documents display-light policy, not Minecraft light engine; numeric marks are Starling choices
+9. **RustChunk relevance:** reuse independent-oracle testing concept only
+10. **Decision:** Unnecessary; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; not a source of 1.20.1 lighting semantics
+12. **Follow-up checks:** derive a distinct target reference from verified 1.20.1 lightmap behavior
+13. **RustChunk implementation mapping:** future rendering math test oracle
+14. **Evidence required before adoption:** independent target source, expected values and pixel parity
+15. **Completion state:** COMPLETE_STATIC
+
+## 0447 — `crates/horizon-client-render/src/gfx/hdr_start.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ec6aea4b2c11a3713dc51a610a2a9d840ccf773a`
+3. **Size:** 2,868 bytes
+4. **Coverage:** lines 1–65; complete read through EOF
+5. **Purpose:** records failed HDR startup per graphics driver to avoid repeated failed starts
+6. **Dependencies / cross-references:** renderer surface/driver identity, settings and filesystem marker
+7. **Implementation / logic:** writes marker on HDR activation; removes after first present, off or clean exit; later startup conservatively holds HDR back until retry
+8. **Findings:** filesystem errors ignored; stale marker may conservatively block HDR until user retries
+9. **RustChunk relevance:** reusable circuit-breaker pattern for optional subsystems
+10. **Decision:** Adaptable; Reference, Optional-future
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; driver identity/settings persistence are platform-specific
+12. **Follow-up checks:** fault-inject crash/clean exit, corruption, permission error and driver change
+13. **RustChunk implementation mapping:** future optional backend failure guard
+14. **Evidence required before adoption:** stale marker recovery and user-controlled retry tests
+15. **Completion state:** COMPLETE_STATIC
+
+## 0448 — `crates/horizon-client-render/src/gfx/hdr_stats.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `61c3aee02a0453cae2b33c66f55ee3704a489bfb`
+3. **Size:** 8,090 bytes
+4. **Coverage:** lines 1–209; complete read through EOF
+5. **Purpose:** measures per-sprite emissive thresholds for optional HDR output
+6. **Dependencies / cross-references:** hdr_stats.wgsl, sprite arrays, Rgba8Unorm measurement texture, Masks and GLES lowering
+7. **Implementation / logic:** renders a pass across sprites and stores per-sprite thresholds; GLES rewrites unsigned switch to explicit conditional chain
+8. **Findings:** array dimensions/bindings depend on renderer constants; optional display treatment, not game light engine
+9. **RustChunk relevance:** skip for first Vanilla lighting path
+10. **Decision:** Unnecessary; Optional-future, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; sprite index/texture array semantics require 1.20.1 mapping
+12. **Follow-up checks:** check texture dimensions, layer count, shader limits and GLES compiler if revisited
+13. **RustChunk implementation mapping:** future optional emissive display analysis
+14. **Evidence required before adoption:** 1.20.1 sprite fixtures, bounds and shader backend validation
+15. **Completion state:** COMPLETE_STATIC
+
+## 0449 — `crates/horizon-client-render/src/gfx/hdr_written_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a17269fdffe9a050095014294a87cddaf635151d`
+3. **Size:** 48,312 bytes
+4. **Coverage:** chunks 1–400, 401–800, 801–1230, EOF; complete read through EOF
+5. **Purpose:** GPU tests for HDR writer parity across terrain/entity/stars/material/transparency/OIT
+6. **Dependencies / cross-references:** terrain/entity shaders, independent HDR light oracle, OIT and material APIs v0.1/v0.2
+7. **Implementation / logic:** synthetic GPU draws compare float path with legacy oracle; checks RGB/coverage, blend equations and material wrappers
+8. **Findings:** many tests skip without float blend/16-bit UNORM/GPU; tests inspected only, not executed
+9. **RustChunk relevance:** excellent method for shader/pixel oracle but source-specific API is not reusable
+10. **Decision:** Adaptable; Test-only, Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; all mark/overlay/material semantics are Starling-specific
+12. **Follow-up checks:** port only target-derived pixel tests after baseline renderer exists; track skip vs pass
+13. **RustChunk implementation mapping:** future graphics pipeline regression harness
+14. **Evidence required before adoption:** target fixtures, actual Android backend and independent CPU pixel expectations
+15. **Completion state:** COMPLETE_STATIC
+
+## 0450 — `crates/horizon-client-render/src/gfx/hud_coverage.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5c49de7ba3cf39154b064f0ecdc2e2a2460ceb5a`
+3. **Size:** 16,405 bytes
+4. **Coverage:** chunks 1–400 and 401–472, EOF; complete read through EOF
+5. **Purpose:** adds HUD coverage attachment without changing primary HUD color pipeline
+6. **Dependencies / cross-references:** Naga WGSL transformation, independent blend, R8Unorm coverage and RGBA8 HUD target
+7. **Implementation / logic:** requires >=2 targets, independent blend and R8 render+sample+blend capability; wraps fragment result and emits coverage; returns plain pipeline when unsupported
+8. **Findings:** coverage derived from blend factors; some modes conservatively full-cover; only WGSL/Naga source supported and secondary outputs dropped
+9. **RustChunk relevance:** good capability-gated fallback architecture; advanced layered HUD not needed initially
+10. **Decision:** Adaptable; Reference, Version-specific
+11. **Target-version implications:** BLOCKED pending Vanilla 1.20.1 verification; Naga/wgpu versions and shader layouts must match actual port
+12. **Follow-up checks:** test all blend factors, shader returns/discards, unsupported packs and fallback
+13. **RustChunk implementation mapping:** future optional layered HUD/output
+14. **Evidence required before adoption:** device capability matrix, blend oracle, resize/reset and pixel parity
+15. **Completion state:** COMPLETE_STATIC
