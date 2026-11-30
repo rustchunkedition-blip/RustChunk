@@ -713,3 +713,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Long sources were read in continuous, non-overlapping chunks of at most 400 logical lines: pack_entities.rs (1,874), pack_images.rs (644), pack_post.rs (6,709), depth_test.rs (949) and destination_tests.rs (567).
 - **Read-back QA pending.** Confirm ledger has 100 consecutive records, each exactly 15 fields; TSV one header/100 unique rows/all COMPLETE_STATIC; every path/SHA/size matches pinned source tree; exact changed-file list, parent and unchanged main before writing PASS.
 - Static review only. Source tests were not executed, no build/APK/install/device gameplay is claimed.
+
+
+## 2026-11-30 — Checkpoint 4 read-back QA PASS (0476–0500) and exceptional grant complete (0401–0500)
+
+- **Content commit:** `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80`, parent `02664d12b301cc14c333e62d9d11c12034444331`; exactly five expected artifacts changed: `AUDIT_LEDGER_401_600.md`, selection TSV, Index, Continuity and QA log.
+- **Source evidence:** final 25 sources 0476–0500 were read completely through EOF in consecutive non-overlapping chunks of at most 400 logical lines; source SHA and exact byte size match selection metadata and the pinned recursive tree. The long sources include `pack_entities.rs` (1,874 lines), `pack_images.rs` (644), `pack_post.rs` (6,709), `depth_test.rs` (949) and `destination_tests.rs` (567).
+- **Ledger:** exactly 100 sequential headings 0401–0500 in the 200-ID window `AUDIT_LEDGER_401_600.md`; every heading path matches the TSV; every record contains 15 ordered fields and COMPLETE_STATIC status. No IDs 0501–0600 are present.
+- **TSV:** exactly one header plus 100 unique sequential rows, 0401–0500; all 100 COMPLETE_STATIC, zero UNREVIEWED; all 100 path/SHA/byte-size triples match the complete pinned source tree (12,916 entries; `truncated:false`).
+- **Read-back:** all five changed artifacts were independently re-fetched; each returned Git blob SHA exactly matches the file SHA in the content commit. Commit parent and exact five-file change set verified.
+- **Branch guard:** audit branch was `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80` before recording this PASS; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** PASS. Exceptional authorization 0401–0500 is complete: four checkpoints PASS — 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
+- **Scope boundary:** IDs 0501–0600 remain unauthorized. No new authorization has been inferred.
+- Static source review only. Embedded tests were not executed; no build, APK, install, benchmark or gameplay/device run is claimed.

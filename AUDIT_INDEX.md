@@ -253,3 +253,9 @@ User authorization issued 2026-11-30 for exactly 100 additional Starling source 
 - Selection TSV: IDs 0401–0500 COMPLETE_STATIC (100); no rows remain pending. IDs 0501–0600 remain unauthorized.
 - Findings: entity/native-vs-pack separation, per-entity motion and hand/item runs; bounded image/target formats; post-processing clear/flip/depth/mip and buffer ownership; GPU feature limits should disable optional features without discarding core paths. Most pack_post and Iris/OptiFine compatibility tests are not Vanilla APIs.
 - Checkpoint 4 read-back QA pending; append PASS only after independent retrieval and cross-check of all 100 records/TSV/source metadata/commit parent/main.
+
+
+## Exceptional authorization 0401–0500 — final QA
+
+- **100/100 COMPLETE_STATIC; 4/4 checkpoints PASS.** IDs 0401–0425, 0426–0450, 0451–0475 and 0476–0500 independently passed source/ledger/TSV/read-back checks. Final content commit: `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80`; final PASS entry is committed separately.
+- Ledger: `AUDIT_LEDGER_401_600.md` contains exactly IDs 0401–0500 so far. IDs 0501–0600 remain unauthorized.

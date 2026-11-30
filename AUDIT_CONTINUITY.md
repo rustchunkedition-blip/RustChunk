@@ -232,3 +232,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Long files: pack_entities.rs 1–1874; pack_images.rs 1–644; pack_post.rs 1–6709 (16 consecutive chunks, max 400 lines); depth_test.rs 1–949; destination_tests.rs 1–567. Other source files fit a single complete fetch (or were read in consecutive chunks where applicable).
 - Ledger now contains 100 records 0401–0500 in the one 200-ID window 0401–0600. TSV statuses: 100 COMPLETE_STATIC; 0 UNREVIEWED. IDs 0501–0600 remain outside current authorization.
 - Checkpoint 4 read-back QA pending. Test source was inspected only; no build, test, APK, install or device gameplay is claimed.
+
+
+## Exceptional 100-file authorization COMPLETE — 2026-11-30
+
+- IDs 0401–0500: 100/100 COMPLETE_STATIC; checkpoints 1–4 PASS.
+- Canonical 200-ID ledger: `AUDIT_LEDGER_401_600.md`, with 100 current records 0401–0500. The second half 0501–0600 is not authorized and remains absent.
+- Selection TSV has one header, 100 unique ordered source paths, all COMPLETE_STATIC; all paths/SHA/bytes match the immutable source tree `6acb102d50d80693b093ea955441659e2e438a09` at source commit `0e5bb58a44efa8e38ee067172a11e3c573829976`.
+- Four checkpoint PASS entries: 0401–0425, 0426–0450, 0451–0475 and 0476–0500.
+- Content commit `ec4a22bb7ab27a34a20c39a890aa7dd1d92aea80`; expected parent is prior CP3 PASS `02664d12b301cc14c333e62d9d11c12034444331`. Branch `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469` unchanged.
+- Only static source review was performed; no tests/build/APK/install/gameplay were executed.
