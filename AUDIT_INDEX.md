@@ -170,3 +170,18 @@ The 25 source files 0326–0350 have been read completely from the pinned source
 | **New grant total** | **100** | **75** | **75/100 reviewed; checkpoints 1–3 PASS, final checkpoint remains** |
 
 The 25 source files 0351–0375 were read completely from the pinned source commit and their 15-field records appended to `AUDIT_LEDGER_201_400.md`. This is static review only; independent GitHub read-back QA is pending.
+
+
+### Checkpoint 4 — IDs 0376–0400 (source review completed; read-back pending)
+
+| IDs | Selected | COMPLETE_STATIC | QA |
+|---|---:|---:|---|
+| 0301–0325 | 25 | 25 | PASS |
+| 0326–0350 | 25 | 25 | PASS |
+| 0351–0375 | 25 | 25 | PASS |
+| 0376–0400 | 25 | 25 | **Read-back pending** |
+| **Grant total** | **100** | **100** | **100/100 source reviews complete; final checkpoint read-back pending** |
+
+The final 25 records cover renderer binding cache, boot/surface setup, compositing/culling, flat draw submission, frame/output policy, frustum and in-flight tracking, output configuration, screenshot readback, resident sections, pipeline reuse and specialized terrain paths, upload staging, camera/world-view support, native world primitives, Android custom GPU drivers and graphics settings. All 25 selected files were read through EOF in non-overlapping chunks of at most 400 logical lines; every fetched source SHA matches the frozen selection and pinned Starling tree. Static review only: no tests, builds, APKs or device runs are claimed.
+
+**Current scope boundary:** IDs 0401–0500 are not authorized and were not inspected. Keep main unchanged; work remains on audit/initial-review.

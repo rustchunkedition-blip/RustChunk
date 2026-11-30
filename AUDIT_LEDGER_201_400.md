@@ -3158,3 +3158,453 @@ This single Ledger covers the full 200-ID window 0201–0400. IDs 0201–0300 ar
 13. **RustChunk implementation mapping:** Renderer-owned GPU allocation service with explicit submission-fence/retirement tracking and bounded page budgets.
 14. **Evidence required before adoption:** Allocator property tests, wgpu validation-layer integration, long-running churn tests and Android GPU memory measurements.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0376 — `crates/horizon-client-render/src/gfx/binding_cache.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `9cf23efc17475dcd81472d7d77a02d60116b4143`
+3. **Size:** 1207 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Defines a cache for GPU bind groups whose validity depends on referenced resource identity and exact buffer binding ranges.
+6. **Dependencies / cross-references:** wgpu bind groups and buffer bindings; renderer-owned GPU buffers, bind-group layouts and repeated draw-resource setup.
+7. **Implementation / logic:** Builds a compact binding key from resource identity and relevant offset/size range; an unchanged key reuses the bind group, while changed resources or ranges require a new binding.
+8. **Findings:** Resource identity alone is insufficient when the same buffer is viewed through different slices. Keying the exact range prevents stale reuse for a semantically different binding.
+9. **RustChunk relevance:** Useful renderer infrastructure to reduce repeated bind-group creation, but should be measured after the basic renderer works.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Preserve explicit resource-and-range identity, but fit the key to RustChunk resource ownership.
+11. **Target-version implications:** wgpu resource handles and binding rules are not Minecraft-version data. Rebuild actual layouts/ranges for the 1.20.1 mesh pipeline.
+12. **Follow-up checks:** Test same buffer with different offsets/sizes, replacement buffer with same dimensions, texture/view replacement, layout changes and invalidation after device recreation.
+13. **RustChunk implementation mapping:** Renderer binding cache keyed by stable resource generation plus binding range and layout identity.
+14. **Evidence required before adoption:** Source-level cache logic and embedded tests were inspected; tests were not executed. Verify invalidation with actual wgpu validation and resource reload.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0377 — `crates/horizon-client-render/src/gfx/boot.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e9a794bc88d9aa557bf77304baffb3f06d42c288`
+3. **Size:** 16834 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Runs a minimal boot/title renderer early, then shares or transfers the opened graphics device and queue to the main world renderer.
+6. **Dependencies / cross-references:** winit window/surface lifecycle, wgpu instance/adapter/device/queue, boot assets/pipelines, main Renderer construction and surface resize/suspend/resume.
+7. **Implementation / logic:** Creates a reduced startup renderer, acquires the backend before the full world renderer is ready, draws boot/loading UI and hands the GPU context into the next renderer while handling window/surface lifecycle.
+8. **Findings:** Early startup can avoid reopening the device. Handoff must preserve device ownership, queue ordering and surface validity; Android surface lifetime can end independently of the process.
+9. **RustChunk relevance:** Potentially useful after first playable boot; initial milestone can use one renderer and defer specialized title rendering.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Retain staged startup only if measured launch latency justifies it; do not port title artwork wholesale.
+11. **Target-version implications:** Boot artwork/UI and startup state are Horizon-specific. Android surface create/destroy and pause/resume must match the selected Android integration and target client.
+12. **Follow-up checks:** Exercise cold start, surface loss during boot, rotation/resize, zero-sized surface, activity pause/resume, renderer failure and queue ordering across handoff.
+13. **RustChunk implementation mapping:** Optional staged-startup subsystem; baseline should establish one device/surface owner and a clear lifecycle state machine.
+14. **Evidence required before adoption:** Static source inspection only. No Android window, boot screen, surface recreation or GPU handoff was executed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0378 — `crates/horizon-client-render/src/gfx/compositor.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `e3b929d48f08001b292ab048f0e42ce1eef403ac`
+3. **Size:** 8218 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Composites offscreen frames into the window surface, including a multi-view/split-screen style path.
+6. **Dependencies / cross-references:** wgpu render textures and surface textures, fullscreen copy/blit pipeline, surface format/usage capabilities, view rectangles and present mode.
+7. **Implementation / logic:** Copies rendered images into the surface with placement/clipping and presentation configuration; implementation checks a specific Bgra8Unorm path and requires compatible copy-destination usage.
+8. **Findings:** Strict surface-format requirements are a portability limitation: another advertised format or missing COPY_DST needs conversion/fallback. Do not assume this surface capability on Android.
+9. **RustChunk relevance:** Not needed for first single-player Vanilla frame; multi-view composition is optional.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Platform-specific, Optional, Reference; **Reason:** Keep the general composition concept for later; do not depend on this exact format.
+11. **Target-version implications:** Split-screen/multi-view is not a Vanilla 1.20.1 requirement. Rebuild surface format/usage handling from runtime Android capabilities.
+12. **Follow-up checks:** Test every advertised surface format/usages, non-BGRA surfaces, resize, clipping edges, suspended surfaces and fallback path.
+13. **RustChunk implementation mapping:** Possible later offscreen compositor with explicit conversion selected from actual surface capabilities.
+14. **Evidence required before adoption:** Embedded guards/tests were inspected as code only; no renderer or surface test was run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0379 — `crates/horizon-client-render/src/gfx/cull.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d23f756605d73dd6d53179d2e5f96f7d9a0e6b82`
+3. **Size:** 32773 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Implements GPU-assisted occlusion culling, including query/readback feedback and backend-dependent paths that skip terrain draws hidden behind occluders.
+6. **Dependencies / cross-references:** wgpu render/compute pipelines, depth targets, indirect draw buffers, adapter features, asynchronous readback buffers and frame submission.
+7. **Implementation / logic:** Builds occlusion evidence from depth/visibility passes, reads delayed results through a bounded ring rather than blocking every frame, and selects early or shader-side strategies according to backend support; includes vendor workarounds and disable/fallback policy.
+8. **Findings:** Delayed visibility is safe only while camera, occluder and bounds evidence remain valid; stale results can incorrectly hide geometry. The path requires optional GPU features and device-specific exceptions.
+9. **RustChunk relevance:** High-scope optimization. A basic CPU frustum/section culler should come first; GPU occlusion only after profiling proves CPU culling is limiting.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Platform-specific, Optional, Performance-sensitive, Reference; **Reason:** Do not adopt vendor-specific GPU culling in first port.
+11. **Target-version implications:** Backend workarounds and thresholds target Starling 26.3 and selected hardware; 1.20.1 geometry/draw grouping needs its own correctness baseline.
+12. **Follow-up checks:** Test delayed results after teleport, chunk unload/reload, occluder edits, dimension switch, device loss, render-distance changes and unsupported indirect features; compare against CPU oracle.
+13. **RustChunk implementation mapping:** Optional culling over deterministic CPU-visible sections, with generation-tagged results and per-backend gates.
+14. **Evidence required before adoption:** Only static inspection of implementation and embedded tests/benchmarks. No GPU query, benchmark or test was run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0380 — `crates/horizon-client-render/src/gfx/flat.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `65368c2d859bd26c1c28f21c41b178e493a4d57a`
+3. **Size:** 67859 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Uses compute work to flatten per-section geometry/draw information into compact index/draw lists, reducing CPU submission overhead on selected devices.
+6. **Dependencies / cross-references:** GPU compute/storage buffers, section mesh arenas/pages, page-grouped draws, indirect draw support, visibility lists, adapter limits and vendor policy.
+7. **Implementation / logic:** Maintains per-page block/face tables and origin data, creates compact draw indices via a flattening stage, then emits runs grouped by backing page. Includes platform-specific paths/thresholds and storage growth/reuse logic.
+8. **Findings:** Flattening reduces CPU draw overhead but creates a second representation of live geometry. Table arithmetic, storage-binding limits, page reuse and in-flight compute/draw lifetime must be bounded; vendor thresholds are not portable facts.
+9. **RustChunk relevance:** Potential later optimization. Start with a simpler correctness-first section list and profile before adding GPU flattening.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Platform-specific, Performance-sensitive, Reference; **Reason:** Reconsider only after a correct 1.20.1 baseline and profiling evidence.
+11. **Target-version implications:** GPU features/storage limits and driver workarounds depend on target Android GPU; source thresholds cannot be assumed for Galaxy A22.
+12. **Follow-up checks:** Validate storage sizes and multiplication, page/group limits, freed/reused slot while GPU work is pending, reload, device loss and equivalence with CPU draw-list oracle.
+13. **RustChunk implementation mapping:** Optional optimization over immutable, generation-tagged mesh/page model; retain CPU fallback and hard allocation budgets.
+14. **Evidence required before adoption:** Embedded tests/benchmarks were read; none were run. No device-specific performance evidence exists for the target phone.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0381 — `crates/horizon-client-render/src/gfx/frame_policy.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `f519900ed17d68c88866c2d48da95f6072a4b35e`
+3. **Size:** 2836 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Chooses frame/output formats for SDR versus higher-precision/HDR rendering, including overlay and presentation expectations.
+6. **Dependencies / cross-references:** Graphics settings, adapter format features, surface format, frame/output pipeline and overlay passes.
+7. **Implementation / logic:** Resolves requested display mode against available capabilities and chooses frame/overlay formats so later passes know whether the world is rendered to a wide/linear target or normal SDR.
+8. **Findings:** Centralized output-format policy prevents world, screenshot, overlay and presentation passes from disagreeing about precision or conversion.
+9. **RustChunk relevance:** HDR is not required to reach the first Vanilla playable milestone.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Optional, Platform-specific, Reference; **Reason:** Implement one simple SDR format path first, retaining a narrow extension boundary.
+11. **Target-version implications:** Starling HDR/shader-pack formats are not Vanilla 1.20.1 behavior; baseline must match target SDR color/depth conventions.
+12. **Follow-up checks:** Test unsupported wide formats, sRGB views, overlay transitions, screenshots, surface reconfiguration and display changes in flight.
+13. **RustChunk implementation mapping:** Explicit FrameFormat/OutputPolicy boundary with SDR as the only initial mode.
+14. **Evidence required before adoption:** Static source review only; no format-capability or rendered-color tests were executed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0382 — `crates/horizon-client-render/src/gfx/frustum.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1fe649c045ef8174eed36bfafc0d4e397afa7708`
+3. **Size:** 11475 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Provides frustum plane extraction, point/box tests and joined camera/world-view frusta for section, shadow and visibility passes.
+6. **Dependencies / cross-references:** View/projection matrices, camera transforms, section/world bounds, shadow-camera logic and render-view configuration.
+7. **Implementation / logic:** Extracts planes from clip transforms, normalizes them, tests AABBs and combines visibility constraints across views; helpers also support shadow reach and jitter coverage.
+8. **Findings:** Basic camera frustum/AABB testing is reusable. Multi-view unions, shader-pack shadow reach and TAA expansion are optional. Normalization/inversion need explicit treatment of degenerate inputs.
+9. **RustChunk relevance:** Core frustum culling is relevant; shadow/extra-view extensions are later work.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-independent, Version-specific, Reference; **Reason:** Keep math primitives, rebuild camera and world-bound semantics for 1.20.1.
+11. **Target-version implications:** Projection conventions, reversed-Z, camera rules and world height/border must match target client; do not copy 26.3 shadow assumptions.
+12. **Follow-up checks:** Test known inside/outside/intersecting boxes, near/far planes, large coordinates, invalid matrices, camera rotations and jitter margins.
+13. **RustChunk implementation mapping:** Small math module with documented matrix convention, finite-value checks and reference tests.
+14. **Evidence required before adoption:** Embedded tests were inspected only; no math test suite was executed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0383 — `crates/horizon-client-render/src/gfx/in_flight.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `38a560088ce5fded1b5d99b416646a70bc39f63b`
+3. **Size:** 5504 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Tracks GPU submissions with outstanding readback work and bounds in-flight offscreen frames before CPU waits/polls.
+6. **Dependencies / cross-references:** wgpu submission indices, mapped buffers, readback queues, device polling, screenshot/copy formats and frame scheduler.
+7. **Implementation / logic:** Associates readbacks with submissions, caps outstanding offscreen frames at two and polls/waits with a timeout before admitting more work; readback helpers constrain copy formats.
+8. **Findings:** Bounding in-flight submissions helps mobile memory and latency. The inspected wait path ignores timeout outcome, so a configured bound is not proof of successful GPU completion.
+9. **RustChunk relevance:** Useful synchronization/memory principle; screenshots can follow basic rendering. Main loop should remain bounded and nonblocking.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Keep bounded work and explicit completion states; redesign timeout/error handling.
+11. **Target-version implications:** wgpu completion and texture-copy constraints depend on backend; readback must match the chosen renderer API.
+12. **Follow-up checks:** Force GPU stall, timeout, device loss and map failure; verify no early resource reuse/free and explicit error rather than false completion.
+13. **RustChunk implementation mapping:** Submission tracker with maximum outstanding count and Completed/TimedOut/DeviceLost states.
+14. **Evidence required before adoption:** Source and helper tests inspected statically; no GPU waits or screenshot readback were executed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0384 — `crates/horizon-client-render/src/gfx/output.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d66c45b731f3c79275e57aa631e389469c9f4f8c`
+3. **Size:** 32761 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Models display output capabilities and resolves HDR/SDR mode, luminance and wide-frame support from settings and platform reports.
+6. **Dependencies / cross-references:** Graphics settings, surface capabilities, platform display reports, adapter texture formats, shader-pack requirements and output policy.
+7. **Implementation / logic:** Combines requested HDR mode with reported display parameters, tracks auto/forced/unsupported states and selects frame formats for precision/output.
+8. **Findings:** Separating requested from effective capability avoids claiming unsupported features are active. Luminance reports can be guessed or stale and need provenance.
+9. **RustChunk relevance:** Optional display feature, not needed for Vanilla SDR baseline.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Optional, Platform-specific, Reference; **Reason:** Do not implement HDR/calibration in first milestone; retain a capability boundary.
+11. **Target-version implications:** HDR metadata, scRGB/HDR10 and monitor APIs are platform-specific, not Vanilla 1.20.1 gameplay behavior.
+12. **Follow-up checks:** Test unknown/guessed display data, unsupported wide textures, hotplug, surface changes, user override and failed HDR transition; keep SDR fallback deterministic.
+13. **RustChunk implementation mapping:** Optional DisplayOutput service distinguishing requested, supported, effective and failed modes; SDR fixed initially.
+14. **Evidence required before adoption:** Embedded output tests were read as source only. No display APIs or HDR output were exercised.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0385 — `crates/horizon-client-render/src/gfx/output_apply.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `5b9ada05594556aad54d1214b9913e176d4e5b6f`
+3. **Size:** 38018 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Applies output changes to an active surface/renderer, coordinating encoding changes, surface reconfiguration, fallback and recovery.
+6. **Dependencies / cross-references:** Output effective state, wgpu surface configuration, device/queue, marker files, frame-generation shutdown and platform display events.
+7. **Implementation / logic:** Compares desired/applied output keys, avoids redundant reconfiguration, caches rejected encodings, delays Auto decisions and preserves previous applied state when new configuration fails; falls back to SDR and resets rejection state when the surface changes.
+8. **Findings:** Display reconfiguration should be transactional: do not replace known-working state until configuration succeeds. Delayed retries and crash markers mitigate drivers but add branches unnecessary for baseline.
+9. **RustChunk relevance:** Defer with HDR; transactional-update/fallback pattern may later apply to simpler surface changes.
+10. **Decision:** Driver fingerprints, HDR marker and output state are Starling-specific; Android modes must come from RustChunk backend.
+11. **Target-version implications:** Inject configure errors, device loss, display changes, unsupported encodings, pending crash marker and overlapping requests; verify no mismatched format/pipeline use.
+12. **Follow-up checks:** Prepare candidate configuration, validate/configure, commit on success, otherwise retain prior state or explicit SDR fallback.
+13. **RustChunk implementation mapping:** Static source logic and embedded cases only; no surface/device transition was run.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0386 — `crates/horizon-client-render/src/gfx/readback.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `48b48c3e3fd794a5501e390c078e3f3f4476598d`
+3. **Size:** 19102 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Provides screenshot/readback targets where the surface cannot be copied from, and blits offscreen frames to the swapchain with conversion.
+6. **Dependencies / cross-references:** wgpu render targets/usages, TextureBlitter, screenshot/copy_frame, surface capabilities, wide-frame formats and encoder ordering.
+7. **Implementation / logic:** Creates a reusable offscreen frame when surface COPY_SRC constraints require it, can finish wide frames into an 8-bit surface-compatible target, then blits/copies the result.
+8. **Findings:** Offscreen indirection solves missing COPY_SRC but costs render-target memory/bandwidth; row alignment and conversion must match exact surface formats. Some source tests are daily/ignored.
+9. **RustChunk relevance:** Useful later for screenshot support and incompatible surfaces; not first-playable requirement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Optional, Reference; **Reason:** Keep only capability-driven fallback if required; omit HDR-specific passes initially.
+11. **Target-version implications:** Vanilla 1.20.1 screenshot behavior and target texture format/alignment need independent verification; Starling wide-frame paths are optional.
+12. **Follow-up checks:** Test surfaces with/without COPY_SRC, format mismatch, sRGB, 16-bit conversion, odd row widths, resize and bounded capture memory.
+13. **RustChunk implementation mapping:** Optional screenshot service: direct copy if supported, otherwise bounded offscreen fallback.
+14. **Evidence required before adoption:** Embedded GPU tests were inspected but not run; no screenshot/readback was produced.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0387 — `crates/horizon-client-render/src/gfx/resident.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `91e78f980b95824647c900f0aae8f3ce88963f03`
+3. **Size:** 40720 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Stores resident sections in dense slots grouped by chunk column, tracks bounds/marks and produces distance-sorted visible lists.
+6. **Dependencies / cross-references:** SectionKey, chunk/section coordinates, frustum predicates, render distance, resident GPU section data and visibility callbacks.
+7. **Implementation / logic:** Maintains key-to-slot plus dense values/bounds/mark arrays and per-column lists; column bounds reject groups before section tests. Removal uses swap_remove and repairs moved-slot references; visible results sort by distance and key.
+8. **Findings:** Dense slots/column culling reduce hash work and deterministic tie-breaking avoids storage-order dependence. Every removal must repair references; coordinate arithmetic and slot counts need explicit bounds.
+9. **RustChunk relevance:** Strong architecture candidate for basic world rendering after target section-key/height model stabilizes.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-independent, Version-specific, Reference; **Reason:** Preserve dense storage and column culling; use 1.20.1 dimension height and coordinate semantics.
+11. **Target-version implications:** Starling MIN_Y/dimension height and section layout are newer-version state; never import them into 1.20.1.
+12. **Follow-up checks:** Property-test insert/replace/remove/remove-columns/clear, moved slots, negative coordinates, dimension-height changes, extreme-coordinate overflow and equivalence to slow reference.
+13. **RustChunk implementation mapping:** Resident section store with stable IDs/generations, dense slots and per-column bounds; keys derive from target dimension metadata.
+14. **Evidence required before adoption:** Model-based/reference-equivalence tests are embedded and were read, not executed; benchmarks not run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0388 — `crates/horizon-client-render/src/gfx/reuse.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `dc606d668bfd97e7e5e71dd64a51aaa981d52a1c`
+3. **Size:** 9651 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Caches shader modules, bind-group layouts, pipeline layouts and render pipelines across renderer rebuilds on one GPU device.
+6. **Dependencies / cross-references:** wgpu descriptors/device objects, renderer generations, mutex maps, shader compilation and error scopes.
+7. **Implementation / logic:** Uses descriptor Debug text as keys; marks generation use; finishing a build drops objects not requested in that generation. Optional pipeline creation captures validation/internal errors and caches rejected creation as None.
+8. **Findings:** Generations bound retained objects, but Debug output is a fragile implicit key, and concurrent misses can both construct the same object because creation occurs outside the lock.
+9. **RustChunk relevance:** Useful after basic renderer to reduce reload/startup time.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Platform-specific, Reference; **Reason:** Use normalized descriptor keys and a defined concurrency policy instead of Debug text.
+11. **Target-version implications:** Shader source, entrypoints and layouts must be built for target 1.20.1; only cache mechanics transfer.
+12. **Follow-up checks:** Verify key completeness across constants/entrypoints/formats, concurrent misses, generation wrap, failed pipeline caching, device recreation and eviction.
+13. **RustChunk implementation mapping:** Renderer cache keyed by normalized descriptor structs plus device generation, with single-flight creation or documented duplicate-miss behavior.
+14. **Evidence required before adoption:** Embedded tests cover cache reuse and rejected pipeline creation; source inspected only, tests not run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0389 — `crates/horizon-client-render/src/gfx/solid_paths.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `1ab9ee737e02a10b9a05c31be4ba63a4ca94d745`
+3. **Size:** 7871 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Builds alternative solid/cutout terrain pipelines when frame mesh instances satisfy strict shader-state conditions.
+6. **Dependencies / cross-references:** Terrain WGSL, section/flat vertex layouts, shader constants, material passes, texture filtering and GPU support.
+7. **Implementation / logic:** Creates conventional/settled and static-cutout variants; selects per frame only when instances are unfaded and filtering permits; falls back to usual pipelines when special creation is unavailable.
+8. **Findings:** Fast paths must prove identical pixels for each accepted state. This path relies on specific shader payload/UV/fade conventions and measured Adreno behavior; wrong eligibility can corrupt visuals.
+9. **RustChunk relevance:** Optional optimization; not required for initial Vanilla rendering.
+10. **Decision:** **Primary:** Defer; **Qualifiers:** Platform-specific, Performance-sensitive, Reference, License-review-required; **Reason:** Do not port until baseline correctness and device profiling show benefit.
+11. **Target-version implications:** Third-party adaptation/license notices and Starling shader contracts require provenance review; target material rules differ.
+12. **Follow-up checks:** Compare specialized vs baseline pixels across fades, cutouts, atlas filtering, flat/section geometry, reload and unsupported pipelines.
+13. **RustChunk implementation mapping:** Later optimization behind conservative predicate with fallback to canonical 1.20.1 terrain pipelines.
+14. **Evidence required before adoption:** Source and embedded tests were inspected; no GPU pixel comparison or performance run occurred.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0390 — `crates/horizon-client-render/src/gfx/submit.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `fce6c300752cbdf9bf4bf6c57e8749d82116cbcd`
+3. **Size:** 9339 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Moves command-encoder finish, queue submit and optional present onto a dedicated thread while preserving order with later queue operations.
+6. **Dependencies / cross-references:** wgpu CommandEncoder/Queue/SubmissionIndex, job channel, atomics/mutex, readback callbacks and surface textures.
+7. **Implementation / logic:** Queues one frame job; subsequent queue dereferences/writes wait for prior submission/presentation; records wait time, falls back inline if thread creation/send fails and joins on drop.
+8. **Findings:** Ordering is serialized, but worker panic makes the receiver panic. Source notes Linux benefit and major Metal regression; this is not a universal optimization.
+9. **RustChunk relevance:** Not needed for first game loop. Start with one owned queue and add worker only after repeatable device measurements.
+10. **Decision:** Android Vulkan/GLES performance must be measured independently; Linux/macOS timing does not predict Galaxy A22.
+11. **Target-version implications:** Test worker startup failure/panic/disconnect, writes after deferred submission, present ordering, callback order and shutdown while pending.
+12. **Follow-up checks:** Single-threaded baseline queue; optional worker layer with explicit health/error propagation and bounded pending jobs.
+13. **RustChunk implementation mapping:** Embedded GPU queue-ordering test was inspected but not executed.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0391 — `crates/horizon-client-render/src/gfx/surface_setup.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d3eed158650d1c2fe1695001f296e301c1bdb43a`
+3. **Size:** 13181 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Selects an adapter that can present and configures a surface using supported formats, usages and present modes.
+6. **Dependencies / cross-references:** wgpu Adapter/SurfaceCapabilities/DeviceDescriptor, window size, output policy, device-lost callback and backend opening sequence.
+7. **Implementation / logic:** Rejects adapters without compatible formats, ranks presentation-capable adapters, requests feature sets and configures surface; distinguishes cannot-present from general failure and can retry without experimental ray queries.
+8. **Findings:** Adapter selection does not prove surface configuration succeeds. Requesting every reported limit/feature may be too aggressive on a constrained phone; request only baseline needs and add optional features incrementally.
+9. **RustChunk relevance:** Surface/device bootstrap is essential, but the complete desktop ranking and optional feature set are not.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Platform-specific, Reference; **Reason:** Rebuild minimal Android-first adapter/device/surface setup with capability negotiation and fallback.
+11. **Target-version implications:** Backend ranking, ray tracing, OIT, GPU culling and shader-pack capabilities are Starling extras; implement only target renderer features.
+12. **Follow-up checks:** Test no present support/format, zero-size surface, configure failure, missing features, low limits, resize/suspend/resume and device loss.
+13. **RustChunk implementation mapping:** Android bootstrap: select backend, request minimum device features/limits, choose compatible surface format, configure and fall back between Vulkan/GLES where supported.
+14. **Evidence required before adoption:** Static adapter-selection tests inspected; no adapter/device/window was opened.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0392 — `crates/horizon-client-render/src/gfx/terrain_model.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `72695de8eda098827529535c4140f3c7982321ea`
+3. **Size:** 2940 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Creates native-model terrain pipelines for solid, cutout and mipmapped-cutout rendering, using specialized vertex payload and shader constants.
+6. **Dependencies / cross-references:** wgpu pipeline descriptors, common terrain Vertex ABI, native-model shader entrypoints, frame color format and sprite constants.
+7. **Implementation / logic:** Builds three variants by changing alpha-cutoff and HDR-light constants; material-specific vertex interpretation reuses fields of the standard vertex record for additional model data.
+8. **Findings:** Compact payload reuse saves a new vertex layout but creates a hidden ABI contract between CPU mesh writer and shader; packing must match exactly.
+9. **RustChunk relevance:** Native-model pipeline is Starling-specific and optional; build Vanilla cube/model rendering separately first.
+10. **Decision:** Model formats, alpha cutoff, shader constants, sprite behavior and vertex payload are version-specific; reconstruct from 1.20.1 model pipeline.
+11. **Target-version implications:** Validate CPU/GPU vertex packing, alpha thresholds, mipmapped cutouts, color space, malformed model data and pipeline failure.
+12. **Follow-up checks:** Future material pipeline family from explicit 1.20.1 descriptors; avoid overloading vertex fields without documented ABI.
+13. **RustChunk implementation mapping:** Source read through EOF; no shader compilation or GPU pipeline creation occurred.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0393 — `crates/horizon-client-render/src/gfx/terrain_source.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `d61979c588320162fdcc21bb679dddddc9882075`
+3. **Size:** 5616 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Transforms shared terrain WGSL into a GLES-compatible shader by lowering constructs unsupported by the legacy GLES path.
+6. **Dependencies / cross-references:** Included terrain.wgsl and terrain_gles.wgsl.inc, shader parser/validator, emissive lookup data and backend selection.
+7. **Implementation / logic:** Vulkan borrows original WGSL unchanged; GLES rewrites nested uniform arrays to flat indexing, lowers an emissive lookup loop into texture access and replaces a source section from an include.
+8. **Findings:** Backend source lowering can preserve a canonical shader, but string rewriting depends on exact names/braces and can panic if upstream source structure changes.
+9. **RustChunk relevance:** Potentially useful only if RustChunk adopts GLES fallback; it should not define primary shader architecture.
+10. **Decision:** Terrain shader declarations/emissive registry/include are Starling 26.3-specific; third-party adaptation notices require provenance review.
+11. **Target-version implications:** Validate both variants with Naga; test CRLF/LF, changed function signatures, braces, entrypoints, binding collisions and real GLES visual parity.
+12. **Follow-up checks:** Canonical RustChunk WGSL plus explicit validated transform/generation steps; isolate GLES compatibility from Vulkan baseline.
+13. **RustChunk implementation mapping:** Embedded Naga validation tests were inspected but not run; no shader compiled on Vulkan/GLES.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0394 — `crates/horizon-client-render/src/gfx/upload.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `66a79065f8a4d6a03621daeeb98c92e62790cc2e`
+3. **Size:** 15670 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Uploads per-frame buffer and RGBA8 texture data through a reused wgpu staging belt rather than fresh allocations per queue write.
+6. **Dependencies / cross-references:** wgpu StagingBelt, CommandEncoder, target buffers/textures, copy alignment and submission completion/recall.
+7. **Implementation / logic:** Allocates aligned mapped staging slices, pads texture rows, records copies in encoder order, rounds oversized writes to power-of-two capacity and recalls buffers after submission.
+8. **Findings:** Staging reuse can eliminate allocation spikes, but oversized buffers remain at high-water capacity and need trim/budget policy. Texture row arithmetic and casts need checked bounds.
+9. **RustChunk relevance:** Strong reusable upload primitive for chunk meshes/textures after minimal renderer works.
+10. **Decision:** Texture formats, mip layout and sprite atlas must be rebuilt for Vanilla 1.20.1; wgpu API/backend must match selected dependency.
+11. **Target-version implications:** Test row padding/odd widths, zero dimensions, overflow, buffer alignment, overlapping write order, growing writes and retained-memory high-water.
+12. **Follow-up checks:** Bounded renderer upload queue/staging belt with configurable chunk size and high-water memory budget.
+13. **RustChunk implementation mapping:** Embedded GPU readback/reuse tests were inspected only; not run.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0395 — `crates/horizon-client-render/src/gfx/view.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `a62b1b9092ee13b79ef365ceca92d90254841a78`
+3. **Size:** 6060 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Defines frame camera view/projection and a bounded view set, including camera-relative projection and mirror-matrix helpers.
+6. **Dependencies / cross-references:** Camera yaw/pitch, projection parameters, pose transforms, glam matrices, frustum/culling and optional mirror view.
+7. **Implementation / logic:** Builds single screen view using game camera and reversed-Z projection; ViewSet tracks primary/culling views and helpers derive projection center and horizontal mirror transforms.
+8. **Findings:** Single-view separation is clean and can preserve legacy camera math. Projection inversion rejects non-normal determinant; callers still need finite/range checks for inputs.
+9. **RustChunk relevance:** Single camera abstraction applies to any renderer; VR/mirror support is optional.
+10. **Decision:** Camera FOV, pose/bobbing, projection depth convention and far distance must match 1.20.1; extra views are not required.
+11. **Target-version implications:** Compare new/legacy matrices, test pitch/FOV/aspect bounds, zero viewport, far-plane, mirror transform and singular matrices.
+12. **Follow-up checks:** RustChunk CameraState and ViewProjection shared by render/culling/selection; extend only when feature needs multi-view.
+13. **RustChunk implementation mapping:** Embedded math-equivalence tests were read but not executed.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0396 — `crates/horizon-client-render/src/gfx/view_sections.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `53c67deb237a40a892911e08de973d2d2b6d5a62`
+3. **Size:** 12640 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Collects resident terrain sections for each optional native world view and schedules their solid/translucent draws.
+6. **Dependencies / cross-references:** Resident section store, per-view frusta/cameras, native-render hook, culling state, translucent sorter, flat draw lists and GPU encoder.
+7. **Implementation / logic:** Requests/orders mod-created views, computes each view frustum, walks resident columns again, adjusts origins to frame camera, sorts unseen translucent sections and appends staged draw ranges.
+8. **Findings:** It avoids reusing the main camera's occlusion graph for portal/mirror views, but each extra view adds another visibility walk, sorting and draw budget.
+9. **RustChunk relevance:** Optional mod/portal feature, not required for first Vanilla renderer.
+10. **Decision:** Hook APIs, MAX_WORLD_VIEWS, clipping and native draw ordering are Horizon-specific, not Vanilla behavior.
+11. **Target-version implications:** Test view count, stale/reused IDs, parent order, camera outside frame world, clip plane, dimension mismatch, translucent sort and view removal.
+12. **Follow-up checks:** Later bounded multi-view scheduler over stable single-view visibility service.
+13. **RustChunk implementation mapping:** Embedded view/section tests were inspected; not executed.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0397 — `crates/horizon-client-render/src/gfx/world_primitives.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `cb41fd441bb8c480b17bccc7638adfb2d9f5b948`
+3. **Size:** 38458 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Buffers and draws mod-supplied world lines, quads, beams and text at defined render-level stages, with depth-tested and through-wall variants.
+6. **Dependencies / cross-references:** Native mod batches, terrain vertex/atlas format, world shader/light constants, wgpu vertex/index buffers, staging upload, reversed depth and stage order.
+7. **Implementation / logic:** Clamps stage-end counts monotonically to actual batch counts, packs quads/line instances into reusable high-water CPU/GPU buffers, refreshes atlas binding only when view changes and draws staged depth-tested/through-wall primitives and mod pipeline runs.
+8. **Findings:** Clamping stage ranges and dropping partial quads are defensive patterns. Mod batch sizes still need caps; high-water buffers retain memory and through-wall primitives intentionally bypass depth visibility.
+9. **RustChunk relevance:** Not part of Vanilla requirement; future mod/debug drawing layer only.
+10. **Decision:** Native callbacks, stage identifiers, atlas glyphs and shader ABI are Horizon-specific. Only generic batch validation can transfer.
+11. **Target-version implications:** Fuzz stage_ends, counts/overflow, partial quads, empty batch, atlas replacement, buffer growth, depth ordering, zero viewport and untrusted mod limits.
+12. **Follow-up checks:** Optional bounded debug/overlay primitive renderer isolated from Vanilla terrain pipeline.
+13. **RustChunk implementation mapping:** Embedded stage/range, reuse, atlas replacement and depth tests were inspected, not run.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0398 — `crates/horizon-client-render/src/gfx/world_views.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `0c04a9b033bff4943d0d126388f81922d3069901`
+3. **Size:** 22404 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Renders mod-defined world cameras into retained offscreen color/depth targets, supporting nested views, mirrors, clip planes and per-view terrain/entity passes.
+6. **Dependencies / cross-references:** Native WorldView API, frame camera/projection, section visibility, renderer globals, entity/block-entity pipelines, offscreen targets and wgpu encoder.
+7. **Implementation / logic:** Builds camera-relative matrices, converts clip plane into reversed-Z near-plane transform, flips winding for mirrors, retains targets by view ID and draws each view's sky/solid/entity/translucent content before reporting result to mod hook.
+8. **Findings:** View IDs/targets need reliable cleanup; every view multiplies render-target memory and geometry work. Clip-plane depth bias and mirrored winding are numerically sensitive.
+9. **RustChunk relevance:** Optional advanced view/portal support; unnecessary for first Vanilla launch.
+10. **Decision:** Native world-view callbacks and composition are Horizon-specific. Reversed-Z/camera rules must independently match 1.20.1.
+11. **Target-version implications:** Test nested ordering, removed/reused IDs, size/format changes, zero dimensions, mirror culling, clip plane, entity bias, dimension changes and target memory cap.
+12. **Follow-up checks:** Single camera/target baseline; later bounded ViewTargetPool only if a target feature needs secondary views.
+13. **RustChunk implementation mapping:** Embedded matrix/clip/mirror tests were inspected only; no GPU view rendered.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0399 — `crates/horizon-client-render/src/gpu_drivers.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `2113887c5b3f3928fd09e9fd50ec20f73013db5c`
+3. **Size:** 22454 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Manages optional Android ARM64 custom Vulkan driver packages: enumerates installs, validates manifests/libraries, extracts to app-private storage and falls back after startup failures.
+6. **Dependencies / cross-references:** Android arm64 target, ZIP parser, JSON metadata, private app storage, AArch64 ELF validation, libadrenotools and renderer startup/crash markers.
+7. **Implementation / logic:** Requires manifest/library pairing, validates plain .so names and ELF64 machine ID, caps extraction at 256 MiB and flat filenames, rejects duplicate basenames, revalidates installed library, tracks startup attempts and reverts to system driver after two failed starts.
+8. **Findings:** Private storage, path checks, ELF validation, duplicate rejection and decompression budget are good boundaries. Custom driver loading expands trusted computing base; minApi alone cannot guarantee GPU compatibility.
+9. **RustChunk relevance:** Not required and too risky for initial port; use system driver and Vulkan/GLES fallback first.
+10. **Decision:** Package schema, adrenotools hook and vendor policy are not Minecraft functionality; separate security/legal review required.
+11. **Target-version implications:** Threat-model hostile ZIP paths, duplicate overwrite, symlinks/enclosed names, decompression bombs, truncated ELF, fake GPU compatibility, crash loops and rollback.
+12. **Follow-up checks:** Do not expose third-party driver install in early milestones; if ever needed isolate verification/loading and require trusted provenance/compatibility checks.
+13. **RustChunk implementation mapping:** Static source inspection and embedded archive/ELF/crash-loop tests only; no packages were installed and no driver loaded.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC
+
+## 0400 — `crates/horizon-client-render/src/graphics.rs`
+
+1. **Source repository/ref:** rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976
+2. **Source SHA:** `481f8737a989126270fd84e6816e0efe6aea62b4`
+3. **Size:** 95785 bytes (pinned Git tree)
+4. **Coverage:** Complete UTF-8 source read through EOF in consecutive, non-overlapping ranges (maximum 400 logical lines per range); fetched blob SHA matched the frozen TSV and pinned recursive tree.
+5. **Purpose:** Defines Horizon's expanded graphics settings, persistence/migration, presets, mobile defaults, feature availability and output/shader-pack choices.
+6. **Dependencies / cross-references:** Vanilla-like game Settings, Horizon graphics file, preset tables, renderer capability reports, GPU culling/driver state, shader packs, mobile tier and output/HDR APIs.
+7. **Implementation / logic:** Parses/serializes a separate horizon-graphics.txt schema, supports aliases/migrations and numeric clamps, tracks renderer/HDR crash markers, derives effective settings from capabilities/resource packs and applies tier-based phone defaults for distance/FPS/clouds/workers/far detail.
+8. **Findings:** Separating extension settings from vanilla options and parsing defensively are useful. This is a broad 26.3 feature set; its mobile defaults cite Snapdragon 8 Gen 2 and cannot be assumed optimal for Galaxy A22.
+9. **RustChunk relevance:** Settings separation and conservative mobile tiering are adaptable; most options should be omitted until baseline is playable and profiled.
+10. **Decision:** Option names/defaults, presets, LOD, BlueMap, shader packs, HDR, frame generation, ray tracing and pack rules must be rebuilt for Minecraft 1.20.1.
+11. **Target-version implications:** Test malformed/unknown values, migration precedence, save/load, corrupt markers, old defaults, presets, target-device tiering, resource-pack interactions and numeric bounds.
+12. **Follow-up checks:** RustChunk settings: preserve vanilla options separately; add only minimal renderer controls with versioned stable schema after each feature exists.
+13. **RustChunk implementation mapping:** Extensive parse/migration/preset/mobile-default tests were inspected only, not executed. No Galaxy A22 profiling exists.
+14. **Evidence required before adoption:** High
+15. **Completion state:** COMPLETE_STATIC

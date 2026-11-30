@@ -150,3 +150,15 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - All 25 entries have 15 ordered fields, exact source paths, pinned SHA/byte size, explicit EOF coverage and COMPLETE_STATIC state.
 - Selection TSV statuses for 0351–0375 are COMPLETE_STATIC; 0376–0400 remain UNREVIEWED.
 - Independent read-back QA **PASS** after TSV header repair at `d7155ba30a4d55abb4511a37541196c908161e89`. Checkpoint 4 (0376–0400) is now the next authorized range.
+
+
+## Verified continuation snapshot — 2026-11-30, checkpoint 4 source records prepared
+
+- Active repository/branch: rustchunkedition-blip/RustChunk, audit/initial-review; parent HEAD before this write: 9a056889855e4315380e909ff1bee660bb9ec564. main was independently read as da9377fbbd1ba7207ed7077c5d29b0d595fa6469 and remains out of scope.
+- Source pin: rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976, pinned recursive tree 6acb102d50d80693b093ea955441659e2e438a09.
+- Grant 0301–0400: all 100 selected source files have been read completely. Checkpoints 0301–0325, 0326–0350 and 0351–0375 already passed read-back QA; checkpoint 0376–0400 source records are included in this write and awaiting independent read-back.
+- Cumulative Ledger: AUDIT_LEDGER_201_400.md continues the same 200-ID window and is expected to contain IDs 0201–0400 after this write. Do not create a new Ledger for IDs 0401–0500.
+- Selection TSV STARLING_REVIEW_SELECTION_0301_0400.tsv transitions IDs 0376–0400 to COMPLETE_STATIC; expected final grant state 100/100.
+- Checkpoint 4 patterns: range-aware binding identity, capability-driven surface setup, dense resident section indexing/column culling, bounded staging/readback and transactional surface configuration. Advanced mod views, HDR, GPU culling/flattening, driver injection and vendor-specific pipelines remain deferred.
+- Static review only. No tests, fuzzing, benchmarks, build, APK, install or Android device/gameplay run is claimed.
+- Do not inspect IDs 0401–0500 without a new explicit user grant. Keep main untouched; do not create branch protections/rulesets.
