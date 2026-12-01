@@ -377,3 +377,15 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Ledger is AUDIT_LEDGER_601_800.md. Only its first half 0601–0700 is authorized/populated; 0701–0800 remain unauthorized.
 - Four checkpoint results: 0601–0625 PASS; 0626–0650 PASS; 0651–0675 PASS; 0676–0700 content written, QA pending.
 - Main must remain da9377fbbd1ba7207ed7077c5d29b0d595fa6469. No tests/build/APK/install/device/gameplay claimed.
+
+## Master selection register consolidation and pre-1000 global QA — 2026-12-01
+
+- A pre-change backup branch was created: `backup/pre-master-register-20261201`, pointing exactly to the former `audit/initial-review` HEAD `80696b66cee44b1f1997d08aff6ada9303b136a4`. The active `main` branch was not touched.
+- The six former Markdown selection/register files and six per-grant TSV manifests were consolidated into one canonical file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains all six authorization histories, tranche-specific rationale and deterministic rules, all checkpoint boundaries/results, and one continuous 700-row TSV manifest. The 12 former files are superseded on the active branch; their exact pre-consolidation versions remain reachable from the backup branch.
+- Early global consistency check before IDs reach 1000: the pinned Starling tree is complete (12,916 entries; 11,727 blobs; 1,189 trees; `truncated:false`). The global selection manifest has exactly 700 sequential IDs (0001–0700), 700 unique paths, six columns per row, and 700 `COMPLETE_STATIC` statuses.
+- All 700 selected path/SHA/byte-size tuples match the pinned Starling source tree exactly. All 700 corresponding Ledger records are sequential across `AUDIT_LEDGER_1_200.md`, `AUDIT_LEDGER_201_400.md`, `AUDIT_LEDGER_401_600.md`, and `AUDIT_LEDGER_601_800.md`; each has exactly 15 ordered fields and matches the master manifest on ID, path, SHA, size, and completion state. Zero mismatches.
+- Ledger distribution: 200 records in 0001–0200; 200 in 0201–0400; 200 in 0401–0600; 100 in 0601–0800 (IDs 0601–0700 only). The unused IDs 0701–0800 remain absent from the final Ledger window.
+- The current detailed Index table for IDs 0601–0700 was independently cross-checked against the matching Ledger/manifest for path, SHA, byte size, decision, Ledger name, and `COMPLETE_STATIC` status; 100/100 matched. The master Register is the scope/authorization source of truth; Index and Ledger retain their separate review-evidence roles.
+- Scope boundary: no selection or Ledger records exist for IDs 0701–1000. They remain unauthorized and unreviewed; do not preselect or inspect source files in that range without a separate grant.
+- This was a documentation/consistency migration only. No new Starling source content was reviewed; no tests, builds, APK, install, device execution, or gameplay were performed.
+- `audit/initial-review` is the only branch changed by the migration. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.

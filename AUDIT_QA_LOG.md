@@ -965,3 +965,17 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Index:** all 100 canonical rows independently checked against manifest SHA and completion state.
 - **Result:** **PASS — exceptional 100-file authorization 0601–0700 complete.** The 200-ID ledger file covers 0601–0800 but 0701–0800 remain unreviewed and unauthorized.
 - No tests/build/APK/install/device/gameplay were run. This remains a source-only static audit.
+
+
+## 2026-12-01 — Master selection register consolidation and early global pre-1000 QA
+
+- **Pre-change HEAD:** `audit/initial-review` at `80696b66cee44b1f1997d08aff6ada9303b136a4`; `main` at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Backup:** created `backup/pre-master-register-20261201` from exactly `80696b66cee44b1f1997d08aff6ada9303b136a4` before modifying the working branch; the backup ref was independently read back.
+- **Consolidation:** merged six Markdown Register files and six per-grant TSV files into `STARLING_REVIEW_MASTER_REGISTER.md`. The new file preserves all six grant ranges, dates/tier, tranche rationales, deterministic selection rules, checkpoint boundaries/results, and one global TSV manifest of 700 rows. The prior 12 files are superseded on the active branch; their exact prior state remains reachable from the backup branch.
+- **Pinned source tree:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries (11,727 blobs, 1,189 trees), `truncated:false`.
+- **Global selection checks:** 700 rows, IDs 0001–0700 contiguous and unique; 700 unique source paths; identical six-column schema; all 700 statuses `COMPLETE_STATIC`. Every selected path, blob SHA, and byte size matches the pinned source tree. Zero missing paths, duplicate IDs/paths, or source tuple mismatches.
+- **Ledger cross-check:** 700 detailed records across four 200-ID windows (200 + 200 + 200 + 100). All IDs are contiguous and unique; every record has exactly 15 ordered fields; all ID/path/SHA/size/completion-state values match the global Register manifest. Zero discrepancies.
+- **Index cross-check:** its detailed 0601–0700 rows (100) match the corresponding Ledger/manifest on path, SHA, byte size, primary decision, Ledger filename, and `COMPLETE_STATIC` status. 100/100 match.
+- **Before ID 1000 boundary:** there are no selected rows or Ledger records for 0701–1000. IDs 0701–0800 are the unused half of `AUDIT_LEDGER_601_800.md`; 0801–1000 have no authorization, selection rows, or Ledger file.
+- **Result:** PASS for the early global documentation/integrity check. The check did not perform source-content review of any unauthorized path.
+- No tests/build/APK/install/device/gameplay were run. `main` remains unchanged; no Ruleset or Branch Protection settings were touched.

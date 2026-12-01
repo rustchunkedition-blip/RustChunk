@@ -117,24 +117,18 @@ Use qualifiers separately, where useful: Reference, Version-specific, Optional/f
 
 Every decision must have a reason tied to inspected evidence. An Index row and its Ledger record must agree on record ID, path, and primary decision.
 
-## 7. Index and Ledger organization
+## 7. Register, Index, and Ledger organization
 
-- `AUDIT_INDEX.md` is the canonical global list of source-review records actually created. A selected/unreviewed path is not a completed record.
-- `AUDIT_LEDGER_TEMPLATE.md` defines the exact 15-field schema; it is not evidence that any file has been reviewed.
-- The frozen path set and sequence for the first 200-file authorization are in `STARLING_REVIEW_SELECTION_0001_0200.tsv`; its rules and coverage controls are in `STARLING_SELECTION_REGISTER.md`.
-- The TSV's sequence positions are globally unique planned review IDs, not proof of review. For later authorizations, continue from the next unused ID after the prior authorization (here 0201–0300); never reset to 0001, skip, swap, reuse, or silently renumber a row.
-- **One Ledger per 200-record ID window, not per 100-file authorization.** Each Ledger covers one consecutive 200-ID range.
-- Canonical names follow the full 200-ID window: IDs 0001–0200 use `AUDIT_LEDGER_1_200.md`; IDs 0201–0400 use `AUDIT_LEDGER_201_400.md`; IDs 0401–0600 use `AUDIT_LEDGER_401_600.md`; continue the same pattern.
-- A user grant of 100 source files fills only the next 100 IDs in the active 200-record Ledger. The current grant covers 0201–0300, the first half of `AUDIT_LEDGER_201_400.md`.
-- The second half, IDs 0301–0400, may be reviewed only after the user explicitly grants a further 100 source files. That second 100-file grant completes the same `AUDIT_LEDGER_201_400.md`; it does not create a new Ledger.
-- After IDs 0201–0400 are complete, the next separately authorized 100-file grant starts IDs 0401–0500 in the new `AUDIT_LEDGER_401_600.md`. Do not create a new Ledger at ID 0301.
-- A 200-file grant fills one complete 200-ID Ledger; a 50-file grant fills only its explicitly authorized 50-ID segment. Never infer a later grant from a prior one.
-- Selection TSV/register files name and freeze each grant's authorized subset (for example, `STARLING_REVIEW_SELECTION_0201_0300.tsv`); they do not determine Ledger filename or capacity.
-- The Ledger filename always identifies the full 200-ID window, not the number of records currently present. The Index, selection TSV, Continuity and QA log report actual grant and completion state.
-- At every 25-file checkpoint, append to the same active 200-ID Ledger and update the relevant companion records. Do not create a separate Ledger for a 25-file checkpoint or 100-file grant.
-- Maximum capacity is 200 records per Ledger. Do not place records outside its named 200-ID window in that file.
-- Never mix raw Git tree order with a different selection order. For the first 200, the selection TSV's row order is definitive. For a later authorization, freeze a new explicit selected set and ordering rule before assigning IDs.
-- Paths outside the frozen authorization remain queued/unreviewed. Do not fetch or inspect them ahead of authorization.
+- `STARLING_REVIEW_MASTER_REGISTER.md` is the single canonical source for all user authorization history, per-grant selection rationale, and the global machine-readable selection manifest. It contains one continuous TSV block; never create a new Markdown Register or TSV file per grant.
+- Add a new authorization to the master Register only after the user explicitly grants it. Freeze its selected paths, group rule, sequence, source SHA, and byte size in the same global manifest. Append rows; never reset IDs, reorder earlier rows, reuse a path, silently replace a row, or infer the next authorization.
+- `AUDIT_INDEX.md` is the project review index for decisions, findings, and progress summaries. It does not replace the exact authorization/selection manifest or detailed source evidence.
+- `AUDIT_LEDGER_TEMPLATE.md` defines the exact 15-field source-review schema. Each reviewed source file receives exactly one Ledger record; a selected row or tree listing alone is not source-content review.
+- One Ledger per 200-record ID window, not per 100-file authorization. Each Ledger covers one consecutive 200-ID range.
+- Canonical Ledger windows: IDs 0001–0200 use `AUDIT_LEDGER_1_200.md`; 0201–0400 use `AUDIT_LEDGER_201_400.md`; 0401–0600 use `AUDIT_LEDGER_401_600.md`; 0601–0800 use `AUDIT_LEDGER_601_800.md`; continue the same pattern.
+- A 100-file grant fills only the next 100 IDs in the active 200-record Ledger. The second 100, if separately authorized, fills the remaining half of the same Ledger. Never infer a later grant from a prior one.
+- A 200-file grant fills one complete 200-ID Ledger; a 50-file grant fills only its explicitly authorized 50-ID segment. The Ledger filename always identifies the full 200-ID window, not the current count.
+- Every 25-file checkpoint updates the same active Ledger, the corresponding global Register manifest statuses, Index, QA Log, and Continuity. Do not create a separate Ledger for a checkpoint or grant.
+- Paths outside the exact frozen selection remain queued/unreviewed. Do not fetch or inspect them before explicit authorization.
 
 ## 8. QA discipline
 

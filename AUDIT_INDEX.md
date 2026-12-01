@@ -38,15 +38,13 @@ Rules:
 
 ## Ordering and selection
 
-The first global source-review selection is frozen in:
-- `STARLING_REVIEW_SELECTION_0001_0200.tsv` — 200 exact source paths, each with its blob SHA and byte size.
-- `STARLING_SELECTION_REGISTER.md` — selection rationale, group rules, full-inventory subtraction, and no-missing-line controls.
+All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the six grant histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0700. No per-grant Markdown Register or TSV files are active.
 
-Selection size: **200 of 11,727 blobs**. Remaining queue: **11,527 blobs**, retained in `STARLING_TREE_MANIFEST.tsv`. The selection is a focused Android build/startup/runtime tranche, not the first 200 paths in global lexical order. The TSV row order is the only authoritative order: group order first, then case-sensitive ordinal path order within each group.
+Current verified selection state: 700 contiguous IDs (0001–0700), 700 unique source paths, all `COMPLETE_STATIC`. Every path/SHA/byte-size tuple matches the immutable Starling source tree. The 700 records match the four 200-ID-window Ledgers; every Ledger record has exactly 15 ordered fields.
 
-Rows 0001–0200 are fixed sequence positions and stable record IDs. Rows 0001–0200 have complete static-review Ledger records; no selected row remains UNREVIEWED. A selected file cannot be skipped or replaced silently; any inaccessible or incomplete file becomes BLOCKED/INCOMPLETE and stops progression.
+The former six Markdown Register files and six TSV manifests are superseded by the master file. Their exact pre-consolidation state remains on `backup/pre-master-register-20261201` at commit `80696b66cee44b1f1997d08aff6ada9303b136a4`. Earlier event sections below may mention the old filenames because those names were accurate at the time; the historical event log is intentionally preserved.
 
-For text files, every logical line must be read exactly once through EOF; files over 400 lines use consecutive, non-overlapping chunks no larger than 400 lines, with the final chunk verified against EOF. A missing, duplicate, truncated, or unverified range is not complete. For binary files, record actual complete parser/renderer/playback coverage.
+Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. Rows 0701–1000 are not authorized or selected.
 
 ## Architecture discovery materials
 
