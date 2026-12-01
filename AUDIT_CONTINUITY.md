@@ -400,3 +400,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Append the 100 selection rows to the same `STARLING_REVIEW_MASTER_REGISTER.md` as `UNREVIEWED`. Do not create a new Register or TSV. Append all source evidence to the same `AUDIT_LEDGER_601_800.md`; no new Ledger.
 - Four checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800. Complete all 100; commit and independently read back at each 25-file boundary before continuing.
 - Current stage at freeze: 0/100 source files reviewed in this grant. IDs 0801+ remain unauthorized. No backup branch should be created before the 1000-ID milestone.
+## Exceptional authorization 0701–0800 — checkpoint 1 source review 0701–0725 (2026-12-01)
+
+- IDs 0701–0725: 25/25 selected sources were fetched at the pinned Starling commit, exact SHA matched the frozen master Register, and full content was read through EOF. Long files used contiguous, non-overlapping ranges no larger than 400 lines: 0704, 0709, 0710, 0711, 0718 and 0722.
+- Records 0701–0725 appended to `AUDIT_LEDGER_601_800.md`, each with all 15 ordered/populated fields. The master Register rows 0701–0725 are `COMPLETE_STATIC`; 0726–0800 remain `UNREVIEWED`.
+- The Index has 25 new canonical rows for IDs 0701–0725 in the same 200-ID Ledger window.
+- Findings carried forward: packed-quad helpers rely on caller-enforced matching slice lengths/corner bounds; minimap column scan excludes `min_y`; mipmap API trusts image dimension/pixel-count invariants and mip limits; mod animation parser does not enforce timestamp ordering/range; mod browser treats any version mismatch as an update; model pipeline has schema/identifier/slot-bound validation follow-ups.
+- Test-only sources 0701, 0703, 0704, 0706–0708, 0713, 0723–0724 were inspected but not executed. No tests/build/APK/install/device/gameplay were run.
+- Four-grant scope remains exactly 0701–0800; next checkpoint is 0726–0750 only after checkpoint 1 read-back QA PASS. No backup is due before the 1000-ID milestone; `main` remains unchanged.

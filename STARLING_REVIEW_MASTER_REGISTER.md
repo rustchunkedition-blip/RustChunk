@@ -25,7 +25,7 @@ This file records what the user authorized and which exact source blobs were sel
 | Recursive source tree | `6acb102d50d80693b093ea955441659e2e438a09` |
 | Source tree completeness | 12,916 entries: 11,727 blobs and 1,189 trees; `truncated=false` |
 | Current selected rows | 800, IDs 0001–0800 |
-| Current selected status | 700 `COMPLETE_STATIC`; 100 `UNREVIEWED` under active authorization |
+| Current selected status | 725 `COMPLETE_STATIC`; 75 `UNREVIEWED` under active authorization |
 | Unselected source blobs | 10,927 of 11,727 |
 
 Revalidate the immutable commit/tree before any future source selection. A selection row is a frozen metadata record, not proof by itself that the source was read.
@@ -50,7 +50,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0401–0500 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0501–0600 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0601–0700 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
-| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 0/100 reviewed; 4 checkpoints pending |
+| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 25/100 reviewed; checkpoint 1 content staged for QA, 3 pending |
 
 Checkpoint boundaries:
 
@@ -166,7 +166,7 @@ The following single global TSV block is the canonical, machine-readable sequenc
 
 ## Current authorization boundary
 
-Last completed authorization: 0601–0700. The active authorization is 0701–0800. IDs 0001–0700 are `COMPLETE_STATIC`; IDs 0701–0800 are frozen and initially `UNREVIEWED`.
+Last completed authorization: 0601–0700. The active authorization is 0701–0800. IDs 0001–0725 are `COMPLETE_STATIC`; IDs 0726–0800 remain `UNREVIEWED`.
 
 - 0701–0800: explicitly authorized Exceptional 100; active in `AUDIT_LEDGER_601_800.md`, with selection frozen and source review pending.
 - 0801–1000: no authorization, selection rows, or Ledger records.
@@ -881,31 +881,31 @@ sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
 0698	01-client-integration	12269	c19b0c06c3fac8813154cdfd7f7d59c24a4fc346	crates/horizon-client-render/src/mesher/mod_geometry_tests.rs	COMPLETE_STATIC
 0699	01-client-integration	15433	c75541e43a7b0f7dae3dc1cc3d2444a2ed6c1c92	crates/horizon-client-render/src/mesher/mod_tint.rs	COMPLETE_STATIC
 0700	01-client-integration	20134	e5ca9249d66b8b3efcc9405bf74c8e3bb2e97a6f	crates/horizon-client-render/src/mesher/mod_tint_tests.rs	COMPLETE_STATIC
-0701	01-client-integration	4939	ef3e24de459637679af4dd6b0d15cb9b81076373	crates/horizon-client-render/src/mesher/opaque_ice_tests.rs	UNREVIEWED
-0702	01-client-integration	16204	1b75e8e0b06a17e301400066a1f5c15d4117e1a2	crates/horizon-client-render/src/mesher/packed.rs	UNREVIEWED
-0703	01-client-integration	4142	353c05a806e6bed283356f28d01d9d388bcb08c3	crates/horizon-client-render/src/mesher/particle_tests.rs	UNREVIEWED
-0704	01-client-integration	23592	b118bd6554df98796f7acf4370b7a4bb425c73c8	crates/horizon-client-render/src/mesher/reuse_tests.rs	UNREVIEWED
-0705	01-client-integration	29915	42e0954715625405fcb201252fd9b0f1c1a3a147	crates/horizon-client-render/src/mesher/sides.rs	UNREVIEWED
-0706	01-client-integration	10375	a5db3e9e128d41e587c3ddc034501c0554958626	crates/horizon-client-render/src/mesher/source_tests.rs	UNREVIEWED
-0707	01-client-integration	14978	1a732fa7be14f373701e3784a71d68a16f7b26a9	crates/horizon-client-render/src/mesher/tint_tests.rs	UNREVIEWED
-0708	01-client-integration	11915	101406666db2f06558d85a8209b7f5f85d8b1e02	crates/horizon-client-render/src/mesher/visibility_tests.rs	UNREVIEWED
-0709	01-client-integration	22986	b76b11ecc7e28d61c2c86e077bd79b638b401ea4	crates/horizon-client-render/src/minimap.rs	UNREVIEWED
-0710	01-client-integration	16341	e1220d8ce8221bc4ad372a37b1f75a1d23ecef5e	crates/horizon-client-render/src/mipmap.rs	UNREVIEWED
-0711	01-client-integration	21601	e7786a22f1560bd7142656d40d9b124e7358cbc0	crates/horizon-client-render/src/mod_animations.rs	UNREVIEWED
-0712	01-client-integration	4883	d0ba8897ff23d778e739a52abc671cf56db82674	crates/horizon-client-render/src/mod_block_state_models.rs	UNREVIEWED
-0713	01-client-integration	10609	14feda6ac5d809e9f03dcccf50bc96115093ec34	crates/horizon-client-render/src/mod_block_state_models_tests.rs	UNREVIEWED
-0714	01-client-integration	6191	6ff82d6eb76f7c64f08d8a88c56cbcf767dee734	crates/horizon-client-render/src/mod_browser.rs	UNREVIEWED
-0715	01-client-integration	9520	140946d6e7a22b969f11cf2b7237bd91ef40417e	crates/horizon-client-render/src/mod_chunk_tickets.rs	UNREVIEWED
-0716	01-client-integration	100	6dae27b91e9c48f634a8177f002d2bd3f36f9a07	crates/horizon-client-render/src/mod_list.rs	UNREVIEWED
-0717	01-client-integration	8603	35a4820ac6b258cecb8ce1ab4ba0ba1d04b1e40a	crates/horizon-client-render/src/mod_model_loaders.rs	UNREVIEWED
-0718	01-client-integration	22201	8d211d600ed8c96f8250c483366b4faf6ea59b64	crates/horizon-client-render/src/mod_pipelines.rs	UNREVIEWED
-0719	01-client-integration	9106	777a56929b0bd6f028511ead0e180079efa42366	crates/horizon-client-render/src/mod_sprite_sources.rs	UNREVIEWED
-0720	01-client-integration	13778	918573a47e27703f29fcded0ea66075e4527365b	crates/horizon-client-render/src/model_library.rs	UNREVIEWED
-0721	01-client-integration	11865	c2749b5cd5f2706d8c254ff3347d52709d593b35	crates/horizon-client-render/src/models.rs	UNREVIEWED
-0722	01-client-integration	43165	5f8698ffa1636e7347a726040ed17f40a66a3eca	crates/horizon-client-render/src/models/catalog.rs	UNREVIEWED
-0723	01-client-integration	4233	d44fd182adff2cdd747daffd3dc3bc4c15d1f061	crates/horizon-client-render/src/models/catalog/bounds_tests.rs	UNREVIEWED
-0724	01-client-integration	9361	0400fce8133b48fec1be2f20404f5f7a328bbe71	crates/horizon-client-render/src/models/catalog/standalone_tests.rs	UNREVIEWED
-0725	01-client-integration	5881	4d0e18c6d51ca5e8ebc2afcaca0f15e63cb1f3cf	crates/horizon-client-render/src/models/cube.rs	UNREVIEWED
+0701	01-client-integration	4939	ef3e24de459637679af4dd6b0d15cb9b81076373	crates/horizon-client-render/src/mesher/opaque_ice_tests.rs	COMPLETE_STATIC
+0702	01-client-integration	16204	1b75e8e0b06a17e301400066a1f5c15d4117e1a2	crates/horizon-client-render/src/mesher/packed.rs	COMPLETE_STATIC
+0703	01-client-integration	4142	353c05a806e6bed283356f28d01d9d388bcb08c3	crates/horizon-client-render/src/mesher/particle_tests.rs	COMPLETE_STATIC
+0704	01-client-integration	23592	b118bd6554df98796f7acf4370b7a4bb425c73c8	crates/horizon-client-render/src/mesher/reuse_tests.rs	COMPLETE_STATIC
+0705	01-client-integration	29915	42e0954715625405fcb201252fd9b0f1c1a3a147	crates/horizon-client-render/src/mesher/sides.rs	COMPLETE_STATIC
+0706	01-client-integration	10375	a5db3e9e128d41e587c3ddc034501c0554958626	crates/horizon-client-render/src/mesher/source_tests.rs	COMPLETE_STATIC
+0707	01-client-integration	14978	1a732fa7be14f373701e3784a71d68a16f7b26a9	crates/horizon-client-render/src/mesher/tint_tests.rs	COMPLETE_STATIC
+0708	01-client-integration	11915	101406666db2f06558d85a8209b7f5f85d8b1e02	crates/horizon-client-render/src/mesher/visibility_tests.rs	COMPLETE_STATIC
+0709	01-client-integration	22986	b76b11ecc7e28d61c2c86e077bd79b638b401ea4	crates/horizon-client-render/src/minimap.rs	COMPLETE_STATIC
+0710	01-client-integration	16341	e1220d8ce8221bc4ad372a37b1f75a1d23ecef5e	crates/horizon-client-render/src/mipmap.rs	COMPLETE_STATIC
+0711	01-client-integration	21601	e7786a22f1560bd7142656d40d9b124e7358cbc0	crates/horizon-client-render/src/mod_animations.rs	COMPLETE_STATIC
+0712	01-client-integration	4883	d0ba8897ff23d778e739a52abc671cf56db82674	crates/horizon-client-render/src/mod_block_state_models.rs	COMPLETE_STATIC
+0713	01-client-integration	10609	14feda6ac5d809e9f03dcccf50bc96115093ec34	crates/horizon-client-render/src/mod_block_state_models_tests.rs	COMPLETE_STATIC
+0714	01-client-integration	6191	6ff82d6eb76f7c64f08d8a88c56cbcf767dee734	crates/horizon-client-render/src/mod_browser.rs	COMPLETE_STATIC
+0715	01-client-integration	9520	140946d6e7a22b969f11cf2b7237bd91ef40417e	crates/horizon-client-render/src/mod_chunk_tickets.rs	COMPLETE_STATIC
+0716	01-client-integration	100	6dae27b91e9c48f634a8177f002d2bd3f36f9a07	crates/horizon-client-render/src/mod_list.rs	COMPLETE_STATIC
+0717	01-client-integration	8603	35a4820ac6b258cecb8ce1ab4ba0ba1d04b1e40a	crates/horizon-client-render/src/mod_model_loaders.rs	COMPLETE_STATIC
+0718	01-client-integration	22201	8d211d600ed8c96f8250c483366b4faf6ea59b64	crates/horizon-client-render/src/mod_pipelines.rs	COMPLETE_STATIC
+0719	01-client-integration	9106	777a56929b0bd6f028511ead0e180079efa42366	crates/horizon-client-render/src/mod_sprite_sources.rs	COMPLETE_STATIC
+0720	01-client-integration	13778	918573a47e27703f29fcded0ea66075e4527365b	crates/horizon-client-render/src/model_library.rs	COMPLETE_STATIC
+0721	01-client-integration	11865	c2749b5cd5f2706d8c254ff3347d52709d593b35	crates/horizon-client-render/src/models.rs	COMPLETE_STATIC
+0722	01-client-integration	43165	5f8698ffa1636e7347a726040ed17f40a66a3eca	crates/horizon-client-render/src/models/catalog.rs	COMPLETE_STATIC
+0723	01-client-integration	4233	d44fd182adff2cdd747daffd3dc3bc4c15d1f061	crates/horizon-client-render/src/models/catalog/bounds_tests.rs	COMPLETE_STATIC
+0724	01-client-integration	9361	0400fce8133b48fec1be2f20404f5f7a328bbe71	crates/horizon-client-render/src/models/catalog/standalone_tests.rs	COMPLETE_STATIC
+0725	01-client-integration	5881	4d0e18c6d51ca5e8ebc2afcaca0f15e63cb1f3cf	crates/horizon-client-render/src/models/cube.rs	COMPLETE_STATIC
 0726	01-client-integration	58723	56745d863f8a724b023593865c59e59e357bc9f1	crates/horizon-client-render/src/mods_screen.rs	UNREVIEWED
 0727	01-client-integration	511	b5ef2f9392b81a58ac7b1743b0134cc2a1a63a6d	crates/horizon-client-render/src/monitor.rs	UNREVIEWED
 0728	01-client-integration	28214	2905795057aaeeaac5eda6999fa8fd2ef3dabe5f	crates/horizon-client-render/src/multiline_edit.rs	UNREVIEWED

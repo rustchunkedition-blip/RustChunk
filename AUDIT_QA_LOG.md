@@ -991,3 +991,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Artifacts:** append 100 `UNREVIEWED` rows and grant rationale to the existing `STARLING_REVIEW_MASTER_REGISTER.md`; continue in `AUDIT_LEDGER_601_800.md`; do not create grant-specific Register/TSV/Ledger files.
 - **Checkpoints:** 0701–0725, 0726–0750, 0751–0775, 0776–0800. Scope freeze is not source review; at freeze 0/100 records are complete.
 - **Boundary:** 0801 onward remains unauthorized. No backup branch was created. `main` remains unchanged.
+
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 1 source review content staged (0701–0725)
+
+- **Branch guard:** parent `695a037d461a91ca914631decd3ad0e1d27b3f4c`; main guard `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Source coverage:** 25/25 files IDs 0701–0725 fully fetched and read through EOF; all fetched SHA values match the frozen master Register. Long files used contiguous non-overlapping ranges <=400 lines.
+- **Artifacts staged:** 25 15-field Ledger records appended to `AUDIT_LEDGER_601_800.md`; master Register rows 0701–0725 marked `COMPLETE_STATIC`; 25 Index rows added. IDs 0726–0800 stay `UNREVIEWED`.
+- **Technical follow-ups:** packed quad helper slice/corner invariants; minimap lower height bound; mipmap dimensions/pixel length/mip count validation; animation timestamp ordering/range semantics; mod browser version comparison; model schema and slot bounds. These are static observations and validation requirements, not reproduced runtime faults.
+- **Tests:** source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were performed.
+- **Status:** content commit created; independent read-back QA pending. Do not start checkpoint 2 until independent verification passes.
+- No backup ref created; backup cadence is only completed 1000-ID milestones. Main unchanged.
