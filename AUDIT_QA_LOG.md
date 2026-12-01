@@ -1056,3 +1056,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Source coverage:** 25/25 selected sources were fetched and read through EOF at the pinned Starling source commit; SHA and exact byte-size triples match the frozen source manifest/tree. Long sources were read in consecutive, non-overlapping chunks <=400 lines.
 - **Result:** PASS — checkpoint 3 read-back QA. Continue with checkpoint 4, IDs 0776–0800, under the existing Exceptional 100-file authorization.
 - Static review only; no tests/build/APK/install/device/gameplay. No backup before the completed 1000-ID milestone.
+
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 4 read-back QA PASS (0776–0800)
+
+- **Content commit:** `cc17bfa5cac2484a23f6fcc3732a8eb679ef51b9`; parent `18afe14ddeff090671a73bded367e7cd1236be85`.
+- **Branch guard:** `audit/initial-review` pointed to the content commit before this QA commit. `main` independently reads `da9377fbbd1ba7207ed7077c5d29b0d595fa6469` and remains unchanged.
+- **Master Register:** 800 rows, IDs 0001–0800 contiguous and unique; grant 0701–0800 now has 100 COMPLETE_STATIC and 0 UNREVIEWED.
+- **Ledger:** 200 sequential records 0601–0800 in the single `AUDIT_LEDGER_601_800.md`; all 25 records 0776–0800 have exactly 15 ordered, populated fields. Each record's ID/path/source SHA/byte size/COMPLETE_STATIC state matches the Master Register.
+- **Index:** all 25 rows 0776–0800 exist and match Master Register path, SHA, byte size, primary decision and completion state.
+- **Source coverage:** 25/25 files were fetched in full and read through EOF at `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; every source SHA and exact UTF-8 byte size matches the frozen Master Register and pinned source tree. Long files were re-read in consecutive, non-overlapping chunks <=400 lines: 0781 (407), 0782 (686), 0786 (2,620), 0790 (421), 0793 (1,836), 0794 (793), 0798 (1,575), 0800 (1,021).
+- **Result:** PASS — checkpoint 4 read-back QA. Exceptional authorization 0701–0800 is fully complete (100/100), with all four 25-record checkpoints passing.
+- Static review only; source test modules were inspected but not executed. No tests/build/APK/install/device/gameplay were run. No backup before the completed 1000-ID milestone.

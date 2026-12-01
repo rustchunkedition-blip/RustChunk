@@ -453,3 +453,12 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - **Findings:** optional Polytone model/post-chain, PvP/HUD extras, profiling and ray-tracing code excluded; particle spawn/tick, POI cache, RNG, Android IME, vanilla post effects, screen widgets/overlays and sculk identified for adaptation or target-version rewrite. Current 26.3 contracts are not accepted as 1.20.1 parity evidence.
 - **Static review only:** source test modules were inspected but not executed. No tests/build/APK/install/device/gameplay were run.
 - **Next gate:** independently read back all 25 Ledger entries (15 ordered fields), Master Register metadata/status and Index rows; only then mark checkpoint 4 PASS. No backup before the full 1000-ID milestone; `main` must remain unchanged.
+
+
+## Exceptional authorization 0701–0800 — checkpoint 4 read-back QA PASS (0776–0800)
+
+- Content commit `cc17bfa5cac2484a23f6fcc3732a8eb679ef51b9`, parent `18afe14ddeff090671a73bded367e7cd1236be85`; independent QA is recorded in this separate follow-up commit.
+- Verified all 25 new Ledger records 0776–0800: exactly 15 ordered/populated fields each; ID/path/SHA/byte size/completion match the Master Register. All 25 Index rows match path/SHA/size/decision/state.
+- Master Register has 800 contiguous unique rows; IDs 0701–0800 are all COMPLETE_STATIC. Ledger has 200 sequential entries 0601–0800.
+- All four checkpoints 0701–0725, 0726–0750, 0751–0775 and 0776–0800 are PASS. The Exceptional 100-file authorization is complete.
+- `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No backup ref until the 1000-ID milestone is fully reviewed and independently verified.
