@@ -1045,3 +1045,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Findings:** resource pack layering/cache/import can inform 1.20.1 but format and Android filesystem semantics need rebuilding; Modrinth, Polytone, OptiFine, PBR and mod particle callbacks remain optional; core particle registry/options/lifecycle must be rewritten for exact 1.20.1; explosion/collision structures may inform target implementation after parity checks.
 - **Tests:** source tests were inspected but not executed. No tests/build/APK/install/device/gameplay were run.
 - **Status:** content commit created; independent read-back QA pending. Do not start checkpoint 4 before PASS. No backup ref created; backup cadence remains completed 1000-ID milestones only.
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 3 read-back QA PASS (0751–0775)
+
+- **Content commit:** `bf7d8134146095732c1b9f038cf3d59bfcda31c7`; parent `7903a4558a486a45822c655ff8fa16ede4afe0ac`.
+- **Branch guard:** `audit/initial-review` pointed to the content commit before this QA commit; `main` independently reads `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Master Register:** 800 rows retained, IDs 0001–0800 contiguous and unique; grant 0701–0800 has 75 COMPLETE_STATIC (0701–0775) and 25 UNREVIEWED (0776–0800).
+- **Ledger:** 175 sequential records 0601–0775 in `AUDIT_LEDGER_601_800.md`; all 25 records 0751–0775 have exactly 15 ordered, populated fields and their ID/path/source SHA/byte size/COMPLETE_STATIC values match the Master Register.
+- **Index:** exactly 25 new rows 0751–0775; IDs, paths, source SHAs, byte sizes, primary decisions, Ledger filename and completion state match the Master Register/Ledger.
+- **Source coverage:** 25/25 selected sources were fetched and read through EOF at the pinned Starling source commit; SHA and exact byte-size triples match the frozen source manifest/tree. Long sources were read in consecutive, non-overlapping chunks <=400 lines.
+- **Result:** PASS — checkpoint 3 read-back QA. Continue with checkpoint 4, IDs 0776–0800, under the existing Exceptional 100-file authorization.
+- Static review only; no tests/build/APK/install/device/gameplay. No backup before the completed 1000-ID milestone.

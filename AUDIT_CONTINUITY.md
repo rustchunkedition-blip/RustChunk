@@ -435,3 +435,10 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Findings: resource-pack stack/cache/import architecture is useful but needs 1.20.1 format parity and Android-safe atomic cache/import behavior; online Modrinth, Polytone/OptiFine, pack-format hooks, PBR maps and mod particle groups are optional extensions; core particles require a 1.20.1 registry/protocol/RNG rewrite; particle collision/explosion structures may be adapted after target parity; the combined particle options model explicitly includes post-1.20.1 fields.
 - Source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were run.
 - Checkpoint 3 content commit pending independent read-back QA. Next checkpoint 0776–0800 may begin only after PASS. No backup before the 1000-ID milestone; main unchanged.
+
+## Exceptional authorization 0701–0800 — checkpoint 3 read-back QA PASS (0751–0775)
+
+- Content commit `bf7d8134146095732c1b9f038cf3d59bfcda31c7`, parent `7903a4558a486a45822c655ff8fa16ede4afe0ac`; QA is recorded in a separate follow-up commit.
+- Independent read-back verified all 25 Ledger records 0751–0775: exactly 15 ordered/populated fields each, matching Master Register ID/path/SHA/byte size/status. All 25 Index rows match the same metadata and primary decisions.
+- Master Register remains 800 contiguous unique rows; grant 0701–0800 is 75 COMPLETE_STATIC / 25 UNREVIEWED. Ledger contains 175 sequential records 0601–0775.
+- Checkpoint 3 PASS. Proceed with checkpoint 4, IDs 0776–0800, within the existing authorization. No backup before ID 1000; `main` remains unchanged.
