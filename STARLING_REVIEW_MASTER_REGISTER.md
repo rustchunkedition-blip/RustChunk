@@ -9,7 +9,7 @@ This is the only active Register/selection manifest for Starling source review. 
 
 This file records what the user authorized and which exact source blobs were selected. It does **not** substitute for source review evidence or review findings:
 - `AUDIT_INDEX.md`: project review index, decisions, findings, and checkpoint status.
-- `AUDIT_LEDGER_1_200.md`, `AUDIT_LEDGER_201_400.md`, `AUDIT_LEDGER_401_600.md`, `AUDIT_LEDGER_601_800.md`: detailed 15-field source-review evidence, one file per 200-ID window.
+- `AUDIT_LEDGER_1_200.md`, `AUDIT_LEDGER_201_400.md`, `AUDIT_LEDGER_401_600.md`, `AUDIT_LEDGER_601_800.md`, `AUDIT_LEDGER_801_1000.md`: detailed 15-field source-review evidence, one file per 200-ID window.
 - `AUDIT_QA_LOG.md`: append-only checkpoint and independent read-back QA history.
 - `AUDIT_PROTOCOL.md`: operating rules and review method.
 

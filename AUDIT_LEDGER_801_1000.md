@@ -8,7 +8,7 @@ RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-
 
 This is the single cumulative Ledger for the full 200-ID window 0801–1000. The current user authorization covers only IDs 0801–0900 (the first 100-ID half). IDs 0901–1000 are not authorized and must not be fetched or inspected until a separate explicit grant is issued.
 
-At the initial freeze, IDs 0801–0900 are selected in the Master Register as `UNREVIEWED`. No source contents have yet been reviewed for this window. Add exactly one fully populated 15-field record per authorized source, in ID order, only after fetching the pinned blob, validating its exact SHA and byte size, and reading through EOF (or using the approved evidence method for a non-text file). The four current checkpoints are 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Each checkpoint must be committed, read back and independently QA-verified before continuing.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. Current verified progress: IDs 0801–0850 have 50 complete source-review records below (25 each for checkpoints 0801–0825 and 0826–0850); IDs 0851–0900 remain selected but `UNREVIEWED`. Add exactly one fully populated 15-field record per remaining authorized source, in ID order, only after validating the pinned blob path, SHA and byte size and reading through EOF. The four checkpoints are 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Each checkpoint must be committed, read back and independently QA-verified before continuing.
 
 The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records.
 
