@@ -1,8 +1,8 @@
 # RustChunk — Source Review Ledger (IDs 0601–0800)
 
-This is the single cumulative 200-record Ledger for IDs 0601–0800. The active exceptional authorization currently covers only IDs 0601–0700. IDs 0701–0800 must not be inspected or recorded until separately authorized.
+This is the single cumulative 200-record Ledger for IDs 0601–0800. The 0601–0700 exceptional grant is complete. A new exceptional 100-file authorization for IDs 0701–0800 is active; only its frozen source paths may be reviewed.
 
-No source-review records are present at scope freeze. Add one 15-field record only after its source is actually fetched, verified and reviewed through EOF or under the applicable binary-inspection rule.
+The first 100 records (0601–0700) are complete. Append records 0701–0800 to this same 200-ID window only after each source is fetched at the pinned commit, SHA/size verified, and fully reviewed. Each new record must contain exactly 15 ordered, populated fields.
 
 ## 0601 — `crates/horizon-client-render/src/gfx/pack_uniforms.rs`
 

@@ -492,3 +492,12 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 | 0700 | `crates/horizon-client-render/src/mesher/mod_tint_tests.rs` | `e5ca9249d66b8b3efcc9405bf74c8e3bb2e97a6f` | 20,134 | Unnecessary | Test-only, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
 
 Key concerns: LOD kept tiles nominal 512 MiB budget does not account for all heap overhead; global lock serializes disk cache; append bake storage may grow; direct BlockTintSource callback lacks same panic containment as biome resolver; invalid state/tint-layer ranges need validation; fluid-water corner parity is not fully exact. LOD, HDR, menu blur, ray query and mod/JEI paths remain outside the first Vanilla startup path. All source metadata matches pinned tree. Static review only; no tests/build/APK/device execution.
+
+## Seventh authorization — Exceptional 100 (IDs 0701–0800; scope frozen 2026-12-01)
+
+- User explicitly authorized exactly 100 additional source files, IDs 0701–0800.
+- Selection continues the same immutable Starling source pin and prior deterministic case-sensitive ordinal path sequence under `crates/horizon-client-render/src/**`, after subtracting the first 700 frozen source paths.
+- 160 blobs remained unselected in the subtree after ID 0700; the next 100 are frozen in `STARLING_REVIEW_MASTER_REGISTER.md` as `UNREVIEWED` before source review.
+- File types: 91 Rust source/test files and 9 WGSL shader files. No binary assets are in this tranche.
+- Detailed records append to `AUDIT_LEDGER_601_800.md`; four checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800.
+- Scope freeze is not source review. At registration: 0/100 source records complete; 0701–0800 are authorized; 0801 onward remains unauthorized.

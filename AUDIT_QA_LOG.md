@@ -979,3 +979,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Before ID 1000 boundary:** there are no selected rows or Ledger records for 0701–1000. IDs 0701–0800 are the unused half of `AUDIT_LEDGER_601_800.md`; 0801–1000 have no authorization, selection rows, or Ledger file.
 - **Result:** PASS for the early global documentation/integrity check. The check did not perform source-content review of any unauthorized path.
 - No tests/build/APK/install/device/gameplay were run. `main` remains unchanged; no Ruleset or Branch Protection settings were touched.
+
+
+## 2026-12-01 — Exceptional authorization 0701–0800 scope freeze and backup-policy correction
+
+- **User grant:** explicitly authorized exactly 100 additional source files, IDs 0701–0800, Exceptional tier.
+- **Backup-policy correction:** the temporary `backup/pre-master-register-20261201` branch was deleted by the user; GitHub ref lookup returned 404. Do not recreate it. Future backup refs are due only after fully completed and independently verified 1,000-ID milestones (1000, 2000, ...); no backup at 700 or other intermediate checkpoints.
+- **Pre-write branch guard:** `audit/initial-review` HEAD `c1e0fb5166a0ea1dbb0350e1617a03ad461c07d0`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source pin/tree:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12,916 entries, `truncated:false`.
+- **Selection:** the previous 700 paths are excluded. There were 160 unselected blobs remaining under `crates/horizon-client-render/src/**`; the next 100 by case-sensitive ordinal path order are frozen as IDs 0701–0800. Type distribution: 91 `.rs`, 9 `.wgsl`. Each path/SHA/exact byte size is taken from the pinned tree.
+- **Artifacts:** append 100 `UNREVIEWED` rows and grant rationale to the existing `STARLING_REVIEW_MASTER_REGISTER.md`; continue in `AUDIT_LEDGER_601_800.md`; do not create grant-specific Register/TSV/Ledger files.
+- **Checkpoints:** 0701–0725, 0726–0750, 0751–0775, 0776–0800. Scope freeze is not source review; at freeze 0/100 records are complete.
+- **Boundary:** 0801 onward remains unauthorized. No backup branch was created. `main` remains unchanged.

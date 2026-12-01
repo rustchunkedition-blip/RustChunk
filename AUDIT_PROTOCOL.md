@@ -190,6 +190,13 @@ After every commit:
 
 Never force-push. Never write to \`main\` to work around a permission error. Never write to the Old repository or pinned Starling source.
 
+
+## Milestone backup cadence — user decision (2026-12-01)
+
+- Create a Git backup only at completed 1,000-ID milestones: 1000, 2000, 3000, and so on.
+- Do not create backup branches/tags at ordinary checkpoint boundaries, at 700, or at individual grant boundaries between multiples of 1,000.
+- At a 1,000-ID milestone, first complete the authorized source review and all relevant checkpoint read-backs, reconcile Register/Index/Ledgers/QA/Continuity, and verify exact branch HEAD. Then create one milestone backup from that verified HEAD and read back the backup ref.
+- At 0701–0800 and all other pre-1000 work, no backup is authorized or required. `main` remains unchanged.
 ## 11. Public repository, security, and licensing
 
 The new RustChunk repository is public. Never commit:

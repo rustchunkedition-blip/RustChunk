@@ -389,3 +389,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Scope boundary: no selection or Ledger records exist for IDs 0701–1000. They remain unauthorized and unreviewed; do not preselect or inspect source files in that range without a separate grant.
 - This was a documentation/consistency migration only. No new Starling source content was reviewed; no tests, builds, APK, install, device execution, or gameplay were performed.
 - `audit/initial-review` is the only branch changed by the migration. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+
+## Correction: backup policy and new Exceptional authorization 0701–0800 — 2026-12-01
+
+- User correction: no backup was requested at 0700. The prior temporary branch `backup/pre-master-register-20261201` has been deleted by the user; GitHub ref lookup returned 404. Do not recreate it.
+- Permanent backup cadence: only at completed 1,000-ID milestones (1000, 2000, 3000, ...). No backup at 700 or between milestones. At each milestone, first finish and independently QA all authorized work, then create/read-back a milestone backup from the verified HEAD. `main` remains untouched.
+- User explicitly authorized the next Exceptional 100-file tranche: IDs 0701–0800. Working branch starts at `c1e0fb5166a0ea1dbb0350e1617a03ad461c07d0`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin remains `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`, tree `6acb102d50d80693b093ea955441659e2e438a09` (12,916 entries, complete and untruncated).
+- 700 previous selection rows are contiguous/unique. In `crates/horizon-client-render/src/**`, 160 unselected blobs remained. IDs 0701–0800 freeze the next 100 by case-sensitive ordinal path order after subtracting all prior 700; 91 `.rs`, 9 `.wgsl`; all path/SHA/size triples come from the pinned tree.
+- Append the 100 selection rows to the same `STARLING_REVIEW_MASTER_REGISTER.md` as `UNREVIEWED`. Do not create a new Register or TSV. Append all source evidence to the same `AUDIT_LEDGER_601_800.md`; no new Ledger.
+- Four checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800. Complete all 100; commit and independently read back at each 25-file boundary before continuing.
+- Current stage at freeze: 0/100 source files reviewed in this grant. IDs 0801+ remain unauthorized. No backup branch should be created before the 1000-ID milestone.
