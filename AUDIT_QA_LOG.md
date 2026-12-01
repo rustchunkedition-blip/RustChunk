@@ -1081,3 +1081,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Backup:** no backup at 800 or 900. The only permitted backup point is after ID 1000 is fully reviewed, reconciled and independently QA-verified. The GitHub lookup currently returns no refs under `heads/backup/`.
 - **Scope-freeze status:** 0/100 source contents reviewed. This is an administrative scope freeze, not a source-review checkpoint PASS. Source review begins only after this commit and its independent read-back pass.
 
+
+## 2026-12-01 — 0801–0900 administrative freeze read-back QA PASS
+
+- **Scope-freeze commit:** `187fd4105af84c8820fcf820cdc1402b1f9a34dd`, parent `c99a4ac1f4bf5719253bf479c815a2b3047df644`; the audit branch points to this exact commit after read-back.
+- **Documents:** all six expected paths were read back from the branch: `AUDIT_PROTOCOL.md`, `AUDIT_CONTINUITY.md`, `STARLING_REVIEW_MASTER_REGISTER.md`, `AUDIT_INDEX.md`, `AUDIT_QA_LOG.md`, and new `AUDIT_LEDGER_801_1000.md`. Commit diff contains exactly those six paths.
+- **Master Register:** 900 sequential unique rows 0001–0900; 800 `COMPLETE_STATIC`, 100 `UNREVIEWED`. The prior 0701–0800 authorization is accurately marked complete.
+- **New selection:** all IDs 0801–0900 are unique and sequential; path/SHA/byte-size for all 100 were independently compared to the pinned Starling recursive tree; 0 mismatches. All 100 remain `UNREVIEWED`.
+- **Ledger window:** `AUDIT_LEDGER_801_1000.md` exists and is initially empty of source records; IDs 0901–1000 remain unselected and unauthorized.
+- **Safety checks:** `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; no backup ref exists under `heads/backup/`; no ruleset or branch-protection change was made.
+- **Notion:** the RustChunk memory page was appended with this 0801–0900 authorization, selection rule, checkpoint plan, Ledger window and 1000-ID backup policy; the page was fetched again and the appended section was present (last edited `2026-12-01T18:39:03.381Z`).
+- **Result:** PASS — repository documents, selected source metadata, branch guard and external Notion memory are synchronized. This is administrative QA only; no source content in IDs 0801–0900 was reviewed by this checkpoint.
