@@ -904,3 +904,453 @@ No source-review records are present at scope freeze. Add one 15-field record on
 14. **Evidence required before adoption:** Overlay use cases, mobile layout captures and isolated input/navigation tests.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0651 — `crates/horizon-client-render/src/hud_kit/fit.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `361fdb3567fcb1d7de0aa282552b8747a12d2bd5`
+3. **Size:** 11,772 bytes
+4. **Coverage:** Single complete read through EOF (292 lines).
+5. **Purpose:** Fits and wraps text for Horizon overlays, including ellipsizing and fitting text to a circular region.
+6. **Dependencies / cross-references:** HudAtlas font metrics; bidi visual string helper; styled text; overlay consumers.
+7. **Implementation / logic:** Uses a fast glyph-advance path for plain LTR text and a shaped-width path for bidi/styled text; provides word wrapping and circle chord/room geometry.
+8. **Findings:** Width depends on font and bidi shaping. Combining marks/grapheme clusters are not treated as indivisible user-perceived characters; non-finite and negative geometry inputs are not normalized at every entry point. The full translation-corpus equivalence test is ignored and was not run.
+9. **RustChunk relevance:** Useful for Horizon-style menus/overlays, not required for Vanilla startup.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-only, Font/bidi-coupled, Geometry-input; Reason: text fitting and circle layout are reusable UI techniques, but font and bidi contracts must be recreated against RustChunk 1.20.1 text handling.
+11. **Target-version implications:** Do not replace Minecraft's own screen clipping/scrolling; keep only for approved custom overlays.
+12. **Follow-up checks:** Test grapheme clusters, combining marks, RTL mixed with formatting codes, non-finite widths, long text and exact font rounding.
+13. **RustChunk implementation mapping:** Optional custom HUD/settings text-layout helper, isolated from vanilla screen rendering.
+14. **Evidence required before adoption:** Translation-corpus equivalence, width-bound property tests and multi-script GUI captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0652 — `crates/horizon-client-render/src/hud_kit/hint.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1cfc6c9c6bde434a8a6d3a1d3892ed87b052b93d`
+3. **Size:** 15,584 bytes
+4. **Coverage:** Ranges 1–200 and 201–405; contiguous through EOF (405 lines).
+5. **Purpose:** Measures, fits and draws controller glyph prompts and captions for Horizon notices, guide rows and split-screen prompts.
+6. **Dependencies / cross-references:** pad_glyph; HudAtlas/HudBatch; text fitting; plate drawing; controller glyph resolution.
+7. **Implementation / logic:** Defines leading/trailing glyph placement, caption colors/shadows, spacing looks, fitting and plated drawing; retains glyphs while ellipsizing caption; exports plain-text labels for keyboard hints.
+8. **Findings:** If glyph art alone exceeds available width, row can remain wider than requested width because glyphs are deliberately retained. Output depends on glyph lookup and font metrics. Migration tests were inspected but not run.
+9. **RustChunk relevance:** Could support Android touch/controller guidance later; not a prerequisite for Vanilla rendering.
+10. **Decision:** Primary: Adaptable; Qualifiers: Optional-overlay, Gamepad/UI, Atlas-coupled; Reason: prompt measurement/drawing is useful, but Horizon theme, glyph API and screen layouts are not part of Vanilla core.
+11. **Target-version implications:** Keep separate from native HUD and use only after RustChunk input glyphs and Android touch hints are decided.
+12. **Follow-up checks:** Check narrow portrait layouts, absent glyphs, glyph-only overflow, RTL caption alignment, scale changes and controller selection.
+13. **RustChunk implementation mapping:** Future custom controller/touch hint component.
+14. **Evidence required before adoption:** UI layout fixtures on tall Android aspect ratios, glyph atlas coverage and input-mode tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0653 — `crates/horizon-client-render/src/hud_kit/icon.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6a559ab1ac5046eabb71cc64032a4449f7d67997`
+3. **Size:** 8,908 bytes
+4. **Coverage:** Single complete read through EOF (255 lines).
+5. **Purpose:** Draws GUI icons from atlas sprites, controller glyphs, item models or player face through a game-provided painter.
+6. **Dependencies / cross-references:** HudAtlas sprites; pad glyphs; IconPainter implemented by gameplay for items and player skins; HudBatch alpha.
+7. **Implementation / logic:** Preserves aspect ratio inside a square; routes item/face rendering through a trait so renderer code avoids gameplay dependency; missing sprites or unavailable painters draw nothing; applies alpha to newly added vertices.
+8. **Findings:** Sprite namespace and missing-sprite behavior depend on atlas construction. Return boolean reflects painter/sprite presence, not successful GPU submission.
+9. **RustChunk relevance:** Reusable UI abstraction if RustChunk creates custom screens; not a game-start prerequisite.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-abstraction, Gameplay-trait-boundary, Atlas-coupled; Reason: separation of render-only icons from game-owned item/skin drawing is sound, while identifiers/layout need adaptation.
+11. **Target-version implications:** Do not import into initial Vanilla startup path.
+12. **Follow-up checks:** Test missing atlas key, painter failure after writing vertices, empty batches, alpha edge values, invalid aspect dimensions and player skin lifecycle.
+13. **RustChunk implementation mapping:** Potential custom UI icon service with RustChunk-owned item/skin painter.
+14. **Evidence required before adoption:** Resource pack aliases, painter contract tests and GPU alpha/scale captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0654 — `crates/horizon-client-render/src/hud_kit/motion.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ad2a3a9fa17da296cb121ac255df60c7553de5f8`
+3. **Size:** 8,527 bytes
+4. **Coverage:** Single complete read through EOF (227 lines).
+5. **Purpose:** Provides deterministic time-based easing helpers for Horizon overlay transitions.
+6. **Dependencies / cross-references:** Instant/Duration; Horizon theme curves/durations; per-frame Clock supplied by callers.
+7. **Implementation / logic:** Implements cubic-bezier easing by binary-searching curve parameter, tween progress, still-clock settling, fade/scale/slide/flash and shortest-path angle turn.
+8. **Findings:** Curve control points are accepted without validation; CSS cubic-bezier x monotonicity and y overshoot assumptions are unchecked. Instant makes it a local UI utility, not simulation/game time. Tests inspected, not run.
+9. **RustChunk relevance:** Custom UI polish only; base game loop should not depend on it.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-animation, Theme-coupled, Time-source; Reason: pure tween functions are portable, but clocks/curves must match RustChunk pause and frame semantics.
+11. **Target-version implications:** Use only for optional interface animation after input and frame timing are stable.
+12. **Follow-up checks:** Test malformed control points, zero duration, pre-start timestamps, pause/resume, replay determinism, angle wrap and long frame stalls.
+13. **RustChunk implementation mapping:** Optional UI tween helper separate from game tick/world simulation.
+14. **Evidence required before adoption:** Curve property tests, deterministic replay fixtures and pause/resume interaction tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0655 — `crates/horizon-client-render/src/hud_kit/plate.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0cf860cc817bd55e1ff63f9e0f630ccab7e239c9`
+3. **Size:** 2,485 bytes
+4. **Coverage:** Single complete read through EOF (70 lines).
+5. **Purpose:** Draws reusable background plates for Horizon custom overlays using notice and translucent backing styles.
+6. **Dependencies / cross-references:** HudAtlas/HudBatch; RGBA packing; GUI area supplied by overlay callers.
+7. **Implementation / logic:** Defines two plate variants and draws fill plus optional one-pixel inner border.
+8. **Findings:** Colors and geometry are simple, but rectangle dimensions are accepted as caller inputs and are not clipped or validated. Explicitly serves Horizon overlays rather than vanilla display lists.
+9. **RustChunk relevance:** Could be reused for a custom settings/help UI, not game logic.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-only, Theme-specific; Reason: reusable panel drawing is straightforward but colors and spacing should follow RustChunk's own interface design.
+11. **Target-version implications:** Exclude from core Vanilla rendering; optional after custom UI approved.
+12. **Follow-up checks:** Validate empty/negative areas, fractional GUI scaling, edge overlap at one-pixel dimensions and contrast in dark/light modes.
+13. **RustChunk implementation mapping:** Optional common panel/plate renderer for custom Android UI.
+14. **Evidence required before adoption:** Pixel fixtures at supported GUI scales and accessibility contrast review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0656 — `crates/horizon-client-render/src/hud_kit/room.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9a47742b4a48d59fd3cf92c7552d6a9ff3b7ac43`
+3. **Size:** 6,180 bytes
+4. **Coverage:** Single complete read through EOF (169 lines).
+5. **Purpose:** Calculates free HUD overlay space around boss bars at top and status rows around hotbar at bottom.
+6. **Dependencies / cross-references:** boss bar layout helper; gameplay Game::hud_room; overlay layout callers.
+7. **Implementation / logic:** Stores typed keep-outs, calculates top/bottom extents and supplies usable view or position below boss bars with a two-pixel gap.
+8. **Findings:** Only positive width/height is checked before storing keep-outs; NaN, infinity, negative origins or off-viewport rectangles can distort layout. Assumes caller passes same GUI size used for drawing.
+9. **RustChunk relevance:** Could help avoid collisions on small Android screens, but does not affect Vanilla core HUD placement.
+10. **Decision:** Primary: Adaptable; Qualifiers: HUD-layout, Caller-invariant, UI-only; Reason: keep-out placement is useful but needs robust bounds and target HUD measurements.
+11. **Target-version implications:** Rebuild around RustChunk 1.20.1 HUD geometry only if custom overlays are planned.
+12. **Follow-up checks:** Test finite bounds, offscreen/overlapping keep-outs, multiple boss bars, safe areas, portrait ratios and status rows.
+13. **RustChunk implementation mapping:** Optional custom-overlay layout service.
+14. **Evidence required before adoption:** Property tests over random keep-out rectangles and screenshots on short/tall mobile displays.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0657 — `crates/horizon-client-render/src/hud_kit/shapes.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `eb977959b89a0c7a8d7a3c002c8b5c92400a673a`
+3. **Size:** 17,974 bytes
+4. **Coverage:** Ranges 1–200 and 201–467; contiguous through EOF (467 lines).
+5. **Purpose:** Adds triangles, fans, arcs, rings, discs, gradients and vertex-range transforms to HUD batch.
+6. **Dependencies / cross-references:** HudBatch/HudVertex; white atlas texel; six-vertex primitive convention; radial dial/overlay consumers.
+7. **Implementation / logic:** Generates primitives as six-vertex units; splits arcs by edge step and maximum segment cap; interpolates gradient stops and modifies alpha/translation for vertices after a supplied index.
+8. **Findings:** Gradient stop ordering/fractions and finite radii/angles are not validated. Radii round/clamp nonnegative, but invalid inner/outer relationships may yield no geometry. Six-vertex shape layout must match batch clipping/blend routines. Tests not run.
+9. **RustChunk relevance:** Useful for optional radial menus/custom overlays, not required for gameplay rendering.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-geometry, Vertex-layout-coupled; Reason: procedural shape generation is reusable, but batch ABI and visual scale belong to RustChunk.
+11. **Target-version implications:** Keep separate from terrain/entity geometry; custom HUD utility only if needed.
+12. **Follow-up checks:** Fuzz NaN/infinite stops, unordered gradient fractions, negative/reversed radii, huge spans, segment cap, empty stops and invalid vertex offsets.
+13. **RustChunk implementation mapping:** Optional UI-only geometry extension to RustChunk HUD batch.
+14. **Evidence required before adoption:** Vertex-count invariants, gradient numeric tests and GPU pixel fixtures at multiple GUI scales.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0658 — `crates/horizon-client-render/src/hud_kit/tabs.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d802467786ce41f518d25a066d699d88e069dbf9`
+3. **Size:** 25,320 bytes
+4. **Coverage:** Ranges 1–200, 201–400 and 401–625; contiguous through EOF (625 lines).
+5. **Purpose:** Measures and paints collapsed page selectors and horizontally scrolling/fading tab strips for Horizon settings and radial-dial pages.
+6. **Dependencies / cross-references:** HudAtlas/HudBatch; text fitting; menu theme palette; UI screen supplies names, selected index and scroll offset.
+7. **Implementation / logic:** Builds collapsed label with arrows and pips; calculates tab widths and fade by distance; selects collapsed mode when row cannot fit; clips tab drawing to area.
+8. **Findings:** Selected-index clamping handles empty/out-of-range names; layout trusts finite GUI geometry and scroll offsets. Text widths, palette and tab caps reflect Horizon design. Click/navigation is left to caller.
+9. **RustChunk relevance:** Potential future settings navigation pattern, not a first-launch requirement.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-navigation, Theme-coupled, Caller-input; Reason: layout and clipping are portable, but interaction, theme and screen dimensions need RustChunk design.
+11. **Target-version implications:** Do not import as an app-wide navigation framework; optional widget after base settings screen exists.
+12. **Follow-up checks:** Test empty names, extreme indices, non-finite area/scroll, one/two tabs, narrow widths, translation expansion and controller focus.
+13. **RustChunk implementation mapping:** Optional settings-page strip or radial-dial header.
+14. **Evidence required before adoption:** Localized UI screenshots and keyboard/controller/touch interaction tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0659 — `crates/horizon-client-render/src/hud_overlays.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `bc68006c3b28bb14db3cd490f01e1d63a3a2f5c0`
+3. **Size:** 58,340 bytes
+4. **Coverage:** Ranges 1–400, 401–800, 801–1200, 1201–1600 and 1601–1728; contiguous through EOF (1,728 lines).
+5. **Purpose:** Builds HUD overlay draw commands for effects, titles/action bar, selected item name, boss bars, jump bar, scoreboard, item decorations, vignette/camera overlays, sleep and sound subtitles.
+6. **Dependencies / cross-references:** Font/Text; HUD draw primitives; potions/effects and scoreboard models; player/camera/sound listener state; vanilla HUD render hooks.
+7. **Implementation / logic:** Separates overlay state inputs from draw generation; implements stable Java-like sorts for effects/scoreboard; calculates fading titles and selected-item highlights, boss bar layout, camera overlays and subtitle locations/directional captions.
+8. **Findings:** Mod-facing boss color/overlay ordinals index arrays without range checks and can panic on invalid external values. Spyglass divides by min viewport dimension, requiring nonzero viewport. Subtitle brightness divides by notification-time multiplier, requiring positive caller validation. Some geometry arithmetic assumes normal GUI bounds.
+9. **RustChunk relevance:** HUD overlays are gameplay-visible but this 26.3/NeoForge implementation must not be copied as 1.20.1 truth.
+10. **Decision:** Primary: Rewrite required; Qualifiers: Gameplay-HUD, Version-specific, Mod-input-sensitive; Reason: overlay categories transfer, but state models, timing, ordering and APIs must be recovered from Minecraft 1.20.1.
+11. **Target-version implications:** Wait for 1.20.1 HUD source map and RustChunk GUI draw model.
+12. **Follow-up checks:** Validate boss ordinal ranges, zero viewport, subtitle multiplier, NaN progress/brightness, extreme scoreboard strings, mod callbacks, subtitle expiry and effect ordering.
+13. **RustChunk implementation mapping:** Roadmap for implementing 1.20.1 HUD overlays in isolated modules.
+14. **Evidence required before adoption:** 1.20.1 behavior reference, deterministic draw-command fixtures, malformed mod-input tests and mobile GUI captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0660 — `crates/horizon-client-render/src/inventory_effects.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ec42fae5d24be4b98fad732237d40671fc7ab308`
+3. **Size:** 11,642 bytes
+4. **Coverage:** Single complete read through EOF (345 lines).
+5. **Purpose:** Lays out and paints active potion-effect panels beside inventory screens, including compact icons and hover tooltips.
+6. **Dependencies / cross-references:** EffectInstance/potion definitions; HUD atlas and batch; text translation/width; effect ordering; brewing tick-duration formatter.
+7. **Implementation / logic:** Calculates available right-side space; hides below 32 GUI px, switches to compact below 120; sorts effects; builds translated names/levels/durations; draws sliced background, icon, clipped text and tooltips.
+8. **Findings:** Inventory origin/effect count are caller inputs; vertical spacing compresses when crowded and panels can overlap intentionally. Tick rate and translated width affect layout. No GUI execution.
+9. **RustChunk relevance:** Inventory effects are recognizable gameplay UI but can follow player/world startup.
+10. **Decision:** Primary: Adaptable; Qualifiers: Inventory-HUD, Localization, Version-specific; Reason: compact panel layout and tooltip policy are reusable, but potion data and 1.20.1 screen dimensions need parity.
+11. **Target-version implications:** Defer until inventory GUI works; do not make renderer initialization depend on it.
+12. **Follow-up checks:** Test narrow widths, recipe-book shift, many effects, long translations, amplifier boundaries, infinite duration and invalid tick rates.
+13. **RustChunk implementation mapping:** Future inventory-side potion effect panel.
+14. **Evidence required before adoption:** 1.20.1 inventory fixtures, translated UI screenshots and panel overlap/tooltip tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0661 — `crates/horizon-client-render/src/java_text.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `47a35372999b5bdc5841c06cbd840c16e24ad6d7`
+3. **Size:** 15,372 bytes
+4. **Coverage:** Single complete read through EOF (450 lines).
+5. **Purpose:** Implements Gson-like JSON escaping, lenient JSON parsing, Java integer/double conversions and strict parsing of string lists.
+6. **Dependencies / cross-references:** horizon_core Java number compatibility; options/config consumers; string and JSON compatibility layer.
+7. **Implementation / logic:** Escapes HTML-sensitive characters and controls; parses comments, single-quoted strings, arrays, objects and lenient literals; models arrays/scalars; parses strict nullable string lists.
+8. **Findings:** Three correctness risks: parse_lenient skips trailing-content validation when parsed value is Json::Null, so null followed by junk may pass; strict-list parser returns immediately after null or closing bracket without checking end-of-input; Unicode \uXXXX decoding replaces each UTF-16 surrogate code unit independently, so valid surrogate pairs become replacement characters. Object parse validates but discards contents into unit Object.
+9. **RustChunk relevance:** Legacy options/resource parsing compatibility can be critical; errors may silently accept malformed config or corrupt international text.
+10. **Decision:** Primary: Rewrite required; Qualifiers: Compatibility-critical, Parser-correctness, Unicode; Reason: current implementation has observable strictness and surrogate-pair risks that must be corrected against exact Java/Gson behavior.
+11. **Target-version implications:** Do not adopt directly; map exact 1.20.1 Gson/JsonReader behavior and caller expectations first.
+12. **Follow-up checks:** Add negative tests for null x, [] x, [a] x; valid/invalid surrogate pairs; lone surrogates; object nesting; trailing commas; huge exponents and malformed escapes.
+13. **RustChunk implementation mapping:** Dedicated Java/Gson compatibility parser with clear syntax-validation versus object-materialization behavior.
+14. **Evidence required before adoption:** Reference Java/Gson differential corpus, Unicode vectors, strict trailing-input tests and malformed-options recovery tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0662 — `crates/horizon-client-render/src/jei_recipes/LICENSE.txt`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ec2d94f07d3c3772386e0bd018c56861c92ff53b`
+3. **Size:** 1,076 bytes
+4. **Coverage:** Complete text read through EOF (1,076 bytes).
+5. **Purpose:** License notice accompanying JEI recipe GUI image assets.
+6. **Dependencies / cross-references:** MIT License text; copyright notice names mezz and years 2014–2015.
+7. **Implementation / logic:** Grants permission to use/modify/distribute/sublicense/sell subject to retaining copyright and permission notice; includes as-is warranty/liability disclaimer.
+8. **Findings:** File gives no URL, repository or individual image provenance. Record only the notice present; do not infer each image's author/source beyond the notice scope.
+9. **RustChunk relevance:** Licensing is a necessary gate before copying these images into RustChunk.
+10. **Decision:** Primary: Adaptable; Qualifiers: License-notice, Provenance-limited; Reason: included MIT notice is permissive if applicable, but provenance and notice propagation must be verified before redistributing assets.
+11. **Target-version implications:** Retain notice with any copied substantial portion if applicable scope is confirmed; do not strip attribution.
+12. **Follow-up checks:** Trace original asset source/history, confirm notice applies to all listed files and preserve MIT notice in distribution.
+13. **RustChunk implementation mapping:** Retain license notice beside a future recipe UI asset package only after provenance verification.
+14. **Evidence required before adoption:** Upstream origin evidence, commit history, license coverage and final distribution notice audit.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0663 — `crates/horizon-client-render/src/jei_recipes/button_disabled_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1e36ce40e03150a6fb2a5f4a7b7abbc538b958dd`
+3. **Size:** 200 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 20×20 px, 200 bytes.
+5. **Purpose:** Disabled-state button background for JEI recipe GUI.
+6. **Dependencies / cross-references:** JEI recipe screen button state; PNG alpha/color pixels.
+7. **Implementation / logic:** Small dark/low-contrast square button surface, visibly distinct from enabled/highlight variants.
+8. **Findings:** No embedded text. Exact per-image provenance is not individually identified by the notice.
+9. **RustChunk relevance:** Only useful if JEI/recipe browsing is ported.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, License-check; Reason: small button art can be reused only with verified licensing and matching recipe UI.
+11. **Target-version implications:** Not needed for Vanilla-first launch.
+12. **Follow-up checks:** Confirm license coverage and nine-slice/stretch behavior in consumer.
+13. **RustChunk implementation mapping:** Optional disabled button texture for recipe-browser screen.
+14. **Evidence required before adoption:** Original provenance, consumer UV/layout and Android density screenshots.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0664 — `crates/horizon-client-render/src/jei_recipes/button_enabled_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f9849151553dcf7c4794ce78913ee6b6e3b0b5e0`
+3. **Size:** 276 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 20×20 px, 276 bytes.
+5. **Purpose:** Enabled-state button background for JEI recipe GUI.
+6. **Dependencies / cross-references:** JEI recipe screen button state; PNG alpha/color pixels.
+7. **Implementation / logic:** Small light-gray square surface used as enabled variant.
+8. **Findings:** Pure UI art; exact source not stated separately.
+9. **RustChunk relevance:** Only useful with a later recipe-browser UI.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, License-check; Reason: enabled-state texture is reusable if licensing and screen contract are verified.
+11. **Target-version implications:** Not required for first Vanilla launch.
+12. **Follow-up checks:** Check hover/focus precedence, tint behavior, scaling and MIT notice scope.
+13. **RustChunk implementation mapping:** Optional enabled button texture for recipe UI.
+14. **Evidence required before adoption:** Original provenance and pixel-level UI state fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0665 — `crates/horizon-client-render/src/jei_recipes/button_highlight_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `59fbf1025eca727953650ac58e97d8c4d7747c67`
+3. **Size:** 284 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 20×20 px, 284 bytes.
+5. **Purpose:** Highlighted/hover button background for JEI recipe GUI.
+6. **Dependencies / cross-references:** JEI recipe UI hover/focus state; PNG alpha/color pixels.
+7. **Implementation / logic:** Small square surface with brighter border/contrast than disabled/enabled states.
+8. **Findings:** Hover is desktop-style; Android touch focus may need separate pressed/focus policy. Exact provenance is not stated individually.
+9. **RustChunk relevance:** Useful only if JEI recipe UI is ported.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Input-state; Reason: highlight texture is portable UI art but interaction state/licensing need revalidation.
+11. **Target-version implications:** Exclude from initial playable baseline.
+12. **Follow-up checks:** Compare hover vs keyboard focus vs touch pressed states; inspect scaling/alpha on mobile.
+13. **RustChunk implementation mapping:** Optional active/focus button texture.
+14. **Evidence required before adoption:** Touch/controller interaction spec, provenance and visual fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0666 — `crates/horizon-client-render/src/jei_recipes/config_button.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cf3b3e54b8f33260581d498d74b87412f785bb1e`
+3. **Size:** 169 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 16×16 px, 169 bytes.
+5. **Purpose:** Small configuration button icon for recipe GUI.
+6. **Dependencies / cross-references:** JEI config entry point; PNG sprite/atlas sampling.
+7. **Implementation / logic:** Compact square with centered wrench/tool-style symbol.
+8. **Findings:** No embedded text; precise origin not individually identified.
+9. **RustChunk relevance:** Only relevant with custom recipe browser/settings integration.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, License-check; Reason: icon could be substituted or redrawn in later recipe UI, subject to provenance.
+11. **Target-version implications:** Not necessary to start Minecraft.
+12. **Follow-up checks:** Verify target density, disabled tint and whether 1.20.1 recipe UI uses same action.
+13. **RustChunk implementation mapping:** Optional recipe-viewer settings icon.
+14. **Evidence required before adoption:** Original provenance and mobile-size legibility checks.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0667 — `crates/horizon-client-render/src/jei_recipes/icons/arrow_next_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2cf2ce251661cbf7c6c9decddf422653e50b9a96`
+3. **Size:** 113 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 9×7 px, 113 bytes.
+5. **Purpose:** Next-page navigation arrow for recipe lists.
+6. **Dependencies / cross-references:** JEI pagination controls; PNG icon and button state.
+7. **Implementation / logic:** Very small right-pointing arrow glyph.
+8. **Findings:** Low-resolution raster may blur if scaled; no text/animation.
+9. **RustChunk relevance:** Only useful in a recipe browser or paged list.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Low-resolution; Reason: simple navigation symbol is easy to adapt or redraw for mobile.
+11. **Target-version implications:** Not a world-render dependency.
+12. **Follow-up checks:** Check filtering and tap-target size around glyph.
+13. **RustChunk implementation mapping:** Optional next-page icon, likely better redrawn as vector at Android scale.
+14. **Evidence required before adoption:** Mobile tap-target/contrast fixture and licensing provenance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0668 — `crates/horizon-client-render/src/jei_recipes/icons/arrow_previous_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `be4a8a66431e4d0b6aad9a131e06ebbdb12f6fad`
+3. **Size:** 107 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 9×7 px, 107 bytes.
+5. **Purpose:** Previous-page navigation arrow for recipe lists.
+6. **Dependencies / cross-references:** JEI pagination controls; PNG icon and button state.
+7. **Implementation / logic:** Very small left-pointing arrow mirroring next-page arrow.
+8. **Findings:** Low-resolution raster; no embedded text. Origin not individually identified.
+9. **RustChunk relevance:** Only useful in paginated recipe UI.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Low-resolution; Reason: navigation cue is reusable but may be clearer as vector on mobile.
+11. **Target-version implications:** Not required for first startup.
+12. **Follow-up checks:** Verify mirror symmetry, filtering and surrounding tap target.
+13. **RustChunk implementation mapping:** Optional previous-page icon.
+14. **Evidence required before adoption:** Mobile density screenshots and provenance check.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0669 — `crates/horizon-client-render/src/jei_recipes/icons/list_badge.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `268e3bd7b146bfb6eb3fb8c43d5f994a495354cc`
+3. **Size:** 90 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 9×9 px, 90 bytes.
+5. **Purpose:** List-view badge/icon for recipe GUI navigation.
+6. **Dependencies / cross-references:** JEI list mode or recipe collection control; PNG sprite.
+7. **Implementation / logic:** Small square showing three horizontal list-like strokes.
+8. **Findings:** Very small raster marks; clarity depends on scale/contrast.
+9. **RustChunk relevance:** Only relevant to later recipe browsing.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Low-resolution; Reason: common list symbol is easily redrawn for higher-density mobile UI.
+11. **Target-version implications:** Not needed for Vanilla playability.
+12. **Follow-up checks:** Check tint, contrast and whether list mode exists in target UI.
+13. **RustChunk implementation mapping:** Optional list-mode icon.
+14. **Evidence required before adoption:** Android density fixture and provenance/license check.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0670 — `crates/horizon-client-render/src/jei_recipes/ingredient_list_slot_background_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5efbd42887bcfb8a5626da2b14f009e728f81b07`
+3. **Size:** 103 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 18×18 px, 103 bytes.
+5. **Purpose:** Background for ingredient slot in recipe ingredient list.
+6. **Dependencies / cross-references:** JEI ingredient list slot layout; PNG nine-slice/tiled consumer.
+7. **Implementation / logic:** Small square slot background with dark-gray surface and lighter top/left edge.
+8. **Findings:** Likely relies on repeated/stretch sampling; exact consumer slicing is not specified in asset.
+9. **RustChunk relevance:** Only relevant to optional recipe UI.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Nine-slice-contract; Reason: slot background is reusable if texture slicing and state contract are verified.
+11. **Target-version implications:** Not necessary for initial Vanilla milestone.
+12. **Follow-up checks:** Trace UV/stretch behavior, selected/hover states and recipe UI scale.
+13. **RustChunk implementation mapping:** Optional ingredient slot texture.
+14. **Evidence required before adoption:** Consumer UV source, atlas packing behavior and device screenshot.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0671 — `crates/horizon-client-render/src/jei_recipes/interactive_ingredient_tooltip_background.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `814a80740a2f6114b92b0d2418ed9cdf4c089a9e`
+3. **Size:** 147 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 64×64 px, 147 bytes.
+5. **Purpose:** Background tile for interactive ingredient tooltips.
+6. **Dependencies / cross-references:** JEI tooltip rendering; repeated/tiled background; PNG alpha.
+7. **Implementation / logic:** Square light-gray tile with darker outline/border appearance.
+8. **Findings:** Tile/edge repetition cannot be determined from pixels alone; no embedded text.
+9. **RustChunk relevance:** Recipe tooltips are optional UI and can be postponed.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Tiling-contract; Reason: background tile is reusable only with verified nine-slice/tile semantics and licensing.
+11. **Target-version implications:** Not part of world rendering/startup.
+12. **Follow-up checks:** Inspect consumer for edge/corner preservation, tooltip alpha, contrast and scaling.
+13. **RustChunk implementation mapping:** Optional interactive tooltip background.
+14. **Evidence required before adoption:** Consumer UV mapping and screenshot fixtures with long tooltips.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0672 — `crates/horizon-client-render/src/jei_recipes/recipe_preview_background_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ec3be629e6ee8f89f89585a762b1278a2fe98f0b`
+3. **Size:** 172 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 64×64 px, 172 bytes.
+5. **Purpose:** Background tile for recipe preview panels.
+6. **Dependencies / cross-references:** JEI recipe preview UI; repeated background and panel sizing.
+7. **Implementation / logic:** Square tile with light center and dark/contrasting border pattern.
+8. **Findings:** Border repetition may be intended for panel resizing; file alone does not establish exact nine-slice cuts.
+9. **RustChunk relevance:** Optional recipe preview UI only.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Nine-slice-contract; Reason: panel background can be retained if slicing and license coverage are confirmed.
+11. **Target-version implications:** Not required for first game launch.
+12. **Follow-up checks:** Check center stretch, corners, border thickness, alpha and accessibility contrast.
+13. **RustChunk implementation mapping:** Optional recipe preview panel background.
+14. **Evidence required before adoption:** Consumer UV/slice values, target-resolution screenshots and license provenance.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0673 — `crates/horizon-client-render/src/jei_recipes/scrollbar_background_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `37205d04c3fad0bdbfb5d002f1f3ba719f07b549`
+3. **Size:** 133 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 14×50 px, 133 bytes.
+5. **Purpose:** Vertical track/background for recipe-list scrollbar.
+6. **Dependencies / cross-references:** JEI list scrolling; scrollbar track sprite.
+7. **Implementation / logic:** Tall narrow gray vertical bar with subtle texture.
+8. **Findings:** Track asset does not define thumb size, hit testing or drag behavior; interaction comes from consumer code.
+9. **RustChunk relevance:** Only needed if recipe browsing is ported.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Scrollbar-contract; Reason: vertical track is simple UI art but must pair with mobile-friendly scroll interaction.
+11. **Target-version implications:** Not a game-world dependency.
+12. **Follow-up checks:** Check stretch direction, insets, minimum drag handle and accessibility/touch area.
+13. **RustChunk implementation mapping:** Optional recipe-list scrollbar track.
+14. **Evidence required before adoption:** Recipe UI consumer and mobile scrolling behavior tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0674 — `crates/horizon-client-render/src/jei_recipes/scrollbar_marker_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d6dfe30212a56bf2487643eda6b0553bb1b24566`
+3. **Size:** 142 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 12×15 px, 142 bytes.
+5. **Purpose:** Thumb/marker for recipe-list scrollbar.
+6. **Dependencies / cross-references:** JEI list scrollbar; scroll position/drag feedback.
+7. **Implementation / logic:** Small light-gray rectangular thumb with three darker horizontal strokes.
+8. **Findings:** Small raster thumb; hit area must be much larger than visual bounds on touch devices.
+9. **RustChunk relevance:** Only used by a recipe browser.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Touch-target; Reason: visual thumb can be reused/redrawn but mobile interaction region must be redesigned.
+11. **Target-version implications:** Not required for first launch.
+12. **Follow-up checks:** Validate thumb minimum size, track range, high-density rendering and touch hitbox.
+13. **RustChunk implementation mapping:** Optional recipe-list scrollbar thumb.
+14. **Evidence required before adoption:** Android touch test, scale screenshots and provenance/license confirmation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0675 — `crates/horizon-client-render/src/jei_recipes/search_background_v2.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a8acffcb409b183f58bdebcbd2d040a852af86ae`
+3. **Size:** 111 bytes
+4. **Coverage:** Fetched complete Git blob as Base64, decoded as PNG and visually inspected; 20×20 px, 111 bytes.
+5. **Purpose:** Background sprite for recipe search field.
+6. **Dependencies / cross-references:** JEI search text input; field border/fill and text clipping.
+7. **Implementation / logic:** Small square dark-gray surface with lighter outline/edge suitable for tiled search box.
+8. **Findings:** Does not include search icon or input logic. Border stretch/tile and focus/error colors belong to consumer.
+9. **RustChunk relevance:** Only useful with recipe search UI.
+10. **Decision:** Primary: Adaptable; Qualifiers: Binary-image, JEI-specific, Input-state; Reason: simple search art can be reused if text-input/mobile focus contract is rebuilt.
+11. **Target-version implications:** Not required for Vanilla startup.
+12. **Follow-up checks:** Trace nine-slice behavior, focus state, selection, IME integration, clear action and touch sizing.
+13. **RustChunk implementation mapping:** Optional recipe search-field background.
+14. **Evidence required before adoption:** Recipe search consumer, Android IME/input tests and UI screenshots.
+15. **Completion state:** COMPLETE_STATIC
+

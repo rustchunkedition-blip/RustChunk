@@ -912,3 +912,18 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch safety:** `audit/initial-review` at `bc549dcedbb76742cd8f003e86560671f764fefa`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** **PASS — checkpoint 2 read-back QA.** Continue the same 100-file authorization with checkpoint 3 (0651–0675).
 - Static review only. Embedded tests were inspected but not executed; no test/build/APK/install/device/gameplay is claimed.
+
+## 2026-12-01 — Exceptional 100 grant 0601–0700, checkpoint 3 source review staged (0651–0675)
+
+- Pre-write branch guard: audit/initial-review HEAD `91e2d65549952e9b9d4ddff6779412da32ed3d41`; main `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin/tree revalidated: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976` / `6acb102d50d80693b093ea955441659e2e438a09`; recursive tree not truncated.
+- Checkpoint: IDs 0651–0675. All 25 paths, Git blob SHAs and exact byte sizes match the frozen TSV and pinned tree.
+- Full-read coverage: all 11 text/code blobs read through EOF; long files have contiguous, non-overlapping line ranges no greater than 400 lines. LICENSE.txt read fully (1,076 bytes).
+- Binary review: IDs 0663–0675, 13 PNG blobs, fetched as Base64, decoded, visually inspected, dimensions recorded, all binary SHAs/byte sizes matched. No image inspection was inferred from filenames alone.
+- License findings limited to the MIT notice naming mezz (2014–2015); per-image provenance is not presumed.
+- Ledger AUDIT_LEDGER_601_800.md: records 0651–0675 appended; records 0601–0675 have 15 ordered/populated fields and COMPLETE_STATIC.
+- TSV: 0601–0675 COMPLETE_STATIC (75); 0676–0700 UNREVIEWED (25).
+- Index receives 25 canonical rows; Continuity updated to 75/100 state.
+- Expected content commit changes: AUDIT_LEDGER_601_800.md, STARLING_REVIEW_SELECTION_0601_0700.tsv, AUDIT_INDEX.md, AUDIT_CONTINUITY.md, AUDIT_QA_LOG.md.
+- **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Checkpoint 3 is not yet PASS.
+- Static review only. Source tests inspected but not run; PNG decoding/visual inspection performed, no game test/build/APK/install/device/gameplay is claimed.

@@ -356,3 +356,16 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Risk register includes shader-prefix lexical assumptions; quad-count invariant; post-process history and GPU memory; line degeneracy; text depth ordering; HDR/color output contract; sprite-array bounds; animation rectangle/millis assumptions; negative cache invalidation; image dimension/payload arithmetic and modifier UV/offset validation.
 - No tests/build/APK/install/device/gameplay results are claimed. Source tests were inspected only.
 - Content commit is pending independent read-back QA. Do not start checkpoint 3 until checkpoint 2 read-back passes.
+
+## Exceptional authorization 0601–0700 — checkpoint 3 (0651–0675), content staged for QA
+
+- User grant remains exactly 100 source blobs, IDs 0601–0700; only frozen TSV paths were used.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Checkpoint 3 complete for 25/25 IDs 0651–0675. All 11 text/code files were read through EOF, including long files 0652, 0657, 0658 and 0659 in contiguous <=400-line ranges. The 1,076-byte LICENSE.txt was read fully.
+- IDs 0663–0675: all 13 complete PNG blobs were fetched Base64, decoded to PNG, inspected visually and matched to exact pinned SHA/byte size. Dimensions ranged from 9×7 to 64×64; purposes are recipe UI button/icon/background assets.
+- MIT text names mezz (2014–2015), requires inclusion of notice; precise per-image provenance is not proven by this file.
+- Ledger now contains 75 records (0601–0675), each with 15 fields. TSV statuses 75 COMPLETE_STATIC / 25 UNREVIEWED.
+- Canonical Index rows appended for all 25 new records.
+- Findings: java_text.rs may accept trailing input after null/strict-list end and mishandles UTF-16 surrogate pairs; hud_overlays.rs has unchecked boss bar enum indices plus viewport/multiplier assumptions; custom HUD helpers require finite/bounded geometry and mobile interaction redesign.
+- No tests/build/APK/install/device/gameplay results are claimed. PNG decoding/visual inspection is content inspection, not a game test.
+- Content commit is pending independent read-back QA. Do not start checkpoint 4 until checkpoint 3 read-back passes.

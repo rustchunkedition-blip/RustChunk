@@ -419,3 +419,44 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Higher-value Android/Vanilla follow-ups: keep HDR/CIT/Polytone/pack-text and advanced post effects out of the first startup path; prioritize a small 1.20.1 settings surface, correct basic HUD atlas/animation, weather pass and resource lifetime under mobile limits.
 - Risks retained for later caller/device audit: quad count invariant in weather; textual shader prefix transform; TAA history on moving geometry and resource allocation fallback; degenerate line inputs; translucent text depth writes; HDR display/format assumptions; sprite-array indices; animation millis/atlas rectangles; weak cache negative entries; atlas reduction arithmetic and alias protection; unbounded sprite modifier UV/offset reliance on parser.
 - All source path/SHA/byte-size metadata matches the pinned tree. Static review only; embedded tests were inspected but not run. No build/APK/install/device/gameplay results are claimed.
+
+## Exceptional authorization 0601–0700 — checkpoint 3 (0651–0675)
+
+- **25/25 sources COMPLETE_STATIC.** Eleven text/code sources, one complete MIT license notice and 13 PNG assets were inspected.
+- All 13 PNG files were fetched as complete Base64 Git blobs, decoded and visually inspected; binary SHA and exact bytes match the pinned Git tree and TSV. Images are JEI recipe UI controls/backgrounds: button states, config wrench, navigation arrows, list badge, ingredient slot, tooltip tile, recipe preview, scrollbar track/thumb and search background.
+- License: jei_recipes/LICENSE.txt contains an MIT notice with copyright mezz (2014–2015), requiring retention of copyright and permission text. The file does not itself prove a separate provenance chain for each PNG.
+- Ledger AUDIT_LEDGER_601_800.md now has 75 records in the 200-ID window 0601–0800; IDs 0676–0700 are the only remaining authorized records. IDs 0701–0800 remain unauthorized.
+- TSV: 0601–0675 COMPLETE_STATIC (75), 0676–0700 UNREVIEWED (25).
+- Canonical Index rows for this checkpoint:
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0651 | `crates/horizon-client-render/src/hud_kit/fit.rs` | `361fdb3567fcb1d7de0aa282552b8747a12d2bd5` | 11,772 | Adaptable | UI-only, Font/bidi-coupled, Geometry-input | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0652 | `crates/horizon-client-render/src/hud_kit/hint.rs` | `1cfc6c9c6bde434a8a6d3a1d3892ed87b052b93d` | 15,584 | Adaptable | Optional-overlay, Gamepad/UI, Atlas-coupled | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0653 | `crates/horizon-client-render/src/hud_kit/icon.rs` | `6a559ab1ac5046eabb71cc64032a4449f7d67997` | 8,908 | Adaptable | UI-abstraction, Gameplay-trait-boundary, Atlas-coupled | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0654 | `crates/horizon-client-render/src/hud_kit/motion.rs` | `ad2a3a9fa17da296cb121ac255df60c7553de5f8` | 8,527 | Adaptable | UI-animation, Theme-coupled, Time-source | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0655 | `crates/horizon-client-render/src/hud_kit/plate.rs` | `0cf860cc817bd55e1ff63f9e0f630ccab7e239c9` | 2,485 | Adaptable | UI-only, Theme-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0656 | `crates/horizon-client-render/src/hud_kit/room.rs` | `9a47742b4a48d59fd3cf92c7552d6a9ff3b7ac43` | 6,180 | Adaptable | HUD-layout, Caller-invariant, UI-only | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0657 | `crates/horizon-client-render/src/hud_kit/shapes.rs` | `eb977959b89a0c7a8d7a3c002c8b5c92400a673a` | 17,974 | Adaptable | UI-geometry, Vertex-layout-coupled | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0658 | `crates/horizon-client-render/src/hud_kit/tabs.rs` | `d802467786ce41f518d25a066d699d88e069dbf9` | 25,320 | Adaptable | UI-navigation, Theme-coupled, Caller-input | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0659 | `crates/horizon-client-render/src/hud_overlays.rs` | `bc68006c3b28bb14db3cd490f01e1d63a3a2f5c0` | 58,340 | Rewrite required | Gameplay-HUD, Version-specific, Mod-input-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0660 | `crates/horizon-client-render/src/inventory_effects.rs` | `ec42fae5d24be4b98fad732237d40671fc7ab308` | 11,642 | Adaptable | Inventory-HUD, Localization, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0661 | `crates/horizon-client-render/src/java_text.rs` | `47a35372999b5bdc5841c06cbd840c16e24ad6d7` | 15,372 | Rewrite required | Compatibility-critical, Parser-correctness, Unicode | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0662 | `crates/horizon-client-render/src/jei_recipes/LICENSE.txt` | `ec2d94f07d3c3772386e0bd018c56861c92ff53b` | 1,076 | Adaptable | License-notice, Provenance-limited | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0663 | `crates/horizon-client-render/src/jei_recipes/button_disabled_v2.png` | `1e36ce40e03150a6fb2a5f4a7b7abbc538b958dd` | 200 | Adaptable | Binary-image, JEI-specific, License-check | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0664 | `crates/horizon-client-render/src/jei_recipes/button_enabled_v2.png` | `f9849151553dcf7c4794ce78913ee6b6e3b0b5e0` | 276 | Adaptable | Binary-image, JEI-specific, License-check | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0665 | `crates/horizon-client-render/src/jei_recipes/button_highlight_v2.png` | `59fbf1025eca727953650ac58e97d8c4d7747c67` | 284 | Adaptable | Binary-image, JEI-specific, Input-state | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0666 | `crates/horizon-client-render/src/jei_recipes/config_button.png` | `cf3b3e54b8f33260581d498d74b87412f785bb1e` | 169 | Adaptable | Binary-image, JEI-specific, License-check | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0667 | `crates/horizon-client-render/src/jei_recipes/icons/arrow_next_v2.png` | `2cf2ce251661cbf7c6c9decddf422653e50b9a96` | 113 | Adaptable | Binary-image, JEI-specific, Low-resolution | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0668 | `crates/horizon-client-render/src/jei_recipes/icons/arrow_previous_v2.png` | `be4a8a66431e4d0b6aad9a131e06ebbdb12f6fad` | 107 | Adaptable | Binary-image, JEI-specific, Low-resolution | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0669 | `crates/horizon-client-render/src/jei_recipes/icons/list_badge.png` | `268e3bd7b146bfb6eb3fb8c43d5f994a495354cc` | 90 | Adaptable | Binary-image, JEI-specific, Low-resolution | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0670 | `crates/horizon-client-render/src/jei_recipes/ingredient_list_slot_background_v2.png` | `5efbd42887bcfb8a5626da2b14f009e728f81b07` | 103 | Adaptable | Binary-image, JEI-specific, Nine-slice-contract | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0671 | `crates/horizon-client-render/src/jei_recipes/interactive_ingredient_tooltip_background.png` | `814a80740a2f6114b92b0d2418ed9cdf4c089a9e` | 147 | Adaptable | Binary-image, JEI-specific, Tiling-contract | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0672 | `crates/horizon-client-render/src/jei_recipes/recipe_preview_background_v2.png` | `ec3be629e6ee8f89f89585a762b1278a2fe98f0b` | 172 | Adaptable | Binary-image, JEI-specific, Nine-slice-contract | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0673 | `crates/horizon-client-render/src/jei_recipes/scrollbar_background_v2.png` | `37205d04c3fad0bdbfb5d002f1f3ba719f07b549` | 133 | Adaptable | Binary-image, JEI-specific, Scrollbar-contract | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0674 | `crates/horizon-client-render/src/jei_recipes/scrollbar_marker_v2.png` | `d6dfe30212a56bf2487643eda6b0553bb1b24566` | 142 | Adaptable | Binary-image, JEI-specific, Touch-target | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0675 | `crates/horizon-client-render/src/jei_recipes/search_background_v2.png` | `a8acffcb409b183f58bdebcbd2d040a852af86ae` | 111 | Adaptable | Binary-image, JEI-specific, Input-state | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+- Decision counts: 23 Adaptable, 2 Rewrite required.
+- High-priority correctness findings: JSON parser trailing-input acceptance after top-level null/strict-list termination; surrogate-pair decoding loss; unchecked mod-facing boss enum indices can panic; subtitle multiplier and spyglass viewport inputs require validation.
+- UI/Android considerations: custom overlay kit is optional; touch targets, portrait layouts, gamepad glyphs and resource atlas behavior need RustChunk-specific design. JEI assets are not a Vanilla launch prerequisite.
+- All source path/SHA/byte-size triples match the frozen manifest and pinned tree. Static review only; tests not executed, no build/APK/install/device/gameplay claimed.
