@@ -25,7 +25,7 @@ This file records what the user authorized and which exact source blobs were sel
 | Recursive source tree | `6acb102d50d80693b093ea955441659e2e438a09` |
 | Source tree completeness | 12,916 entries: 11,727 blobs and 1,189 trees; `truncated=false` |
 | Current selected rows | 800, IDs 0001–0800 |
-| Current selected status | 725 `COMPLETE_STATIC`; 75 `UNREVIEWED` under active authorization |
+| Current selected status | 750 `COMPLETE_STATIC`; 50 `UNREVIEWED` under active authorization |
 | Unselected source blobs | 10,927 of 11,727 |
 
 Revalidate the immutable commit/tree before any future source selection. A selection row is a frozen metadata record, not proof by itself that the source was read.
@@ -50,7 +50,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0401–0500 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0501–0600 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0601–0700 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
-| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 25/100 reviewed; checkpoint 1 PASS, 3 pending |
+| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 50/100 reviewed; checkpoint 1 PASS, checkpoint 2 content staged for QA, 2 pending |
 
 Checkpoint boundaries:
 
@@ -166,7 +166,7 @@ The following single global TSV block is the canonical, machine-readable sequenc
 
 ## Current authorization boundary
 
-Last completed authorization: 0601–0700. The active authorization is 0701–0800. IDs 0001–0725 are `COMPLETE_STATIC`; IDs 0726–0800 remain `UNREVIEWED`.
+Last completed authorization: 0601–0700. The active authorization is 0701–0800. IDs 0001–0750 are `COMPLETE_STATIC`; IDs 0751–0800 remain `UNREVIEWED`.
 
 - 0701–0800: explicitly authorized Exceptional 100; active in `AUDIT_LEDGER_601_800.md`, with selection frozen and source review pending.
 - 0801–1000: no authorization, selection rows, or Ledger records.
@@ -906,31 +906,31 @@ sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
 0723	01-client-integration	4233	d44fd182adff2cdd747daffd3dc3bc4c15d1f061	crates/horizon-client-render/src/models/catalog/bounds_tests.rs	COMPLETE_STATIC
 0724	01-client-integration	9361	0400fce8133b48fec1be2f20404f5f7a328bbe71	crates/horizon-client-render/src/models/catalog/standalone_tests.rs	COMPLETE_STATIC
 0725	01-client-integration	5881	4d0e18c6d51ca5e8ebc2afcaca0f15e63cb1f3cf	crates/horizon-client-render/src/models/cube.rs	COMPLETE_STATIC
-0726	01-client-integration	58723	56745d863f8a724b023593865c59e59e357bc9f1	crates/horizon-client-render/src/mods_screen.rs	UNREVIEWED
-0727	01-client-integration	511	b5ef2f9392b81a58ac7b1743b0134cc2a1a63a6d	crates/horizon-client-render/src/monitor.rs	UNREVIEWED
-0728	01-client-integration	28214	2905795057aaeeaac5eda6999fa8fd2ef3dabe5f	crates/horizon-client-render/src/multiline_edit.rs	UNREVIEWED
-0729	01-client-integration	12138	839bc6b5a5b23b5408c78258d986148543f10211	crates/horizon-client-render/src/native_emissive.rs	UNREVIEWED
-0730	01-client-integration	9347	762185a442a424dbefe0f581fe6715dd842d8146	crates/horizon-client-render/src/offline_name.rs	UNREVIEWED
-0731	01-client-integration	7688	f59cf052d16ac8852253827fd7b56af97b4a48d7	crates/horizon-client-render/src/oit.wgsl	UNREVIEWED
-0732	01-client-integration	578	cc1769e09a474861e3d3e1f3101fdcaa6ee27379	crates/horizon-client-render/src/oit_border.wgsl	UNREVIEWED
-0733	01-client-integration	1830	a6ebc1bcc3a39d4a3192cf3e0744e94315f54782	crates/horizon-client-render/src/oit_clouds.wgsl	UNREVIEWED
-0734	01-client-integration	3521	80a3cd4e2ae6f28fbf2de583351f35a2ec2baea2	crates/horizon-client-render/src/oit_features.wgsl	UNREVIEWED
-0735	01-client-integration	4194	64e4d765fcff5146a1513dc708706959d2b7cffc	crates/horizon-client-render/src/oit_world.wgsl	UNREVIEWED
-0736	01-client-integration	34301	fa63694c7a942e69e10c20d5c4747189659533c4	crates/horizon-client-render/src/options_file.rs	UNREVIEWED
-0737	01-client-integration	9323	6999a37a20bc54526334d6f3c11ba8ebc565b2ce	crates/horizon-client-render/src/options_fixes.rs	UNREVIEWED
-0738	01-client-integration	489621	0b794a435284bf5098ca7c02908e77d21e358cb3	crates/horizon-client-render/src/options_ui.rs	UNREVIEWED
-0739	01-client-integration	26718	0cfbda6a405367ba4fdfc77a064f98b2715a61ed	crates/horizon-client-render/src/options_ui/draw.rs	UNREVIEWED
-0740	01-client-integration	44683	d1adb0ca524dcd2e13e8534bb1c8ae15cb33949f	crates/horizon-client-render/src/options_ui/layout.rs	UNREVIEWED
-0741	01-client-integration	2654	c7e356b014dcdc25437df6321fdf981551027b1a	crates/horizon-client-render/src/options_ui/pack_drop.rs	UNREVIEWED
-0742	01-client-integration	12560	ebed1d79e46fed64e4e36b6f958d09525aa8a517	crates/horizon-client-render/src/options_ui/shell_pages.rs	UNREVIEWED
-0743	01-client-integration	8998	cf9eb351908b0d7fc95e8ce9799dbc8cddf243f3	crates/horizon-client-render/src/options_ui_graphics_tests.rs	UNREVIEWED
-0744	01-client-integration	20003	ca28aeae3be9d838a99cf984c8457fa0ab80d500	crates/horizon-client-render/src/options_ui_pages.rs	UNREVIEWED
-0745	01-client-integration	2034	b02498f21bf90b24c14c2ba9336d5703175f87dd	crates/horizon-client-render/src/options_ui_values.rs	UNREVIEWED
-0746	01-client-integration	2937	90b3d4bee1da98bfd76162847b6a69be0b1e11ab	crates/horizon-client-render/src/options_ui_wheel.rs	UNREVIEWED
-0747	01-client-integration	583	c75e1c3edd0bcf30338207e7dfda1784f9bba00d	crates/horizon-client-render/src/options_ui_widgets.rs	UNREVIEWED
-0748	01-client-integration	3382	2d27629a594f7513a738b51aeebe4050afcf6385	crates/horizon-client-render/src/overlay.rs	UNREVIEWED
-0749	01-client-integration	4349	45c6cadb1643d8ddf571d555adbe8030deeb3a97	crates/horizon-client-render/src/own_buttons.rs	UNREVIEWED
-0750	01-client-integration	22226	e9c65b9b6544a305701cf32081b96290e37ec71a	crates/horizon-client-render/src/own_skin.rs	UNREVIEWED
+0726	01-client-integration	58723	56745d863f8a724b023593865c59e59e357bc9f1	crates/horizon-client-render/src/mods_screen.rs	COMPLETE_STATIC
+0727	01-client-integration	511	b5ef2f9392b81a58ac7b1743b0134cc2a1a63a6d	crates/horizon-client-render/src/monitor.rs	COMPLETE_STATIC
+0728	01-client-integration	28214	2905795057aaeeaac5eda6999fa8fd2ef3dabe5f	crates/horizon-client-render/src/multiline_edit.rs	COMPLETE_STATIC
+0729	01-client-integration	12138	839bc6b5a5b23b5408c78258d986148543f10211	crates/horizon-client-render/src/native_emissive.rs	COMPLETE_STATIC
+0730	01-client-integration	9347	762185a442a424dbefe0f581fe6715dd842d8146	crates/horizon-client-render/src/offline_name.rs	COMPLETE_STATIC
+0731	01-client-integration	7688	f59cf052d16ac8852253827fd7b56af97b4a48d7	crates/horizon-client-render/src/oit.wgsl	COMPLETE_STATIC
+0732	01-client-integration	578	cc1769e09a474861e3d3e1f3101fdcaa6ee27379	crates/horizon-client-render/src/oit_border.wgsl	COMPLETE_STATIC
+0733	01-client-integration	1830	a6ebc1bcc3a39d4a3192cf3e0744e94315f54782	crates/horizon-client-render/src/oit_clouds.wgsl	COMPLETE_STATIC
+0734	01-client-integration	3521	80a3cd4e2ae6f28fbf2de583351f35a2ec2baea2	crates/horizon-client-render/src/oit_features.wgsl	COMPLETE_STATIC
+0735	01-client-integration	4194	64e4d765fcff5146a1513dc708706959d2b7cffc	crates/horizon-client-render/src/oit_world.wgsl	COMPLETE_STATIC
+0736	01-client-integration	34301	fa63694c7a942e69e10c20d5c4747189659533c4	crates/horizon-client-render/src/options_file.rs	COMPLETE_STATIC
+0737	01-client-integration	9323	6999a37a20bc54526334d6f3c11ba8ebc565b2ce	crates/horizon-client-render/src/options_fixes.rs	COMPLETE_STATIC
+0738	01-client-integration	489621	0b794a435284bf5098ca7c02908e77d21e358cb3	crates/horizon-client-render/src/options_ui.rs	COMPLETE_STATIC
+0739	01-client-integration	26718	0cfbda6a405367ba4fdfc77a064f98b2715a61ed	crates/horizon-client-render/src/options_ui/draw.rs	COMPLETE_STATIC
+0740	01-client-integration	44683	d1adb0ca524dcd2e13e8534bb1c8ae15cb33949f	crates/horizon-client-render/src/options_ui/layout.rs	COMPLETE_STATIC
+0741	01-client-integration	2654	c7e356b014dcdc25437df6321fdf981551027b1a	crates/horizon-client-render/src/options_ui/pack_drop.rs	COMPLETE_STATIC
+0742	01-client-integration	12560	ebed1d79e46fed64e4e36b6f958d09525aa8a517	crates/horizon-client-render/src/options_ui/shell_pages.rs	COMPLETE_STATIC
+0743	01-client-integration	8998	cf9eb351908b0d7fc95e8ce9799dbc8cddf243f3	crates/horizon-client-render/src/options_ui_graphics_tests.rs	COMPLETE_STATIC
+0744	01-client-integration	20003	ca28aeae3be9d838a99cf984c8457fa0ab80d500	crates/horizon-client-render/src/options_ui_pages.rs	COMPLETE_STATIC
+0745	01-client-integration	2034	b02498f21bf90b24c14c2ba9336d5703175f87dd	crates/horizon-client-render/src/options_ui_values.rs	COMPLETE_STATIC
+0746	01-client-integration	2937	90b3d4bee1da98bfd76162847b6a69be0b1e11ab	crates/horizon-client-render/src/options_ui_wheel.rs	COMPLETE_STATIC
+0747	01-client-integration	583	c75e1c3edd0bcf30338207e7dfda1784f9bba00d	crates/horizon-client-render/src/options_ui_widgets.rs	COMPLETE_STATIC
+0748	01-client-integration	3382	2d27629a594f7513a738b51aeebe4050afcf6385	crates/horizon-client-render/src/overlay.rs	COMPLETE_STATIC
+0749	01-client-integration	4349	45c6cadb1643d8ddf571d555adbe8030deeb3a97	crates/horizon-client-render/src/own_buttons.rs	COMPLETE_STATIC
+0750	01-client-integration	22226	e9c65b9b6544a305701cf32081b96290e37ec71a	crates/horizon-client-render/src/own_skin.rs	COMPLETE_STATIC
 0751	01-client-integration	23709	78ee00d32e884a29a22ef5dabbfec559ed63a0a1	crates/horizon-client-render/src/pack_browser.rs	UNREVIEWED
 0752	01-client-integration	4395	9d1be4581e6f28c9bb29ec199629dfdcc54b8656	crates/horizon-client-render/src/pack_formats/colors.rs	UNREVIEWED
 0753	01-client-integration	9232	a691db268ef009fdce209cbed0d11121e4789a04	crates/horizon-client-render/src/pack_formats/custom_sky.rs	UNREVIEWED

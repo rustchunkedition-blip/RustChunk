@@ -1014,3 +1014,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Master Register:** 800 rows retained, IDs 0001–0800 contiguous and unique; first 725 COMPLETE_STATIC; 0726–0800 still UNREVIEWED.
 - **Result:** PASS — checkpoint 1 read-back QA. Continue with 0726–0750 under the existing 100-file authorization.
 - Static review only; no tests/build/APK/install/device/gameplay. No backup branch created; next backup only after the completed 1000-ID milestone.
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 2 source review content staged (0726–0750)
+
+- **Branch guard:** parent `b4e306efc3010d9f4df39a0e78d2034d1e316def`; main guard `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Source coverage:** 25/25 files IDs 0726–0750 fully fetched and read through EOF; all fetched source blob SHAs match frozen manifest. Large sources were split into consecutive, non-overlapping ranges of at most 400 lines.
+- **Artifacts staged:** 25 new 15-field Ledger records appended to `AUDIT_LEDGER_601_800.md`; Master Register rows 0726–0750 marked `COMPLETE_STATIC`; 25 Index rows added.
+- **Findings:** mod/extension UI is outside vanilla baseline; offline names affect offline profile identity; OIT requires Starling-specific multi-pass depth/projection/format contracts; options schema/fixers are later-version-specific; large OptionsUi couples multiple optional features; multiline editor can underfill replacement text near character limit; local skin/cloud upload needs a separate security/privacy boundary.
+- **Tests:** source test modules were inspected only, not executed. No tests/build/APK/install/device/gameplay were run.
+- **Status:** content commit created; independent read-back QA pending. Do not start checkpoint 3 before PASS. No backup ref created; backup cadence remains completed 1000-ID milestones only.

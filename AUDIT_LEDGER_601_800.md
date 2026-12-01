@@ -2253,3 +2253,453 @@ The first 100 records (0601–0700) are complete. Append records 0701–0800 to 
 13. **RustChunk implementation mapping:** Optional CubeStyle classifier in a future greedy mesher, with generic fallback.
 14. **Evidence required before adoption:** Property-based orientation/UV tests, enum-order independence, transformed full cubes, transparent/tinted cubes and renderer parity captures.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0726 — `crates/horizon-client-render/src/mods_screen.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `56745d863f8a724b023593865c59e59e357bc9f1`
+3. **Size:** 58,723 bytes
+4. **Coverage:** 1–1598 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Installed-mod list and detail screen with search/sort, status and load-warning display, icon previews, license/homepage/issue links, configuration navigation and folder access.
+6. **Dependencies / cross-references:** ModList, installed mod metadata, native mod settings, pack icon loading, translations, scroll/list widgets and external URL opening.
+7. **Implementation / logic:** Builds entries for Minecraft, Horizon and installed mods; retains selected row through search refresh; draws a scrollable metadata/detail panel and routes actions to mod settings, folders or external references.
+8. **Findings:** Optional mod-management UI layered over Starling's mod package/native hook API. Metadata and links are displayed as supplied by registry/package data; future use needs trust and URL sanitization policy. Not part of vanilla resource/model loading.
+9. **RustChunk relevance:** No requirement for the first playable Minecraft 1.20.1 Vanilla client; mod discovery/management can remain out of scope.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Mod-API, Optional-UI, Version-specific, Network-metadata; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Starling 26.3 mod metadata and Horizon extension API are not the vanilla 1.20.1 Mods screen or a loader compatibility guarantee.
+12. **Follow-up checks:** If mod support is later approved, define package provenance, URL confirmation/allowlist, permission model, signature/hash policy and exact 1.20.1 loader contract.
+13. **RustChunk implementation mapping:** Optional mod-management UI isolated from vanilla launcher/game startup.
+14. **Evidence required before adoption:** Threat model for untrusted metadata, URL-opening tests, mod identity/provenance checks, loader compatibility tests and Android UI tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0727 — `crates/horizon-client-render/src/monitor.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b5ef2f9392b81a58ac7b1743b0134cc2a1a63a6d`
+3. **Size:** 511 bytes
+4. **Coverage:** 1–14 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Selects the monitor associated with a winit window, falling back to primary and then to the only available monitor when Wayland has not yet reported a current monitor.
+6. **Dependencies / cross-references:** winit Window and MonitorHandle APIs; available/current/primary monitor enumeration.
+7. **Implementation / logic:** Calls current_monitor first, then primary_monitor, then returns a monitor only if exactly one is available.
+8. **Findings:** Defensive desktop-window fallback; it does not provide meaningful display selection for a single-screen Android surface.
+9. **RustChunk relevance:** Low relevance to Galaxy A22's single-display target; only the ordered-fallback pattern is reusable.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Desktop-platform, Window-system-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Android display metrics, density and surface ownership must use the Android/window integration, not desktop monitor enumeration.
+12. **Follow-up checks:** Use Android display/surface APIs and test rotation, density, cutouts and lifecycle if display selection becomes necessary.
+13. **RustChunk implementation mapping:** No direct first-milestone mapping; retain as a desktop-only reference.
+14. **Evidence required before adoption:** Android window/surface lifecycle tests and display metric validation if a related feature is introduced.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0728 — `crates/horizon-client-render/src/multiline_edit.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2905795057aaeeaac5eda6999fa8fd2ef3dabe5f`
+3. **Size:** 28,214 bytes
+4. **Coverage:** 1–785 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Multiline text-area widget with wrapped display lines, cursor/selection, character and line limits, keyboard navigation, clipboard shortcuts, mouse selection, scrollbar and IME caret reporting.
+6. **Dependencies / cross-references:** Font metrics/fitting, clipboard abstraction/text filtering, Scroll, HudBatch/HudAtlas, UI clipping and preedit/IME reporting.
+7. **Implementation / logic:** Stores text as Unicode scalar chars, computes visual line ranges by font width, reflows after edits, adjusts selection/cursor and scroll, and renders text/caret/selection under clipping.
+8. **Findings:** Insertion subtracts the full current text length before removing selected text, so replacing a selection near the character limit can accept fewer characters than available after replacement. Character indices are Unicode scalar indices; parity with Minecraft/Java UTF-16 cursor semantics needs explicit tests.
+9. **RustChunk relevance:** A general multiline editor may help future Android configuration/debug tools, but is not required for initial vanilla gameplay.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** UI-widget, Text-input, Unicode-parity-required; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Input behavior must be compared with Minecraft 1.20.1 EditBox/TextArea conventions and Android IME semantics; Starling's scalar-index model is not presumed identical.
+12. **Follow-up checks:** Test selection replacement at limits, surrogate pairs, combining marks, newline boundaries, word deletion, IME preedit, scrolling and touch selection.
+13. **RustChunk implementation mapping:** Candidate project-owned MultiLineEdit widget for optional settings/editor screens.
+14. **Evidence required before adoption:** Property tests for cursor/selection invariants, Unicode parity fixtures, character/line limit tests, clipboard/IME integration and Android touch tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0729 — `crates/horizon-client-render/src/native_emissive.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `839bc6b5a5b23b5408c78258d986148543f10211`
+3. **Size:** 12,138 bytes
+4. **Coverage:** 1–298 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Loads and pairs native-mod and OptiFine-style emissive texture overlays with already-loaded terrain sprites and builds a bounded GPU lookup table for full-bright overlay rendering.
+6. **Dependencies / cross-references:** ResourceSource, Sprites atlas/layer maps, atlas texture listing, OptiFine suffix settings, terrain shader overlay-layer table and native mod resource conventions.
+7. **Implementation / logic:** Reserves up to 32 native entries and 96 pack entries from a 128-pair cap; pairs base/overlay sprite layers, sorts pairs by base layer and flags OptiFine overlays for cutout handling.
+8. **Findings:** Optional shader/texture extension rather than vanilla startup. Native names are taken from the first bounded results before sorting; deterministic behavior depends on list_textures ordering. Overlay semantics, layer sharing and cutout alpha threshold are Starling/OptiFine-specific.
+9. **RustChunk relevance:** No dependency for the first Vanilla renderer; useful only if optional emissive pack/mod behavior is later considered.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Mod-API, OptiFine-extension, Texture-pipeline, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Suffix convention and emissive pipeline are not assumed to be Minecraft 1.20.1 vanilla behavior.
+12. **Follow-up checks:** Verify source-list ordering, layer-sharing, image size limits, duplicate base pairs, cutout thresholds and target shader compatibility.
+13. **RustChunk implementation mapping:** Optional future emissive texture-pair stage, disabled from the base vanilla renderer.
+14. **Evidence required before adoption:** Pinned resource-pack fixtures, layer-pair tests, malformed/oversized PNG tests, deterministic selection tests and GPU render parity.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0730 — `crates/horizon-client-render/src/offline_name.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `762185a442a424dbefe0f581fe6715dd842d8146`
+3. **Size:** 9,347 bytes
+4. **Coverage:** 1–262 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Persists a locally chosen or generated offline player name in horizon-player.txt alongside skin/model preferences, and chooses the name used when opening a local world.
+6. **Dependencies / cross-references:** Filesystem Path/text I/O, current account identity, auth::current, offline profile naming, LAN connection name validation and own_skin settings.
+7. **Implementation / logic:** Separates a broad login-name check from a stricter 3–16 ASCII alphanumeric/underscore chosen-name check; preserves unrelated key:value lines, generates a persisted Player##### fallback and uses chosen name over signed-in account name for world selection.
+8. **Findings:** Generated identity uses time/process-derived seed modulo 100,000, so collisions remain possible. Persisting a chosen name changes offline profile identity/UUID used by local worlds; it must not be conflated with authenticated account identity or vanilla launcher's username policy.
+9. **RustChunk relevance:** Offline identity may be relevant for Android local-world mode, but this exact policy changes player identity and is not required when a signed-in profile supplies the name.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Offline-identity, Account-boundary, Filesystem-state, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Rebuild 1.20.1 offline UUID/name rules and LAN duplicate-name handling before adopting any generated-name policy.
+12. **Follow-up checks:** Test deterministic persistence, restart, collision policy, invalid/corrupt files, chosen-name changes, UUID stability and separation from authenticated profile identity.
+13. **RustChunk implementation mapping:** Candidate offline-profile settings store, separate from account authentication.
+14. **Evidence required before adoption:** 1.20.1 username/UUID parity tests, persistence migration, LAN duplicate-name tests and account-isolation review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0731 — `crates/horizon-client-render/src/oit.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f59cf052d16ac8852253827fd7b56af97b4a48d7`
+3. **Size:** 7,688 bytes
+4. **Coverage:** 1–167 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Defines shared WGSL math and bindings for Starling's multi-stage order-independent transparency, including depth normalization, absorbance/transmittance, wavelet coefficients and weighted fragment accumulation.
+6. **Dependencies / cross-references:** Terrain/entity/lighting shader stages, projection matrix terms, bounds/coeff/accumulation textures, RGBA16F targets, additive blending and fullscreen composite.
+7. **Implementation / logic:** Uses per-pixel nearest/furthest depth bounds and eight coefficients over depth bins to estimate transmittance in front of a fragment, then weights premultiplied color for a final composite.
+8. **Findings:** Assumes particular projection coefficients, depth conventions, texture formats, blend operations, stage ordering and precision behavior; coefficient storage and intermediate targets carry bandwidth/memory cost.
+9. **RustChunk relevance:** Optional advanced transparency algorithm, not needed for a correct first 1.20.1 renderer.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OIT, WGSL, Renderer-architecture, Version-specific, Memory-bandwidth; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** 1.20.1 renderer depth/projection, translucency sorting and blending must be implemented independently; this is not a drop-in vanilla stage.
+12. **Follow-up checks:** Only reconsider after baseline translucency parity; validate projection mapping, precision, blending, target formats, depth culling, mobile bandwidth and fallback.
+13. **RustChunk implementation mapping:** Optional future OIT experiment behind renderer capability/configuration gates.
+14. **Evidence required before adoption:** 1.20.1 translucent-scene golden captures, numeric reference tests, GPU precision tests, bandwidth/memory profiling and sorting fallback comparison.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0732 — `crates/horizon-client-render/src/oit_border.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cc1769e09a474861e3d3e1f3101fdcaa6ee27379`
+3. **Size:** 578 bytes
+4. **Coverage:** 1–14 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Provides OIT stage entry points for the world-border shader, using depth bounds and additive accumulation while deliberately contributing no transmittance.
+6. **Dependencies / cross-references:** Shared oit.wgsl functions, border color shader, clip position and additive OIT world-border variant.
+7. **Implementation / logic:** Bounds stage delegates to shared alpha/depth logic; transmittance stage discards; accumulation delegates to additive fragment weighting.
+8. **Findings:** Small adapter for Starling's optional OIT world-border route; depends on the exact shared shader ABI and additive pass configuration.
+9. **RustChunk relevance:** World-border OIT is not a first-playable 1.20.1 Vanilla requirement.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OIT, WGSL, World-border, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** World-border behavior and shader stages must be checked against exact 1.20.1 pipeline if such an effect is retained.
+12. **Follow-up checks:** Do not port independently of shared OIT; verify additive blend and depth behavior against target-version border rendering.
+13. **RustChunk implementation mapping:** No first-milestone mapping; optional OIT border adapter only.
+14. **Evidence required before adoption:** Shader validation, border depth/color captures and comparison with target standard translucent border path.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0733 — `crates/horizon-client-render/src/oit_clouds.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a6ebc1bcc3a39d4a3192cf3e0744e94315f54782`
+3. **Size:** 1,830 bytes
+4. **Coverage:** 1–33 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Supplies OIT bounds, transmittance and accumulation fragment stages for clouds while preserving the classic cloud vertex/draw path.
+6. **Dependencies / cross-references:** Cloud atlas/sampler, front/back color, linear fog, projection depth, shared OIT coefficients and optional HDR written-light functions.
+7. **Implementation / logic:** Uses unfaded alpha for depth bounds, fog-faded alpha for transmittance/accumulation, and applies HDR light conversion conditionally during accumulation.
+8. **Findings:** The three cloud stages intentionally use different alpha treatment; moving fog/alpha work between stages changes visibility. Coupled to Starling cloud draw and HDR shader contract.
+9. **RustChunk relevance:** Cloud-specific OIT is optional and not required for initial vanilla playability.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OIT, WGSL, Clouds, HDR-coupled, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Cloud geometry, fog and transparency semantics must come from 1.20.1; no HDR/OIT ABI transfer is established.
+12. **Follow-up checks:** If considered later, preserve stage-specific alpha semantics and compare cloud depth/fog against vanilla 1.20.1.
+13. **RustChunk implementation mapping:** Optional cloud OIT adapter, not part of baseline renderer.
+14. **Evidence required before adoption:** Cloud/fog overlap scenes, alpha/depth fixtures, target shader validation and HDR-off/on parity captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0734 — `crates/horizon-client-render/src/oit_features.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `80a3cd4e2ae6f28fbf2de583351f35a2ec2baea2`
+3. **Size:** 3,521 bytes
+4. **Coverage:** 1–69 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Adds OIT fragment entry points for entity/text, shadow, weather, energy-swirl and additive lightning/dragon-ray effects.
+6. **Dependencies / cross-references:** Shared OIT functions, entity/shadow/weather/celestial shader color routines, HDR mark conversion, blend mode flags and fragment clip positions.
+7. **Implementation / logic:** Routes conventional alpha features through bounds/transmittance/accumulate stages, while additive effects discard transmittance and use additive accumulation with capped alpha.
+8. **Findings:** Different feature classes require different transparency treatment; treating additive light effects like ordinary alpha surfaces changes coverage/brightness. Entrypoints are bound to Starling entity WGSL symbols and pipeline naming.
+9. **RustChunk relevance:** Optional custom renderer feature set, not needed for first Vanilla client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OIT, WGSL, Entity-effects, Additive-blend, HDR-coupled, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** 1.20.1 entity/weather/text/effect shaders need their own render-stage contracts; no direct ABI transfer is established.
+12. **Follow-up checks:** Keep these effects on a standard fallback unless target-version feature explicitly requires OIT; test additive coverage separately.
+13. **RustChunk implementation mapping:** No initial mapping; optional per-feature transparency adapter.
+14. **Evidence required before adoption:** Per-effect alpha/additive golden captures, shader symbol/ABI validation, depth-bound and HDR parity tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0735 — `crates/horizon-client-render/src/oit_world.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `64e4d765fcff5146a1513dc708706959d2b7cffc`
+3. **Size:** 4,194 bytes
+4. **Coverage:** 1–76 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Implements terrain OIT stages plus opaque-depth culling and fullscreen composition for the translucent world layer.
+6. **Dependencies / cross-references:** TerrainWire/terrain shader, sprite atlas, visibility/fog/HDR lighting, OIT bounds and coefficient textures, opaque depth buffer and composite target.
+7. **Implementation / logic:** Builds weighted terrain fragment color through three OIT stages; culls fragments behind fully opaque depth with a small ULP bias; composites accumulated color using estimated transmittance coverage.
+8. **Findings:** Assumes hardware float bit behavior, depth comparison direction, blend equations and precise target formats; the four-ULP bias is a platform workaround, not a general depth rule. Multi-pass storage/reads are expensive on mobile GPUs.
+9. **RustChunk relevance:** Transparency correctness is important, but this is an optional alternative to baseline sorted-translucency rendering.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OIT, WGSL, Terrain-rendering, Depth-precision, Memory-bandwidth, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Reconstruct 1.20.1 translucent render order/depth behavior independently; do not transplant Starling's cull bias or pipeline blindly.
+12. **Follow-up checks:** Use baseline translucent sorting first; prototype OIT only after verified 1.20.1 parity and target-device cost analysis.
+13. **RustChunk implementation mapping:** Optional experimental OIT terrain path isolated from baseline renderer.
+14. **Evidence required before adoption:** Depth/opaque-edge tests, blending fixtures, target GPU/driver shader validation, 1.20.1 golden scenes and Galaxy A22 profiling.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0736 — `crates/horizon-client-render/src/options_file.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fa63694c7a942e69e10c20d5c4747189659533c4`
+3. **Size:** 34,301 bytes
+4. **Coverage:** 1–920 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Models and persists client options.txt values, parses/serializes option lines, maintains typed/default values and exposes describe/set interface for control clients.
+6. **Dependencies / cross-references:** Option descriptor table, key-name normalization, Java-compatible numeric parsing, serde_json lists, filesystem options path and version-specific options-fix pipeline.
+7. **Implementation / logic:** Maps names to typed values and constraints; parses key/value lines, preserves selected non-table settings, serializes deterministic text, describes accepted ranges/enums/types and validates set_text candidates before mutation.
+8. **Findings:** Option table and data version are bound to Starling 26.3; values/constraints cannot be copied wholesale to 1.20.1. Parsing/migration must preserve unknown extension keys and malformed lines per target contract. Control API is extra surface beyond vanilla options persistence.
+9. **RustChunk relevance:** A persisted settings model is necessary; this file offers typing/validation patterns, but schema must be rebuilt from 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Settings-persistence, Schema-versioned, Control-API, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Recreate exact 1.20.1 option names/defaults/ranges and serialization semantics; Starling's later version includes settings introduced after target.
+12. **Follow-up checks:** Compare 1.20.1 Options/OptionInstance definitions, legacy key mappings, unknown-key retention, invalid values, atomic save behavior and migration boundaries.
+13. **RustChunk implementation mapping:** Candidate project-owned OptionsStore/typed setting descriptors with a 1.20.1 schema.
+14. **Evidence required before adoption:** 1.20.1 options fixtures, round-trip/property tests, malformed input, keybinding parity, unknown-key preservation and filesystem atomicity tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0737 — `crates/horizon-client-render/src/options_fixes.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6999a37a20bc54526334d6f3c11ba8ebc565b2ce`
+3. **Size:** 9,323 bytes
+4. **Coverage:** 1–324 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Applies historical Minecraft OPTIONS data fixers to raw options.txt key/value strings, including legacy key-code conversion, setting renames and format changes through data version 4892.
+6. **Dependencies / cross-references:** HashMap raw key/value state, Java-compatible numeric parsing and the option data-fix chain's version thresholds.
+7. **Implementation / logic:** Runs ordered conditional transformations based on source data version, converting old LWJGL key codes, normalizing language/opacity/graphics options and renaming/defaulting settings as their data version advances.
+8. **Findings:** Final thresholds and transformations target Starling 26.3 data version 4892, later than 1.20.1. Applying the full chain to target options would introduce post-target settings/defaults. Java numeric parser emulation also needs parity checks for special/malformed numbers.
+9. **RustChunk relevance:** Migration principles matter if RustChunk preserves existing options.txt across versions; exact chain does not.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** DataFixer, Version-specific, Persistence-migration; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Create a separate migration chain ending at exact 1.20.1 options data version and include only transitions present in that release.
+12. **Follow-up checks:** Obtain official 1.20.1 data-fix source/fixtures; test every supported historical threshold, malformed integer/float, duplicate key and unknown setting behavior.
+13. **RustChunk implementation mapping:** Project-owned 1.20.1 OptionsMigration pipeline; do not reuse newer 26.3 thresholds.
+14. **Evidence required before adoption:** Golden older/newer options fixtures from supported versions, JVM parity, idempotency tests and unknown-key preservation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0738 — `crates/horizon-client-render/src/options_ui.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0b794a435284bf5098ca7c02908e77d21e358cb3`
+3. **Size:** 489,621 bytes
+4. **Coverage:** 1–12067 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Implements main Options UI orchestration, page state, hosted Horizon settings screens, graphics integration, search/focus/input routing, widget generation, drawing handoff and a substantial in-file regression suite.
+6. **Dependencies / cross-references:** OptionsFile/Settings, graphics UI, Horizon shell pages, controller/radial/shader/mod/wardrobe systems, UI widgets/layout, translation/font/HUD rendering and keyboard/mouse/touch/gamepad inputs.
+7. **Implementation / logic:** Coordinates page transitions, creates page rows/actions, invalidates/caches screen layout, routes keyboard/mouse/wheel events, manages staged drawing and delegates extension screens to hosted settings components; includes tests for page/input/render-state behavior.
+8. **Findings:** Combines core option navigation with extensive Horizon/NeoForge pages, cloud wardrobe, mods, shader packs, custom buttons, split-screen and other non-vanilla features. Direct port imports a large version-specific feature surface and couples first playable client to optional subsystems. Source tests read, not executed.
+9. **RustChunk relevance:** UI state/navigation patterns are references, but 1.20.1 vanilla pages and touch-first UX should be a smaller project-owned subsystem.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** UI-framework, Version-specific, Android-adaptation, Mod-integration, Optional-feature-surface; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Page set, setting models, labels and graphics options are Starling 26.3/Horizon-specific; vanilla 1.20.1 pages/settings need exact reconstruction.
+12. **Follow-up checks:** Define first-playable settings subset, separate vanilla pages from extensions, map 1.20.1 options and provide Android-friendly layout/input/focus/navigation.
+13. **RustChunk implementation mapping:** Architectural reference for a RustChunk OptionsController; rewrite baseline and isolate optional pages.
+14. **Evidence required before adoption:** 1.20.1 page/option parity, keyboard/gamepad/touch accessibility, resize/orientation, render captures and on-device interaction tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0739 — `crates/horizon-client-render/src/options_ui/draw.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0cfbda6a405367ba4fdfc77a064f98b2715a61ed`
+3. **Size:** 26,718 bytes
+4. **Coverage:** 1–649 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Draws options screen background, content widgets, overlays, narration/hover targets, search fields, scroll bars, tooltips and custom-page controls.
+6. **Dependencies / cross-references:** OptionsUi widget model, HudBatch/HudAtlas, font/translation, widget narration/focus metadata, clipping/scissor, hosted page render calls and custom skin/button views.
+7. **Implementation / logic:** Splits rendering into frame/background/content/overlay phases; maps each widget kind to draw calls, records narration/hit targets, clips scrollable content and positions search/skin fields.
+8. **Findings:** Staged frame contract separates background, page contents and overlays, but is coupled to Starling widget kinds, atlas and narration lifecycle. Clipping bounds and target ordering must stay synchronized with hit testing; custom skin/button drawing is optional.
+9. **RustChunk relevance:** Useful rendering-phase separation pattern, not a drop-in UI implementation for initial vanilla client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** UI-rendering, Focus/narration, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Rebuild with RustChunk 1.20.1 widget/atlas contract and Android surface scaling; compare input hit regions with rendered bounds.
+12. **Follow-up checks:** Test scissor bounds, offscreen list clipping, narration ordering, tooltip collision and draw/hit-target synchronization at multiple GUI scales.
+13. **RustChunk implementation mapping:** Candidate separate OptionsDraw phase over a project-owned widget tree.
+14. **Evidence required before adoption:** Frame UI captures, hit-test geometry parity, narration/focus tests, rotation/resolution and Android clipping tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0740 — `crates/horizon-client-render/src/options_ui/layout.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d1adb0ca524dcd2e13e8534bb1c8ae15cb33949f`
+3. **Size:** 44,683 bytes
+4. **Coverage:** 1–1017 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Builds options widget layout for vanilla-like pages and Horizon extensions, including list rows, search, keybind conflicts, sliders, graphics shell, wardrobe and mod pages.
+6. **Dependencies / cross-references:** OptionsUi/Settings, option descriptors/values, page row models, key mapping/conflict registry, scroll/clamp helpers, custom skin/canvas tools, graphics and Horizon shell widgets.
+7. **Implementation / logic:** Computes per-page row geometry and content bounds, places paired/single widgets, clamps scroll after layout changes, adjusts widget positions after scroll corrections and caches row bands for rendering/interaction.
+8. **Findings:** Useful responsive/list/clamp patterns but deeply coupled to 26.3 options model and extension pages. Width assumptions, fixed control widths and desktop-oriented keybind/wardrobe affordances require rework for narrow mobile viewport; layout must match hit testing.
+9. **RustChunk relevance:** General page layout and same-frame scroll correction are useful patterns; complete module should not be imported into vanilla first milestone.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** UI-layout, Fixed-control-geometry, Version-specific, Android-adaptation; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Specific option rows/page contracts are not 1.20.1; reproduce shared layout principles after target widget schema is defined.
+12. **Follow-up checks:** Test narrow portrait/landscape, small heights, text expansion/localization, slider width, scroll clamping, focus/hover geometry and touch target size.
+13. **RustChunk implementation mapping:** Candidate reusable layout engine for smaller RustChunk options UI.
+14. **Evidence required before adoption:** Geometry/property tests, multi-resolution screenshots, input-hit parity, accessibility sizing and on-device orientation tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0741 — `crates/horizon-client-render/src/options_ui/pack_drop.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c7e356b014dcdc25437df6321fdf981551027b1a`
+3. **Size:** 2,654 bytes
+4. **Coverage:** 1–74 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Handles drag-and-drop of resource-pack files onto the options UI, importing accepted packs and refreshing the resource-pack selection view.
+6. **Dependencies / cross-references:** OptionsUi events, pack screen importer, drag/drop file paths, resource-pack list and pack catalog refresh.
+7. **Implementation / logic:** Recognizes dropped files, sends them to pack importer and refreshes the UI while retaining selection where possible.
+8. **Findings:** Desktop drag/drop convenience path. Android file import should use platform document picker/share intent with explicit URI permission and copy/validation rules rather than assuming a desktop file-drop path.
+9. **RustChunk relevance:** Resource-pack import may be useful later, but this input path is not a first Vanilla launch dependency.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Desktop-input, Resource-pack, Optional-UI; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Android SAF/content URI handling differs from desktop filesystem drop events.
+12. **Follow-up checks:** If import added, define Android document picker, persistable URI access, zip/path validation, size limits and atomic import.
+13. **RustChunk implementation mapping:** Optional ResourcePackImport UI action using Android Storage Access Framework, not this drop handler.
+14. **Evidence required before adoption:** Android document provider tests, malicious archive tests, permission persistence and failed-import recovery.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0742 — `crates/horizon-client-render/src/options_ui/shell_pages.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ebed1d79e46fed64e4e36b6f958d09525aa8a517`
+3. **Size:** 12,560 bytes
+4. **Coverage:** 1–297 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Adapts hosted Horizon settings pages into options UI, routing state, keyboard input, draw and back actions for Extras, Graphics, Controller, Radial, Shader Packs and Pack Options.
+6. **Dependencies / cross-references:** Horizon shell Hosted widget/page abstractions, OptionsUi, graphics UI, controller/radial settings, shader/resource-pack screens, key focus and rendering callbacks.
+7. **Implementation / logic:** Matches active page to a hosted component, forwards input/draw/back actions and synchronizes results/events with outer options navigation state.
+8. **Findings:** Extension integration glue for Horizon-only and optional shader/pack features. It couples main settings to optional subsystems and assumes a single hosted-page lifecycle.
+9. **RustChunk relevance:** Not required to open settings or play the Vanilla first milestone.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Horizon-extension, Mod/pack-integration, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Shell component/page protocol is Starling-specific, not a vanilla 1.20.1 UI contract.
+12. **Follow-up checks:** Keep optional screens behind a separate adapter boundary if approved; do not make vanilla settings depend on them.
+13. **RustChunk implementation mapping:** No base mapping; possible future OptionalSettingsHost adapter.
+14. **Evidence required before adoption:** Hosted lifecycle, back-stack, focus, draw, event and unload tests if extensions are later supported.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0743 — `crates/horizon-client-render/src/options_ui_graphics_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cf9eb351908b0d7fc95e8ce9799dbc8cddf243f3`
+3. **Size:** 8,998 bytes
+4. **Coverage:** 1–242 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Tests options/graphics integration: HDR offer/report changes, shader-pack navigation, scroll behavior and option-slider mappings.
+6. **Dependencies / cross-references:** OptionsUi tests, graphics/HDR output snapshots, slider mapping, synthetic window/output capability fixtures.
+7. **Implementation / logic:** Constructs synthetic graphics capability/output snapshots and asserts UI retains renderer state across page changes and maps setting sliders to expected values.
+8. **Findings:** Test source only; none executed. HDR and shader-pack fixtures are renderer/version-specific and do not establish 1.20.1 behavior.
+9. **RustChunk relevance:** Useful design reference for testing option-page/renderer state handoff, but contains no production implementation.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Graphics, HDR, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Recreate relevant tests against the 1.20.1 graphics setting and output contracts.
+12. **Follow-up checks:** Port page navigation, retained output state and slider boundary tests after RustChunk settings model is defined.
+13. **RustChunk implementation mapping:** Test-plan reference for graphics/options integration.
+14. **Evidence required before adoption:** Executed target-version UI tests, HDR capability tests where supported and input/navigation regression suite.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0744 — `crates/horizon-client-render/src/options_ui_pages.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ca28aeae3be9d838a99cf984c8457fa0ab80d500`
+3. **Size:** 20,003 bytes
+4. **Coverage:** 1–510 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Adapts registered engine/Horizon extension pages and their rows into options screen, including headings, buttons, toggles, cycles, sliders, key bindings and tooltips.
+6. **Dependencies / cross-references:** horizon_hooks::pages registry, added::Page/Row/Act types, OptionsUi, keybind handling, slider/value helpers and registered page lifecycle.
+7. **Implementation / logic:** Reads page metadata/rows from registered callbacks, maps each extension row into UI widgets and dispatches row actions/key binding changes back to registered page.
+8. **Findings:** Dynamic extension-page bridge, not vanilla settings. Registered rows are requested repeatedly during layout/draw, so callbacks must be deterministic, side-effect-safe and bounded. Unknown row kinds degrade to an empty note.
+9. **RustChunk relevance:** No direct need for Vanilla first milestone; plugin settings only if a loader scope is separately approved.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Extension-registry, Mod-API, Dynamic-callbacks, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Horizon hook/page registries do not exist in approved Vanilla-only baseline.
+12. **Follow-up checks:** If extension settings introduced later, define callback purity, row limits, ownership, schema versioning and lifecycle.
+13. **RustChunk implementation mapping:** Optional plugin settings adapter, isolated from vanilla options.
+14. **Evidence required before adoption:** Callback determinism, malicious/large page limits, registration lifetime, action ownership, key collision and unload tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0745 — `crates/horizon-client-render/src/options_ui_values.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b02498f21bf90b24c14c2ba9336d5703175f87dd`
+3. **Size:** 2,034 bytes
+4. **Coverage:** 1–54 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Formats common option values as translated text and implements tenth-of-a-second slider mapping/label for chat delay.
+6. **Dependencies / cross-references:** Text translation/formatting, Settings/options file, slider Kind and option descriptor Opt::ChatDelay.
+7. **Implementation / logic:** Formats on/off, pixel and percent labels; maps stored chat delay seconds through integer range 0..60 and converts slider values back to tenths of a second.
+8. **Findings:** Helpers are general, but exact keys, ranges, rounding and chat-delay slider contract belong to Starling options schema. Percent/pixel helpers cast numeric values to integer display strings, so caller ranges/finite values matter.
+9. **RustChunk relevance:** Small settings helper; a target-version options layer needs equivalent formatting and slider semantics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Settings-formatting, Slider-mapping, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Validate 1.20.1 chat-delay range and translation keys before reuse; do not adopt 26.3 option table.
+12. **Follow-up checks:** Compare option defaults/ranges and rounding with 1.20.1; test NaN/infinite/out-of-range formatter inputs.
+13. **RustChunk implementation mapping:** Candidate RustChunk value-label/slider conversion helpers.
+14. **Evidence required before adoption:** Golden formatted labels, exact slider round-trip/boundary tests and malformed numeric input tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0746 — `crates/horizon-client-render/src/options_ui_wheel.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `90b3d4bee1da98bfd76162847b6a69be0b1e11ab`
+3. **Size:** 2,937 bytes
+4. **Coverage:** 1–71 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Maps mouse-wheel sensitivity logarithmically between stored values 0.01–10.0 and slider positions, and defines delayed-apply behavior for selected sliders.
+6. **Dependencies / cross-references:** Settings/Opt descriptors, Kind::Slider, Instant and slider update/reset behavior.
+7. **Implementation / logic:** Maps sensitivity through base-10 logarithmic hundredth steps from -200 to 100 and keeps selected expensive sliders unsnapped for 600 ms after movement before applying.
+8. **Findings:** Mapping is tied to Starling 26.3 option range and integer-step conversion. Delayed apply is a UI policy; using it on a different setting or changing the delay alters responsiveness and expected persistence.
+9. **RustChunk relevance:** Logarithmic mapping may help mouse/touch sensitivity control, but not all Android devices expose physical mouse wheels.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Input-setting, Logarithmic-slider, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Confirm 1.20.1 sensitivity range and Android input model before carrying exact endpoints or delayed-apply list.
+12. **Follow-up checks:** Test min/max round trips, step boundaries, negative/non-finite values and delayed application/cancel behavior.
+13. **RustChunk implementation mapping:** Candidate logarithmic input-sensitivity slider helper; distinguish touch and mouse settings as needed.
+14. **Evidence required before adoption:** 1.20.1 option parity tests, floating-point boundary fixtures and UI timing/input tests on Android.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0747 — `crates/horizon-client-render/src/options_ui_widgets.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c75e1c3edd0bcf30338207e7dfda1784f9bba00d`
+3. **Size:** 583 bytes
+4. **Coverage:** 1–26 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Provides constructors for a standard 20-pixel options button and a helper to mark a widget inactive.
+6. **Dependencies / cross-references:** OptionsUi Widget, WKind::Button and Act types.
+7. **Implementation / logic:** Constructs a button widget with fixed 20-pixel height and toggles active flag for disabled presentation/interaction.
+8. **Findings:** Tiny convenience wrapper tied to local widget representation; fixed dimensions are not an Android accessibility standard.
+9. **RustChunk relevance:** Constructor pattern reusable, but its fixed dimensions are not appropriate by assumption for mobile touch targets.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** UI-widget, Fixed-dimension, Android-touch-target; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Use dp-scaled dimensions and explicit minimum touch targets rather than copying 20-pixel height.
+12. **Follow-up checks:** Test disabled buttons cannot dispatch actions, scaling and touch-target size across densities/orientations.
+13. **RustChunk implementation mapping:** Candidate generic ButtonWidget constructor in RustChunk UI layer.
+14. **Evidence required before adoption:** Widget action/disabled-state tests, density/scaling screenshots and touch accessibility tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0748 — `crates/horizon-client-render/src/overlay.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2d27629a594f7513a738b51aeebe4050afcf6385`
+3. **Size:** 3,382 bytes
+4. **Coverage:** 1–102 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Computes hurt-red and white flash overlay codes/alpha values used by entity rendering and emits matching WGSL constants.
+6. **Dependencies / cross-references:** Entity overlay progress, vanilla overlay texture coordinates/alpha rows, entity WGSL and shader preprocessing.
+7. **Implementation / logic:** Maps white overlay progress to a texture column, prioritizes hurt-red overlay, computes creeper flashing from swelling and serializes constants for WGSL.
+8. **Findings:** Formulas are documented from Minecraft 26.3 behavior and included tests use 26.3 JVM observations. Though vanilla-derived, exact 1.20.1 alpha/flash constants and shader application need target-version comparison.
+9. **RustChunk relevance:** Entity hurt/white overlays are core visual behavior and logic is a useful parity reference.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Vanilla-rendering, Shader-constants, Version-parity-required; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Confirm OverlayTexture and CreeperRenderer values from exact Minecraft 1.20.1 sources; do not rely solely on newer 26.3 comments/tests.
+12. **Follow-up checks:** Compare every alpha column, progress boundary, hurt precedence and shader output behavior against 1.20.1.
+13. **RustChunk implementation mapping:** Candidate small EntityOverlay utility and generated shader constants.
+14. **Evidence required before adoption:** 1.20.1 source/JVM parity fixtures, alpha table tests, creeper flash boundaries and scene captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0749 — `crates/horizon-client-render/src/own_buttons.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `45c6cadb1643d8ddf571d555adbe8030deeb3a97`
+3. **Size:** 4,349 bytes
+4. **Coverage:** 1–128 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Stores and loads player-provided PNG images for custom touch buttons, fits images into 24×24 RGBA slots and exposes normal/pressed atlas sprite names.
+6. **Dependencies / cross-references:** Filesystem custom-buttons folder, PNG encoder/HUD decoder, texture atlas naming and custom button painter/upload logic.
+7. **Implementation / logic:** Reads numbered files, crops centered square, averages source pixels into fixed button texture using alpha-weighted RGB, writes PNGs and removes normal/pressed variants.
+8. **Findings:** Optional customization, not a vanilla control requirement. save assumes RGBA slice is exactly 24×24×4 and delegates length failure to PNG writer; current-directory storage requires Android app-private storage handling.
+9. **RustChunk relevance:** No need for initial Vanilla control path; could inform future customizable touch-control feature.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional-touch-controls, User-assets, Filesystem, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Android storage location, button hit areas and target vanilla HUD/control conventions differ.
+12. **Follow-up checks:** If later retained, validate RGBA length, file quotas, PNG dimensions, safe path ownership, app-private storage and touch-target accessibility.
+13. **RustChunk implementation mapping:** Optional future custom-touch-button asset subsystem.
+14. **Evidence required before adoption:** Malformed/oversized PNG tests, exact buffer-length tests, storage isolation, atlas upload tests and on-device touch UI tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0750 — `crates/horizon-client-render/src/own_skin.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e9c65b9b6544a305701cf32081b96290e37ec71a`
+3. **Size:** 22,226 bytes
+4. **Coverage:** 1–563 EOF; exact source blob SHA and size matched to the frozen manifest and pinned tree.
+5. **Purpose:** Manages local skin files, profile-specific skin/model and cape choices, thumbnails and validated PNG processing, with optional Microsoft profile upload and Ely.by account behavior.
+6. **Dependencies / cross-references:** Offline-name persistence, account profile keys/auth state, filesystem skin directory, PNG decoder/encoder, Mojang legacy-skin processing and cloud account services.
+7. **Implementation / logic:** Validates 64×64/64×32 PNGs with a 1 MiB upload cap, persists per-profile choices in JSON and local settings, generates thumbnails and re-encodes upload PNGs to strip unrelated chunks before sending.
+8. **Findings:** Skin appearance is relevant, but this module is a custom skin/wardrobe and cloud-account feature beyond vanilla rendering. It handles profile identifiers and upload state, so credential scope, account ownership, metadata removal and service-specific policy need separate security/privacy review. Local file-name/path checks are explicit; profile JSON is capped at 256 KiB.
+9. **RustChunk relevance:** The 1.20.1 client must display server/account-provided skins; this local chooser, wardrobe, cape overrides and cloud uploads are optional and not required for first playable game.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Account-integration, Cloud-upload, User-data, Optional-wardrobe, Version-specific; **Reason:** this judgment is against the approved Minecraft Java 1.20.1 Vanilla first-playable scope.
+11. **Target-version implications:** Rebuild only vanilla skin decode/render contract for 1.20.1; do not import Microsoft/Ely.by upload or wardrobe flows without a separate product/security decision.
+12. **Follow-up checks:** Separate skin rendering from local selection/upload; review profile-key isolation, PNG decode limits, account scopes, service terms, local storage permissions and deletion behavior.
+13. **RustChunk implementation mapping:** Optional future local skin library isolated from base player-skin rendering.
+14. **Evidence required before adoption:** 1.20.1 skin format/parity tests, malformed PNG/size tests, account isolation, upload authorization/security review and Android private-storage tests.
+15. **Completion state:** COMPLETE_STATIC

@@ -414,3 +414,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Independent read-back verified 25 new Ledger records, each with exactly 15 ordered fields and matching master manifest ID/path/SHA/byte size/COMPLETE_STATIC status; 25 Index rows also match. No discrepancies.
 - Ledger now has 125 sequential records 0601–0725 in the single `AUDIT_LEDGER_601_800.md`; 0726–0800 remain unreviewed.
 - Checkpoint 1 PASS. Continue immediately with 0726–0750 under the same authorization. No backup before ID 1000; main unchanged.
+## Exceptional authorization 0701–0800 — checkpoint 2 source review 0726–0750 (2026-12-01)
+
+- IDs 0726–0750: all 25 selected sources were fetched at the pinned Starling commit, source SHA matched the frozen Master Register, exact bytes matched pinned-tree metadata, and content was read completely through EOF.
+- Long sources were read in consecutive, non-overlapping chunks <=400 lines: `mods_screen.rs` (1,598 lines), `multiline_edit.rs` (785), `options_file.rs` (920), `options_ui.rs` (12,067), `options_ui/draw.rs` (649), `options_ui/layout.rs` (1,017), `options_ui_pages.rs` (510) and `own_skin.rs` (563).
+- 25 fully populated 15-field records were appended to `AUDIT_LEDGER_601_800.md`; Master Register rows 0726–0750 are now `COMPLETE_STATIC`; Index rows 0726–0750 were appended in the same 200-ID window.
+- Findings: mod/registry UI and Horizon hosted pages are optional extension layers; offline username generation affects profile identity and can collide; OIT requires multi-pass projection/depth/format contracts and is expensive; options schema and data-fix thresholds target 26.3, not 1.20.1; large Options UI is over-coupled to Horizon extension/wardrobe/mod systems; multiline editor can underfill replacement input under character limit; custom skin cloud/profile handling needs separate privacy/security scope.
+- Source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were run.
+- Checkpoint 2 content commit pending independent read-back QA. Next checkpoint 0751–0775 may begin only after PASS. No backup before the 1000-ID milestone; main unchanged.
