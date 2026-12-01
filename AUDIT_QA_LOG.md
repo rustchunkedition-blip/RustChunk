@@ -1152,3 +1152,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Result:** PASS — checkpoint 0826–0850 is closed. Continue immediately with 0851–0875 within the same grant; do not treat this checkpoint as a permission boundary.
 - **Scope:** no ID after 0900 reviewed; no tests/build/APK/install/device/gameplay executed.
 
+
+## 2026-12-02 — Checkpoint 0851–0875 source review content commit
+
+- Authorization: Exceptional 100, IDs 0801–0900; checkpoint 3/4. The 25 sources 0851–0875 were read through EOF; longer DataFixer files were read in consecutive, non-overlapping chunks.
+- Every frozen source path, SHA and byte size matched the Master Register and pinned complete Starling tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Added 25 populated 15-field Ledger records and 25 Index rows; Master Register statuses 0851–0875 changed to COMPLETE_STATIC. Cross-document state becomes 875/900 complete, 25 unreviewed under the same grant.
+- Target classification keeps pre-1.20.1 migrations optional for legacy saves, excludes post-1.20.1 component/registry migrations, and treats dimension/effect/movement logic as adaptable only after target-source parity.
+- Content commit saved; independent read-back QA is pending.
+- The final 25 IDs 0876–0900 remain authorized. Continue within this grant; no backup before the fully reviewed and independently QA-verified 1000 milestone. No tests/build/APK/install/device/gameplay executed.
+

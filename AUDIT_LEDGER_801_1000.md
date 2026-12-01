@@ -912,3 +912,453 @@ The filename identifies the complete 200-ID window, not the current number of re
 14. **Evidence required before adoption:** undefined
 15. **Completion state:** COMPLETE_STATIC
 
+## 0851 — `crates/horizon-world/src/datafix/fixes_b.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `00424b976bb84d01b622cf8dcc1699a72289f0e5`
+3. **Size:** 55,437 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers a later tranche of DataFixer transformations for world, entity, item, block-entity and resource data.
+6. **Dependencies / cross-references:** DataFixer schemas, typed entity/item/block-entity walkers, NBT/JSON conversion helpers, data-version keys and registry renames.
+7. **Implementation / logic:** Applies version-keyed transformations over saved structures; includes later schema changes across items, entities, block entities and world data.
+8. **Findings:** Later-version migration chain, not the 1.20.1 baseline; applying it may introduce post-target fields and registry state.
+9. **RustChunk relevance:** Exclude from the 1.20.1 DataFixer; keep later migration keys outside the target upgrader ceiling.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** DataFixer, Post-1.20.1, Versioned-migrations; **Reason:** Later-version migration chain, not the 1.20.1 baseline; applying it may introduce post-target fields and registry state.
+11. **Target-version implications:** Confirm all registered keys are above the target ceiling; no later item components, registry entries or field renames may run.
+12. **Follow-up checks:** Optional later-version world migration only; no baseline mapping.
+13. **RustChunk implementation mapping:** Java 1.20.1 DataFixer registration and golden NBT fixtures proving later keys are excluded.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0852 — `crates/horizon-world/src/datafix/fixes_c.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c5f04d09b5636bc951ce9a9231cc462d9e93f93d`
+3. **Size:** 34,546 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers newer world and entity migration steps for later Minecraft DataVersions.
+6. **Dependencies / cross-references:** Dynamic NBT transformations, registry names, dimension/world metadata and versioned DataFixer schema definitions.
+7. **Implementation / logic:** Provides additional version-keyed migrations for changes in later world data, registries and saved entity/block data.
+8. **Findings:** These migrations postdate the approved target and can alter data contracts not present in 1.20.1.
+9. **RustChunk relevance:** Do not include in the 1.20.1 migration chain; use only if the target version is deliberately advanced.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** DataFixer, 1.21+, Later-world-schema; **Reason:** These migrations postdate the approved target and can alter data contracts not present in 1.20.1.
+11. **Target-version implications:** Audit every key and data-version threshold; prove 1.20.1 output is not transformed by later fixes.
+12. **Follow-up checks:** No baseline mapping; later-world migration table.
+13. **RustChunk implementation mapping:** Target DataFixer key inventory and tests clamping migration at DataVersion 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0853 — `crates/horizon-world/src/datafix/fixes_cliffs.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `81b7a218406a6e690c29425be003f4ddba5a8ef2`
+3. **Size:** 57,639 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Contains Caves & Cliffs era migration steps for older chunk, biome, height and world-generation data.
+6. **Dependencies / cross-references:** Chunk NBT, biome/height fields, old worldgen settings, DataFixer dynamic helpers and versioned schemas.
+7. **Implementation / logic:** Transforms legacy world/chunk representations through 1.17/1.18-era format changes using version gates and nested NBT rewrites.
+8. **Findings:** Relevant only when opening worlds whose DataVersion predates those releases; modern 1.20.1 saves should already include these migrations.
+9. **RustChunk relevance:** Keep as optional legacy-save support; execute only missing earlier steps and cap the target at 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Historical-migration, Caves-and-Cliffs, DataVersion-gates; **Reason:** Relevant only when opening worlds whose DataVersion predates those releases; modern 1.20.1 saves should already include these migrations.
+11. **Target-version implications:** Use representative 1.16/1.17 saves; compare biome/height/chunk outputs and skip already-upgraded worlds.
+12. **Follow-up checks:** Optional DataFixer chain for old world saves; not fresh-world path.
+13. **RustChunk implementation mapping:** Java 1.17/1.18 reference saves and exact target DataVersion cutoff tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0854 — `crates/horizon-world/src/datafix/fixes_flat.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `815cd2f634ceab5bd5d97a50bc45950442a934bf`
+3. **Size:** 42,583 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers flattening-era fixes replacing numeric block/item representations with named registry identifiers and properties.
+6. **Dependencies / cross-references:** Old block IDs/data values, chunk palettes, block states, item stacks, entity/block-entity NBT and flattening lookup tables.
+7. **Implementation / logic:** Maps pre-flattening block states and associated saved data to the flattened namespace/property model through versioned DataFix functions.
+8. **Findings:** Required only for importing sufficiently old worlds; modern 1.20.1 chunks already use flattened states.
+9. **RustChunk relevance:** Retain only in an explicitly supported legacy-world importer; not in normal chunk reads.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Historical-migration, 1.12.2-to-1.13.2, Block-flattening; **Reason:** Required only for importing sufficiently old worlds; modern 1.20.1 chunks already use flattened states.
+11. **Target-version implications:** Compare full block/item ID tables, palette conversion, metadata variants, unknown IDs and DataVersion gates using original Java saves.
+12. **Follow-up checks:** Optional legacy chunk/item conversion before the 1.13 flattened format.
+13. **RustChunk implementation mapping:** Golden 1.12.2 world/chunk samples and Java DataFixer output parity.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0855 — `crates/horizon-world/src/datafix/fixes_legacy.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5b0a0bcd9ff02bba2e67ed8bbfcac827d9524d42`
+3. **Size:** 28,213 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers earliest migration steps for 1.8-era through 1.12 world/entity/item structures.
+6. **Dependencies / cross-references:** Legacy entity identifiers, UUID/owner fields, item/equipment data, spawner and block-entity NBT, schema/type references.
+7. **Implementation / logic:** Rewrites older named fields, entity/item layouts and legacy identifiers into the schema expected by subsequent DataFix stages.
+8. **Findings:** Needed only for very old worlds; these transformations must not run against ordinary 1.20.1 saves.
+9. **RustChunk relevance:** Keep behind an explicit legacy-save import path and DataVersion gate; exclude from fresh world creation and standard load.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Historical-migration, 1.8-to-1.12, Legacy-entity-data; **Reason:** Needed only for very old worlds; these transformations must not run against ordinary 1.20.1 saves.
+11. **Target-version implications:** Use 1.8–1.12 fixtures; test chained upgrades, unknown entity preservation and no double-application.
+12. **Follow-up checks:** Optional earliest historical DataFixer stages.
+13. **RustChunk implementation mapping:** Golden old-save corpus and Java reference outputs through each version boundary.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0856 — `crates/horizon-world/src/datafix/fixes_mid.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a398049621ad79fa799128fe443c99f55add6ce0`
+3. **Size:** 62,399 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers DataFix transformations associated with Minecraft 1.15 and 1.16 changes.
+6. **Dependencies / cross-references:** Entity/block-entity NBT, POI, world-generation fields, chunk data, UUIDs, schema/type graph and dynamic fix helpers.
+7. **Implementation / logic:** Adds version-keyed transformations for 1.15/1.16 world/entity structure migrations and registry/data normalization.
+8. **Findings:** Relevant only when upgrading worlds from older DataVersions; must not rewrite a 1.20.1 save on load.
+9. **RustChunk relevance:** Retain as historical migration support only when pre-1.16 worlds are supported; enforce target ceiling 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Historical-migration, 1.15/1.16, World-and-entity-fixes; **Reason:** Relevant only when upgrading worlds from older DataVersions; must not rewrite a 1.20.1 save on load.
+11. **Target-version implications:** Verify registration keys, exact DataVersion transitions, region/chunk traversal, entity UUID conversion and idempotence.
+12. **Follow-up checks:** Optional DataFixer stages for pre-1.16 world import.
+13. **RustChunk implementation mapping:** Java 1.15/1.16 before/after worlds and precise version-gate tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0857 — `crates/horizon-world/src/datafix/fixes_old.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f69e6bb9fb9191884a26cffc716075eafa791616`
+3. **Size:** 24,308 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Registers an older segment of the DataFixer chain between legacy schemas and modern world data.
+6. **Dependencies / cross-references:** Typed schemas, dynamic NBT helpers, entity/item/block-entity conversions and DataVersion-keyed fix registrations.
+7. **Implementation / logic:** Applies registered transformations to legacy entity and saved-data layouts so subsequent migration stages consume normalized structures.
+8. **Findings:** The migration architecture is reusable, but individual keys must be selected by source and target DataVersion; current Starling registration cannot be copied blindly.
+9. **RustChunk relevance:** Keep as an optional migration-chain segment and include only steps required to advance a source save to the 1.20.1 schema.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Historical-migration, Versioned-fixes, Legacy-save-chain; **Reason:** The migration architecture is reusable, but individual keys must be selected by source and target DataVersion; current Starling registration cannot be copied blindly.
+11. **Target-version implications:** Audit each key range; test saves immediately before and after each key and omit every step newer than 1.20.1.
+12. **Follow-up checks:** Optional historical world-save DataFixer segment.
+13. **RustChunk implementation mapping:** Java DataFixer registry and pre/post fixtures proving every included key is target-compatible.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0858 — `crates/horizon-world/src/datafix/items.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `91490c03b9da895bec2b9d51815e65fcaef250e9`
+3. **Size:** 46,587 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides item-stack migration helpers, including conversions between legacy item NBT and newer component-oriented item representations.
+6. **Dependencies / cross-references:** Item registry, item-stack schema, component maps, legacy tag fields, potion/enchantment/name/profile data and DataFixer walkers.
+7. **Implementation / logic:** Handles item naming, components, potion/effect payloads and legacy item-tag transforms across multiple DataVersion boundaries.
+8. **Findings:** Many helpers are tied to the 1.20.5+ component format; they must not run in a 1.20.1 Vanilla target.
+9. **RustChunk relevance:** Use only portions whose keys and destination schema are at or before 1.20.1; exclude componentization and post-target conversions.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Item-migration, Data-components, Legacy-item-tags; **Reason:** Many helpers are tied to the 1.20.5+ component format; they must not run in a 1.20.1 Vanilla target.
+11. **Target-version implications:** Check ItemStack NBT, enchantment/potion/name fields at the 1.20.1 boundary; prove no component map is created.
+12. **Follow-up checks:** Optional target-version item DataFix helpers after key filtering.
+13. **RustChunk implementation mapping:** Java 1.20.1 item-save fixtures and explicit DataVersion tests for every retained fix.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0859 — `crates/horizon-world/src/datafix/json.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7586a24474c13146eeae0c44804a93e6756604d2`
+3. **Size:** 21,751 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Converts between JSON and NBT while preserving Java/Gson-like numeric, string and text-component semantics.
+6. **Dependencies / cross-references:** NBT Tag values, JSON parser/stringifier, Java UTF-16 strings, number conversions and text component serialization.
+7. **Implementation / logic:** Implements strict/lenient JSON parsing and conversion helpers, including Java string and numeric edge cases used by data migration.
+8. **Findings:** These semantics may be reused beyond DataFixer, but exact JSON/NBT conversion and text-component behaviour must match Java 1.20.1.
+9. **RustChunk relevance:** Consider as a reusable compatibility module after isolating it from later schema assumptions.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Java-compatibility, JSON-NBT, Text-components; **Reason:** These semantics may be reused beyond DataFixer, but exact JSON/NBT conversion and text-component behaviour must match Java 1.20.1.
+11. **Target-version implications:** Compare JSON number forms, UTF-16/surrogate handling, malformed text components, SNBT/JSON distinctions and Java parser edge cases.
+12. **Follow-up checks:** Target NBT/JSON and chat text-component compatibility helpers.
+13. **RustChunk implementation mapping:** Java 1.20.1 JSON/NBT differential fixtures including malformed input and numeric boundaries.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0860 — `crates/horizon-world/src/datafix/mod.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f70dbcc93455df52de22413f611eb1bcc04b36b0`
+3. **Size:** 15,380 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides the DataFixer driver: schema lookup, fix registration, migration ordering and application from source DataVersion to configured target.
+6. **Dependencies / cross-references:** Schema graph, version/type keys, typed and dynamic fix functions, NBT roots and current/oldest supported DataVersion constants.
+7. **Implementation / logic:** Selects source/target schemas, orders fixes by version key, applies transformations to typed structures and writes using the destination schema.
+8. **Findings:** The architecture is reusable but the pinned code targets Starling 26.3 and a broader schema horizon than Minecraft 1.20.1.
+9. **RustChunk relevance:** Rebuild around a fixed 1.20.1 target DataVersion and only schemas/fixes up to that release.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** DataFixer-core, Schema-graph, Version-ceiling; **Reason:** The architecture is reusable but the pinned code targets Starling 26.3 and a broader schema horizon than Minecraft 1.20.1.
+11. **Target-version implications:** Verify source/target selection, equal-version no-op, malformed tags, fix ordering, missing schema fallback and no future-version stamping.
+12. **Follow-up checks:** Target 1.20.1 DataFixer execution core.
+13. **RustChunk implementation mapping:** Java 1.20.1 before/after fixtures spanning every supported DataVersion; assert exact output version.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0861 — `crates/horizon-world/src/datafix/progress.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `de254d8c3e43cbc9cba7c5824362ecd516744118`
+3. **Size:** 9,344 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Tracks progress and completion state for long-running data migrations and world-upgrade tasks.
+6. **Dependencies / cross-references:** World upgrader workers, file/chunk counters, cancellation state, synchronization primitives and progress reporting.
+7. **Implementation / logic:** Aggregates region/file completion and exposes snapshots for progress display, cancellation and status reporting.
+8. **Findings:** Not part of game simulation or first-playable path; current worker/UI contract is Starling-specific.
+9. **RustChunk relevance:** Do not port into initial Vanilla runtime; reconsider only when a user-facing legacy world-upgrade tool is implemented.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Progress-reporting, Background-upgrade, UI-support; **Reason:** Not part of game simulation or first-playable path; current worker/UI contract is Starling-specific.
+11. **Target-version implications:** If approved, check cancellation races, monotonic counters and thread safety.
+12. **Follow-up checks:** No baseline runtime mapping; optional migration-progress UI.
+13. **RustChunk implementation mapping:** Concurrency/cancellation tests for a separately approved upgrader; no tests run here.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0862 — `crates/horizon-world/src/datafix/schema.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `53d58f181183277ddd75ca6566665515628b1425`
+3. **Size:** 37,567 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Defines typed schema structures and entity/block-entity/item type references used by the DataFixer.
+6. **Dependencies / cross-references:** DataFixer core, type templates, entity/block-entity/item IDs, schema inheritance and dynamic NBT.
+7. **Implementation / logic:** Builds schema versions and typed references controlling which nested fields a fix can access and how output is shaped.
+8. **Findings:** Current Starling 26.3 definitions cannot be used directly as the 1.20.1 target schema.
+9. **RustChunk relevance:** Retain the schema-building pattern, but reconstruct the source/target schema graph capped at 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** DataFixer-schema, Entity-types, Version-specific; **Reason:** Current Starling 26.3 definitions cannot be used directly as the 1.20.1 target schema.
+11. **Target-version implications:** Compare entity, block entity, item and saved-data types against Java 1.20.1; check schema inheritance and renamed IDs.
+12. **Follow-up checks:** Target DataFixer schema registry and typed NBT access.
+13. **RustChunk implementation mapping:** Java 1.20.1 schema graph export plus representative typed migration fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0863 — `crates/horizon-world/src/datafix/schema_flat.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `37043fc9931d2231efaddb8d9763319397372874`
+3. **Size:** 20,101 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Defines legacy/flattened schema mappings used when the DataFixer crosses older block/item representations.
+6. **Dependencies / cross-references:** Schema graph, old block-state IDs/names, legacy item/entity type templates and flattening migrations.
+7. **Implementation / logic:** Provides schema templates and identifier/type mapping for older saved-data formats so later stages operate on typed structures.
+8. **Findings:** Useful only when supporting saves from before flattened registries; not required for fresh 1.20.1 worlds.
+9. **RustChunk relevance:** Keep in legacy migration if old-world import is required; omit from first-playable path.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Legacy-schema, Flattened-state, Pre-1.14; **Reason:** Useful only when supporting saves from before flattened registries; not required for fresh 1.20.1 worlds.
+11. **Target-version implications:** Check legacy state-name/property mappings, template inheritance and interaction with the 1.12/1.13 flattening cutoff.
+12. **Follow-up checks:** Optional legacy DataFixer schema templates.
+13. **RustChunk implementation mapping:** Java old-save schema fixtures and exact flattening migration outputs.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0864 — `crates/horizon-world/src/datafix/single.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `de4feee3ba746d8602e9667279b4b79ebbaa4608`
+3. **Size:** 8,189 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides a path for applying DataFixer transformations to individual typed NBT values rather than full worlds.
+6. **Dependencies / cross-references:** DataFixer schema lookup, type identifiers, dynamic operations, NBT Tag values and fix functions.
+7. **Implementation / logic:** Wraps a selected typed value in migration context, applies version-keyed transformations and extracts the result.
+8. **Findings:** Generic migration utility, but correctness depends on selected 1.20.1 schema and version ceiling.
+9. **RustChunk relevance:** Reuse only if a 1.20.1 migration tool needs item/entity/block-entity single-value upgrades.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** DataFixer-utility, Single-tag, Schema-application; **Reason:** Generic migration utility, but correctness depends on selected 1.20.1 schema and version ceiling.
+11. **Target-version implications:** Check missing type IDs, null/invalid values, schema versions and equivalence with Java single-value update.
+12. **Follow-up checks:** Optional utility for target-version item/entity NBT migration.
+13. **RustChunk implementation mapping:** Java single-tag DataFixer fixtures for each supported type and version boundary.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0865 — `crates/horizon-world/src/datafix/tables.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6647c57335912a0a10538481445f680b5ac99932`
+3. **Size:** 9,639 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides exported mapping tables consumed by older chunk/block-state migration routines.
+6. **Dependencies / cross-references:** Prepared game-jar resources, legacy block states, item/biome/registry names and DataFixer lookup tables.
+7. **Implementation / logic:** Loads fixed prepared table data for historical conversions rather than deriving mappings from the live target registry.
+8. **Findings:** Historical exported tables do not contribute to fresh 1.20.1 world simulation; required mappings apply only to old-save migration.
+9. **RustChunk relevance:** Exclude from first-playable baseline; include only if a legacy importer needs the exact historical tables.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Exported-legacy-tables, Prepared-data, Version-specific; **Reason:** Historical exported tables do not contribute to fresh 1.20.1 world simulation; required mappings apply only to old-save migration.
+11. **Target-version implications:** Validate table provenance, ordering, duplicates, unknown IDs and resource version if legacy import is enabled.
+12. **Follow-up checks:** No baseline mapping; optional old-world mapping assets.
+13. **RustChunk implementation mapping:** Version-pinned original Java tables and golden conversions for supported legacy save versions.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0866 — `crates/horizon-world/src/datafix/tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `bcbf383b6177d1e8ebc499fafacb118d4d146d3f`
+3. **Size:** 14,451 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Contains source-level tests for DataFixer helper functions and migration behaviour.
+6. **Dependencies / cross-references:** DataFixer modules, NBT structures, JSON values and fixture assertions.
+7. **Implementation / logic:** Exercises transformation helpers and migration cases as tests; not part of game runtime.
+8. **Findings:** Tests were inspected but not executed; expectations belong to current Starling schema.
+9. **RustChunk relevance:** Do not include in runtime; write new target-specific 1.20.1 tests when migration is implemented.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, DataFixer; **Reason:** Tests were inspected but not executed; expectations belong to current Starling schema.
+11. **Target-version implications:** Separate stable Java semantics from later-schema expectations and rebuild fixtures under 1.20.1.
+12. **Follow-up checks:** No baseline runtime mapping; optional test patterns only.
+13. **RustChunk implementation mapping:** Executable Java 1.20.1 DataFixer tests; none were run during this static audit.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0867 — `crates/horizon-world/src/datafix/text.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0caca6d83306bd973f41d41b783038a713e0e93f`
+3. **Size:** 8,056 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides transformations for saved text components and their JSON/NBT representation during data migration.
+6. **Dependencies / cross-references:** JSON text components, NBT strings/compounds, sign/book/entity fields and dynamic data fixes.
+7. **Implementation / logic:** Normalizes or rewrites stored text component payloads using JSON compatibility helpers and field-specific migration callbacks.
+8. **Findings:** Text component migration remains relevant to old saves, but fields and transformation keys depend on target 1.20.1.
+9. **RustChunk relevance:** Reuse only transformations required before or at 1.20.1; preserve exact component JSON and legacy sign/book behaviour.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Text-component, NBT-JSON, DataFixer; **Reason:** Text component migration remains relevant to old saves, but fields and transformation keys depend on target 1.20.1.
+11. **Target-version implications:** Compare sign/book/custom-name fields, filtered text, malformed JSON and JSON/NBT round-trips with Java 1.20.1.
+12. **Follow-up checks:** Target saved text components in signs, books, names and related NBT.
+13. **RustChunk implementation mapping:** Golden sign/book/entity NBT fixtures from supported pre-1.20.1 worlds and Java text conversion.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0868 — `crates/horizon-world/src/datafix/world_upgrader.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `facd2b5869ee14bc0f86dc66906d94278c13df82`
+3. **Size:** 23,726 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Coordinates a full-world DataFixer upgrade over region files and saved world data, including workers, progress, cancellation and staged output.
+6. **Dependencies / cross-references:** DataFixer core, RegionFile reader/writer, file migration helpers, worker pool, temporary folders and level DataVersion.
+7. **Implementation / logic:** Scans world folders, processes eligible files/regions, stages migrated outputs, propagates cancellation/errors and promotes completed files only after successful work.
+8. **Findings:** Migration safety/staging are useful, but current implementation targets Starling 26.3 and cannot stamp schemas newer than 1.20.1.
+9. **RustChunk relevance:** Reuse transaction/cancellation architecture only with a 1.20.1-capped DataFixer and validated region I/O.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** World-upgrade, Region-files, Cancellation, Transactional-safety; **Reason:** Migration safety/staging are useful, but current implementation targets Starling 26.3 and cannot stamp schemas newer than 1.20.1.
+11. **Target-version implications:** Inject failures/cancellation at every stage; verify untouched originals, atomic replacement, corruption refusal, progress and DataVersion stamping.
+12. **Follow-up checks:** Optional legacy-world upgrade utility; not required for fresh world generation.
+13. **RustChunk implementation mapping:** Fault-injection filesystem suite, Java 1.20.1 before/after worlds and proof failed upgrades never stamp success.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0869 — `crates/horizon-world/src/datafix/world_upgrader_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d370f360001598f6d41a43b0a76f9d61245d55aa`
+3. **Size:** 17,342 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Tests region processing, cancellation, progress and multi-worker results of the world upgrader.
+6. **Dependencies / cross-references:** WorldUpgrader, temporary world fixtures, region files, thread pool and progress counters.
+7. **Implementation / logic:** Exercises upgrade success/failure, worker parity, cancellation and file-staging behaviour.
+8. **Findings:** Test-only; fixtures/target schema are newer Starling. Source was read but no test was executed.
+9. **RustChunk relevance:** Keep out of runtime; use as a pattern for 1.20.1 target tests after migration is approved.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, World-upgrader, Concurrency; **Reason:** Test-only; fixtures/target schema are newer Starling. Source was read but no test was executed.
+11. **Target-version implications:** Rebuild with target region files and deterministic failure injection if world upgrade is included.
+12. **Follow-up checks:** No baseline mapping; optional tests for old-world migration.
+13. **RustChunk implementation mapping:** Runnable 1.20.1 world-upgrade tests; none executed in this static audit.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0870 — `crates/horizon-world/src/dimension_type.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fe76506a881425161f981b9c664036cd6fc4a2be`
+3. **Size:** 30,007 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Represents dimension type definitions and their world properties, including height, coordinate scale, skylight and environment settings.
+6. **Dependencies / cross-references:** Dimension type JSON/registry, world effects, beds/respawn anchors, portal rules, environment attributes and biome/world queries.
+7. **Implementation / logic:** Parses registered dimension definitions and exposes properties consumed by world, portal, spawn and environment systems.
+8. **Findings:** Core dimension fields are Vanilla concepts, but the pinned implementation includes later environment attributes and rules absent in 1.20.1.
+9. **RustChunk relevance:** Rebuild dimension type set and exact fields from 1.20.1; keep environment attribute extensions out of baseline.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Dimension-registry, Version-specific, Environment-attributes; **Reason:** Core dimension fields are Vanilla concepts, but the pinned implementation includes later environment attributes and rules absent in 1.20.1.
+11. **Target-version implications:** Compare overworld/nether/end defaults, minY/height, coordinate scale, skylight, ceiling, beds, respawn anchor and portal behaviour.
+12. **Follow-up checks:** Target DimensionType registry, Level dimension effects and portal/respawn logic.
+13. **RustChunk implementation mapping:** Complete 1.20.1 dimension registry fixtures and Java source comparisons.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0871 — `crates/horizon-world/src/dynamic_support.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3c37b0db77bee8b9c4c777faf8a6fcb6ec598474`
+3. **Size:** 10,088 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Computes contextual support and shape changes for blocks whose geometry depends on neighbours, block entities or world state.
+6. **Dependencies / cross-references:** Block states/tags, collision/outline shapes, block entities, neighbours and support predicates.
+7. **Implementation / logic:** Uses dynamic callbacks for context-sensitive block shapes rather than trusting static precomputed support values.
+8. **Findings:** Some cases are core Vanilla, but later block families such as sulfur spike must be excluded from a 1.20.1 port.
+9. **RustChunk relevance:** Retain target-present rules only; keep callback boundaries for dynamic support and shape recomputation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Voxel-shape, Dynamic-support, Later-block-filter; **Reason:** Some cases are core Vanilla, but later block families such as sulfur spike must be excluded from a 1.20.1 port.
+11. **Target-version implications:** Compare each rule/support face to 1.20.1; test neighbour updates, block-entity state, cached/static fallback and invalidation.
+12. **Follow-up checks:** BlockState dynamic support/shape evaluation for placement and survival.
+13. **RustChunk implementation mapping:** Target block registry/tag matrix and context-specific shape/support fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0872 — `crates/horizon-world/src/edge_backoff.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4303b2d7436977993c53c24b884f060a45d633ee`
+3. **Size:** 3,609 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Implements horizontal movement reduction to prevent eligible entities walking off unsupported edges.
+6. **Dependencies / cross-references:** Entity pose/flags, mover type, collision/support probes and block/world lookup.
+7. **Implementation / logic:** Reduces X/Z movement in small increments while destination footprint lacks support, preserving movement and collision query order.
+8. **Findings:** Core Vanilla sneaking/edge-backoff behaviour; exact query order and decrement sizes affect movement parity.
+9. **RustChunk relevance:** Port to target Entity movement after matching 1.20.1 mover/pose and support rules.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Entity-movement, Sneaking-edge, Collision-order; **Reason:** Core Vanilla sneaking/edge-backoff behaviour; exact query order and decrement sizes affect movement parity.
+11. **Target-version implications:** Compare per-axis backoff, step decrement, corner cases, special mover exclusions and support detection around chunk/world edges.
+12. **Follow-up checks:** Entity movement edge-backoff/sneaking restriction.
+13. **RustChunk implementation mapping:** Deterministic movement vectors and support-query traces against Minecraft 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0873 — `crates/horizon-world/src/effect_attribute_modifiers.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `53aaac1629f0a72ddda2734b4fdb020480728162`
+3. **Size:** 4,740 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Applies and removes the attribute modifiers contributed by active status effects.
+6. **Dependencies / cross-references:** Effect registry, attribute keys/instances, modifier identifiers, entity attributes and effect amplifier/duration.
+7. **Implementation / logic:** Traverses effect-provided modifier definitions and adds/removes corresponding attribute modifiers as effects are added, updated or removed.
+8. **Findings:** Status-effect attribute modifiers are core Vanilla; key IDs, operation order and replacement semantics must match 1.20.1.
+9. **RustChunk relevance:** Use as a reference for LivingEntity effect modifier application; reconstruct target effect registry and exact modifiers.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Status-effects, Attribute-modifiers, Iteration-order; **Reason:** Status-effect attribute modifiers are core Vanilla; key IDs, operation order and replacement semantics must match 1.20.1.
+11. **Target-version implications:** Compare modifier ID/UUID, amplifier scaling, add/remove replacement, permanent/transient distinction and iteration order.
+12. **Follow-up checks:** MobEffect attribute modifiers and LivingEntity attribute instance updates.
+13. **RustChunk implementation mapping:** 1.20.1 effect registry fixtures, known attribute sums and add/remove lifecycle traces.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0874 — `crates/horizon-world/src/effect_notifications.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7b4559d97200df9d971d1eb2fea316ce0bf2cd1c`
+3. **Size:** 8,818 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Coordinates status-effect lifecycle notifications to entities and clients when effects are added, updated or removed.
+6. **Dependencies / cross-references:** Effect instances, living entity state, passengers, attribute modifiers, entity events and synchronization packets.
+7. **Implementation / logic:** Separates effect lifecycle transitions from outgoing notifications and sends state/event updates in a defined order.
+8. **Findings:** Client-visible packet/event order is observable and must match 1.20.1; later Starling hooks are not automatically target-compatible.
+9. **RustChunk relevance:** Rebuild the 1.20.1 effect update/removal notification path, preserving server-only and passenger-specific behaviour.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Status-effects, Entity-events, Packet-order; **Reason:** Client-visible packet/event order is observable and must match 1.20.1; later Starling hooks are not automatically target-compatible.
+11. **Target-version implications:** Compare add/update/remove/hidden transitions, attribute refresh, event IDs and packet ordering.
+12. **Follow-up checks:** LivingEntity effect change callbacks and ClientboundUpdateMobEffect/RemoveMobEffect packets.
+13. **RustChunk implementation mapping:** Packet/reference traces and entity state tests against 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0875 — `crates/horizon-world/src/effect_particles.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a6c39689d698346cf0dcbef93ca39d9219c66a2d`
+3. **Size:** 4,560 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Resolves and emits status-effect-related particles through registered particle definitions.
+6. **Dependencies / cross-references:** Particle registry, effect visibility flags, random source, entity position and client particle sink.
+7. **Implementation / logic:** Looks up particle definitions by registry identity and emits particles with configured distribution and visibility flags.
+8. **Findings:** Particle IDs and available types are version-specific; pinned export is Starling 26.3 and may contain post-1.20.1 particles.
+9. **RustChunk relevance:** Reuse emitter pattern only with exact 1.20.1 particle registry and client hooks.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Particles, Registry-IDs, Version-specific; **Reason:** Particle IDs and available types are version-specific; pinned export is Starling 26.3 and may contain post-1.20.1 particles.
+11. **Target-version implications:** Compare target particle IDs/types, spawn offsets, RNG draw count, visibility flags and client-side execution.
+12. **Follow-up checks:** Client status-effect ambient/visible particle spawning.
+13. **RustChunk implementation mapping:** Target 1.20.1 particle registry and seeded particle-emission traces.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
