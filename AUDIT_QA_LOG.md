@@ -1104,3 +1104,11 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - IDs 0826–0900 remain authorized but unreviewed; IDs 0901–1000 remain unauthorized. No backup before the fully audited 1000 milestone.
 - Static source review only; source tests were not executed; no build/APK/install/device/gameplay.
 
+
+## 2026-12-01 — Checkpoint 0801–0825 Ledger field semantics correction
+
+- Read-back review identified an undefined field 14 and shifted semantic content across fields 11–13 in the initial 25-record draft.
+- Corrected Findings, Decision reasons, Target-version implications, Follow-up checks, Implementation mapping and Evidence requirements in all 25 records.
+- No selected path, source SHA, byte size, coverage range, primary decision, status or authorization changed.
+- Independent read-back QA remains pending for this correction commit.
+
