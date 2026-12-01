@@ -442,3 +442,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Independent read-back verified all 25 Ledger records 0751–0775: exactly 15 ordered/populated fields each, matching Master Register ID/path/SHA/byte size/status. All 25 Index rows match the same metadata and primary decisions.
 - Master Register remains 800 contiguous unique rows; grant 0701–0800 is 75 COMPLETE_STATIC / 25 UNREVIEWED. Ledger contains 175 sequential records 0601–0775.
 - Checkpoint 3 PASS. Proceed with checkpoint 4, IDs 0776–0800, within the existing authorization. No backup before ID 1000; `main` remains unchanged.
+
+
+## Exceptional authorization 0701–0800 — checkpoint 4 source review recorded (0776–0800)
+
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; 25/25 selected files were fetched in full and read through EOF. Exact source SHA and UTF-8 byte size match the frozen Master Register for every ID 0776–0800.
+- **Long-file coverage:** `perf_capture.rs` (407 lines), `perf_capture/tests.rs` (686), `post_chain.rs` (2,620), `preedit.rs` (421), `pvp.rs` (1,836), `pvp_hud.rs` (793), `screen_draw.rs` (1,575), and `sculk.rs` (1,021) were re-read in consecutive, non-overlapping chunks of at most 400 lines.
+- **Ledger:** appended 25 fully populated, ordered 15-field records 0776–0800 to the existing `AUDIT_LEDGER_601_800.md`; no per-grant ledger/register/TSV was created.
+- **Master Register / Index:** IDs 0776–0800 changed from UNREVIEWED to COMPLETE_STATIC; 25 corresponding Index rows appended. The 0701–0800 grant is now 100 COMPLETE_STATIC / 0 UNREVIEWED, subject to independent read-back QA.
+- **Findings:** optional Polytone model/post-chain, PvP/HUD extras, profiling and ray-tracing code excluded; particle spawn/tick, POI cache, RNG, Android IME, vanilla post effects, screen widgets/overlays and sculk identified for adaptation or target-version rewrite. Current 26.3 contracts are not accepted as 1.20.1 parity evidence.
+- **Static review only:** source test modules were inspected but not executed. No tests/build/APK/install/device/gameplay were run.
+- **Next gate:** independently read back all 25 Ledger entries (15 ordered fields), Master Register metadata/status and Index rows; only then mark checkpoint 4 PASS. No backup before the full 1000-ID milestone; `main` must remain unchanged.
