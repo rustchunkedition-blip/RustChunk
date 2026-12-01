@@ -344,3 +344,15 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Risk register includes screenshot path TOCTOU/root trust, prepared-model input/range validation, page-run integer/group bounds, ray-scene configuration bounds and visbuffer page/resource limits.
 - No tests or builds were run; test files were inspected only. No APK, install, device execution or gameplay is claimed.
 - Content commit is pending independent read-back QA. Do not start checkpoint 2 until checkpoint 1 read-back passes.
+
+## Exceptional authorization 0601–0700 — checkpoint 2 (0626–0650), content staged for QA
+
+- User grant remains exactly 100 files: IDs 0601–0700. Scope is limited to the frozen manifest.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Checkpoint 2 source review complete for 25/25 IDs 0626–0650. Every file was fetched at the pinned commit, exact source SHA and byte size matched the frozen TSV/tree, and all content was read through EOF. Long files were read in contiguous, non-overlapping ranges no larger than 400 lines: 0626, 0628, 0632, 0633, 0636, 0641 and 0642.
+- The 25 detailed records are appended to `AUDIT_LEDGER_601_800.md`; selection TSV rows 0626–0650 now COMPLETE_STATIC. IDs 0651–0700 remain UNREVIEWED (50).
+- No binary or image files are in this checkpoint.
+- Findings include native weather, WGSL symbol composition, TAA/post processing, render primitives/text, graphics preset/UI, HDR, HUD shader and animation, CIT glint, resource-pack text, lazy pictures, sprite modifiers and HUD kit. Decision counts: 11 Adaptable, 12 Unnecessary, 2 Rewrite required.
+- Risk register includes shader-prefix lexical assumptions; quad-count invariant; post-process history and GPU memory; line degeneracy; text depth ordering; HDR/color output contract; sprite-array bounds; animation rectangle/millis assumptions; negative cache invalidation; image dimension/payload arithmetic and modifier UV/offset validation.
+- No tests/build/APK/install/device/gameplay results are claimed. Source tests were inspected only.
+- Content commit is pending independent read-back QA. Do not start checkpoint 3 until checkpoint 2 read-back passes.

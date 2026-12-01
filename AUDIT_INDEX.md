@@ -379,3 +379,43 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Highest-value potential follow-ups for the core renderer: recover Minecraft 1.20.1 translucent sorting and frustum/depth semantics; re-derive section fade and sky behavior from the target version; keep optional pack/ray-query/visibility-buffer/timing work out of the first vanilla startup path.
 - Risk notes retained for later caller audit: screenshot symlink TOCTOU/root trust; prepared-model vertex/range preconditions; page-run integer/group bounds; environment-driven ray-scene reach bounds; visbuffer page-buffer size and device limits.
 - All source metadata was checked against the pinned tree before records were appended. This is static review only; no tests, build, APK, installation, device run or gameplay.
+
+## Exceptional authorization 0601–0700 — checkpoint 2 (0626–0650)
+
+- **25/25 sources COMPLETE_STATIC**; all 25 were fully read. Long files were read in contiguous, non-overlapping chunks of at most 400 lines through EOF; no binary files are in this checkpoint.
+- New Ledger `AUDIT_LEDGER_601_800.md` now has 50 records (0601–0650) within its 200-ID window. Only IDs 0601–0700 are authorized; 0701–0800 remain unauthorized.
+- Selection TSV: 0601–0650 COMPLETE_STATIC; 0651–0700 UNREVIEWED.
+- Canonical Index rows for this checkpoint:
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0626 | `crates/horizon-client-render/src/gfx/weather.rs` | `a50448e0dc41e6cf16ba1ae0d676e845e4593440` | 22,500 | Adaptable | Renderer-feature, Version-specific, Shader-pack-interop | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0627 | `crates/horizon-client-render/src/gfx/wgsl_prefix.rs` | `03d84a56e41339a37abfce08c95673669c891637` | 4,424 | Unnecessary | Shader-pack-specific, Textual-rewrite, Compatibility-layer | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0628 | `crates/horizon-client-render/src/gfx/world_post.rs` | `0b6c818e3065315a42ed529000236426870bfd7b` | 39,255 | Adaptable | Renderer-core-later, GPU-memory-sensitive, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0629 | `crates/horizon-client-render/src/gfx/world_primitives.wgsl` | `f893d02ff0e452318d8fadf5f7cbef9e154b55c8` | 3,128 | Adaptable | Shader-coupled, Renderer-utility, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0630 | `crates/horizon-client-render/src/gfx/world_text.rs` | `cbe1f8e8171827f896f4aa5278788155aa504744` | 8,720 | Adaptable | Renderer-feature, Depth-order-sensitive, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0631 | `crates/horizon-client-render/src/graphics_preset.rs` | `16d98f5d389d80c142150c354ac2ea2ad28a2535` | 5,819 | Adaptable | Settings-layer, Version-specific, Device-policy | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0632 | `crates/horizon-client-render/src/graphics_style.rs` | `da83d9e9250e14d77253a72f5b4ad7aeaac57586` | 14,443 | Adaptable | UI-only, Theme-coupled, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0633 | `crates/horizon-client-render/src/graphics_ui.rs` | `8eb2c4880ccac8f26357bb4308635214770b55c9` | 137,081 | Rewrite required | Large UI subsystem, Version-specific, Capability-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0634 | `crates/horizon-client-render/src/graphics_ui_hdr_tests.rs` | `f275382d612ab65ab9c0f3c393bf00df554177c6` | 15,261 | Unnecessary | Test-only, HDR-specific, Capability-fixture | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0635 | `crates/horizon-client-render/src/hdr.wgsl` | `4e4e971c53353d6416610f294acc286c52473841` | 18,817 | Unnecessary | Advanced-display, Platform-specific, Shader-critical | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0636 | `crates/horizon-client-render/src/hdr_calibration.rs` | `05968d3cb63747f0b1fefedc8a18e8d385edb474` | 21,413 | Unnecessary | Display-calibration, PC-window-specific, HDR-only | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0637 | `crates/horizon-client-render/src/hdr_light.wgsl` | `a8a70aa7289725334e7510d04310992d7377a1e0` | 4,504 | Unnecessary | HDR-only, Shader-contract-coupled, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0638 | `crates/horizon-client-render/src/hdr_stats.wgsl` | `f4ca3aaf9dc9d329db269a2657efed6504339e59` | 3,127 | Unnecessary | HDR-only, GPU-workload, Array-layout-coupled | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0639 | `crates/horizon-client-render/src/hud.wgsl` | `c9067069a80caad5b46008d430518764ede1456c` | 6,565 | Rewrite required | HUD-core-plus-optional, Shader-ABI, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0640 | `crates/horizon-client-render/src/hud/animate.rs` | `3cec883b042c2a9e19cf35a88240525fc7420b5f` | 2,435 | Adaptable | GUI-resource, Animation-state-coupled, Mod-extension | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0641 | `crates/horizon-client-render/src/hud/cit_glint.rs` | `b0754829398448b949906c9567c00da3f28d0064` | 23,485 | Unnecessary | Mod-compatibility, GPU-memory-bounded, API-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0642 | `crates/horizon-client-render/src/hud/coverage_tests.rs` | `5126a471d0853cde78f127e12530d6478d6b3539` | 15,488 | Unnecessary | Test-only, GPU-dependent, Coverage-regression | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0643 | `crates/horizon-client-render/src/hud/gui_sprite.rs` | `9fe0466d9de7f9ad1a5885a09afda65858ab767c` | 1,707 | Adaptable | Resource-lookup, Atlas-contract, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0644 | `crates/horizon-client-render/src/hud/menu_pictures.rs` | `039d8c08a6886a6a723f441381bd6ef847cf750d` | 1,969 | Adaptable | Menu-resource, Hard-coded-policy, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0645 | `crates/horizon-client-render/src/hud/model_reducing.rs` | `e8852a57ec2576f266220cbd4ce72ea92b95316f` | 4,377 | Adaptable | Android-memory-relevant, Quality-fallback, Resource-pack-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0646 | `crates/horizon-client-render/src/hud/pack_text.rs` | `df980363ba5d6d660ceaccb5e60c4c8b5dfeaaaa` | 15,226 | Unnecessary | Resource-pack-specific, Shader-translation, GPU-ABI | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0647 | `crates/horizon-client-render/src/hud/pictures.rs` | `c06ce89562b865eda0f6ca3a12918366df231f70` | 7,559 | Adaptable | Lazy-resource, Weak-cache, GPU-limit-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0648 | `crates/horizon-client-render/src/hud/pictures/tests.rs` | `4feaaa3242ee48822164c3956c178cbfd1d73cd4` | 3,878 | Unnecessary | Test-only, Resource-lifecycle | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0649 | `crates/horizon-client-render/src/hud/sprite_modifiers.rs` | `0d4fefbbc2717f68ca2fafcc9491692b192383a9` | 11,488 | Unnecessary | Mod-compatibility, Resource-pack-specific, UV/geometry-input | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0650 | `crates/horizon-client-render/src/hud_kit.rs` | `f29fa975bdd6563540917fdf39e53a5d5bac5b31` | 1,704 | Unnecessary | Overlay-toolkit, UI-only, Optional-future | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+- Decision totals for this checkpoint: 11 Adaptable, 12 Unnecessary, 2 Rewrite required.
+- Findings span native weather, shader symbol prefixing, world post-processing, world primitives/text, graphics presets and settings UI, PC HDR output/calibration, GUI/HUD shaders, animation, CIT glints, resource-pack text, lazy GUI picture management, sprite modifiers and an optional overlay kit.
+- Higher-value Android/Vanilla follow-ups: keep HDR/CIT/Polytone/pack-text and advanced post effects out of the first startup path; prioritize a small 1.20.1 settings surface, correct basic HUD atlas/animation, weather pass and resource lifetime under mobile limits.
+- Risks retained for later caller/device audit: quad count invariant in weather; textual shader prefix transform; TAA history on moving geometry and resource allocation fallback; degenerate line inputs; translucent text depth writes; HDR display/format assumptions; sprite-array indices; animation millis/atlas rectangles; weak cache negative entries; atlas reduction arithmetic and alias protection; unbounded sprite modifier UV/offset reliance on parser.
+- All source path/SHA/byte-size metadata matches the pinned tree. Static review only; embedded tests were inspected but not run. No build/APK/install/device/gameplay results are claimed.

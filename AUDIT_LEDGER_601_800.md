@@ -454,3 +454,453 @@ No source-review records are present at scope freeze. Add one 15-field record on
 14. **Evidence required before adoption:** GPU pixel parity with ordinary path, device limit/format matrix, memory budget and representative Android frame-time evidence.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0626 — `crates/horizon-client-render/src/gfx/weather.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a50448e0dc41e6cf16ba1ae0d676e845e4593440`
+3. **Size:** 22,500 bytes
+4. **Coverage:** Ranges 1–400 and 401–544; contiguous through EOF (544 logical lines).
+5. **Purpose:** Renders native rain/snow weather quads and integrates shader-pack weather substitutions into the world/entity rendering path.
+6. **Dependencies / cross-references:** `wgsl_prefix.rs`; `wgpu` render pipelines and vertex buffers; entity atlas and lightmap; weather state and camera/time inputs; shader-pack-generated WGSL prelude.
+7. **Implementation / logic:** Builds weather geometry and sprite UVs from weather intensity, camera and tick inputs; grows a vertex buffer to a power-of-two capacity; submits weather quads with depth testing but without depth writes; builds a combined shader path for pack compatibility.
+8. **Findings:** Quad vertex counts are converted to `u32` and draw counts use groups of four vertices; correctness depends on the producer preserving that quad invariant. The pack-generated branch and GPU UV tests are present but were not executed. Exact weather intensity, UV and ordering behavior are newer-client-specific.
+9. **RustChunk relevance:** Weather effects belong to a faithful world renderer, but this implementation is not required for the first successful frame and needs 1.20.1 parity.
+10. **Decision:** Primary: Adaptable; Qualifiers: Renderer-feature, Version-specific, Shader-pack-interop; Reason: the weather pass and depth-state pattern are reusable, while geometry inputs, shader interface and scheduling must be matched to 1.20.1.
+11. **Target-version implications:** BLOCKED for direct adoption until 1.20.1 rain/snow geometry, atlas coordinates, weather strength and render ordering are independently established.
+12. **Follow-up checks:** Trace geometry producers and validate vertex multiples of four, buffer growth and overflow, camera-relative offsets, rain/snow UV orientation, depth interactions and shader-pack fallback.
+13. **RustChunk implementation mapping:** Candidate native weather render pass after terrain/entities render correctly.
+14. **Evidence required before adoption:** 1.20.1 reference-source comparison, deterministic vertex fixtures, shader validation and in-game captures on Android.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0627 — `crates/horizon-client-render/src/gfx/wgsl_prefix.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `03d84a56e41339a37abfce08c95673669c891637`
+3. **Size:** 4,424 bytes
+4. **Coverage:** Single complete read through EOF (124 logical lines).
+5. **Purpose:** Renames renderer WGSL top-level identifiers when embedding renderer shader code into a combined shader-pack module.
+6. **Dependencies / cross-references:** WGSL source strings from native renderer shaders; shader-pack prefix and WGSL composition path; tests for token classification and rewriting.
+7. **Implementation / logic:** Scans WGSL lines for top-level declarations and prefixes relevant identifiers with `horizon_`; builds section ranges from newline boundaries and rewrites declaration/reference tokens for combined modules.
+8. **Findings:** The transformation is a purpose-built textual/token pass rather than a complete WGSL AST rewrite. Its correctness depends on line structure, top-level detection and a stable declaration vocabulary; comments or unusual multiline declarations deserve edge-case fixtures. Missing expected sections can panic. Not a general-purpose shader translator.
+9. **RustChunk relevance:** Not needed for a Vanilla-only first milestone; useful only if RustChunk later supports combined shader-pack shaders.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Shader-pack-specific, Textual-rewrite, Compatibility-layer; Reason: this exists to avoid symbol collisions in Starling's shader-pack integration.
+11. **Target-version implications:** Do not port for Vanilla. If pack compatibility is later approved, replace or validate it against the target Naga/WGSL parser and actual 1.20.1 shader sources.
+12. **Follow-up checks:** Test multiline declarations, comments, nested scopes, attributes, duplicate names, identifiers sharing prefixes, newline variants and missing section behavior.
+13. **RustChunk implementation mapping:** Optional shader-pack module composer, isolated from core Vanilla shaders.
+14. **Evidence required before adoption:** Parser-backed rewrite tests, collision fixtures and compile validation against supported shader packs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0628 — `crates/horizon-client-render/src/gfx/world_post.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0b6c818e3065315a42ed529000236426870bfd7b`
+3. **Size:** 39,255 bytes
+4. **Coverage:** Ranges 1–400, 401–800 and 801–970; contiguous through EOF (970 logical lines).
+5. **Purpose:** Manages world post-processing targets and passes, including resolution scaling, FXAA/TAA history, sharpening and fallback when render-target allocation fails.
+6. **Dependencies / cross-references:** `wgpu` textures/views/samplers and render pipelines; camera matrices and jitter; history buffers; HDR and shader-pack state; renderer scale and device texture limits.
+7. **Implementation / logic:** Chooses scaled target sizes within device limits; creates/resizes world color/depth/history resources; applies antialiasing and temporal history reprojection; derives jitter from a deterministic low-discrepancy sequence; resets history on selected scene/pack changes; reduces scale and retries after allocation failure.
+8. **Findings:** Complex stateful GPU resource lifecycle with several target formats and histories. TAA reprojection is based on camera history and may not fully account for independently moving geometry; ghosting/edge behavior requires real image tests. Allocation fallback and 8192 limits are version/device-specific. Tests in source were not run.
+9. **RustChunk relevance:** Post-processing can improve final image quality but should remain behind a stable basic renderer; not a prerequisite for first launch.
+10. **Decision:** Primary: Adaptable; Qualifiers: Renderer-core-later, GPU-memory-sensitive, Version-specific; Reason: render-target scaling and temporal post-process architecture are reusable, but formats, jitter and history rules require target-version redesign.
+11. **Target-version implications:** BLOCKED pending 1.20.1 post-process reference behavior, selected `wgpu` version, Android texture limits and HDR format decisions.
+12. **Follow-up checks:** Trace every target creation/destruction path; test resize/minimized windows, allocation failure, history invalidation, camera cuts, dynamic geometry, depth reprojection, TAA ghosting and memory peaks.
+13. **RustChunk implementation mapping:** Future post-processing subsystem after a correct direct-render baseline.
+14. **Evidence required before adoption:** 1.20.1 reference comparison, target lifecycle tests, GPU image-difference fixtures and memory/frame-time captures on Galaxy-class hardware.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0629 — `crates/horizon-client-render/src/gfx/world_primitives.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f893d02ff0e452318d8fadf5f7cbef9e154b55c8`
+3. **Size:** 3,128 bytes
+4. **Coverage:** Single complete read through EOF (77 logical lines).
+5. **Purpose:** WGSL vertex/fragment stages for simple world-space quads and screen-width line primitives.
+6. **Dependencies / cross-references:** World primitive vertex layout; camera-relative and jittered view-projection uniforms; entity/lightmap atlas and frame color encoding.
+7. **Implementation / logic:** Transforms quad vertices into clip space; samples atlas textures; draws beam-like quads with light values encoded in packed color; expands line primitives in pixel space and decodes packed ARGB colors.
+8. **Findings:** Line expansion relies on usable direction and screen-size inputs; degenerate endpoints or zero/invalid viewport dimensions could make normalization or pixel conversion unstable. Exact depth/jitter and packed-light meanings are pipeline contracts outside this shader.
+9. **RustChunk relevance:** Useful for selection outlines, beams or debug/world overlays, but ancillary to the minimum renderer.
+10. **Decision:** Primary: Adaptable; Qualifiers: Shader-coupled, Renderer-utility, Version-specific; Reason: simple primitives are portable, while vertex ABI, light encoding and clip-space conventions are Starling-specific.
+11. **Target-version implications:** BLOCKED pending RustChunk world primitive vertex ABI, 1.20.1 overlay semantics and depth convention.
+12. **Follow-up checks:** Validate zero-length lines, viewport resize/zero dimensions, near-plane clipping, camera jitter, winding, color packing and depth behavior.
+13. **RustChunk implementation mapping:** Optional line/quad overlay pass after world geometry.
+14. **Evidence required before adoption:** WGSL validation, deterministic geometry fixtures and GPU image comparisons for degenerate and boundary cases.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0630 — `crates/horizon-client-render/src/gfx/world_text.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cbe1f8e8171827f896f4aa5278788155aa504744`
+3. **Size:** 8,720 bytes
+4. **Coverage:** Single complete read through EOF (219 logical lines).
+5. **Purpose:** Creates and draws the native world-text GPU pipeline, with alpha blending and the renderer's text vertex layout.
+6. **Dependencies / cross-references:** `wgpu`; HUD/text atlas and vertex definitions; world projection and depth state; pack text shader and related text pipeline consumers.
+7. **Implementation / logic:** Creates shader/pipeline and bind resources for world text; configures alpha blending, back-face culling and depth behavior; separates native and resource-pack shader routes.
+8. **Findings:** Pipeline state is coupled to Starling's text geometry and depth conventions. Depth writes combined with translucent text can affect later fragments depending on draw order; the caller's ordering is part of correctness. Embedded GPU tests were not run.
+9. **RustChunk relevance:** World labels/text are useful but can be deferred until terrain and entities render reliably.
+10. **Decision:** Primary: Adaptable; Qualifiers: Renderer-feature, Depth-order-sensitive, Version-specific; Reason: native world text is a reusable renderer feature, but its projection, depth and shader interfaces need 1.20.1 parity.
+11. **Target-version implications:** BLOCKED pending 1.20.1 world-text geometry, depth-write policy and target atlas behavior.
+12. **Follow-up checks:** Trace all callers and compare translucent ordering, occlusion, back-face visibility, depth writes and pack override behavior.
+13. **RustChunk implementation mapping:** Candidate world-label/text pass after basic world rendering.
+14. **Evidence required before adoption:** 1.20.1 behavior fixtures, depth ordering cases and GPU screenshots across overlapping world text.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0631 — `crates/horizon-client-render/src/graphics_preset.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `16d98f5d389d80c142150c354ac2ea2ad28a2535`
+3. **Size:** 5,819 bytes
+4. **Coverage:** Single complete read through EOF (169 logical lines).
+5. **Purpose:** Defines named graphics presets and applies groups of Vanilla and Horizon rendering options.
+6. **Dependencies / cross-references:** `Settings`; `Preset` and `graphics_style`/`graphics_ui`; render distance, clouds, particles, LOD, culling, resolution, shadows and cache options.
+7. **Implementation / logic:** Maps preset selection to a collection of render and performance settings, including a lower-resolution/full-performance mode and higher-quality modes; explicit user changes can move the selection to Custom.
+8. **Findings:** Preset contents include many Horizon-only options and 26.3-era settings and defaults. Applying a preset is a bulk settings mutation, not evidence that every option is supported on Android; persistence and capability gating belong to the surrounding settings shell.
+9. **RustChunk relevance:** Useful later as a user-facing configuration feature, but not required for first startup.
+10. **Decision:** Primary: Adaptable; Qualifiers: Settings-layer, Version-specific, Device-policy; Reason: preset-driven settings are transferable, but all values and available controls must be re-derived for 1.20.1 and the target device.
+11. **Target-version implications:** BLOCKED until RustChunk's actual 1.20.1 settings schema, supported renderer features and low-memory policy are decided.
+12. **Follow-up checks:** Check every preset field against settings serialization, capability gates, user overrides and preset/custom transitions; ensure unsupported options do not break startup.
+13. **RustChunk implementation mapping:** Future settings preset layer, separate from renderer startup.
+14. **Evidence required before adoption:** 1.20.1 option mapping, round-trip settings tests and performance/memory measurements before assigning device-specific defaults.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0632 — `crates/horizon-client-render/src/graphics_style.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `da83d9e9250e14d77253a72f5b4ad7aeaac57586`
+3. **Size:** 14,443 bytes
+4. **Coverage:** Ranges 1–400 and 401–434; contiguous through EOF (434 logical lines).
+5. **Purpose:** Draws the visual style and reusable controls for Horizon's graphics settings screen.
+6. **Dependencies / cross-references:** `menu_style::SettingsColours`; HUD drawing primitives; text, clipping, scrolling labels, slider/cycler and checkbox layout; `hud_kit::fit`.
+7. **Implementation / logic:** Defines cost categories and palette-based colors, transparent panels, groups, rows, buttons, checkboxes, sliders, cyclers, focus rings and scrolling labels; uses a centralized settings palette.
+8. **Findings:** Style is coupled to Horizon's `menu_style` and GUI pixel dimensions. It deliberately sits outside vanilla display lists, so replacing it wholesale would risk changing the game's own HUD rather than only the settings overlay.
+9. **RustChunk relevance:** Potentially useful for a custom RustChunk settings screen; not a gameplay dependency.
+10. **Decision:** Primary: Adaptable; Qualifiers: UI-only, Theme-coupled, Version-specific; Reason: centralized palette and reusable control drawing are portable patterns, but the menu theme and sizes should be rebuilt for RustChunk.
+11. **Target-version implications:** BLOCKED pending RustChunk UI framework, menu design and localization decisions.
+12. **Follow-up checks:** Check contrast, scale, clipping, controller focus, disabled controls, high-DPI and small-screen layouts; verify palette fallback and theme lifecycle.
+13. **RustChunk implementation mapping:** Optional custom graphics-settings UI theme, isolated from vanilla HUD rendering.
+14. **Evidence required before adoption:** UI screenshots at device resolutions, accessibility/contrast checks and input-navigation tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0633 — `crates/horizon-client-render/src/graphics_ui.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8eb2c4880ccac8f26357bb4308635214770b55c9`
+3. **Size:** 137,081 bytes
+4. **Coverage:** Ranges 1–400, 401–800, 801–1200, 1201–1600, 1601–2000, 2001–2400, 2401–2800 and 2801–3214; contiguous through EOF (3,214 logical lines).
+5. **Purpose:** Implements Horizon's graphics options screen, including pages, groups, search, labels, sliders, toggles, keyboard/controller input, preset behavior and HDR/capability-dependent controls.
+6. **Dependencies / cross-references:** `graphics_preset.rs`; `graphics_style.rs`; Settings serialization; renderer capability/output reporting; localization; GUI/HUD layout; undo and screen navigation.
+7. **Implementation / logic:** Builds the options catalogue and page/group layout; renders setting rows; routes click, keyboard and controller changes; gates options on device/backend support; tracks custom presets and undo state; handles HDR modes, output reports and calibration navigation.
+8. **Findings:** Very large, highly coupled settings UI with many 26.3-specific and Horizon-only features. Visibility and blocked-state logic depends on runtime capability reports; saved unsupported settings may display as Off while retaining stored values. Localization keys and input geometry are covered by source tests but were not run.
+9. **RustChunk relevance:** A usable options screen is important eventually, but this full feature set is not necessary to get the first Vanilla 1.20.1 frame on Android.
+10. **Decision:** Primary: Rewrite required; Qualifiers: Large UI subsystem, Version-specific, Capability-sensitive; Reason: the existing screen targets a newer game and a custom Horizon settings model, so porting it verbatim would import unrelated settings and assumptions.
+11. **Target-version implications:** BLOCKED until RustChunk has its own 1.20.1 settings types, Android capability model, navigation shell and localization contract.
+12. **Follow-up checks:** Extract only the required options; audit every setting against 1.20.1; test unsupported capabilities, HDR absent/present, undo, focus/keyboard/controller, search, slider boundaries, presets and translation fallback.
+13. **RustChunk implementation mapping:** Future RustChunk graphics/settings screen; rebuild around a minimal Android-first feature set.
+14. **Evidence required before adoption:** 1.20.1 options inventory, capability matrix, locale resources, UI interaction fixtures and device screenshots.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0634 — `crates/horizon-client-render/src/graphics_ui_hdr_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f275382d612ab65ab9c0f3c393bf00df554177c6`
+3. **Size:** 15,261 bytes
+4. **Coverage:** Single complete read through EOF (380 logical lines).
+5. **Purpose:** Test-only coverage of HDR settings UI against device output capability reports, per-window HDR state, calibration and undo.
+6. **Dependencies / cross-references:** `graphics_ui.rs`; `EffectiveOutput`; wgpu format/capability representations; settings and calibration screen state.
+7. **Implementation / logic:** Constructs fake output reports and tests HDR Auto/On/Off transitions, unsupported 16-bit frame behavior, pack-owned lighting restrictions, per-window display reports, slider gating, calibration actions and the rule that undo does not restore a failed HDR-start hold.
+8. **Findings:** Test source only; some assertions exercise platform/display semantics but no GPU or window test was run here. Coverage is tied to current HDR settings and renderer API.
+9. **RustChunk relevance:** Not needed for initial Vanilla launch; it documents how a future HDR settings feature could be tested.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, HDR-specific, Capability-fixture; Reason: this is a regression test module, not runtime implementation.
+11. **Target-version implications:** Do not port until RustChunk defines an HDR target; adapt tests to actual supported Android formats and display APIs.
+12. **Follow-up checks:** Recreate tests for unsupported format, output changes, per-window report, Auto values, failed start, undo and calibration route if HDR is approved.
+13. **RustChunk implementation mapping:** Future HDR options regression suite.
+14. **Evidence required before adoption:** Actual Android HDR capability/device matrix, deterministic output-report fixtures and UI interaction results.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0635 — `crates/horizon-client-render/src/hdr.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4e4e971c53353d6416610f294acc286c52473841`
+3. **Size:** 18,817 bytes
+4. **Coverage:** Single complete read through EOF (395 logical lines).
+5. **Purpose:** WGSL HDR output and tone-mapping shader for HDR10/PQ and scRGB, including black-level lift, display calibration, HUD composition and screenshot conversion.
+6. **Dependencies / cross-references:** `hdr_calibration.rs`; `hdr_light.wgsl`; frame/world/coverage/HUD textures; BT.709-to-BT.2020 matrix; PQ/ST 2084; HDR swapchain formats and screenshot paths.
+7. **Implementation / logic:** Converts rendered frame data to linear light; detects surviving world pixels and marked light sources; applies calibrated paper white/peak/black levels; supports HDR10 PQ and scRGB output; composes layered HUD; applies tone curve and optional deterministic 10-bit dithering; produces SDR screenshot output.
+8. **Findings:** Color science, precision, frame alpha marking, layer coverage and swapchain format are tightly coupled. Small differences in transfer functions, matrix coefficients or mark quantization can produce visible or unsafe luminance errors. PC HDR output paths do not imply Android HDR support. Embedded source comments attribute the PC implementation; no shader validation was run.
+9. **RustChunk relevance:** Not a first-milestone requirement; baseline SDR rendering should work before considering HDR.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Advanced-display, Platform-specific, Shader-critical; Reason: HDR10/scRGB output and calibration are optional PC-oriented features outside the initial Android Vanilla path.
+11. **Target-version implications:** BLOCKED unless the Android device/backend exposes a usable HDR swapchain and 1.20.1 output behavior is verified.
+12. **Follow-up checks:** Validate transfer functions, color matrices, max luminance/black lift, alpha-mark precision, UI composition, dither endpoints, screenshot tone curve, format negotiation and device capabilities.
+13. **RustChunk implementation mapping:** Optional HDR output pipeline, isolated behind runtime capability gates.
+14. **Evidence required before adoption:** Shader compiler validation, reference color patches, measured luminance/color output and Android backend capability evidence.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0636 — `crates/horizon-client-render/src/hdr_calibration.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `05968d3cb63747f0b1fefedc8a18e8d385edb474`
+3. **Size:** 21,413 bytes
+4. **Coverage:** Ranges 1–400 and 401–581; contiguous through EOF (581 logical lines).
+5. **Purpose:** Implements the three-stage full-screen HDR calibration interface for black level, peak brightness and paper white.
+6. **Dependencies / cross-references:** `hdr.wgsl` calibration pictures; `Settings`; `EffectiveOutput` display report; font/HUD drawing and UI input; wgpu/window fullscreen state.
+7. **Implementation / logic:** Initializes calibration from saved settings and display reports; provides quantized sliders for black, peak and paper-white nits; draws test pictures and control band; supports mouse drag and keyboard navigation; writes settings only on Save and preserves Auto values when unchanged.
+8. **Findings:** Behavior assumes the renderer/display report is trustworthy and that switching fullscreen can later restore the prior window state. Values and nits scales are bound to PC HDR output conventions. Tests cover step ranges, saved values, layout and window restoration but were not run.
+9. **RustChunk relevance:** Not relevant to the initial Android SDR launch; only a reference if a supported HDR path exists.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Display-calibration, PC-window-specific, HDR-only; Reason: this calibration flow has no role without the platform HDR output path.
+11. **Target-version implications:** Do not port until Android HDR output, reliable display peak reporting and a window/surface lifecycle model exist.
+12. **Follow-up checks:** Check display report trust, Auto retention, cancel/save separation, fullscreen restoration, very small GUI sizes and exact slider endpoints.
+13. **RustChunk implementation mapping:** Optional HDR calibration page if platform support is proved.
+14. **Evidence required before adoption:** Android display luminance/capability APIs, measured device behavior and UI lifecycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0637 — `crates/horizon-client-render/src/hdr_light.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a8a70aa7289725334e7510d04310992d7377a1e0`
+3. **Size:** 4,504 bytes
+4. **Coverage:** Single complete read through EOF (96 logical lines).
+5. **Purpose:** Shared WGSL functions for converting gamma-space frame colors, decoding HDR marks and computing light-source/surface lighting gains.
+6. **Dependencies / cross-references:** `hdr.wgsl`; `hdr_stats.wgsl`; terrain/entity shaders' HDR mark alpha; linear versus compatibility frame mode and shader-pack frame contract.
+7. **Implementation / logic:** Provides gamma/linear conversions, mark quantization and HDR light-source/surface gains; separates lifted tiers and optional easing/tone-curve behavior; returns both light color and whether the pixel was lifted.
+8. **Findings:** Correctness depends on mark alpha bands and exact coordination with terrain/entity writers and HDR output shader; comments describe compatibility with a specific pack shader API. It is not a standalone shader and no runtime shader validation was performed.
+9. **RustChunk relevance:** Not a baseline renderer dependency; only belongs to an optional HDR implementation.
+10. **Decision:** Primary: Unnecessary; Qualifiers: HDR-only, Shader-contract-coupled, Version-specific; Reason: these helpers implement Starling's optional HDR lighting conventions.
+11. **Target-version implications:** Do not port independently; only revisit together with a fully specified target HDR frame-mark ABI.
+12. **Follow-up checks:** Verify quantization, tier boundaries, alpha range, gamma exponent, no-lift clipping and parity between compatibility and float frames.
+13. **RustChunk implementation mapping:** Shared helper for a future HDR shader suite, not a Vanilla render stage.
+14. **Evidence required before adoption:** Cross-shader contract tests, numeric reference vectors and GPU output captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0638 — `crates/horizon-client-render/src/hdr_stats.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f4ca3aaf9dc9d329db269a2657efed6504339e59`
+3. **Size:** 3,127 bytes
+4. **Coverage:** Single complete read through EOF (73 logical lines).
+5. **Purpose:** Computes per-sprite brightness thresholds and opacity flags for HDR light-source classification.
+6. **Dependencies / cross-references:** `hdr_light.wgsl`/`hdr.wgsl`; sprite texture arrays; per-array layer index and brightness threshold uniform values.
+7. **Implementation / logic:** Scans every texel of each sprite layer across up to eight arrays; computes min/max linear brightness over opaque texels and emits per-sprite thresholds plus an opaque marker.
+8. **Findings:** The fragment work scales with sprite pixel area times the number of layers. Array selection falls through to the last bound array for unmatched indices, so producer limits must match the eight-array layout; identical dimensions across arrays are assumed. No GPU profiling or shader validation was done.
+9. **RustChunk relevance:** Only relevant to the optional HDR pipeline; not needed to show the Vanilla world.
+10. **Decision:** Primary: Unnecessary; Qualifiers: HDR-only, GPU-workload, Array-layout-coupled; Reason: this is an HDR asset-analysis pass outside the first playable baseline.
+11. **Target-version implications:** Do not port until the target renderer's sprite-array strategy and HDR asset classification are specified.
+12. **Follow-up checks:** Check array index bounds, texture dimensions, all-transparent sprites, very large atlases, scan cost and resource limits.
+13. **RustChunk implementation mapping:** Optional sprite HDR classification compute/fragment pass.
+14. **Evidence required before adoption:** GPU workload measurements, array-boundary fixtures and verified HDR light-source expectations.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0639 — `crates/horizon-client-render/src/hud.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c9067069a80caad5b46008d430518764ede1456c`
+3. **Size:** 6,565 bytes
+4. **Coverage:** Single complete read through EOF (140 logical lines).
+5. **Purpose:** WGSL HUD shader for atlas sprites, text/item glint, crosshair, vignette, CIT glints and End portal composition.
+6. **Dependencies / cross-references:** `HudRenderer`; `HudUniform`; HUD atlas/sampler bindings; CIT texture arrays; vanilla glint and portal resources.
+7. **Implementation / logic:** Transforms GUI vertices into clip coordinates; samples atlas and glint textures; handles alpha discard and optional tinting; samples CIT layer slots and blends portal layers using fixed colors and time inputs.
+8. **Findings:** Binding numbers, packed UV ranges and vertex color semantics form a strict CPU/GPU ABI. Slot index is decoded from normalized red byte and assumes at most 256 slots. Portal and CIT features are version/mod-specific; no shader validation was run.
+9. **RustChunk relevance:** HUD rendering is a core game feature, but this combined shader includes many optional mod and title-screen paths and should not be ported wholesale.
+10. **Decision:** Primary: Rewrite required; Qualifiers: HUD-core-plus-optional, Shader-ABI, Version-specific; Reason: the shader mixes essential GUI drawing with CIT glint and End portal support under Starling's new vertex/binding layout.
+11. **Target-version implications:** BLOCKED until RustChunk's 1.20.1 HUD vertex format, atlas and shader interfaces are defined.
+12. **Follow-up checks:** Separate base atlas/HUD sampling from glint, portal and mod paths; verify UV ranges, alpha thresholds, depth, blending, slot bounds, texture arrays and GLES shader translation.
+13. **RustChunk implementation mapping:** Rebuilt base HUD shader plus isolated optional glint/portal variants.
+14. **Evidence required before adoption:** 1.20.1 HUD rendering reference, bind-group layouts, shader compilation and GPU pixel fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0640 — `crates/horizon-client-render/src/hud/animate.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3cec883b042c2a9e19cf35a88240525fc7420b5f`
+3. **Size:** 2,435 bytes
+4. **Coverage:** Single complete read through EOF (61 logical lines).
+5. **Purpose:** Updates animated GUI atlas sprite rectangles at frame/tick changes, including interpolated mcmeta or Polytone animation modes.
+6. **Dependencies / cross-references:** `HudRenderer` sprite-animation records; `SpriteAnimator`; texture rectangle metadata; texture uploads and wgpu command encoder.
+7. **Implementation / logic:** Computes the animation state for each sprite; skips unchanged frame/next/blend tuples; resizes selected frames; optionally blends current and next pixel arrays; uploads only the affected atlas rectangle.
+8. **Findings:** Correctness depends on `blend.millis` remaining within 0..1000 and on rectangle coordinates/extent matching the atlas texture. Animation state and Polytone mode inputs are from a newer resource pipeline. No runtime upload test was run.
+9. **RustChunk relevance:** Animated GUI sprites matter to menu/HUD fidelity, but can follow initial static atlas rendering.
+10. **Decision:** Primary: Adaptable; Qualifiers: GUI-resource, Animation-state-coupled, Mod-extension; Reason: frame-delta uploads and interpolation are reusable; animation metadata and mode selection need 1.20.1 behavior.
+11. **Target-version implications:** BLOCKED pending 1.20.1 GUI sprite animation rules and RustChunk atlas/texture upload design.
+12. **Follow-up checks:** Verify frame bounds, interpolated pixel count, millis endpoints, atlas rectangle rounding, resize behavior and resource reload/lifecycle.
+13. **RustChunk implementation mapping:** Future animated GUI atlas updater after static texture uploads.
+14. **Evidence required before adoption:** Deterministic animation fixtures for mcmeta, interpolation, resource reload and GPU rectangle upload.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0641 — `crates/horizon-client-render/src/hud/cit_glint.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b0754829398448b949906c9567c00da3f28d0064`
+3. **Size:** 23,485 bytes
+4. **Coverage:** Ranges 1–400 and 401–576; contiguous through EOF (576 logical lines).
+5. **Purpose:** Loads and renders OptiFine CIT enchantment glint textures for GUI items with per-layer UV motion, color/intensity and blend modes.
+6. **Dependencies / cross-references:** `horizon_optifine::cit`; HUD atlas and vertex format; wgpu texture arrays, samplers, blend states and pipeline; CIT texture resource loader.
+7. **Implementation / logic:** Loads up to 256 glint layers; bounds shared dimensions to 1024 per side and a 64 MiB image budget by resizing; stores per-rule slots and blend pipeline mapping; uploads a texture array; computes scrolling/rotation UVs and vertex slot/intensity encoding.
+8. **Findings:** Feature is mod-specific and resource-heavy. Actual GPU array depth may further limit slots; layers beyond the supported count are dropped. UV slot encoding, texture-array padding for OpenGL and texture dimension/budget assumptions require driver-specific validation. Unit tests exist but were not run.
+9. **RustChunk relevance:** Not required for first Vanilla gameplay; a later compatibility feature only.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Mod-compatibility, GPU-memory-bounded, API-specific; Reason: OptiFine CIT glint is optional compatibility behavior.
+11. **Target-version implications:** Do not port until OptiFine/CIT support is approved and Android texture-array support is measured.
+12. **Follow-up checks:** Check max array layers, OpenGL padding, texture upload size, u8 slot bounds, blend factors, resource failures and memory budget.
+13. **RustChunk implementation mapping:** Optional CIT item-glint subsystem separated from base HUD.
+14. **Evidence required before adoption:** Mod fixtures, GPU array capability matrix, blend pixel tests and target-device memory captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0642 — `crates/horizon-client-render/src/hud/coverage_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5126a471d0853cde78f127e12530d6478d6b3539`
+3. **Size:** 15,488 bytes
+4. **Coverage:** Ranges 1–400 and 401–455; contiguous through EOF (455 logical lines).
+5. **Purpose:** GPU integration tests for HUD coverage masks, blend preservation, discard/depth behavior, picture resource release and pack-text fragment output handling.
+6. **Dependencies / cross-references:** `HudRenderer`; `hud_coverage`; wgpu test adapter/device; CIT glints; core shader/Naga parser; screenshot/coverage textures and readback.
+7. **Implementation / logic:** Builds offscreen GPU scenes; compares coverage-enabled and ordinary color output; checks alpha coverage for multiple blend types and depth order; verifies weak picture references release and malformed text shader outputs are rejected.
+8. **Findings:** Test-only and GPU/backend dependent; can skip when adapter lacks independent blending or R8 render support. Source tests may block on GPU readback but have no runtime result here. No tests were executed.
+9. **RustChunk relevance:** Provides useful future verification strategy, not production implementation.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, GPU-dependent, Coverage-regression; Reason: this file is exclusively a test harness.
+11. **Target-version implications:** Recreate only after RustChunk's HUD blending/coverage architecture exists and Android GPU capabilities are known.
+12. **Follow-up checks:** Ensure tests distinguish skip from failure; cover all blend paths, discard, depth, shader outputs and weak resource cleanup on each backend.
+13. **RustChunk implementation mapping:** Future HUD GPU regression suite.
+14. **Evidence required before adoption:** CI results on Vulkan/GLES Android devices, readback fixtures and backend capability matrix.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0643 — `crates/horizon-client-render/src/hud/gui_sprite.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9fe0466d9de7f9ad1a5885a09afda65858ab767c`
+3. **Size:** 1,707 bytes
+4. **Coverage:** Single complete read through EOF (41 logical lines).
+5. **Purpose:** Resolves inline GUI atlas sprite identifiers and returns the missing-sprite fallback when appropriate.
+6. **Dependencies / cross-references:** `HudAtlas.sprites`; `MISSING_SPRITE`; inline text objects; atlas namespace/key conventions.
+7. **Implementation / logic:** Normalizes `minecraft:` and other namespaces to `gui/sprites/...`; searches the chosen atlas-specific and fallback keys; returns the configured missing sprite where no key exists.
+8. **Findings:** Namespace and atlas path mapping is a contract with the atlas builder and 1.20.1 text inline-object parser. Missing fallback only works if atlas construction guarantees that sprite exists.
+9. **RustChunk relevance:** Inline sprites and missing-texture fallback are useful HUD/text functionality.
+10. **Decision:** Primary: Adaptable; Qualifiers: Resource-lookup, Atlas-contract, Version-specific; Reason: lookup precedence and namespacing are portable, but path conventions must match 1.20.1.
+11. **Target-version implications:** BLOCKED until RustChunk's atlas key rules and inline text object model are defined.
+12. **Follow-up checks:** Test minecraft/default namespace, foreign namespace, atlas order, missing entry, alias collisions and malformed IDs.
+13. **RustChunk implementation mapping:** Candidate inline GUI sprite lookup.
+14. **Evidence required before adoption:** Resource pack fixtures with aliases, multiple namespaces and missing-sprite fallback.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0644 — `crates/horizon-client-render/src/hud/menu_pictures.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `039d8c08a6886a6a723f441381bd6ef847cf750d`
+3. **Size:** 1,969 bytes
+4. **Coverage:** Single complete read through EOF (48 logical lines).
+5. **Purpose:** Identifies menu textures that remain standalone pictures rather than being packed into the GUI atlas.
+6. **Dependencies / cross-references:** Resource path parser; GUI atlas builder; title panorama and world-preset menu image consumers.
+7. **Implementation / logic:** Parses namespaced asset texture paths and leaves selected panorama faces and Isles preset image in the atlas while excluding other title-background and preset pictures for on-demand drawing.
+8. **Findings:** Hard-coded exceptions encode assumptions about which resources the menu or atlas loads. A path change in 1.20.1 or a mod namespace may alter classification; tests cover several examples only and were not run.
+9. **RustChunk relevance:** Useful menu memory optimization but not needed for gameplay.
+10. **Decision:** Primary: Adaptable; Qualifiers: Menu-resource, Hard-coded-policy, Version-specific; Reason: excluding large standalone menu images from the shared atlas is a useful memory pattern, but the allowlist must be re-derived.
+11. **Target-version implications:** BLOCKED pending target-version resource paths and RustChunk atlas memory policy.
+12. **Follow-up checks:** Test base and mod namespaces, added/removed panorama faces, preset images and duplicate atlas registrations.
+13. **RustChunk implementation mapping:** Optional lazy menu-picture resource classifier.
+14. **Evidence required before adoption:** 1.20.1 resource manifest, atlas-size comparison and menu image lifetime/memory tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0645 — `crates/horizon-client-render/src/hud/model_reducing.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e8852a57ec2576f266220cbd4ce72ea92b95316f`
+3. **Size:** 4,377 bytes
+4. **Coverage:** Single complete read through EOF (107 logical lines).
+5. **Purpose:** Reduces eligible model sprite texture resolution when the shared HUD atlas cannot otherwise fit within its size limit.
+6. **Dependencies / cross-references:** `HudAtlas::layout`; `PackedImage`; GUI sizes; atlas source alias detection; bitmap font texture list; resource pack roots.
+7. **Implementation / logic:** Classifies model sprites as reducible while protecting GUI/font/bordered/runtime-slot images; drops extra CIT textures as an earlier fallback; halves selected model images until packing succeeds while retaining original logical GUI dimensions.
+8. **Findings:** Resolution fallback changes image quality and relies on correct source/alias classification. Multiplication and pixel indexing assume dimensions and RGBA payloads are consistent; malformed or extreme dimensions need bounds checks. Font and UI protection is important to avoid corrupting readable text.
+9. **RustChunk relevance:** Memory management is particularly relevant to Android, but image quality and atlas stability must be considered.
+10. **Decision:** Primary: Adaptable; Qualifiers: Android-memory-relevant, Quality-fallback, Resource-pack-sensitive; Reason: progressive texture reduction can help constrained devices, but exact classification and filtering policy must be redesigned.
+11. **Target-version implications:** BLOCKED pending RustChunk atlas limit, image decoder bounds and target-device memory budget.
+12. **Follow-up checks:** Validate RGBA payload length, integer allocation arithmetic, minimum 16-texel rule, namespace aliases, fonts/borders protection and repeated reduction termination.
+13. **RustChunk implementation mapping:** Possible low-memory resource atlas fallback after normal loading is stable.
+14. **Evidence required before adoption:** Malformed-image fixtures, atlas packing boundary tests and measured peak memory on the target Android device.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0646 — `crates/horizon-client-render/src/hud/pack_text.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `df980363ba5d6d660ceaccb5e60c4c8b5dfeaaaa`
+3. **Size:** 15,226 bytes
+4. **Coverage:** Single complete read through EOF (374 logical lines).
+5. **Purpose:** Loads, translates and draws resource-pack core text shaders on GUI/world text, bridging vanilla-style vertex/uniform inputs to the pack shader.
+6. **Dependencies / cross-references:** `core_shader::translate_core`; WGSL/Naga modules; `Glue`; `HudBatch/HudVertex`; standard uniform blocks; atlas sampler and coverage pipeline.
+7. **Implementation / logic:** Loads changed vertex/fragment stages over defaults; resolves includes; translates via the core shader bridge; creates a pipeline and binds four fixed-offset uniform blocks and atlas samplers; prepares uniforms and splits draw ranges into text/non-text runs.
+8. **Findings:** Fixed block offsets/sizes, GL-to-wgpu depth conversion and six-vertex-to-four-corner index mapping are strict compatibility contracts. Shader compilation errors are caught and pack text is dropped rather than wrapped. This is a shader-pack path; tests were not run.
+9. **RustChunk relevance:** Vanilla text rendering is important, but resource-pack core shader translation is optional and should not gate the initial HUD.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Resource-pack-specific, Shader-translation, GPU-ABI; Reason: this is the compatibility bridge for custom pack text shaders.
+11. **Target-version implications:** Do not port to the Vanilla core path; consider only after resource-pack shader compatibility becomes a distinct milestone.
+12. **Follow-up checks:** Verify std140 offsets/alignment, sampler declarations, include resolution/namespace precedence, vertex ID mapping, no-color fragment outputs and GPU validation failure handling.
+13. **RustChunk implementation mapping:** Optional resource-pack GUI text shader adapter.
+14. **Evidence required before adoption:** Known pack fixtures, translation conformance tests and Vulkan/GLES pipeline validation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0647 — `crates/horizon-client-render/src/hud/pictures.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c06ce89562b865eda0f6ca3a12918366df231f70`
+3. **Size:** 7,559 bytes
+4. **Coverage:** Single complete read through EOF (220 logical lines).
+5. **Purpose:** Loads standalone GUI pictures lazily and keeps decoded pixels and GPU textures only while a screen/frame references them.
+6. **Dependencies / cross-references:** `ResourceSource`; PNG/texture decoder; `TextureFlags` metadata; `HudBatch`; `HudRenderer`; wgpu textures, sampler and bind groups.
+7. **Implementation / logic:** Uses weak-reference entries in a cache across pack/default roots; draws a picture as an ordered blend run; prepares per-picture texture/bind-group on demand; removes GPU cache entries when batches stop referencing them; skips textures over device dimension limits.
+8. **Findings:** Missing resources are stored as `None` in the cache and therefore negatively cached for the cache lifetime; this is only safe if resource roots are immutable during that lifetime. GPU texture creation silently skips oversized images, so caller behavior on missing draw needs to be explicit. Exact pixel payload size relies on decoder correctness.
+9. **RustChunk relevance:** Lazy menu/HUD image loading is useful for constrained Android memory and avoids inflating the shared atlas.
+10. **Decision:** Primary: Adaptable; Qualifiers: Lazy-resource, Weak-cache, GPU-limit-sensitive; Reason: lifetime and lazy upload design are reusable, but reload/invalidation and dimension policy must be aligned with RustChunk.
+11. **Target-version implications:** BLOCKED pending resource reload model, Android GPU dimension limits and target image decoder.
+12. **Follow-up checks:** Test negative-cache invalidation after pack reload, weak-reference release, missing/oversized images, upload errors, duplicate IDs and ordered blend runs.
+13. **RustChunk implementation mapping:** Potential lazy GUI picture service, separated from atlas packing.
+14. **Evidence required before adoption:** Resource reload tests, GPU resource lifetime checks and memory measurements on Android.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0648 — `crates/horizon-client-render/src/hud/pictures/tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4feaaa3242ee48822164c3956c178cbfd1d73cd4`
+3. **Size:** 3,878 bytes
+4. **Coverage:** Single complete read through EOF (110 logical lines).
+5. **Purpose:** Tests lazy picture loading, weak-reference sharing/release, pack-over-default precedence and exclusion of large menu pictures from the startup atlas.
+6. **Dependencies / cross-references:** `pictures::Cache`; `HudAtlas`; filesystem temp roots; PNG encoder and texture metadata.
+7. **Implementation / logic:** Creates test PNGs and metadata; verifies decoded picture cache shares live Arc values, releases them after the last strong reference, then loads an overriding resource pack copy; daily ignored test checks startup atlas dimensions despite large menu pictures.
+8. **Findings:** Test-only. One atlas-size test is marked daily/ignored. No test was run; filesystem behavior and cache timing are only source-level evidence.
+9. **RustChunk relevance:** Useful test patterns for Android memory/lifecycle work, not runtime code.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, Resource-lifecycle; Reason: this module only validates GUI picture cache behavior.
+11. **Target-version implications:** Recreate when RustChunk has its own resource source and lazy image cache.
+12. **Follow-up checks:** Exercise pack replacement/invalidation, file cleanup on failure, ignored-test policy and atlas-size regression.
+13. **RustChunk implementation mapping:** Future lazy-picture cache tests.
+14. **Evidence required before adoption:** Executed unit tests on filesystem and Android asset-backed resource sources.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0649 — `crates/horizon-client-render/src/hud/sprite_modifiers.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0d4fefbbc2717f68ca2fafcc9491692b192383a9`
+3. **Size:** 11,488 bytes
+4. **Coverage:** Single complete read through EOF (325 logical lines).
+5. **Purpose:** Applies Polytone screen-sprite modifiers to GUI sprites, including texture replacement, movement, resize, recolor, UV edits and overlays.
+6. **Dependencies / cross-references:** `horizon_polytone::sprites`; resource pack JSON; HudAtlas sprite keys; GUI sprite draw calls and ABGR color conversion.
+7. **Implementation / logic:** Reads overlay modifier JSON files; selects the last matching modifier by load order; maps sprite IDs to atlas keys; computes changed rectangles/colors/offsets and draws overlays using their own texture's modifiers.
+8. **Findings:** Mod-specific and version-specific. Offsets and UV coordinates are applied directly from parsed modifier data without local clamping; correctness relies on the parser/consumer to reject invalid values. Nested overlay-modifier behavior is deliberately one level of lookup and needs spec-based verification.
+9. **RustChunk relevance:** Not required for Vanilla HUD; optional resource-pack feature later.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Mod-compatibility, Resource-pack-specific, UV/geometry-input; Reason: Polytone sprite modifiers are optional pack/mod functionality.
+11. **Target-version implications:** Do not port to first Vanilla HUD; revisit only after resource-pack compatibility is explicitly prioritized.
+12. **Follow-up checks:** Test malformed JSON, unknown sprite/texture, extreme offsets, UV outside atlas, modifier precedence and overlay recursion/order.
+13. **RustChunk implementation mapping:** Optional Polytone GUI sprite modifier layer, isolated from base GUI sprite lookup.
+14. **Evidence required before adoption:** Mod version fixtures, parser validation guarantees, atlas bounds tests and GPU captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0650 — `crates/horizon-client-render/src/hud_kit.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f29fa975bdd6563540917fdf39e53a5d5bac5b31`
+3. **Size:** 1,704 bytes
+4. **Coverage:** Single complete read through EOF (42 logical lines).
+5. **Purpose:** Declares a small immediate-mode HUD component kit for custom Horizon overlays and exposes a named-color packing helper.
+6. **Dependencies / cross-references:** `fit`, `hint`, `icon`, `motion`, `plate`, `room`, `shapes` and `tabs`; HUD batch and overlay caller APIs.
+7. **Implementation / logic:** Exports independent HUD UI modules for layout, text fitting, hints, icons, motion, plates, shapes and tabs; `colour` converts an RGB value and alpha into HUD RGBA encoding.
+8. **Findings:** Documentation explicitly says vanilla display lists do not use this kit and that game code must build overlay inputs; it is an optional presentation system, not gameplay logic.
+9. **RustChunk relevance:** Could support future custom overlay UI but adds no prerequisite for getting Minecraft to render.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Overlay-toolkit, UI-only, Optional-future; Reason: this module is a convenience kit for Horizon's own overlays and is outside the Vanilla startup requirement.
+11. **Target-version implications:** Do not port until RustChunk has an approved custom overlay/UI milestone.
+12. **Follow-up checks:** Only check that submodules are individually justified, accessible on mobile screens and do not intercept Vanilla HUD behavior.
+13. **RustChunk implementation mapping:** Optional RustChunk overlay component library, if custom overlays are later approved.
+14. **Evidence required before adoption:** Overlay use cases, mobile layout captures and isolated input/navigation tests.
+15. **Completion state:** COMPLETE_STATIC
+

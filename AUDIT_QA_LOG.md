@@ -887,3 +887,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Correction chronology:** the Index originally summarized these records in bullets; QA caught the missing canonical table and a separate two-file correction commit added all 25 exact rows. The earlier commit is preserved.
 - **Result:** **PASS — checkpoint 1 read-back QA.** Continue the same 100-file authorization with checkpoint 2 (0626–0650).
 - Static review only. Embedded tests were inspected but not run; no build/APK/install/device/gameplay is claimed.
+
+## 2026-12-01 — Exceptional 100 grant 0601–0700, checkpoint 2 source review staged (0626–0650)
+
+- Pre-write branch guard: `audit/initial-review` HEAD `d7283ef6efe586c417aa07921ae226f9c48c9b60`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin/tree revalidated: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976` / `6acb102d50d80693b093ea955441659e2e438a09`; recursive tree complete and not truncated.
+- Checkpoint: 25 IDs 0626–0650; every path, blob SHA and exact byte size matches the frozen selection and pinned tree.
+- Full-read coverage: all 25 source blobs read. Long text files use contiguous, non-overlapping ranges no greater than 400 lines; EOF endpoints recorded in each Ledger entry. No binary/image files fall in this checkpoint.
+- Ledger `AUDIT_LEDGER_601_800.md`: records 0626–0650 appended; each record contains exactly 15 ordered, populated fields. IDs/path/SHA/size match TSV.
+- Selection TSV: IDs 0601–0650 COMPLETE_STATIC (50); 0651–0700 UNREVIEWED (50).
+- Index receives 25 canonical rows with ID/path/SHA/bytes/decision/qualifiers/Ledger/status; Continuity updated to checkpoint 2 state.
+- Expected content commit changes: `AUDIT_LEDGER_601_800.md`, `STARLING_REVIEW_SELECTION_0601_0700.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, `AUDIT_QA_LOG.md`.
+- **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Checkpoint 2 is not yet PASS.
+- Static review only. Embedded tests were inspected but not executed; no build/APK/install/device/gameplay result is claimed.
