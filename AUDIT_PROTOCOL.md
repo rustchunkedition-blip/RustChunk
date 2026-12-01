@@ -124,7 +124,7 @@ Every decision must have a reason tied to inspected evidence. An Index row and i
 - `AUDIT_INDEX.md` is the project review index for decisions, findings, and progress summaries. It does not replace the exact authorization/selection manifest or detailed source evidence.
 - `AUDIT_LEDGER_TEMPLATE.md` defines the exact 15-field source-review schema. Each reviewed source file receives exactly one Ledger record; a selected row or tree listing alone is not source-content review.
 - One Ledger per 200-record ID window, not per 100-file authorization. Each Ledger covers one consecutive 200-ID range.
-- Canonical Ledger windows: IDs 0001–0200 use `AUDIT_LEDGER_1_200.md`; 0201–0400 use `AUDIT_LEDGER_201_400.md`; 0401–0600 use `AUDIT_LEDGER_401_600.md`; 0601–0800 use `AUDIT_LEDGER_601_800.md`; continue the same pattern.
+- Canonical Ledger windows: IDs 0001–0200 use `AUDIT_LEDGER_1_200.md`; 0201–0400 use `AUDIT_LEDGER_201_400.md`; 0401–0600 use `AUDIT_LEDGER_401_600.md`; 0601–0800 use `AUDIT_LEDGER_601_800.md`; 0801–1000 use `AUDIT_LEDGER_801_1000.md`; continue the same pattern.
 - A 100-file grant fills only the next 100 IDs in the active 200-record Ledger. The second 100, if separately authorized, fills the remaining half of the same Ledger. Never infer a later grant from a prior one.
 - A 200-file grant fills one complete 200-ID Ledger; a 50-file grant fills only its explicitly authorized 50-ID segment. The Ledger filename always identifies the full 200-ID window, not the current count.
 - Every 25-file checkpoint updates the same active Ledger, the corresponding global Register manifest statuses, Index, QA Log, and Continuity. Do not create a separate Ledger for a checkpoint or grant.

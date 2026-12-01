@@ -21,6 +21,17 @@ The initial scope, path set and deterministic order were approved before ID 0001
 
 Revalidate the pin before source review. A change of source repository, commit, or tree requires a new QA event and explicit scope review.
 
+## Current audit status — 2026-12-01
+
+- IDs 0001–0800: 800/800 `COMPLETE_STATIC`; all 32 checkpoint read-back QA gates passed.
+- Active Exceptional 100-file authorization: IDs 0801–0900; frozen at 0/100 source files reviewed.
+- Frozen selection group: `01-world-core`; first 100 unselected `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, excluding every path in IDs 0001–0800.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; only 0801–0900 are authorized. IDs 0901–1000 require a separate explicit grant.
+- Backup: no backup ref currently exists. Create one only after a fully reviewed, reconciled and independently verified 1,000-ID milestone (1000, 2000, 3000, ...); none at 800 or 900.
+- `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+
+
+
 ## New review-record format
 
 Each row represents one selected source blob and must map to exactly one detailed Ledger record. Use these columns:
@@ -38,13 +49,13 @@ Rules:
 
 ## Ordering and selection
 
-All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the six grant histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0700. No per-grant Markdown Register or TSV files are active.
+All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0900. No per-grant Markdown Register or TSV files are active.
 
-Current verified selection state: 700 contiguous IDs (0001–0700), 700 unique source paths, all `COMPLETE_STATIC`. Every path/SHA/byte-size tuple matches the immutable Starling source tree. The 700 records match the four 200-ID-window Ledgers; every Ledger record has exactly 15 ordered fields.
+Current verified state: IDs 0001–0800 are 800 contiguous unique source paths, all `COMPLETE_STATIC`; all 32 checkpoints across seven grants passed read-back QA. A new Exceptional 100-file authorization 0801–0900 is frozen at 0/100 reviewed in `AUDIT_LEDGER_801_1000.md`; it selects the first 100 unselected `.rs` paths in case-sensitive ordinal order under `crates/horizon-world/src/**`. Every completed Ledger record has exactly 15 ordered fields.
 
-The former six Markdown Register files and six TSV manifests are superseded by the master file. Their exact pre-consolidation state remains on `backup/pre-master-register-20261201` at commit `80696b66cee44b1f1997d08aff6ada9303b136a4`. Earlier event sections below may mention the old filenames because those names were accurate at the time; the historical event log is intentionally preserved.
+The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
-Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. Rows 0701–1000 are not authorized or selected.
+Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0900 are selected but remain `UNREVIEWED` until reviewed and checkpoint QA passes; IDs 0901–1000 and later require separate explicit authorization.
 
 ## Architecture discovery materials
 
@@ -56,14 +67,14 @@ Selection metadata does not prove a source was reviewed. A source is complete on
 - Inventory-creation status: metadata-only structural discovery; no source content was reviewed during that earlier inventory step. Current review progress is tracked below.
 - These artifacts are metadata-only structural discovery, not source-content review or runtime evidence.
 
-## Initial readiness state
+## Initial readiness snapshot — 2026-11-28 (historical)
 
 | Gate | State | Evidence required |
 |---|---|---|
 | Project target and device baseline | CONFIRMED | Minecraft 1.20.1 Vanilla; Galaxy A22 4G / 6 GB RAM / 128 GB |
 | Source commit/tree pin | REVERIFIED AT GLOBAL QA | Commit SHA, tree SHA, entry count, \`truncated:false\` |
 | Structural source inventory | COMPLETE | `STARLING_SOURCE_INVENTORY.md` and `STARLING_TREE_MANIFEST.tsv` |
-| Selected source-review scope | FROZEN — 200 PATHS | Selection TSV and register; 200 unique paths match the complete master manifest; 11,527 blobs remain queued |
+| Selected source-review scope | HISTORICAL SETUP SNAPSHOT | The initial 200-path freeze was the first tranche only; see Current audit status and the Master Register for current scope |
 | Ledger schema | DEFINED | \`AUDIT_LEDGER_TEMPLATE.md\` |
 | QA method | DEFINED | \`AUDIT_QA_LOG.md\` and protocol checks |
 | Media evidence policy | DEFINED | \`AUDIT_MEDIA_ARCHIVE.md\` |
@@ -73,9 +84,9 @@ Selection metadata does not prove a source was reviewed. A source is complete on
 | Branch protection settings | WAIVED BY USER | User inspected Branch protection rules and Rulesets; no rules exist. User explicitly declined creating any. Use only operational safeguards in Protocol §10; do not alter settings. |
 | Implementation | NOT AUTHORIZED | Pillar map and explicit implementation approval |
 
-## Active records
+## Initial grant records — historical (0001–0200)
 
-**One authorization-wide Ledger:** `AUDIT_LEDGER_1_200.md` is the sole active Ledger for this 200-file grant. It contains all records 0001–0200 (200 records) in sequence. All 200 records are COMPLETE_STATIC; all eight 25-file checkpoints passed read-back QA and the global cross-document audit; no selected file remains. No runtime/test claim is made.
+**Historical first-grant Ledger:** `AUDIT_LEDGER_1_200.md` covers the initial 200-file grant only. The current active Ledger is `AUDIT_LEDGER_801_1000.md` for IDs 0801–0900. It contains all records 0001–0200 (200 records) in sequence. All 200 records are COMPLETE_STATIC; all eight 25-file checkpoints passed read-back QA and the global cross-document audit; no selected file remains. No runtime/test claim is made.
 
 | Selection positions | Selected | Reviewed | Status |
 |---|---:|---:|---|

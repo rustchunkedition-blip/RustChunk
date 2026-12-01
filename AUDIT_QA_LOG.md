@@ -1068,3 +1068,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Source coverage:** 25/25 files were fetched in full and read through EOF at `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; every source SHA and exact UTF-8 byte size matches the frozen Master Register and pinned source tree. Long files were re-read in consecutive, non-overlapping chunks <=400 lines: 0781 (407), 0782 (686), 0786 (2,620), 0790 (421), 0793 (1,836), 0794 (793), 0798 (1,575), 0800 (1,021).
 - **Result:** PASS — checkpoint 4 read-back QA. Exceptional authorization 0701–0800 is fully complete (100/100), with all four 25-record checkpoints passing.
 - Static review only; source test modules were inspected but not executed. No tests/build/APK/install/device/gameplay were run. No backup before the completed 1000-ID milestone.
+
+## 2026-12-01 — Exceptional authorization 0801–0900 scope freeze and continuity reconciliation
+
+- **Authorization:** the user explicitly granted exactly 100 additional source files, IDs 0801–0900. This is the first half of the 200-ID Ledger window 0801–1000; IDs 0901–1000 are not authorized.
+- **Pre-sync repository state:** audit branch HEAD `c99a4ac1f4bf5719253bf479c815a2b3047df644`; `main` independently reads `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No repository files or refs were changed before this state check.
+- **Prior-grant reconciliation:** the Master Register contained exactly 800 sequential, unique rows, all 800 marked `COMPLETE_STATIC`. Its summary and authorization-history row were stale at 775/800 and ACTIVE despite the final 25 manifest rows being complete. This reconciliation corrects that inconsistency to 800/800 and 4/4 PASS for IDs 0701–0800.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; complete and untruncated (12,916 entries: 11,727 blobs and 1,189 trees).
+- **Frozen group:** `01-world-core` — first 100 unselected Rust source blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, after excluding every path in IDs 0001–0800. Metadata-only candidate pool: 381 unselected `.rs` blobs. The selected 100 are unique and disjoint; no source contents were inspected during the freeze.
+- **Ledger:** the single 200-ID window is `AUDIT_LEDGER_801_1000.md`; this grant occupies only IDs 0801–0900. Do not create a separate per-grant or per-checkpoint Ledger, Register or TSV.
+- **Checkpoints:** 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Complete all 100 under this authorization; checkpoint boundaries do not renew or limit permission.
+- **Backup:** no backup at 800 or 900. The only permitted backup point is after ID 1000 is fully reviewed, reconciled and independently QA-verified. The GitHub lookup currently returns no refs under `heads/backup/`.
+- **Scope-freeze status:** 0/100 source contents reviewed. This is an administrative scope freeze, not a source-review checkpoint PASS. Source review begins only after this commit and its independent read-back pass.
+

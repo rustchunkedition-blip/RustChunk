@@ -24,9 +24,9 @@ This file records what the user authorized and which exact source blobs were sel
 | Immutable Starling commit | `0e5bb58a44efa8e38ee067172a11e3c573829976` |
 | Recursive source tree | `6acb102d50d80693b093ea955441659e2e438a09` |
 | Source tree completeness | 12,916 entries: 11,727 blobs and 1,189 trees; `truncated=false` |
-| Current selected rows | 800, IDs 0001–0800 |
-| Current selected status | 775 `COMPLETE_STATIC`; 25 `UNREVIEWED` under active authorization |
-| Unselected source blobs | 10,927 of 11,727 |
+| Current selected rows | 900, IDs 0001–0900 |
+| Current selected status | 800 `COMPLETE_STATIC`; 100 `UNREVIEWED` under active authorization 0801–0900 |
+| Unselected source blobs | 10,827 of 11,727 |
 
 Revalidate the immutable commit/tree before any future source selection. A selection row is a frozen metadata record, not proof by itself that the source was read.
 
@@ -50,7 +50,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0401–0500 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0501–0600 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0601–0700 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
-| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 75/100 reviewed; checkpoints 1–2 PASS, checkpoint 3 content staged for QA, 1 pending |
+| 0701–0800 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 
 Checkpoint boundaries:
 
@@ -142,7 +142,7 @@ The prior selection ended at `crates/horizon-client-render/src/gfx/pack_timing.r
 - The 100 paths are unique and disjoint from all previous 600 paths. 160 client-render paths remained unselected after this freeze.
 
 
-### IDs 0701–0800 — seventh Exceptional 100-file tranche (ACTIVE)
+### IDs 0701–0800 — seventh Exceptional 100-file tranche (COMPLETE)
 
 User authorization: exactly 100 additional sources, IDs 0701–0800, issued 2026-12-01. This tranche continues the same pinned `crates/horizon-client-render/src/**` discovery sequence after excluding the prior 700 selected paths. The previous freeze left 160 unselected blobs in this subtree; this grant selects the next 100 in case-sensitive ordinal path order.
 
@@ -150,15 +150,28 @@ User authorization: exactly 100 additional sources, IDs 0701–0800, issued 2026
 - File types: 91 `.rs` and 9 `.wgsl`.
 - The tranche continues through mesher tests/geometry, minimap/mipmap, mod and model integration, options UI, resource-pack configuration, particles, performance capture, post-processing, PVP/UI, and screen effects.
 - Every selected path, SHA, and exact byte size is copied from the immutable Starling tree and must be rechecked immediately before review.
-- The global TSV rows 0701–0800 are frozen as `UNREVIEWED` initially. Update each status only after its complete 15-field Ledger record is committed and independently read back.
+- The global TSV rows 0701–0800 were initially frozen as `UNREVIEWED`; all 100 are now `COMPLETE_STATIC` after their records were committed and independently read back.
 - Checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800. All four must pass independently; checkpoint boundaries do not end this 100-file authorization.
-- Detailed records append to the existing `AUDIT_LEDGER_601_800.md`; do not create another Ledger, Register, or TSV.
+- Detailed records were appended to the existing `AUDIT_LEDGER_601_800.md`; no additional per-grant Ledger, Register, or TSV was created.
+
+### IDs 0801–0900 — eighth Exceptional 100-file tranche (ACTIVE)
+
+User authorization: exactly 100 additional sources, IDs 0801–0900, issued 2026-12-01. This is the first half of the new 200-ID Ledger window 0801–1000 and continues the source study in the world/gameplay domain.
+
+- Group: `01-world-core` — 100 files.
+- Deterministic selection: first 100 unselected blob paths in case-sensitive ordinal path order under `crates/horizon-world/src/**`, after subtracting all paths in IDs 0001–0800.
+- Candidate pool at freeze: 381 unselected `.rs` blobs; all 100 selected files are `.rs`. This is a metadata-only freeze from the pinned tree; no file contents were inspected during selection.
+- Coverage begins with active effects/attributes, block and entity behavior/collision, damage rules, data-fix systems, dimension/environment state, fluids, food and interaction shapes. This grouping is a source-study choice, not an approved architecture or evidence of compatibility with Minecraft 1.20.1.
+- Every selected path, blob SHA and exact byte size is frozen from the immutable Starling tree and must be rechecked before reading.
+- Checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900. A checkpoint is a mandatory commit/read-back/QA boundary, not a permission boundary.
+- Detailed records go in the single 200-ID Ledger `AUDIT_LEDGER_801_1000.md`. IDs 0901–1000 remain unauthorized and must not be fetched or inspected until separately authorized.
+- At freeze: 0/100 sources reviewed. Add no findings or Index rows until source contents are actually reviewed and the corresponding Ledger records pass checkpoint QA.
 
 ## Frozen manifest schema and handling
 
 The following single global TSV block is the canonical, machine-readable sequence for all selected sources. Its six columns preserve the previous manifest schema: sequence, selection_group, blob_size_bytes, blob_sha, source_path, status. Do not split it into per-grant TSV files.
 
-- IDs are globally unique and sequential. Rows 0001–0800 are frozen; any new rows must be appended only after a new explicit user authorization and a fresh deterministic selection freeze.
+- IDs are globally unique and sequential. Rows 0001–0900 are frozen; later rows may be appended only after a new explicit user authorization and a fresh deterministic selection freeze.
 - The row order is authoritative and must never be regenerated from tree order or a locale-dependent sort.
 - Each path is unique. The exact source commit/tree, blob SHA and byte size must be checked before future source review.
 - `COMPLETE_STATIC` means a static source review is recorded in its 15-field Ledger entry; it does not mean tests passed, the project built, or the game ran.
@@ -981,4 +994,104 @@ sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
 0798	01-client-integration	55663	21d9b257e8ff4fe7a686d2452c4cd39a73cf4ebe	crates/horizon-client-render/src/screen_draw.rs	COMPLETE_STATIC
 0799	01-client-integration	21871	047ca6a0a99045f2a01f09244e1529f960202c9e	crates/horizon-client-render/src/screen_effects.rs	COMPLETE_STATIC
 0800	01-client-integration	37406	fb32102c44192808582557c5cc5c7b6cb61e2c3c	crates/horizon-client-render/src/sculk.rs	COMPLETE_STATIC
+0801	01-world-core	7499	29011b999aa9716d9331b6924386638c67ae18c2	crates/horizon-world/src/active_effect_tick.rs	UNREVIEWED
+0802	01-world-core	5768	ca4f194a8a48c00b95fa1b495f99e246088e5ef3	crates/horizon-world/src/active_effects.rs	UNREVIEWED
+0803	01-world-core	5135	d4db63012347104d51b6fe7987aba34d0b5a9da6	crates/horizon-world/src/attribute_health.rs	UNREVIEWED
+0804	01-world-core	5943	4f8cc457f6e7ce8081ee282fa461ba8f4f0018b8	crates/horizon-world/src/attribute_map.rs	UNREVIEWED
+0805	01-world-core	2310	f97f6477f592b48cb01424d41c6310775686d254	crates/horizon-world/src/attribute_updates.rs	UNREVIEWED
+0806	01-world-core	31942	bde696fba47fcb3c3f0b96d237d620904245546b	crates/horizon-world/src/attributes/entity.rs	UNREVIEWED
+0807	01-world-core	15165	0c4c082404a20cd6b17ba02ff890195957d56cf6	crates/horizon-world/src/attributes/live.rs	UNREVIEWED
+0808	01-world-core	14730	1508becbc73d982ec476d297a6a697eee70c2c6d	crates/horizon-world/src/attributes/mod.rs	UNREVIEWED
+0809	01-world-core	3133	faa15209446efb386de513c75a4b57a84bd95dac	crates/horizon-world/src/attributes/operation_map.rs	UNREVIEWED
+0810	01-world-core	31491	eaf585023aaded9e38ae0ab7ab08221f090ea97a	crates/horizon-world/src/bin/worldgen_parity.rs	UNREVIEWED
+0811	01-world-core	19931	4e50194f5564097bca7c3fed02cba69eef6bba9f	crates/horizon-world/src/block_collision_scan.rs	UNREVIEWED
+0812	01-world-core	3830	9c836cfd93a5206a904cb176791ed71b6feeccc0	crates/horizon-world/src/block_entities.rs	UNREVIEWED
+0813	01-world-core	2751	986d12b6520de647a1c9145c23c8e31b3e0ba768	crates/horizon-world/src/block_entity_push.rs	UNREVIEWED
+0814	01-world-core	16614	a71c752c5cd54a74edecbf6f1ceba9eabcff78a9	crates/horizon-world/src/block_landing.rs	UNREVIEWED
+0815	01-world-core	13802	cb18e55f5fa8fef881e554e00f4ecdcb5d62329a	crates/horizon-world/src/block_placement.rs	UNREVIEWED
+0816	01-world-core	9461	63efd595f8d56a57b06f970b386c3076b8279121	crates/horizon-world/src/block_render.rs	UNREVIEWED
+0817	01-world-core	8337	dc855072561fed01094a1e4984828261314e602b	crates/horizon-world/src/block_support.rs	UNREVIEWED
+0818	01-world-core	53348	125308f2c7d3fe5b800e6ee4c50bfd68e6d13d14	crates/horizon-world/src/block_survival.rs	UNREVIEWED
+0819	01-world-core	1301	466532f87ea140c0f2e9abcabb140be00aa09cd5	crates/horizon-world/src/blocking_item_damage.rs	UNREVIEWED
+0820	01-world-core	2648	0a9b976a6e7d26e1b9c18a68c5a634d7843a3773	crates/horizon-world/src/blocking_rules.rs	UNREVIEWED
+0821	01-world-core	6470	cf8715676a1416fc092f3ffae66b9ec7c7d6a896	crates/horizon-world/src/bundle_weight.rs	UNREVIEWED
+0822	01-world-core	45071	2b6e587a516b5a5e18b1f585cd39b7158f0d2091	crates/horizon-world/src/carrier/codec.rs	UNREVIEWED
+0823	01-world-core	75681	b22659fd1e68466257c232b0347e941ba936f314	crates/horizon-world/src/carrier/contact.rs	UNREVIEWED
+0824	01-world-core	404	5651bf3658b0f6cab6f620921ef03927b05f72ef	crates/horizon-world/src/carrier/mod.rs	UNREVIEWED
+0825	01-world-core	28723	ad8dbbfe207d9dc55dcfc7ec53b622053e10231c	crates/horizon-world/src/carrier/model.rs	UNREVIEWED
+0826	01-world-core	6439	8ffc05f70303c86eb017691b918965ac1ab8fba9	crates/horizon-world/src/carrier/region_strict.rs	UNREVIEWED
+0827	01-world-core	16864	9bee4309463297fc45ea716ff307e1ffe367546d	crates/horizon-world/src/climbing.rs	UNREVIEWED
+0828	01-world-core	17436	e4e566a83c3b0a308125eabf16cd9e87e9fccc41	crates/horizon-world/src/collision.rs	UNREVIEWED
+0829	01-world-core	6247	da57b2c53cbc3d298b1007c5a3c0eb6c2d86e12f	crates/horizon-world/src/collision_context.rs	UNREVIEWED
+0830	01-world-core	12759	55475c24b49e32d5a519c18966176cb2cfc16ea0	crates/horizon-world/src/collision_exclusions.rs	UNREVIEWED
+0831	01-world-core	1691	b6baa708cb29b0be19d611251c50758b0ab156b7	crates/horizon-world/src/combat_rules.rs	UNREVIEWED
+0832	01-world-core	5855	5bf576c08b8f8314af11652899bcf078a8e8f7d5	crates/horizon-world/src/component_durability.rs	UNREVIEWED
+0833	01-world-core	6731	675ddce1dc384c602b0022bfe2dc7f84d84cec08	crates/horizon-world/src/component_patch.rs	UNREVIEWED
+0834	01-world-core	21597	060b8a4779a6fff6be8dd4f2432668c35e0f784d	crates/horizon-world/src/compression.rs	UNREVIEWED
+0835	01-world-core	3524	7bd8703a70d629cc129289b97827b546216527ec	crates/horizon-world/src/condition_log_tests.rs	UNREVIEWED
+0836	01-world-core	6556	a9a6c924af51ec1006618daed2a22f5f251e208b	crates/horizon-world/src/condition_registry_tests.rs	UNREVIEWED
+0837	01-world-core	23376	1846641464ea62364ae9c75875857ef544039a1f	crates/horizon-world/src/conditions.rs	UNREVIEWED
+0838	01-world-core	6918	4cf9d05cb91399982b60656324029b1905239ab9	crates/horizon-world/src/consumable.rs	UNREVIEWED
+0839	01-world-core	3944	8f0bdd4a794a278d6c2a222686d2b2776a29695b	crates/horizon-world/src/consume_effect.rs	UNREVIEWED
+0840	01-world-core	3035	7826e3ed725075322318f8251c8ac58ad5dfb3bd	crates/horizon-world/src/damage_immunity.rs	UNREVIEWED
+0841	01-world-core	3807	14dbd5f083b12baa42aa930b4b096405f5e8087c	crates/horizon-world/src/damage_reduction.rs	UNREVIEWED
+0842	01-world-core	10272	9d3980740b2dfcae893892cf97d52f8251a29438	crates/horizon-world/src/damage_source.rs	UNREVIEWED
+0843	01-world-core	9928	0514a63c461a347228b0d2a839af24668f9bc221	crates/horizon-world/src/damage_source/resources.rs	UNREVIEWED
+0844	01-world-core	9803	59cfd5ef769d52d5387c8ae6f6ed349ac660a44d	crates/horizon-world/src/damage_source/resources/tests.rs	UNREVIEWED
+0845	01-world-core	7139	dca48ad82a654c1d2290c160d1cc4b0ebddd4cf0	crates/horizon-world/src/datafix/block_state_data.rs	UNREVIEWED
+0846	01-world-core	26719	83c43c9c0782ae1426b02afdf55ce6ba5076dbf6	crates/horizon-world/src/datafix/chunk_flatten.rs	UNREVIEWED
+0847	01-world-core	15895	dc8c10a291d5f81ecf5d9e3f61a1210592d0c188	crates/horizon-world/src/datafix/chunk_leaves.rs	UNREVIEWED
+0848	01-world-core	8320	467bec7621c68e19f94ed77d34a487e45e0e3550	crates/horizon-world/src/datafix/dynamic.rs	UNREVIEWED
+0849	01-world-core	50235	4406e40d5c4b8c57ce66659fdf7d358acdcaeaeb	crates/horizon-world/src/datafix/files.rs	UNREVIEWED
+0850	01-world-core	36451	629981a744af05fe040bd94a9df37fb1ec61b76c	crates/horizon-world/src/datafix/fixes_a.rs	UNREVIEWED
+0851	01-world-core	55437	00424b976bb84d01b622cf8dcc1699a72289f0e5	crates/horizon-world/src/datafix/fixes_b.rs	UNREVIEWED
+0852	01-world-core	34546	c5f04d09b5636bc951ce9a9231cc462d9e93f93d	crates/horizon-world/src/datafix/fixes_c.rs	UNREVIEWED
+0853	01-world-core	57639	81b7a218406a6e690c29425be003f4ddba5a8ef2	crates/horizon-world/src/datafix/fixes_cliffs.rs	UNREVIEWED
+0854	01-world-core	42583	815cd2f634ceab5bd5d97a50bc45950442a934bf	crates/horizon-world/src/datafix/fixes_flat.rs	UNREVIEWED
+0855	01-world-core	28213	5b0a0bcd9ff02bba2e67ed8bbfcac827d9524d42	crates/horizon-world/src/datafix/fixes_legacy.rs	UNREVIEWED
+0856	01-world-core	62399	a398049621ad79fa799128fe443c99f55add6ce0	crates/horizon-world/src/datafix/fixes_mid.rs	UNREVIEWED
+0857	01-world-core	24308	f69e6bb9fb9191884a26cffc716075eafa791616	crates/horizon-world/src/datafix/fixes_old.rs	UNREVIEWED
+0858	01-world-core	46587	91490c03b9da895bec2b9d51815e65fcaef250e9	crates/horizon-world/src/datafix/items.rs	UNREVIEWED
+0859	01-world-core	21751	7586a24474c13146eeae0c44804a93e6756604d2	crates/horizon-world/src/datafix/json.rs	UNREVIEWED
+0860	01-world-core	15380	f70dbcc93455df52de22413f611eb1bcc04b36b0	crates/horizon-world/src/datafix/mod.rs	UNREVIEWED
+0861	01-world-core	9344	de254d8c3e43cbc9cba7c5824362ecd516744118	crates/horizon-world/src/datafix/progress.rs	UNREVIEWED
+0862	01-world-core	37567	53d58f181183277ddd75ca6566665515628b1425	crates/horizon-world/src/datafix/schema.rs	UNREVIEWED
+0863	01-world-core	20101	37043fc9931d2231efaddb8d9763319397372874	crates/horizon-world/src/datafix/schema_flat.rs	UNREVIEWED
+0864	01-world-core	8189	de4feee3ba746d8602e9667279b4b79ebbaa4608	crates/horizon-world/src/datafix/single.rs	UNREVIEWED
+0865	01-world-core	9639	6647c57335912a0a10538481445f680b5ac99932	crates/horizon-world/src/datafix/tables.rs	UNREVIEWED
+0866	01-world-core	14451	bcbf383b6177d1e8ebc499fafacb118d4d146d3f	crates/horizon-world/src/datafix/tests.rs	UNREVIEWED
+0867	01-world-core	8056	0caca6d83306bd973f41d41b783038a713e0e93f	crates/horizon-world/src/datafix/text.rs	UNREVIEWED
+0868	01-world-core	23726	facd2b5869ee14bc0f86dc66906d94278c13df82	crates/horizon-world/src/datafix/world_upgrader.rs	UNREVIEWED
+0869	01-world-core	17342	d370f360001598f6d41a43b0a76f9d61245d55aa	crates/horizon-world/src/datafix/world_upgrader_tests.rs	UNREVIEWED
+0870	01-world-core	30007	fe76506a881425161f981b9c664036cd6fc4a2be	crates/horizon-world/src/dimension_type.rs	UNREVIEWED
+0871	01-world-core	10088	3c37b0db77bee8b9c4c777faf8a6fcb6ec598474	crates/horizon-world/src/dynamic_support.rs	UNREVIEWED
+0872	01-world-core	3609	4303b2d7436977993c53c24b884f060a45d633ee	crates/horizon-world/src/edge_backoff.rs	UNREVIEWED
+0873	01-world-core	4740	53aaac1629f0a72ddda2734b4fdb020480728162	crates/horizon-world/src/effect_attribute_modifiers.rs	UNREVIEWED
+0874	01-world-core	8818	7b4559d97200df9d971d1eb2fea316ce0bf2cd1c	crates/horizon-world/src/effect_notifications.rs	UNREVIEWED
+0875	01-world-core	4560	a6c39689d698346cf0dcbef93ca39d9219c66a2d	crates/horizon-world/src/effect_particles.rs	UNREVIEWED
+0876	01-world-core	6748	6b56efa028b6ea706c502722010927039647ffbd	crates/horizon-world/src/effect_sync.rs	UNREVIEWED
+0877	01-world-core	2694	8ef42b648946f81a2f12d086a2fb38b09786560f	crates/horizon-world/src/entity_collision.rs	UNREVIEWED
+0878	01-world-core	16671	a4c64e357070dcf09f8aa52abf8f91da38444932	crates/horizon-world/src/entity_fluid.rs	UNREVIEWED
+0879	01-world-core	2383	22e6fd4d26ce3c67acab376b993aa8104b43f6fb	crates/horizon-world/src/entity_fluid_tick.rs	UNREVIEWED
+0880	01-world-core	8489	c28bc36353fc174b4f10cda7169b4925dd875024	crates/horizon-world/src/entity_move.rs	UNREVIEWED
+0881	01-world-core	2524	aac2306b65193e71be487eb7d6cad57bd27cdea5	crates/horizon-world/src/entity_obstruction.rs	UNREVIEWED
+0882	01-world-core	31428	8f2712fd86ceca23ff4871298a55dc274b142750	crates/horizon-world/src/environment_attributes.rs	UNREVIEWED
+0883	01-world-core	15665	7daa9b066dba17c3259942aef58c0f521a03ac8e	crates/horizon-world/src/environment_system.rs	UNREVIEWED
+0884	01-world-core	19288	519d5da979732ba6382f9bfba3f38fcdf9446502	crates/horizon-world/src/environment_timeline.rs	UNREVIEWED
+0885	01-world-core	925	69c2f04927ffa7492d9e87d54416ab54e75db4e7	crates/horizon-world/src/extra_items.rs	UNREVIEWED
+0886	01-world-core	1826	d3a1dca4265ec7ea9c60a293759a8d0b12d4d4a2	crates/horizon-world/src/fall_damage.rs	UNREVIEWED
+0887	01-world-core	27011	ccdf6da4e40fe0dab4a6ff3524f8a392ab369d06	crates/horizon-world/src/fluid.rs	UNREVIEWED
+0888	01-world-core	3808	5632b652988680dba02ee25632fba22571765608	crates/horizon-world/src/fluid_box.rs	UNREVIEWED
+0889	01-world-core	6485	b1ef89eafd9e99ee7f88b59b8f0d22e6bf37049e	crates/horizon-world/src/fluid_definitions.rs	UNREVIEWED
+0890	01-world-core	3743	272a51dae2831a85d29f6d16b44ad5fe5b05adc7	crates/horizon-world/src/fluid_flow.rs	UNREVIEWED
+0891	01-world-core	5690	4432eca3b3337aed1935ce4a2918eeaf14adff45	crates/horizon-world/src/fluid_occupancy.rs	UNREVIEWED
+0892	01-world-core	1860	68f6cb8cd20f7d942c5a7189e4e27cf519b476f3	crates/horizon-world/src/fluid_shape.rs	UNREVIEWED
+0893	01-world-core	4590	77c931d6f0ef710c78517d9901286ee586529e79	crates/horizon-world/src/food.rs	UNREVIEWED
+0894	01-world-core	2866	284179237984d44a6e065fd6d766f54b104e368d	crates/horizon-world/src/food_properties.rs	UNREVIEWED
+0895	01-world-core	2004	4301e65b4f72eb6b0130ad5657d6636e7327d97a	crates/horizon-world/src/food_storage.rs	UNREVIEWED
+0896	01-world-core	1495	0d0b48d0fdc7255eb37245f255312f77a8f305fd	crates/horizon-world/src/free_space.rs	UNREVIEWED
+0897	01-world-core	3583	e3d761d2d5088cea4bca7694022cbefe9e02de29	crates/horizon-world/src/ground_support.rs	UNREVIEWED
+0898	01-world-core	9321	517902dbbb8759b9972a03eafb5956b16ee9f46e	crates/horizon-world/src/heightmap.rs	UNREVIEWED
+0899	01-world-core	8795	48079e2c983abbca11770e6fbd5d3f89e60091d7	crates/horizon-world/src/holder_set.rs	UNREVIEWED
+0900	01-world-core	2395	21123738bc63cb7c0762a87de92fbd8e76f12a03	crates/horizon-world/src/interaction_shapes.rs	UNREVIEWED
 ```
