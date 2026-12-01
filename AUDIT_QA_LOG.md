@@ -952,3 +952,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Source coverage: all files read through EOF; PNG 0676 decoded and visually inspected; long text read in contiguous <=400-line ranges.
 - Findings: optional LOD, cache budget/accounting and global lock; Android log rollover; fluid parity; BlockTintSource panic gap; state/layer bounds.
 - This is content-only; independent read-back QA pending. No tests/build/APK/device execution.
+
+
+
+## 2026-12-01 — Final independent read-back QA: exceptional grant 0601–0700 COMPLETE
+
+- **Branch HEAD under QA:** `e9d31b56e9b597d0ea03a057c251dd67e1c591b4`; parent and exact changed-file set of the preceding checkpoint-4 content commit were verified in the prior write step.
+- **Main:** `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`, unchanged.
+- **Source pin/tree:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976` / `6acb102d50d80693b093ea955441659e2e438a09`, complete and not truncated.
+- **Manifest:** 100 sequential unique IDs 0601–0700, all `COMPLETE_STATIC`; every source path, Git SHA and exact byte size matches pinned tree.
+- **Ledger:** 100 sequential entries independently fetched; each has exactly 15 sequential fields and `COMPLETE_STATIC`.
+- **Index:** all 100 canonical rows independently checked against manifest SHA and completion state.
+- **Result:** **PASS — exceptional 100-file authorization 0601–0700 complete.** The 200-ID ledger file covers 0601–0800 but 0701–0800 remain unreviewed and unauthorized.
+- No tests/build/APK/install/device/gameplay were run. This remains a source-only static audit.
