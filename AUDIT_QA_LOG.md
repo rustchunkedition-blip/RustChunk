@@ -838,3 +838,17 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Four checkpoints: 0601–0625, 0626–0650, 0651–0675, 0676–0700. Current source-review progress: 0/100; all TSV rows UNREVIEWED.
 - Expected metadata commit changes: the new Ledger header, selection TSV, selection register, Index, Continuity and QA log. No source code or source files are changed.
 - This is a scope-freeze record only. No source-content review, tests, build, APK, installation, device run or gameplay is claimed. Independent commit/read-back QA must pass before starting checkpoint 1.
+
+
+## 2026-12-01 — Exceptional 100 grant 0601–0700, scope-freeze read-back QA PASS
+
+- **Scope-freeze commit:** `d4ac7aace43036065619dec3bcfa8e060d48896f`; parent `36a0dddab6166d671c3f29aeb18a459e0c092d9b`.
+- **Exact changed-file set:** `AUDIT_CONTINUITY.md`, `AUDIT_INDEX.md`, `AUDIT_LEDGER_601_800.md`, `AUDIT_QA_LOG.md`, `STARLING_REVIEW_SELECTION_0601_0700.tsv`, `STARLING_SELECTION_REGISTER_0601_0700.md`. All six files were independently fetched from the branch after the commit; every returned blob SHA matches the commit's changed-file metadata.
+- **Branch guard:** current `audit/initial-review` HEAD is `d4ac7aace43036065619dec3bcfa8e060d48896f`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12,916 entries, 11,727 blobs, `truncated:false`.
+- **Prior coverage:** five previously frozen selection manifests contain exactly 600 sequential unique IDs and 600 unique paths. All 600 path/blob-SHA/exact-byte-size tuples match the pinned tree, with no duplicate path or mismatch.
+- **New frozen selection:** TSV has one header and exactly 100 sequential unique rows for IDs 0601–0700, ordered by case-sensitive ordinal path order; all are `UNREVIEWED`. Every one of the 100 path/SHA/byte-size triples independently matches the pinned tree. The 100 paths are disjoint from all prior 600.
+- **Ledger:** `AUDIT_LEDGER_601_800.md` exists as the single 200-ID window for 0601–0800 and contains only its explanatory header at freeze; no source-review records are fabricated. Only IDs 0601–0700 are authorized; 0701–0800 remain outside scope.
+- **Register:** binary image inspection is explicitly required for the 14 PNG files, and full text/license review is required for `jei_recipes/LICENSE.txt`; metadata alone does not count as review.
+- **Result:** **PASS — scope freeze and read-back only.** Source-review progress remains 0/100. Begin checkpoint 1 (0601–0625) under the active authorization.
+- No tests/build/APK/install/device/gameplay were run or are claimed.
