@@ -1189,3 +1189,11 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Content commit saved; independent read-back QA is pending.
 - No backup at 900; backup remains allowed only after separately authorized IDs 0901–1000 are completed and QA-verified, bringing the milestone to 1000. No tests/build/APK/install/device/gameplay executed.
 
+
+## 2026-12-02 — Ledger evidence-field correction for IDs 0827–0900
+
+- A full-window record validation found that the original entry arrays omitted the final evidence value for IDs 0827–0900, leaving the fifteenth field as the literal `undefined`. This was a real Ledger completeness defect; Master Register and Index path/SHA cross-links were unaffected.
+- Filled field 14 for all 74 affected records with target-specific evidence requirements derived from each record's own implementation mapping and follow-up checks. IDs 0801–0826 already had populated evidence fields and were not changed.
+- No source path, SHA, byte size, coverage, primary decision, or Master Register status changed.
+- Independent read-back QA remains pending for this correction commit; no PASS is claimed until all 100 records and cross-document links are revalidated.
+

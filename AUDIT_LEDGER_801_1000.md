@@ -495,7 +495,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare all climbable tags/states, block placement orientation, water and crouch/sprint interaction, movement clamps, collision edges and client/server parity.
 12. **Follow-up checks:** Entity movement's climbable-state predicate and collision/motion adjustment.
 13. **RustChunk implementation mapping:** Target 1.20.1 source/tag inventory, deterministic movement vectors and edge cases for ladders, vines, scaffolding and world boundaries.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 source/tag inventory, deterministic movement vectors and edge cases for ladders, vines, scaffolding and world boundaries.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity movement's climbable-state predicate and collision/motion adjustment.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0828 — `crates/horizon-world/src/collision.rs`
@@ -513,7 +513,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare every 1.20.1 block-state collision/outline shape, alias identity, cache completeness, malformed table refusal and reload lifetime.
 12. **Follow-up checks:** Target BlockState collision/outline shape registry and block-collision scan.
 13. **RustChunk implementation mapping:** Full target-version state/shape export, canonical alias tests, corrupt-table tests and registry identity checks.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Full target-version state/shape export, canonical alias tests, corrupt-table tests and registry identity checks.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target BlockState collision/outline shape registry and block-collision scan.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0829 — `crates/horizon-world/src/collision_context.rs`
@@ -531,7 +531,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Verify null/entity contexts, placement context, held item identity, crouching/descending flags, fluid surface tests and query ordering.
 12. **Follow-up checks:** BlockState.getCollisionShape/getShape and placement-support context.
 13. **RustChunk implementation mapping:** Target Java source traces for every context branch and geometry parity fixtures for fences, gates, scaffolding and fluid-edge cases.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target Java source traces for every context branch and geometry parity fixtures for fences, gates, scaffolding and fluid-edge cases.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: BlockState.getCollisionShape/getShape and placement-support context.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0830 — `crates/horizon-world/src/collision_exclusions.rs`
@@ -549,7 +549,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Ensure the normal world-border, entity and block collision paths remain independent; if ever enabled, validate bounds and non-overlap semantics.
 12. **Follow-up checks:** No baseline mapping; optional custom mod collision-exclusion service.
 13. **RustChunk implementation mapping:** Explicit feature approval, target API contract and adversarial geometry/budget tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Explicit feature approval, target API contract and adversarial geometry/budget tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional custom mod collision-exclusion service.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0831 — `crates/horizon-world/src/combat_rules.rs`
@@ -567,7 +567,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare armor/toughness bounds, zero/negative/NaN damage, protection levels, bypass tags, stat award ordering and rounding.
 12. **Follow-up checks:** LivingEntity hurt pipeline: armor reduction, resistance and enchantment protection.
 13. **RustChunk implementation mapping:** Bitwise numeric fixtures and callback traces against Minecraft 1.20.1 source behaviour.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Bitwise numeric fixtures and callback traces against Minecraft 1.20.1 source behaviour.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: LivingEntity hurt pipeline: armor reduction, resistance and enchantment protection.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0832 — `crates/horizon-world/src/component_durability.rs`
@@ -585,7 +585,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare target legacy damage NBT, max-damage defaults, unbreakable handling, break callback, creative exemption and item damage statistics.
 12. **Follow-up checks:** No baseline mapping; later-version item-component implementation only.
 13. **RustChunk implementation mapping:** Target 1.20.1 ItemStack/Item durability source and NBT fixtures; demonstrate no data-component IDs leak into the target.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 ItemStack/Item durability source and NBT fixtures; demonstrate no data-component IDs leak into the target.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; later-version item-component implementation only.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0833 — `crates/horizon-world/src/component_patch.rs`
@@ -603,7 +603,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check whether any shared immutability/performance problem exists in the target design before adopting a new abstraction; preserve legacy NBT serialization.
 12. **Follow-up checks:** No baseline mapping; optional later-version item component infrastructure.
 13. **RustChunk implementation mapping:** An independently justified target-version requirement and tests proving equivalent legacy stack/NBT semantics.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (An independently justified target-version requirement and tests proving equivalent legacy stack/NBT semantics.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional later-version item component infrastructure.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0834 — `crates/horizon-world/src/compression.rs`
@@ -621,7 +621,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare compression byte IDs, gzip/zlib streams, truncated data, output-size limits, external MCC payloads, reuse/thread-safety and 1.20.1 LZ4 absence.
 12. **Follow-up checks:** RegionFile/Chunk compression and bounded NBT chunk loading/saving.
 13. **RustChunk implementation mapping:** Round-trip region fixtures produced by Java 1.20.1, unknown ID refusal, decompression bombs, stream truncation and concurrency tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Round-trip region fixtures produced by Java 1.20.1, unknown ID refusal, decompression bombs, stream truncation and concurrency tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: RegionFile/Chunk compression and bounded NBT chunk loading/saving.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0835 — `crates/horizon-world/src/condition_log_tests.rs`
@@ -639,7 +639,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Should an optional mod condition engine be approved, verify fail-closed nested unknown semantics and one-time log capture.
 12. **Follow-up checks:** No baseline runtime mapping; optional test fixture for a future mod loader.
 13. **RustChunk implementation mapping:** Targeted unit tests under an approved mod subsystem; none were run during this static audit.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Targeted unit tests under an approved mod subsystem; none were run during this static audit.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline runtime mapping; optional test fixture for a future mod loader.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0836 — `crates/horizon-world/src/condition_registry_tests.rs`
@@ -657,7 +657,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Future mod-loader implementation should preserve cache invalidation, side-specific inventory and concurrent read semantics.
 12. **Follow-up checks:** No baseline mapping; test evidence for optional NeoForge-like condition support.
 13. **RustChunk implementation mapping:** Explicit mod-loader scope plus executable concurrency/reload tests; not run in this audit.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Explicit mod-loader scope plus executable concurrency/reload tests; not run in this audit.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; test evidence for optional NeoForge-like condition support.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0837 — `crates/horizon-world/src/conditions.rs`
@@ -675,7 +675,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check the target resource reload model and registry lifecycle before considering any plugin; do not make mod conditions a default assumption.
 12. **Follow-up checks:** No baseline mapping; optional resource-loader extension.
 13. **RustChunk implementation mapping:** Separately approved mod loader, exact target API and fail-closed/cache/reload unit tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Separately approved mod loader, exact target API and fail-closed/cache/reload unit tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional resource-loader extension.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0838 — `crates/horizon-world/src/consumable.rs`
@@ -693,7 +693,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare consume duration, RNG draw count, sound pitch, event ordering, effects, stack shrink and player statistics to the target legacy implementation.
 12. **Follow-up checks:** No baseline mapping; later Data Components consumable path.
 13. **RustChunk implementation mapping:** Target 1.20.1 item use/food source traces and deterministic RNG/callback fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 item use/food source traces and deterministic RNG/callback fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; later Data Components consumable path.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0839 — `crates/horizon-world/src/consume_effect.rs`
@@ -711,7 +711,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare effect probability RNG, copy semantics, tag rebinding, server/client side and sound source/position.
 12. **Follow-up checks:** No baseline mapping; optional later-version consumable effect component.
 13. **RustChunk implementation mapping:** Target 1.20.1 potion/food effect fixtures and source-level callback comparison.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 potion/food effect fixtures and source-level callback comparison.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional later-version consumable effect component.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0840 — `crates/horizon-world/src/damage_immunity.rs`
@@ -729,7 +729,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test each predicate short-circuit, bypass tag, creative source, enchantment protection, special player damage rules, dimension change and client load.
 12. **Follow-up checks:** Entity.isInvulnerableTo, LivingEntity.isInvulnerableTo and Player/ServerPlayer damage overrides.
 13. **RustChunk implementation mapping:** Target 1.20.1 source traces and truth-table tests over all source tags and player state combinations.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 source traces and truth-table tests over all source tags and player state combinations.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity.isInvulnerableTo, LivingEntity.isInvulnerableTo and Player/ServerPlayer damage overrides.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0841 — `crates/horizon-world/src/damage_reduction.rs`
@@ -747,7 +747,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare bypass combinations, resistance levels, negative/NaN/zero damage, protection enchantments, stat thresholds and repeated player lookups.
 12. **Follow-up checks:** LivingEntity armor reduction, magic absorption and protection enchantment flow.
 13. **RustChunk implementation mapping:** Bitwise damage cases plus server/client/stat callback traces from the 1.20.1 target.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Bitwise damage cases plus server/client/stat callback traces from the 1.20.1 target.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: LivingEntity armor reduction, magic absorption and protection enchantment flow.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0842 — `crates/horizon-world/src/damage_source.rs`
@@ -765,7 +765,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check definition order, tag replacement/required entries, pack reload, direct vs causing entity, weapon/position fallbacks, difficulty scaling and creative-source dispatch.
 12. **Follow-up checks:** Target DamageSource, DamageType registry, damage message/scaling/exhaustion and bypass tags.
 13. **RustChunk implementation mapping:** Complete target damage registry export, Java 1.20.1 tag fixtures, data-pack overlay tests and packet ID parity.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Complete target damage registry export, Java 1.20.1 tag fixtures, data-pack overlay tests and packet ID parity.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target DamageSource, DamageType registry, damage message/scaling/exhaustion and bypass tags.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0843 — `crates/horizon-world/src/damage_source/resources.rs`
@@ -783,7 +783,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare layer precedence, replace/remove operations, tag cycles, optional/missing required entries, resource order and registry reload snapshot.
 12. **Follow-up checks:** Damage-type and DamageSource tag resource loading.
 13. **RustChunk implementation mapping:** Target 1.20.1 resource pack fixtures and direct comparison with Java TagLoader ordering/error semantics.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 resource pack fixtures and direct comparison with Java TagLoader ordering/error semantics.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Damage-type and DamageSource tag resource loading.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0844 — `crates/horizon-world/src/damage_source/resources/tests.rs`
@@ -801,7 +801,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Reproduce relevant scenarios using target pack stack rules; deliberately exclude NeoForge-condition expectations from Vanilla.
 12. **Follow-up checks:** No runtime mapping; test fixture patterns for damage registry/resource reload.
 13. **RustChunk implementation mapping:** Executable 1.20.1 fixtures for registry stability and tag overlays; source tests were read only and not run.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Executable 1.20.1 fixtures for registry stability and tag overlays; source tests were read only and not run.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No runtime mapping; test fixture patterns for damage registry/resource reload.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0845 — `crates/horizon-world/src/datafix/block_state_data.rs`
@@ -819,7 +819,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Validate exporter output, block-state alias identity, missing/default IDs, and exact 1.12 state conversion before any old-world migration.
 12. **Follow-up checks:** No baseline runtime mapping; optional pre-1.13 DataFixer legacy table.
 13. **RustChunk implementation mapping:** Prepared 1.12/1.13 Vanilla table export and golden legacy chunk fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Prepared 1.12/1.13 Vanilla table export and golden legacy chunk fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline runtime mapping; optional pre-1.13 DataFixer legacy table.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0846 — `crates/horizon-world/src/datafix/chunk_flatten.rs`
@@ -837,7 +837,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare old palette bit packing, registry mappings, missing IDs, section traversal and DataVersion gates using original Java 1.12 saves.
 12. **Follow-up checks:** No 1.20.1 fresh-world mapping; optional historical chunk conversion module.
 13. **RustChunk implementation mapping:** Golden 1.12 chunk samples, exact block ID tables, palette round-trip and Java DataFixer output comparison.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Golden 1.12 chunk samples, exact block ID tables, palette round-trip and Java DataFixer output comparison.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No 1.20.1 fresh-world mapping; optional historical chunk conversion module.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0847 — `crates/horizon-world/src/datafix/chunk_leaves.rs`
@@ -855,7 +855,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check exact cutoff DataVersions, leaf neighbourhood boundaries, missing chunks, trapped chest coordinate conversion and Java iteration order.
 12. **Follow-up checks:** No baseline runtime mapping; optional DataFixer migration steps.
 13. **RustChunk implementation mapping:** Pre/post-fix Java world samples and boundary tests for chunk edges and leaf-distance propagation.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Pre/post-fix Java world samples and boundary tests for chunk edges and leaf-distance propagation.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline runtime mapping; optional DataFixer migration steps.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0848 — `crates/horizon-world/src/datafix/dynamic.rs`
@@ -873,7 +873,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare numeric tag types, overflow/narrowing, negative float conversion, absent fields, list/map behaviour, recursive mutation and UTF/JSON handling.
 12. **Follow-up checks:** Target NBT/DataFixer dynamic conversion helpers.
 13. **RustChunk implementation mapping:** Reference Java NBT values across all numeric tag types and 1.20.1 DataFixer before/after fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Reference Java NBT values across all numeric tag types and 1.20.1 DataFixer before/after fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target NBT/DataFixer dynamic conversion helpers.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0849 — `crates/horizon-world/src/datafix/files.rs`
@@ -891,7 +891,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test cancellation/failure during staged writes, atomic replace, backup/recovery, corrupt file refusal, directory traversal, duplicate dimensions and DataVersion stamping.
 12. **Follow-up checks:** Optional old-world importer and 1.20.1 world-save upgrade path.
 13. **RustChunk implementation mapping:** Fault-injection filesystem tests, pre/post 1.20.1 world fixtures and proof that incomplete conversion never stamps success.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Fault-injection filesystem tests, pre/post 1.20.1 world fixtures and proof that incomplete conversion never stamps success.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional old-world importer and 1.20.1 world-save upgrade path.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0850 — `crates/horizon-world/src/datafix/fixes_a.rs`
@@ -909,7 +909,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Verify source DataVersion cutoffs and migration registration ordering; keep later component/trial-spawner data out of 1.20.1.
 12. **Follow-up checks:** No baseline mapping; later-version world-upgrade chain only.
 13. **RustChunk implementation mapping:** DataVersion-specific Java 1.20.2–1.20.6 fixtures, proving this module is excluded from a 1.20.1 ceiling.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (DataVersion-specific Java 1.20.2–1.20.6 fixtures, proving this module is excluded from a 1.20.1 ceiling.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; later-version world-upgrade chain only.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0851 — `crates/horizon-world/src/datafix/fixes_b.rs`
@@ -927,7 +927,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Confirm all registered keys are above the target ceiling; no later item components, registry entries or field renames may run.
 12. **Follow-up checks:** Optional later-version world migration only; no baseline mapping.
 13. **RustChunk implementation mapping:** Java 1.20.1 DataFixer registration and golden NBT fixtures proving later keys are excluded.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 DataFixer registration and golden NBT fixtures proving later keys are excluded.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional later-version world migration only; no baseline mapping.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0852 — `crates/horizon-world/src/datafix/fixes_c.rs`
@@ -945,7 +945,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Audit every key and data-version threshold; prove 1.20.1 output is not transformed by later fixes.
 12. **Follow-up checks:** No baseline mapping; later-world migration table.
 13. **RustChunk implementation mapping:** Target DataFixer key inventory and tests clamping migration at DataVersion 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target DataFixer key inventory and tests clamping migration at DataVersion 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; later-world migration table.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0853 — `crates/horizon-world/src/datafix/fixes_cliffs.rs`
@@ -963,7 +963,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Use representative 1.16/1.17 saves; compare biome/height/chunk outputs and skip already-upgraded worlds.
 12. **Follow-up checks:** Optional DataFixer chain for old world saves; not fresh-world path.
 13. **RustChunk implementation mapping:** Java 1.17/1.18 reference saves and exact target DataVersion cutoff tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.17/1.18 reference saves and exact target DataVersion cutoff tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional DataFixer chain for old world saves; not fresh-world path.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0854 — `crates/horizon-world/src/datafix/fixes_flat.rs`
@@ -981,7 +981,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare full block/item ID tables, palette conversion, metadata variants, unknown IDs and DataVersion gates using original Java saves.
 12. **Follow-up checks:** Optional legacy chunk/item conversion before the 1.13 flattened format.
 13. **RustChunk implementation mapping:** Golden 1.12.2 world/chunk samples and Java DataFixer output parity.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Golden 1.12.2 world/chunk samples and Java DataFixer output parity.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional legacy chunk/item conversion before the 1.13 flattened format.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0855 — `crates/horizon-world/src/datafix/fixes_legacy.rs`
@@ -999,7 +999,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Use 1.8–1.12 fixtures; test chained upgrades, unknown entity preservation and no double-application.
 12. **Follow-up checks:** Optional earliest historical DataFixer stages.
 13. **RustChunk implementation mapping:** Golden old-save corpus and Java reference outputs through each version boundary.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Golden old-save corpus and Java reference outputs through each version boundary.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional earliest historical DataFixer stages.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0856 — `crates/horizon-world/src/datafix/fixes_mid.rs`
@@ -1017,7 +1017,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Verify registration keys, exact DataVersion transitions, region/chunk traversal, entity UUID conversion and idempotence.
 12. **Follow-up checks:** Optional DataFixer stages for pre-1.16 world import.
 13. **RustChunk implementation mapping:** Java 1.15/1.16 before/after worlds and precise version-gate tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.15/1.16 before/after worlds and precise version-gate tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional DataFixer stages for pre-1.16 world import.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0857 — `crates/horizon-world/src/datafix/fixes_old.rs`
@@ -1035,7 +1035,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Audit each key range; test saves immediately before and after each key and omit every step newer than 1.20.1.
 12. **Follow-up checks:** Optional historical world-save DataFixer segment.
 13. **RustChunk implementation mapping:** Java DataFixer registry and pre/post fixtures proving every included key is target-compatible.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java DataFixer registry and pre/post fixtures proving every included key is target-compatible.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional historical world-save DataFixer segment.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0858 — `crates/horizon-world/src/datafix/items.rs`
@@ -1053,7 +1053,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check ItemStack NBT, enchantment/potion/name fields at the 1.20.1 boundary; prove no component map is created.
 12. **Follow-up checks:** Optional target-version item DataFix helpers after key filtering.
 13. **RustChunk implementation mapping:** Java 1.20.1 item-save fixtures and explicit DataVersion tests for every retained fix.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 item-save fixtures and explicit DataVersion tests for every retained fix.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional target-version item DataFix helpers after key filtering.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0859 — `crates/horizon-world/src/datafix/json.rs`
@@ -1071,7 +1071,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare JSON number forms, UTF-16/surrogate handling, malformed text components, SNBT/JSON distinctions and Java parser edge cases.
 12. **Follow-up checks:** Target NBT/JSON and chat text-component compatibility helpers.
 13. **RustChunk implementation mapping:** Java 1.20.1 JSON/NBT differential fixtures including malformed input and numeric boundaries.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 JSON/NBT differential fixtures including malformed input and numeric boundaries.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target NBT/JSON and chat text-component compatibility helpers.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0860 — `crates/horizon-world/src/datafix/mod.rs`
@@ -1089,7 +1089,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Verify source/target selection, equal-version no-op, malformed tags, fix ordering, missing schema fallback and no future-version stamping.
 12. **Follow-up checks:** Target 1.20.1 DataFixer execution core.
 13. **RustChunk implementation mapping:** Java 1.20.1 before/after fixtures spanning every supported DataVersion; assert exact output version.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 before/after fixtures spanning every supported DataVersion; assert exact output version.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target 1.20.1 DataFixer execution core.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0861 — `crates/horizon-world/src/datafix/progress.rs`
@@ -1107,7 +1107,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** If approved, check cancellation races, monotonic counters and thread safety.
 12. **Follow-up checks:** No baseline runtime mapping; optional migration-progress UI.
 13. **RustChunk implementation mapping:** Concurrency/cancellation tests for a separately approved upgrader; no tests run here.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Concurrency/cancellation tests for a separately approved upgrader; no tests run here.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline runtime mapping; optional migration-progress UI.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0862 — `crates/horizon-world/src/datafix/schema.rs`
@@ -1125,7 +1125,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare entity, block entity, item and saved-data types against Java 1.20.1; check schema inheritance and renamed IDs.
 12. **Follow-up checks:** Target DataFixer schema registry and typed NBT access.
 13. **RustChunk implementation mapping:** Java 1.20.1 schema graph export plus representative typed migration fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 schema graph export plus representative typed migration fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target DataFixer schema registry and typed NBT access.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0863 — `crates/horizon-world/src/datafix/schema_flat.rs`
@@ -1143,7 +1143,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check legacy state-name/property mappings, template inheritance and interaction with the 1.12/1.13 flattening cutoff.
 12. **Follow-up checks:** Optional legacy DataFixer schema templates.
 13. **RustChunk implementation mapping:** Java old-save schema fixtures and exact flattening migration outputs.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java old-save schema fixtures and exact flattening migration outputs.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional legacy DataFixer schema templates.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0864 — `crates/horizon-world/src/datafix/single.rs`
@@ -1161,7 +1161,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check missing type IDs, null/invalid values, schema versions and equivalence with Java single-value update.
 12. **Follow-up checks:** Optional utility for target-version item/entity NBT migration.
 13. **RustChunk implementation mapping:** Java single-tag DataFixer fixtures for each supported type and version boundary.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java single-tag DataFixer fixtures for each supported type and version boundary.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional utility for target-version item/entity NBT migration.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0865 — `crates/horizon-world/src/datafix/tables.rs`
@@ -1179,7 +1179,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Validate table provenance, ordering, duplicates, unknown IDs and resource version if legacy import is enabled.
 12. **Follow-up checks:** No baseline mapping; optional old-world mapping assets.
 13. **RustChunk implementation mapping:** Version-pinned original Java tables and golden conversions for supported legacy save versions.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Version-pinned original Java tables and golden conversions for supported legacy save versions.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional old-world mapping assets.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0866 — `crates/horizon-world/src/datafix/tests.rs`
@@ -1197,7 +1197,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Separate stable Java semantics from later-schema expectations and rebuild fixtures under 1.20.1.
 12. **Follow-up checks:** No baseline runtime mapping; optional test patterns only.
 13. **RustChunk implementation mapping:** Executable Java 1.20.1 DataFixer tests; none were run during this static audit.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Executable Java 1.20.1 DataFixer tests; none were run during this static audit.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline runtime mapping; optional test patterns only.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0867 — `crates/horizon-world/src/datafix/text.rs`
@@ -1215,7 +1215,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare sign/book/custom-name fields, filtered text, malformed JSON and JSON/NBT round-trips with Java 1.20.1.
 12. **Follow-up checks:** Target saved text components in signs, books, names and related NBT.
 13. **RustChunk implementation mapping:** Golden sign/book/entity NBT fixtures from supported pre-1.20.1 worlds and Java text conversion.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Golden sign/book/entity NBT fixtures from supported pre-1.20.1 worlds and Java text conversion.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target saved text components in signs, books, names and related NBT.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0868 — `crates/horizon-world/src/datafix/world_upgrader.rs`
@@ -1233,7 +1233,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Inject failures/cancellation at every stage; verify untouched originals, atomic replacement, corruption refusal, progress and DataVersion stamping.
 12. **Follow-up checks:** Optional legacy-world upgrade utility; not required for fresh world generation.
 13. **RustChunk implementation mapping:** Fault-injection filesystem suite, Java 1.20.1 before/after worlds and proof failed upgrades never stamp success.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Fault-injection filesystem suite, Java 1.20.1 before/after worlds and proof failed upgrades never stamp success.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Optional legacy-world upgrade utility; not required for fresh world generation.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0869 — `crates/horizon-world/src/datafix/world_upgrader_tests.rs`
@@ -1251,7 +1251,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Rebuild with target region files and deterministic failure injection if world upgrade is included.
 12. **Follow-up checks:** No baseline mapping; optional tests for old-world migration.
 13. **RustChunk implementation mapping:** Runnable 1.20.1 world-upgrade tests; none executed in this static audit.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Runnable 1.20.1 world-upgrade tests; none executed in this static audit.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional tests for old-world migration.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0870 — `crates/horizon-world/src/dimension_type.rs`
@@ -1269,7 +1269,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare overworld/nether/end defaults, minY/height, coordinate scale, skylight, ceiling, beds, respawn anchor and portal behaviour.
 12. **Follow-up checks:** Target DimensionType registry, Level dimension effects and portal/respawn logic.
 13. **RustChunk implementation mapping:** Complete 1.20.1 dimension registry fixtures and Java source comparisons.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Complete 1.20.1 dimension registry fixtures and Java source comparisons.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target DimensionType registry, Level dimension effects and portal/respawn logic.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0871 — `crates/horizon-world/src/dynamic_support.rs`
@@ -1287,7 +1287,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare each rule/support face to 1.20.1; test neighbour updates, block-entity state, cached/static fallback and invalidation.
 12. **Follow-up checks:** BlockState dynamic support/shape evaluation for placement and survival.
 13. **RustChunk implementation mapping:** Target block registry/tag matrix and context-specific shape/support fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target block registry/tag matrix and context-specific shape/support fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: BlockState dynamic support/shape evaluation for placement and survival.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0872 — `crates/horizon-world/src/edge_backoff.rs`
@@ -1305,7 +1305,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare per-axis backoff, step decrement, corner cases, special mover exclusions and support detection around chunk/world edges.
 12. **Follow-up checks:** Entity movement edge-backoff/sneaking restriction.
 13. **RustChunk implementation mapping:** Deterministic movement vectors and support-query traces against Minecraft 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Deterministic movement vectors and support-query traces against Minecraft 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity movement edge-backoff/sneaking restriction.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0873 — `crates/horizon-world/src/effect_attribute_modifiers.rs`
@@ -1323,7 +1323,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare modifier ID/UUID, amplifier scaling, add/remove replacement, permanent/transient distinction and iteration order.
 12. **Follow-up checks:** MobEffect attribute modifiers and LivingEntity attribute instance updates.
 13. **RustChunk implementation mapping:** 1.20.1 effect registry fixtures, known attribute sums and add/remove lifecycle traces.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (1.20.1 effect registry fixtures, known attribute sums and add/remove lifecycle traces.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: MobEffect attribute modifiers and LivingEntity attribute instance updates.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0874 — `crates/horizon-world/src/effect_notifications.rs`
@@ -1341,7 +1341,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare add/update/remove/hidden transitions, attribute refresh, event IDs and packet ordering.
 12. **Follow-up checks:** LivingEntity effect change callbacks and ClientboundUpdateMobEffect/RemoveMobEffect packets.
 13. **RustChunk implementation mapping:** Packet/reference traces and entity state tests against 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Packet/reference traces and entity state tests against 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: LivingEntity effect change callbacks and ClientboundUpdateMobEffect/RemoveMobEffect packets.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0875 — `crates/horizon-world/src/effect_particles.rs`
@@ -1359,7 +1359,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare target particle IDs/types, spawn offsets, RNG draw count, visibility flags and client-side execution.
 12. **Follow-up checks:** Client status-effect ambient/visible particle spawning.
 13. **RustChunk implementation mapping:** Target 1.20.1 particle registry and seeded particle-emission traces.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 particle registry and seeded particle-emission traces.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Client status-effect ambient/visible particle spawning.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0876 — `crates/horizon-world/src/effect_sync.rs`
@@ -1377,7 +1377,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare hidden/visible transitions, invisibility, glowing, update/remove order, metadata dirty state and client packet sequence.
 12. **Follow-up checks:** LivingEntity effect-derived metadata and ClientboundUpdateMobEffect/RemoveMobEffect synchronization.
 13. **RustChunk implementation mapping:** 1.20.1 Java source and packet capture for effect add/update/remove and metadata transitions.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (1.20.1 Java source and packet capture for effect add/update/remove and metadata transitions.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: LivingEntity effect-derived metadata and ClientboundUpdateMobEffect/RemoveMobEffect synchronization.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0877 — `crates/horizon-world/src/entity_collision.rs`
@@ -1395,7 +1395,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test self/root/passenger pairs, spectators, removed entities, pushable flags, query order and client/server differences.
 12. **Follow-up checks:** Entity collision checks and Entity.pushEntities behavior.
 13. **RustChunk implementation mapping:** Deterministic entity-pair matrix and query trace against 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Deterministic entity-pair matrix and query trace against 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity collision checks and Entity.pushEntities behavior.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0878 — `crates/horizon-world/src/entity_fluid.rs`
@@ -1413,7 +1413,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare AABB bounds, section order, eye-fluid threshold, source/flowing fluid handling, chunk-unavailable rules, current normalization and budget exhaustion.
 12. **Follow-up checks:** Entity.updateFluidHeightAndDoFluidPushing and eye-in-fluid checks.
 13. **RustChunk implementation mapping:** Seeded world/section fixtures at chunk and fluid-surface boundaries compared with Java 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Seeded world/section fixtures at chunk and fluid-surface boundaries compared with Java 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity.updateFluidHeightAndDoFluidPushing and eye-in-fluid checks.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0879 — `crates/horizon-world/src/entity_fluid_tick.rs`
@@ -1431,7 +1431,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare first-entry vs continued immersion, fall reset, splash conditions, random consumption and server/client event order.
 12. **Follow-up checks:** Entity water-state transition and splash event dispatch.
 13. **RustChunk implementation mapping:** Deterministic water-entry scenarios and callback/RNG traces against 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Deterministic water-entry scenarios and callback/RNG traces against 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity water-state transition and splash event dispatch.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0880 — `crates/horizon-world/src/entity_move.rs`
@@ -1449,7 +1449,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare piston movement limits, stuck multipliers, axis clipping, stepping, position mutation, support, fall reset/damage, friction and callback short-circuiting.
 12. **Follow-up checks:** Entity.move and its ground/collision/fall state updates.
 13. **RustChunk implementation mapping:** Scripted movement traces for walls, corners, pistons, fluids, slopes, stepping and failed world queries against 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Scripted movement traces for walls, corners, pistons, fluids, slopes, stepping and failed world queries against 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity.move and its ground/collision/fall state updates.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0881 — `crates/horizon-world/src/entity_obstruction.rs`
@@ -1467,7 +1467,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test player/entity placement, root vehicle, spectator, no-physics, block collision context and boundary touching.
 12. **Follow-up checks:** Entity obstruction/free-space and spawn/placement collision checks.
 13. **RustChunk implementation mapping:** 1.20.1 predicate matrix plus exact voxel-shape collision fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (1.20.1 predicate matrix plus exact voxel-shape collision fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity obstruction/free-space and spawn/placement collision checks.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0882 — `crates/horizon-world/src/environment_attributes.rs`
@@ -1485,7 +1485,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** If later target scope changes, map each attribute to the older 1.20.1 world/biome/weather fields and prove no behavior is silently lost.
 12. **Follow-up checks:** No 1.20.1 baseline mapping; optional later environment API only.
 13. **RustChunk implementation mapping:** Version comparison against Java 1.20.1 registries and world/biome/weather sources.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Version comparison against Java 1.20.1 registries and world/biome/weather sources.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No 1.20.1 baseline mapping; optional later environment API only.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0883 — `crates/horizon-world/src/environment_system.rs`
@@ -1503,7 +1503,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare actual target weather/biome fog/sky/light behavior independently; don't import post-target environment registries.
 12. **Follow-up checks:** No baseline mapping; optional later environment-layer system.
 13. **RustChunk implementation mapping:** Java 1.20.1 biome/dimension/weather reference behavior and explicit target registry comparison.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 biome/dimension/weather reference behavior and explicit target registry comparison.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; optional later environment-layer system.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0884 — `crates/horizon-world/src/environment_timeline.rs`
@@ -1521,7 +1521,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** For any future use, compare time domains, wraparound, interpolation precision, invalid keyframes and tick ordering.
 12. **Follow-up checks:** No 1.20.1 mapping; optional custom/later environment animation layer.
 13. **RustChunk implementation mapping:** Target version registry proof and deterministic time-series interpolation fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target version registry proof and deterministic time-series interpolation fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No 1.20.1 mapping; optional custom/later environment animation layer.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0885 — `crates/horizon-world/src/extra_items.rs`
@@ -1539,7 +1539,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Verify 1.20.1 consumable results and stack transformations from legacy item classes rather than this hook.
 12. **Follow-up checks:** No baseline mapping; later component consumable extension.
 13. **RustChunk implementation mapping:** Target 1.20.1 item-use source and inventory/drop fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 item-use source and inventory/drop fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No baseline mapping; later component consumable extension.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0886 — `crates/horizon-world/src/fall_damage.rs`
@@ -1557,7 +1557,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare downward-only accumulation, water/ladder/climbable resets, landing block multipliers, fall source, damage rounding and no-ground transitions.
 12. **Follow-up checks:** Entity causeFallDamage/onLand handling.
 13. **RustChunk implementation mapping:** Seeded landing fixtures across water, hay, slime, honey, powder snow and normal blocks compared with 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Seeded landing fixtures across water, hay, slime, honey, powder snow and normal blocks compared with 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity causeFallDamage/onLand handling.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0887 — `crates/horizon-world/src/fluid.rs`
@@ -1575,7 +1575,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare source/flowing conversion, amount levels, falling state, family/tag membership, tick IDs, height and shape-cache identity.
 12. **Follow-up checks:** FluidState/FlowingFluid/WaterFluid/LavaFluid target implementation.
 13. **RustChunk implementation mapping:** Java 1.20.1 fluid state tables and exact height/tick/flow fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 fluid state tables and exact height/tick/flow fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: FluidState/FlowingFluid/WaterFluid/LavaFluid target implementation.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0888 — `crates/horizon-world/src/fluid_box.rs`
@@ -1593,7 +1593,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test AABB touching boundaries, partial immersion, boat passenger dimensions, fluid heights and unloaded/chunk-edge queries.
 12. **Follow-up checks:** Entity fluid interaction and boat waterline/underwater checks.
 13. **RustChunk implementation mapping:** Reference Java 1.20.1 fluid scan fixtures over fractional entity bounds.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Reference Java 1.20.1 fluid scan fixtures over fractional entity bounds.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity fluid interaction and boat waterline/underwater checks.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0889 — `crates/horizon-world/src/fluid_definitions.rs`
@@ -1611,7 +1611,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare IDs, source/flowing pairs, default states, tick IDs and tag membership to the target registry.
 12. **Follow-up checks:** Target Water/Lava fluid registry/bootstrap.
 13. **RustChunk implementation mapping:** Complete 1.20.1 registry dump and duplicate/missing-pair validation fixtures.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Complete 1.20.1 registry dump and duplicate/missing-pair validation fixtures.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Target Water/Lava fluid registry/bootstrap.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0890 — `crates/horizon-world/src/fluid_flow.rs`
@@ -1629,7 +1629,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Check source vs flowing, level gradients, falling columns, wall deflection, normalization, zero vector and query order.
 12. **Follow-up checks:** FlowingFluid.getFlow and fluid entity current direction.
 13. **RustChunk implementation mapping:** Seeded neighbour-grid fixtures and bitwise vector comparisons against Java 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Seeded neighbour-grid fixtures and bitwise vector comparisons against Java 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: FlowingFluid.getFlow and fluid entity current direction.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0891 — `crates/horizon-world/src/fluid_occupancy.rs`
@@ -1647,7 +1647,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare inclusive boundaries, negative coordinates, height clipping, empty palettes, section registry identity and unloaded chunks.
 12. **Follow-up checks:** Entity fluid occupancy/containsAnyLiquid queries.
 13. **RustChunk implementation mapping:** Boundary tests around chunk/section edges and negative coordinates using Java 1.20.1 reference results.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Boundary tests around chunk/section edges and negative coordinates using Java 1.20.1 reference results.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity fluid occupancy/containsAnyLiquid queries.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0892 — `crates/horizon-world/src/fluid_shape.rs`
@@ -1665,7 +1665,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare all amount/falling combinations, source state, above-fluid height, cache reuse and shape bounds.
 12. **Follow-up checks:** FluidState.getShape and fluid ray/collision shape cache.
 13. **RustChunk implementation mapping:** Enumerated Java 1.20.1 fluid-state shape fixtures and identity/cache tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Enumerated Java 1.20.1 fluid-state shape fixtures and identity/cache tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: FluidState.getShape and fluid ray/collision shape cache.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0893 — `crates/horizon-world/src/food.rs`
@@ -1683,7 +1683,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare exhaustion threshold, saturation clamp, 10/80 tick timers, peaceful/easy/normal/hard starvation, natural regeneration and NaN/signed-zero behavior.
 12. **Follow-up checks:** Player FoodData tick/eat/addExhaustion implementation.
 13. **RustChunk implementation mapping:** Deterministic 1.20.1 food state traces for all difficulties and regeneration cases.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Deterministic 1.20.1 food state traces for all difficulties and regeneration cases.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Player FoodData tick/eat/addExhaustion implementation.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0894 — `crates/horizon-world/src/food_properties.rs`
@@ -1701,7 +1701,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare target sound/RNG order and food mutation, but do not add modern component identifiers or listeners.
 12. **Follow-up checks:** No direct baseline component mapping; optional modern food component only.
 13. **RustChunk implementation mapping:** Java 1.20.1 item-consumption and food fixtures proving legacy storage/event behavior.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 item-consumption and food fixtures proving legacy storage/event behavior.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: No direct baseline component mapping; optional modern food component only.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0895 — `crates/horizon-world/src/food_storage.rs`
@@ -1719,7 +1719,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Test all numeric NBT tag types, missing/invalid values, negative/fractional conversion, signed zero and preservation of unrelated fields.
 12. **Follow-up checks:** Player save/load FoodData fields.
 13. **RustChunk implementation mapping:** Java 1.20.1 player.dat golden fixtures and round-trip tests.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 player.dat golden fixtures and round-trip tests.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Player save/load FoodData fields.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0896 — `crates/horizon-world/src/free_space.rs`
@@ -1737,7 +1737,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare offset sign, no-collision short-circuit, fluid inclusion, bounds and error/budget behavior.
 12. **Follow-up checks:** Entity.isFree and movement clearance checks.
 13. **RustChunk implementation mapping:** Reference tests for free/blocked/wet AABBs and target query ordering.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Reference tests for free/blocked/wet AABBs and target query ordering.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity.isFree and movement clearance checks.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0897 — `crates/horizon-world/src/ground_support.rs`
@@ -1755,7 +1755,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare foot epsilon, Y/Z/X tie-break, retry footprint, on_ground_no_blocks and failure side effects.
 12. **Follow-up checks:** Entity.setOnGroundWithMovement and supporting-block state.
 13. **RustChunk implementation mapping:** Deterministic support grids, tie cases and movement callback traces against 1.20.1.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Deterministic support grids, tie cases and movement callback traces against 1.20.1.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Entity.setOnGroundWithMovement and supporting-block state.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0898 — `crates/horizon-world/src/heightmap.rs`
@@ -1773,7 +1773,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare all six predicates, air-vs-cave-air, fluid handling, packed bit width, update/prime scan order and raw-data length fallback.
 12. **Follow-up checks:** Chunk Heightmap storage, block updates and worldgen surface queries.
 13. **RustChunk implementation mapping:** Java 1.20.1 chunk heightmap fixtures and bit-for-bit packed-storage comparison.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 chunk heightmap fixtures and bit-for-bit packed-storage comparison.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: Chunk Heightmap storage, block updates and worldgen surface queries.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0899 — `crates/horizon-world/src/holder_set.rs`
@@ -1791,7 +1791,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare duplicate removal order, tag expansion, empty list, unknown IDs, unavailable full registry, cycles and extension refusal.
 12. **Follow-up checks:** HolderSetCodec and tag-backed registry fields (biome, block, item and other registries).
 13. **RustChunk implementation mapping:** Java 1.20.1 HolderSetCodec fixtures for all Vanilla forms and explicit rejection tests for NeoForge extensions.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Java 1.20.1 HolderSetCodec fixtures for all Vanilla forms and explicit rejection tests for NeoForge extensions.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: HolderSetCodec and tag-backed registry fields (biome, block, item and other registries).. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0900 — `crates/horizon-world/src/interaction_shapes.rs`
@@ -1809,6 +1809,6 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Compare full state coverage, canonical alias identity, ray misses, inside flags, closest-hit face replacement and tied-distance behavior.
 12. **Follow-up checks:** BlockGetter.clipWithInteractionOverride and interaction/outline shape lookup.
 13. **RustChunk implementation mapping:** Target 1.20.1 interaction-shape export, malformed/incomplete table refusal and ray-hit fixture comparisons.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 interaction-shape export, malformed/incomplete table refusal and ray-hit fixture comparisons.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: BlockGetter.clipWithInteractionOverride and interaction/outline shape lookup.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
