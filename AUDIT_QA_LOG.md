@@ -1197,3 +1197,19 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - No source path, SHA, byte size, coverage, primary decision, or Master Register status changed.
 - Independent read-back QA remains pending for this correction commit; no PASS is claimed until all 100 records and cross-document links are revalidated.
 
+
+## 2026-12-02 — Exceptional authorization 0801–0900 FINAL QA PASS
+
+- **Authorization:** exactly 100 source files, IDs 0801–0900. All four 25-file checkpoints passed: 0801–0825, 0826–0850, 0851–0875 and 0876–0900.
+- **Source coverage:** every file was read through EOF from the pinned Starling source; files exceeding the read-chunk threshold were read in consecutive, non-overlapping chunks. The 0826–0850 range was deliberately reread from the first line through EOF after the previous interruption.
+- **Ledger:** `AUDIT_LEDGER_801_1000.md` contains exactly 100 sequential records (0801–0900). Every record has exactly 15 populated fields, explicit EOF coverage and `COMPLETE_STATIC`. A full-window validation found and corrected literal `undefined` in field 14 for IDs 0827–0900; the corrected Ledger read-back has no undefined/missing fields.
+- **Master Register:** 900 contiguous unique selected IDs, all 900 `COMPLETE_STATIC`; all 100 rows 0801–0900 match the frozen source path, SHA and byte size. IDs 0901–1000 are not selected/authorized.
+- **Index:** all 100 rows 0801–0900 match Master Register path/SHA/size/decision, point to the one canonical Ledger `AUDIT_LEDGER_801_1000.md`, and show `COMPLETE_STATIC`.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; complete recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 0 path/SHA/byte-size mismatches.
+- **Final content commit:** `7b3cbb358ec78fbbe5c67932487903d66cc2a314`. Evidence-field correction: `09d25b589863925e82e8f2631df59d9eb124354c`.
+- **Branch guard:** audit branch read-back matched `09d25b589863925e82e8f2631df59d9eb124354c` before this QA-note commit. `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Backup guard:** no ref exists under `heads/backup/`; no backup was created at IDs 0800, 0850 or 0900. Backup is permitted only after the remaining 0901–1000 IDs are separately authorized, fully reviewed and independently QA-verified, completing milestone 1000.
+- **Notion:** external RustChunk memory page was appended and fetched again; it contains the 100/100 completion, all four PASS checkpoints, the two final content commit SHAs, unchanged main and the 0901–1000 authorization boundary.
+- **Result:** PASS — authorization 0801–0900 is closed at 100/100. No source-review authorization is currently active. Do not fetch or inspect IDs 0901–1000 until an explicit new user grant.
+- **Scope:** static review only; no tests/build/APK/install/device/gameplay executed.
+
