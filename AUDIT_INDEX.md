@@ -329,3 +329,14 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Branch `audit/initial-review` only. Main remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - No authorization beyond ID 0600 is active; a new explicit grant is required before further source review.
 - Static review only; tests/build/APK/device execution not performed.
+
+
+## Active exceptional authorization 0601–0700 — scope frozen (2026-12-01)
+
+- User grant: exactly 100 files, IDs 0601–0700.
+- Frozen selection: `STARLING_REVIEW_SELECTION_0601_0700.tsv`; 100 unique paths, all matched to the immutable Starling tree by path/SHA/byte-size.
+- Prior global review records: 600 complete records, 600 unique source paths. New grant is selected but has 0 reviewed records at freeze.
+- Active 200-ID Ledger window: `AUDIT_LEDGER_601_800.md`. This file covers 0601–0800; only 0601–0700 are currently authorized.
+- Checkpoints: 0601–0625, 0626–0650, 0651–0675, 0676–0700.
+- Scope remains limited to the frozen manifest; no path outside it may be inspected under this grant.
+- Static review only; no tests/build/APK/install/device gameplay are claimed.

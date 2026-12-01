@@ -318,3 +318,17 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - QA PASS is independently read back in the QA log, index and continuity records. Audit branch before this QA entry: `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`. Main unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - No new ID is authorized after 0600. Wait for a new explicit user authorization before beginning another range.
 - Static review only; no tests/build/APK/install/device/gameplay.
+
+
+## Active exceptional authorization — 0601–0700 (2026-12-01; scope frozen)
+
+- User explicitly authorized exactly 100 additional files: IDs 0601–0700. This authorization is active and must be completed in full unless a genuine blocker or explicit stop occurs.
+- Pre-freeze Git guards: `audit/initial-review` HEAD `36a0dddab6166d671c3f29aeb18a459e0c092d9b`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. Re-fetch both before every write; never change `main`.
+- Source pin revalidated: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12916 entries, 11727 blobs, not truncated.
+- Previous selection manifests 0001–0600 contain 600 sequential IDs and 600 unique paths. Every prior path/SHA/byte-size tuple matches the immutable pinned tree; no prior duplicates or mismatches.
+- New frozen selection: `STARLING_REVIEW_SELECTION_0601_0700.tsv`; exactly 100 unique unreviewed paths, all under `crates/horizon-client-render/src/**`, the next paths in case-sensitive ordinal order after subtracting the previous 600. All path/SHA/size tuples match the pinned tree. 160 paths remain unselected in that subtree.
+- File types: 76 rs, 8 wgsl, 1 inc, 1 txt, 14 png. The PNG files require actual binary/image inspection and LICENSE.txt requires a complete license review; none may be called reviewed from metadata alone.
+- New 200-ID Ledger: `AUDIT_LEDGER_601_800.md`. This active grant fills only its first half (0601–0700); 0701–0800 remain unauthorized.
+- Four checkpoints: 0601–0625, 0626–0650, 0651–0675 and 0676–0700. Stop at each checkpoint only until its independent read-back QA passes, then continue the same authorization.
+- Current progress at scope freeze: 0/100 source files reviewed; TSV statuses 100 UNREVIEWED. First checkpoint is 0601–0625.
+- No tests/build/APK/install/device/gameplay results are claimed.

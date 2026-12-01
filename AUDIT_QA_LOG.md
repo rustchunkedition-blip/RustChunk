@@ -825,3 +825,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guard:** audit branch HEAD before this QA entry is `6e06ac70bc0233b9a30583b5f5a40d5526bec34a`; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - **Result:** **PASS.** Exceptional authorization 0501–0600 is complete. Further source IDs require a new explicit authorization; do not extend beyond 0600 automatically.
 - Static review only. Embedded tests were inspected but not executed; no build, APK, installation, device run or gameplay is claimed.
+
+
+## 2026-12-01 — Exceptional 100 grant 0601–0700, scope freeze commit (read-back pending)
+
+- User authorization: exactly 100 source blobs, IDs 0601–0700, exceptional tier.
+- Pre-write branch guard: `audit/initial-review` HEAD `36a0dddab6166d671c3f29aeb18a459e0c092d9b`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`, 12916 entries, `truncated:false`.
+- Prior selections: five manifests contain 600 sequential IDs and 600 unique source paths. All 600 path/SHA/byte-size triples independently match the pinned tree with zero mismatches.
+- New selection: first 100 remaining blobs in case-sensitive ordinal path order under `crates/horizon-client-render/src/**`; 100 unique paths, no overlap with prior 600, and all 100 source tuples match the pinned tree. 160 paths remain in that subtree after selection.
+- File types: 76 rs, 8 wgsl, 1 inc, 1 txt, 14 png. PNG image inspection and LICENSE.txt license review remain required; no file is considered reviewed yet.
+- Four checkpoints: 0601–0625, 0626–0650, 0651–0675, 0676–0700. Current source-review progress: 0/100; all TSV rows UNREVIEWED.
+- Expected metadata commit changes: the new Ledger header, selection TSV, selection register, Index, Continuity and QA log. No source code or source files are changed.
+- This is a scope-freeze record only. No source-content review, tests, build, APK, installation, device run or gameplay is claimed. Independent commit/read-back QA must pass before starting checkpoint 1.
