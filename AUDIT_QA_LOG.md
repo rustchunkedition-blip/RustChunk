@@ -927,3 +927,19 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Expected content commit changes: AUDIT_LEDGER_601_800.md, STARLING_REVIEW_SELECTION_0601_0700.tsv, AUDIT_INDEX.md, AUDIT_CONTINUITY.md, AUDIT_QA_LOG.md.
 - **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Checkpoint 3 is not yet PASS.
 - Static review only. Source tests inspected but not run; PNG decoding/visual inspection performed, no game test/build/APK/install/device/gameplay is claimed.
+
+## 2026-12-01 — Exceptional grant 0601–0700, checkpoint 3 (0651–0675) read-back QA PASS
+
+- **PASS scope:** 25/25 IDs 0651–0675 only.
+- **Source coverage:** 11 text/code files fully read through EOF with contiguous non-overlapping chunks <=400 lines where needed; one 1,076-byte LICENSE.txt fully read; 13 PNG blobs fetched as Base64, decoded, visually inspected and dimensions recorded.
+- **Source metadata:** all 25 path/blob-SHA/exact-byte-size tuples independently match frozen TSV and pinned Starling tree.
+- **Binary SHA check:** each PNG's raw bytes were checked against its Git blob SHA; all match. Visual content was checked, not inferred from filenames.
+- **License:** MIT notice naming mezz (2014–2015) read; no unsupported per-image provenance claim is made.
+- **Ledger:** 25 new records independently read back. All records 0601–0675 (75 total) have exactly 15 sequential, populated fields, matching ID/path/SHA/size and COMPLETE_STATIC status.
+- **Index:** all 25 canonical rows 0651–0675 independently read back and checked against TSV/Ledger for path/SHA/bytes/decision/qualifiers/Ledger file/status.
+- **TSV:** exactly 100 sequential rows; 0601–0675 COMPLETE_STATIC (75), 0676–0700 UNREVIEWED (25).
+- **Content commit:** `71e3d42dde7fbf4f53e37c311debed99437ac65d`, parent `91e2d65549952e9b9d4ddff6779412da32ed3d41`. Exact five-file changed set, parent and all final blob SHAs independently checked.
+- **Branch safety:** `audit/initial-review` at content commit `71e3d42dde7fbf4f53e37c311debed99437ac65d`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Findings carried forward:** JSON trailing-input and UTF-16 surrogate-pair correctness risks; unsafe boss enum indices and missing viewport/subtitle multiplier guards; custom HUD geometry bounds and Android touch/UI redesign requirements.
+- **Result:** **PASS — checkpoint 3 read-back QA.** Continue the same 100-file authorization with checkpoint 4 (0676–0700).
+- Static review only. No tests/build/APK/install/device/gameplay were run or are claimed.
