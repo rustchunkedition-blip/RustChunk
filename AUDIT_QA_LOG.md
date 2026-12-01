@@ -1126,3 +1126,13 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Result:** PASS — checkpoint 0801–0825 is closed. Continue the same 100-file authorization with 0826–0850; do not stop at the checkpoint boundary.
 - **Scope:** no source beyond 0900 reviewed; no tests/build/APK/install/device/gameplay executed.
 
+
+## 2026-12-02 — Checkpoint 0826–0850 source review content commit
+
+- Authorization: Exceptional 100, IDs 0801–0900. This is checkpoint 2/4; no IDs outside the grant were reviewed.
+- Sources 0826–0850 were independently reread from first line through EOF after the earlier interruption. All 25 path/SHA/byte-size triples match the frozen Master Register and pinned recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Added 25 detailed records with exactly 15 populated fields, 25 Index entries, and updated Master Register statuses 0826–0850 to COMPLETE_STATIC. Cross-document current progress is 850/900 selected rows COMPLETE_STATIC; 50/900 remain UNREVIEWED under the active 0801–0900 authorization.
+- The target-version classification excludes Carrier recovery, modern data components/NeoForge conditions and later-version DataFixes from the Vanilla 1.20.1 baseline; reusable collision/combat/damage and migration architecture still requires target comparison.
+- Content commit saved; independent read-back QA is pending.
+- Next checkpoint 0851–0875 is still part of the same authorization; do not stop at this checkpoint. No backup before a fully verified 1000-ID milestone. No tests/build/APK/install/gameplay executed.
+

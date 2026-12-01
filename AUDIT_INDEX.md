@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope, path set and deterministic order were approved before ID 0001. IDs 0001–0200 are complete across eight 25-file checkpoints; all selected rows have static-review Ledger records. The entire Global authorization uses one canonical file: `AUDIT_LEDGER_1_200.md`.
+The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the active 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`, with only 0801–0900 currently authorized.
 
 ## Project and source pins
 
@@ -23,8 +23,8 @@ Revalidate the pin before source review. A change of source repository, commit, 
 
 ## Current audit status — 2026-12-01
 
-- IDs 0001–0825: 825/825 `COMPLETE_STATIC`; all 33 completed checkpoint read-back QA gates passed.
-- Active Exceptional 100-file authorization: IDs 0801–0900; 25/100 source files reviewed, checkpoint 0801–0825 PASS.
+- IDs 0001–0850: 850/850 `COMPLETE_STATIC`; all 34 completed checkpoint read-back QA gates passed.
+- Active Exceptional 100-file authorization: IDs 0801–0900; 50/100 source files reviewed, checkpoints 0801–0825 and 0826–0850 PASS.
 - Frozen selection group: `01-world-core`; first 100 unselected `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, excluding every path in IDs 0001–0800.
 - Current Ledger window: `AUDIT_LEDGER_801_1000.md`; only 0801–0900 are authorized. IDs 0901–1000 require a separate explicit grant.
 - Backup: no backup ref currently exists. Create one only after a fully reviewed, reconciled and independently verified 1,000-ID milestone (1000, 2000, 3000, ...); none at 800 or 900.
@@ -51,11 +51,11 @@ Rules:
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0900. No per-grant Markdown Register or TSV files are active.
 
-Current verified state: IDs 0001–0800 are 800 contiguous unique source paths, all `COMPLETE_STATIC`; all 32 checkpoints across seven grants passed read-back QA. A new Exceptional 100-file authorization 0801–0900 is frozen at 0/100 reviewed in `AUDIT_LEDGER_801_1000.md`; it selects the first 100 unselected `.rs` paths in case-sensitive ordinal order under `crates/horizon-world/src/**`. Every completed Ledger record has exactly 15 ordered fields.
+Current verified state: IDs 0001–0850 are 850 contiguous unique source paths, all `COMPLETE_STATIC`; all 34 completed checkpoint gates passed read-back QA. The active Exceptional 100-file authorization 0801–0900 has 50/100 sources reviewed in `AUDIT_LEDGER_801_1000.md`; it selects the first 100 unselected `.rs` paths in case-sensitive ordinal order under `crates/horizon-world/src/**`. Every completed Ledger record has exactly 15 populated, ordered fields.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
-Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0825 are `COMPLETE_STATIC`; IDs 0826–0900 remain `UNREVIEWED` until reviewed and checkpoint QA passes; IDs 0901–1000 and later require separate explicit authorization.
+Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0850 are `COMPLETE_STATIC`; IDs 0851–0900 remain `UNREVIEWED` until reviewed and checkpoint QA passes; IDs 0901–1000 and later require separate explicit authorization.
 
 ## Checkpoint 0801–0825 — COMPLETE_STATIC (1/4 of grant)
 
@@ -88,6 +88,38 @@ Selection metadata does not prove a source was reviewed. A source is complete on
 | 0823 | `crates/horizon-world/src/carrier/contact.rs` | `b22659fd1e68466257c232b0347e941ba936f314` | 75,681 | Unnecessary | Moving-structures, Collision-kernel, Optional-future, Mod-API | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0824 | `crates/horizon-world/src/carrier/mod.rs` | `5651bf3658b0f6cab6f620921ef03927b05f72ef` | 404 | Unnecessary | Moving-structures, Module-wiring, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0825 | `crates/horizon-world/src/carrier/model.rs` | `ad8dbbfe207d9dc55dcfc7ec53b622053e10231c` | 28,723 | Unnecessary | Moving-structures, Data-model, Optional-future, Mod-API | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+
+## Checkpoint 0826–0850 — COMPLETE_STATIC (2/4 of grant)
+
+25/25 sources were reread independently from the pinned Starling commit through EOF after the prior interruption. They cover strict custom region recovery, climb/collision geometry and context, combat, compression, NeoForge resource conditions, consumable/effect components, damage rules/catalogs and legacy DataFixer operations. Carrier recovery, component durability/consumables, NeoForge conditions, and pre-1.13 migrations are excluded from the Vanilla 1.20.1 baseline; general collision/combat/damage semantics and migration safety are references requiring target-version validation.
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0826 | `crates/horizon-world/src/carrier/region_strict.rs` | `8ffc05f70303c86eb017691b918965ac1ab8fba9` | 6,439 | Unnecessary | Carrier-recovery, Strict-region-read, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0827 | `crates/horizon-world/src/climbing.rs` | `9bee4309463297fc45ea716ff307e1ffe367546d` | 16,864 | Adaptable | Movement-state, Collision-context, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0828 | `crates/horizon-world/src/collision.rs` | `e4e566a83c3b0a308125eabf16cd9e87e9fccc41` | 17,436 | Adaptable | Voxel-shape, Registry-cache, Identity-order, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0829 | `crates/horizon-world/src/collision_context.rs` | `da57b2c53cbc3d298b1007c5a3c0eb6c2d86e12f` | 6,247 | Adaptable | Entity-context, Item-context, Fluid-interaction, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0830 | `crates/horizon-world/src/collision_exclusions.rs` | `55475c24b49e32d5a519c18966176cb2cfc16ea0` | 12,759 | Unnecessary | Custom-collision-exclusions, Mod-extension, Bounded-list | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0831 | `crates/horizon-world/src/combat_rules.rs` | `b6baa708cb29b0be19d611251c50758b0ab156b7` | 1,691 | Adaptable | Armor-math, Floating-point-order, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0832 | `crates/horizon-world/src/component_durability.rs` | `5bf576c08b8f8314af11652899bcf078a8e8f7d5` | 5,855 | Unnecessary | Data-components, Post-1.20.1, Item-system | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0833 | `crates/horizon-world/src/component_patch.rs` | `675ddce1dc384c602b0022bfe2dc7f84d84cec08` | 6,731 | Unnecessary | Component-patch, Post-1.20.1, Copy-on-write | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0834 | `crates/horizon-world/src/compression.rs` | `060b8a4779a6fff6be8dd4f2432668c35e0f784d` | 21,597 | Adaptable | Region-codecs, LZ4-extension, Resource-bounds, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0835 | `crates/horizon-world/src/condition_log_tests.rs` | `7bd8703a70d629cc129289b97827b546216527ec` | 3,524 | Unnecessary | Test-only, NeoForge-conditions, Logging | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0836 | `crates/horizon-world/src/condition_registry_tests.rs` | `a9a6c924af51ec1006618daed2a22f5f251e208b` | 6,556 | Unnecessary | Test-only, NeoForge-conditions, Concurrency | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0837 | `crates/horizon-world/src/conditions.rs` | `1846641464ea62364ae9c75875857ef544039a1f` | 23,376 | Unnecessary | NeoForge, Mod-resource-conditions, Cache | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0838 | `crates/horizon-world/src/consumable.rs` | `4cf9d05cb91399982b60656324029b1905239ab9` | 6,918 | Unnecessary | Data-components, 1.20.5+, Item-use | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0839 | `crates/horizon-world/src/consume_effect.rs` | `8f0bdd4a794a278d6c2a222686d2b2776a29695b` | 3,944 | Unnecessary | Data-components, 1.20.5+, Status-effects | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0840 | `crates/horizon-world/src/damage_immunity.rs` | `7826e3ed725075322318f8251c8ac58ad5dfb3bd` | 3,035 | Adaptable | Damage-immunity, Predicate-order, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0841 | `crates/horizon-world/src/damage_reduction.rs` | `14dbd5f083b12baa42aa930b4b096405f5e8087c` | 3,807 | Adaptable | Damage-reduction, Armor-resistance, Stat-callback-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0842 | `crates/horizon-world/src/damage_source.rs` | `9d3980740b2dfcae893892cf97d52f8251a29438` | 10,272 | Adaptable | Damage-type-registry, Tag-snapshots, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0843 | `crates/horizon-world/src/damage_source/resources.rs` | `0514a63c461a347228b0d2a839af24668f9bc221` | 9,928 | Adaptable | Resource-overlays, TagLoader, Registry-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0844 | `crates/horizon-world/src/damage_source/resources/tests.rs` | `59cfd5ef769d52d5387c8ae6f6ed349ac660a44d` | 9,803 | Unnecessary | Test-only, Resource-overlays, Damage-registry | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0845 | `crates/horizon-world/src/datafix/block_state_data.rs` | `dca48ad82a654c1d2290c160d1cc4b0ebddd4cf0` | 7,139 | Unnecessary | Legacy-world-migration, 1.12-to-1.13, Exported-tables | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0846 | `crates/horizon-world/src/datafix/chunk_flatten.rs` | `83c43c9c0782ae1426b02afdf55ce6ba5076dbf6` | 26,719 | Unnecessary | Legacy-world-migration, Flattening, 1.12-to-1.13 | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0847 | `crates/horizon-world/src/datafix/chunk_leaves.rs` | `dc8c10a291d5f81ecf5d9e3f61a1210592d0c188` | 15,895 | Unnecessary | Legacy-world-migration, Leaves, Trapped-chest | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0848 | `crates/horizon-world/src/datafix/dynamic.rs` | `467bec7621c68e19f94ed77d34a487e45e0e3550` | 8,320 | Adaptable | Java-semantics, NBT-dynamic, DataFixer | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0849 | `crates/horizon-world/src/datafix/files.rs` | `4406e40d5c4b8c57ce66659fdf7d358acdcaeaeb` | 50,235 | Adaptable | World-file-upgrade, Transactional-staging, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0850 | `crates/horizon-world/src/datafix/fixes_a.rs` | `629981a744af05fe040bd94a9df37fb1ec61b76c` | 36,451 | Unnecessary | DataFixer, 1.20.2-to-1.20.6, Post-target | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 
 ## Architecture discovery materials
 

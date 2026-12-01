@@ -52,13 +52,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 ## Current stage — verified 2026-12-01
 
-**IDs 0001–0825: 825/825 COMPLETE_STATIC; all 33 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 25/100 source files reviewed; checkpoint 0801–0825 PASS, three checkpoints remain.**
+**IDs 0001–0850: 850/850 COMPLETE_STATIC; all 34 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 50/100 source files reviewed; checkpoints 0801–0825 and 0826–0850 PASS, two checkpoints remain.**
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
 - Audit branch HEAD before this reconciliation: `c99a4ac1f4bf5719253bf479c815a2b3047df644`.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
-- Master Register: 900 contiguous unique selected IDs; 825 COMPLETE_STATIC and 75 UNREVIEWED under the active grant.
+- Master Register: 900 contiguous unique selected IDs; 850 COMPLETE_STATIC and 50 UNREVIEWED under the active grant.
 - Current Ledger window: `AUDIT_LEDGER_801_1000.md`; IDs 0801–0900 are the currently authorized first half; IDs 0901–1000 require a separate explicit grant.
 - Selection: first 100 unselected `.rs` blobs, case-sensitive ordinal path order under `crates/horizon-world/src/**`, after excluding IDs 0001–0800.
 - Checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900.
@@ -473,7 +473,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The metadata-only candidate pool contains 381 unselected Rust source blobs. The 100 selected paths are unique and disjoint from prior selections; their path, SHA and byte-size values are frozen from the pinned Starling tree. No source contents were read during this scope freeze.
 - Four checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Continue under the same authorization after each independent PASS.
 - Use only `AUDIT_LEDGER_801_1000.md`; do not create per-grant or per-checkpoint Ledger/Register/TSV files.
-- Checkpoint 0801–0825: 25/25 sources read through EOF and recorded; independent read-back QA is being performed. The remaining 75 remain authorized. Backup is deferred until the complete and independently QA-verified 1000-ID milestone.
+- Checkpoints 0801–0825 and 0826–0850: 50/50 sources read through EOF and recorded; both independently passed read-back QA. The remaining 50 remain authorized. Backup is deferred until the complete and independently QA-verified 1000-ID milestone.
 
 
 ## Checkpoint 0801–0825 — source review completed (2026-12-01)
@@ -483,4 +483,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The 25 detailed 15-field records are in `AUDIT_LEDGER_801_1000.md`; canonical Index rows map to that Ledger. Master Register statuses 0801–0825 are COMPLETE_STATIC.
 - IDs 0826–0900 remain authorized. Next checkpoint: 0826–0850. IDs 0901–1000 remain unauthorized.
 - Static review only; no tests, build, APK, installation or device/gameplay execution.
+
+
+## Checkpoint 0826–0850 — source review completed (2026-12-02)
+
+- After the earlier interruption, all 25 sources 0826–0850 were fetched again from the pinned Starling commit and reread from the first line through EOF. Longer files were read in consecutive, non-overlapping chunks.
+- Every path, blob SHA and byte size matched the frozen Master Register and the complete pinned source tree.
+- Twenty-five distinct 15-field records were appended to `AUDIT_LEDGER_801_1000.md`; canonical Index rows and Master Register statuses were updated together.
+- Checkpoint range 0826–0850 is the second PASS of the current authorization; next range 0851–0875. IDs 0901–1000 remain unauthorized.
+- Static review only; source tests were not run; no build, APK, installation, device run or gameplay.
 
