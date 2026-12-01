@@ -1112,3 +1112,17 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - No selected path, source SHA, byte size, coverage range, primary decision, status or authorization changed.
 - Independent read-back QA remains pending for this correction commit.
 
+
+## 2026-12-01 — Checkpoint 0801–0825 independent read-back QA PASS
+
+- **Content commit:** `4dfebb9bd9c7d6ef9666afe1a6cc49ecef9e422c`; parent `cba015f8aa08eb44908dc48240c6a3b53d451d37`. Ledger correction commit: `b1f518709a2dd3dcce82ab741ee6356d29a1ebbd`.
+- **Ledger:** 25 records in exact ascending ID order 0801–0825; each has exactly 15 non-empty fields, Coverage reaches EOF, and Completion state is `COMPLETE_STATIC`. No undefined Evidence field remains.
+- **Master Register:** exactly 900 sequential unique rows; 825 `COMPLETE_STATIC`, 75 `UNREVIEWED`. IDs 0801–0825 all match their frozen source path, SHA and byte size; 0826–0900 remain unreviewed but authorized.
+- **Index:** all 25 checkpoint rows match Master Register source paths and SHAs, use `AUDIT_LEDGER_801_1000.md`, and show `COMPLETE_STATIC`.
+- **Cross-document state:** Master Register current boundary, Index, Continuity and Ledger agree on checkpoint 1 PASS and next range 0826–0850. Stale 0701–0800 active status removed.
+- **Branch guard:** audit branch was read back at the correction commit before this QA note; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Backup guard:** no ref exists under `heads/backup/`; next permitted backup milestone remains 1000 only after full independent QA.
+- **Notion:** project memory page append was independently fetched and confirmed to contain this PASS, the content/correction commit SHAs and next checkpoint 0826–0850.
+- **Result:** PASS — checkpoint 0801–0825 is closed. Continue the same 100-file authorization with 0826–0850; do not stop at the checkpoint boundary.
+- **Scope:** no source beyond 0900 reviewed; no tests/build/APK/install/device/gameplay executed.
+
