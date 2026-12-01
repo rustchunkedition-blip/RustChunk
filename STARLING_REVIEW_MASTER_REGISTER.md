@@ -50,7 +50,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0401–0500 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0501–0600 | Exceptional | 2026-11-30 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0601–0700 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
-| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 25/100 reviewed; checkpoint 1 content staged for QA, 3 pending |
+| 0701–0800 | Exceptional | 2026-12-01 | 100 | ACTIVE; 25/100 reviewed; checkpoint 1 PASS, 3 pending |
 
 Checkpoint boundaries:
 

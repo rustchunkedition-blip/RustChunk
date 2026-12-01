@@ -526,3 +526,12 @@ Key concerns: LOD kept tiles nominal 512 MiB budget does not account for all hea
 - File types: 91 Rust source/test files and 9 WGSL shader files. No binary assets are in this tranche.
 - Detailed records append to `AUDIT_LEDGER_601_800.md`; four checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800.
 - Scope freeze is not source review. At registration: 0/100 source records complete; 0701–0800 are authorized; 0801 onward remains unauthorized.
+
+## Seventh authorization — checkpoint 1 (0701–0725) — PASS
+
+- 25/25 selected sources were fetched at the pinned Starling commit and read through EOF; long files were read in consecutive, non-overlapping chunks <=400 lines.
+- 25 Ledger entries have exactly 15 ordered/populated fields. Their IDs, paths, source SHAs, byte sizes and COMPLETE_STATIC status match the master manifest.
+- 25 Index rows match the master manifest/Ledger on ID, path, SHA, bytes and decision metadata.
+- Content commit `fe5a03311c918ad2ec4ec411e07879ab6cce5312` was read back; no mismatch found.
+- Next authorized checkpoint: 0726–0750. 0751–0800 remain frozen but unreviewed.
+- Static review only; tests not executed, no build/APK/install/device/gameplay.

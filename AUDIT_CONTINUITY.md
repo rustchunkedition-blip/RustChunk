@@ -408,3 +408,9 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Findings carried forward: packed-quad helpers rely on caller-enforced matching slice lengths/corner bounds; minimap column scan excludes `min_y`; mipmap API trusts image dimension/pixel-count invariants and mip limits; mod animation parser does not enforce timestamp ordering/range; mod browser treats any version mismatch as an update; model pipeline has schema/identifier/slot-bound validation follow-ups.
 - Test-only sources 0701, 0703, 0704, 0706–0708, 0713, 0723–0724 were inspected but not executed. No tests/build/APK/install/device/gameplay were run.
 - Four-grant scope remains exactly 0701–0800; next checkpoint is 0726–0750 only after checkpoint 1 read-back QA PASS. No backup is due before the 1000-ID milestone; `main` remains unchanged.
+## Exceptional authorization 0701–0800 — checkpoint 1 read-back QA PASS (0701–0725)
+
+- Source review/content commit: `fe5a03311c918ad2ec4ec411e07879ab6cce5312`, parent `695a037d461a91ca914631decd3ad0e1d27b3f4c`.
+- Independent read-back verified 25 new Ledger records, each with exactly 15 ordered fields and matching master manifest ID/path/SHA/byte size/COMPLETE_STATIC status; 25 Index rows also match. No discrepancies.
+- Ledger now has 125 sequential records 0601–0725 in the single `AUDIT_LEDGER_601_800.md`; 0726–0800 remain unreviewed.
+- Checkpoint 1 PASS. Continue immediately with 0726–0750 under the same authorization. No backup before ID 1000; main unchanged.

@@ -1003,3 +1003,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Tests:** source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were performed.
 - **Status:** content commit created; independent read-back QA pending. Do not start checkpoint 2 until independent verification passes.
 - No backup ref created; backup cadence is only completed 1000-ID milestones. Main unchanged.
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 1 read-back QA PASS (0701–0725)
+
+- **Content commit:** `fe5a03311c918ad2ec4ec411e07879ab6cce5312`; parent `695a037d461a91ca914631decd3ad0e1d27b3f4c`.
+- **Branch:** `audit/initial-review` matched content commit before QA append; `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source/manifest:** all 25 selected IDs 0701–0725 have fetched source SHA matching the frozen manifest; exact size matches the pinned source-tree metadata.
+- **Ledger:** 125 sequential records 0601–0725; all 25 new records have exactly 15 ordered, populated fields and match ID/path/SHA/size/status in the master manifest.
+- **Index:** exactly 25 new rows 0701–0725; all match manifest and Ledger metadata, decision and COMPLETE_STATIC status.
+- **Master Register:** 800 rows retained, IDs 0001–0800 contiguous and unique; first 725 COMPLETE_STATIC; 0726–0800 still UNREVIEWED.
+- **Result:** PASS — checkpoint 1 read-back QA. Continue with 0726–0750 under the existing 100-file authorization.
+- Static review only; no tests/build/APK/install/device/gameplay. No backup branch created; next backup only after the completed 1000-ID milestone.
