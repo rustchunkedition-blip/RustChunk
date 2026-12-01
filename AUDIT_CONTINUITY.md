@@ -50,12 +50,12 @@ Each source file receives one review record. **Exactly one Ledger file covers ea
 ## Lessons retained
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
-## Current stage — verified 2026-12-01
+## Current stage — verified 2026-12-02
 
 **IDs 0001–0850: 850/850 COMPLETE_STATIC; all 34 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 50/100 source files reviewed; checkpoints 0801–0825 and 0826–0850 PASS, two checkpoints remain.**
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
-- Audit branch HEAD before this reconciliation: `c99a4ac1f4bf5719253bf479c815a2b3047df644`.
+- Last content/continuity reconciliation before the checkpoint QA-note commit: `163e96cd0859c4354703c26b4e22d4ba76b2203f`.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
 - Master Register: 900 contiguous unique selected IDs; 850 COMPLETE_STATIC and 50 UNREVIEWED under the active grant.

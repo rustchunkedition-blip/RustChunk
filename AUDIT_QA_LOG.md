@@ -1136,3 +1136,19 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Content commit saved; independent read-back QA is pending.
 - Next checkpoint 0851–0875 is still part of the same authorization; do not stop at this checkpoint. No backup before a fully verified 1000-ID milestone. No tests/build/APK/install/gameplay executed.
 
+
+## 2026-12-02 — Checkpoint 0826–0850 independent read-back QA PASS
+
+- **Authorization:** Exceptional 100-file grant 0801–0900; this is checkpoint 2/4. The 25 sources were reread from the first line through EOF after the prior interruption.
+- **Content commit:** `7701cef719a49169ed9aa2eb66c96485970edc4d`, parent `693ac5acddce7a0e7c4ed60dd4376899ecdef698`. Progress/ledger-introduction correction commit: `163e96cd0859c4354703c26b4e22d4ba76b2203f`.
+- **Ledger:** 50 sequential records 0801–0850. The 25 new records 0826–0850 each contain exactly 15 populated numbered fields; Coverage reaches EOF and Completion state is `COMPLETE_STATIC`.
+- **Master Register:** 900 contiguous unique IDs; 850 `COMPLETE_STATIC`, 50 `UNREVIEWED`. All 25 new rows match their exact source paths, SHA values and byte sizes.
+- **Index:** all 25 new rows match the Master Register path/SHA/size/decision, point to `AUDIT_LEDGER_801_1000.md`, and show `COMPLETE_STATIC`.
+- **Cross-document correction:** Master Register now lists the active Ledger; Ledger introduction states the live 50/100 checkpoint state; Continuity and Index agree on 850/900 and next range 0851–0875.
+- **Source metadata:** all 25 path/SHA/byte-size triples independently matched the complete pinned Starling tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Branch guard:** audit branch read-back matched `163e96cd0859c4354703c26b4e22d4ba76b2203f` before this QA-note commit. `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Backup guard:** no ref exists under `heads/backup/`; backup is permitted only after fully reviewed and independently QA-verified ID 1000.
+- **Notion:** external RustChunk memory page was appended and fetched again; it contains the PASS, both commit SHAs, current progress and next checkpoint 0851–0875.
+- **Result:** PASS — checkpoint 0826–0850 is closed. Continue immediately with 0851–0875 within the same grant; do not treat this checkpoint as a permission boundary.
+- **Scope:** no ID after 0900 reviewed; no tests/build/APK/install/device/gameplay executed.
+
