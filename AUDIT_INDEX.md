@@ -460,3 +460,37 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - High-priority correctness findings: JSON parser trailing-input acceptance after top-level null/strict-list termination; surrogate-pair decoding loss; unchecked mod-facing boss enum indices can panic; subtitle multiplier and spyglass viewport inputs require validation.
 - UI/Android considerations: custom overlay kit is optional; touch targets, portrait layouts, gamepad glyphs and resource atlas behavior need RustChunk-specific design. JEI assets are not a Vanilla launch prerequisite.
 - All source path/SHA/byte-size triples match the frozen manifest and pinned tree. Static review only; tests not executed, no build/APK/install/device/gameplay claimed.
+
+## Exceptional authorization 0601–0700 — checkpoint 4 (0676–0700)
+
+25/25 files source-read through EOF; one PNG (0676) decoded and visually inspected at 18×18 pixels, 103 bytes. The 25 sources cover JEI UI image/registry, jigsaw NBT, far LOD coordinator and cache/bake/mesh/sample modules, Android logging, Horizon branding, menu blur/style, fluid and leaf meshers, lighting/AO, and optional mod geometry/tint APIs.
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0676 | `crates/horizon-client-render/src/jei_recipes/slot.png` | `5efbd42887bcfb8a5626da2b14f009e728f81b07` | 103 | Adaptable | JEI-specific, License-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0677 | `crates/horizon-client-render/src/jei_sprites.rs` | `d8be6036842cc10471544b4dc33d4abcac0f330c` | 1,816 | Adaptable | JEI-specific, License-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0678 | `crates/horizon-client-render/src/jigsaw_block.rs` | `b25bc68d9a021183e85c36b978d7430b70a3eaf4` | 5,240 | Adaptable | Version-specific, Optional-future | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0679 | `crates/horizon-client-render/src/lod.rs` | `28ef9b94c6bb4bbe8aaceb2ce319199d889c2031` | 246,267 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0680 | `crates/horizon-client-render/src/lod/bake.rs` | `a19b0999fb27707733d9d02f99886af0e8d5f362` | 19,315 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0681 | `crates/horizon-client-render/src/lod/cache.rs` | `7b5b688f5b77bce9b33c7ae2dec114fe2dd6fa4d` | 12,805 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0682 | `crates/horizon-client-render/src/lod/detail.rs` | `1e74632611c200ac62e5f2b5cedaf5dcda624a10` | 826 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0683 | `crates/horizon-client-render/src/lod/kept.rs` | `cc97261368d56a36c7f8a6303ca69a7449a98f27` | 7,227 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0684 | `crates/horizon-client-render/src/lod/mesh.rs` | `ab6a940cb915d6b307bb4036937b9b8517fdc50c` | 67,610 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0685 | `crates/horizon-client-render/src/lod/packed.rs` | `c62ad33f321b26a477dbd7a9ed490c31ed7ce777` | 16,247 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0686 | `crates/horizon-client-render/src/lod/samples.rs` | `ef02208f0aeaa3f16c490e3d692dd6b5d255aa10` | 3,682 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0687 | `crates/horizon-client-render/src/logging.rs` | `a8529bcd345b20d891807f9a0740f7f61b50fc1a` | 41,463 | Rewrite required | Android-diagnostics, Locking, Memory | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0688 | `crates/horizon-client-render/src/mark_sprite.rs` | `8d5a3f44a8f032c8d8adae8838327cba86e9afc2` | 550 | Unnecessary | Branding, Horizon-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0689 | `crates/horizon-client-render/src/menu_blur.rs` | `ff0a0aab10027a071fa4560fe367546c8d1a69d6` | 23,545 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0690 | `crates/horizon-client-render/src/menu_blur.wgsl` | `d8b15fa94478a46a2dd06f0081ab932b259b10c9` | 1,151 | Unnecessary | Optional-feature, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0691 | `crates/horizon-client-render/src/menu_style.rs` | `4a3f24c9e74a6b339a1d73e40432c1ddc2944068` | 4,756 | Adaptable | Version-specific, Optional-future | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0692 | `crates/horizon-client-render/src/mesher/fluid.rs` | `c49671d01eaeae42936e71b04983ff1054b56d45` | 25,241 | Adaptable | Terrain-core, Parity-unproven | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0693 | `crates/horizon-client-render/src/mesher/leaf_culling.rs` | `bd3585be4e3d719f2a903064da2b8ed0ebef7c3f` | 25,104 | Adaptable | Version-specific, Optional-future | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0694 | `crates/horizon-client-render/src/mesher/leaf_culling_tests.rs` | `1dc93738ca1e70369a5f312a0fba714686299d7b` | 12,529 | Unnecessary | Test-only, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0695 | `crates/horizon-client-render/src/mesher/lighting.rs` | `9aaf1716c9e1aa880e37576057d06698cbb4f280` | 21,576 | Rewrite required | Terrain-core, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0696 | `crates/horizon-client-render/src/mesher/mod_geometry.rs` | `f4ee26dafcdff7854f4da64588dd8cde7e970cb4` | 11,956 | Adaptable | Mod-API, Callback-safety | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0697 | `crates/horizon-client-render/src/mesher/mod_geometry_diagnostic_tests.rs` | `64f925ca927b085c36e758d17e49cb309a6a68c4` | 887 | Unnecessary | Test-only, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0698 | `crates/horizon-client-render/src/mesher/mod_geometry_tests.rs` | `c19b0c06c3fac8813154cdfd7f7d59c24a4fc346` | 12,269 | Unnecessary | Test-only, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0699 | `crates/horizon-client-render/src/mesher/mod_tint.rs` | `c75541e43a7b0f7dae3dc1cc3d2444a2ed6c1c92` | 15,433 | Adaptable | Mod-API, Callback-safety | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0700 | `crates/horizon-client-render/src/mesher/mod_tint_tests.rs` | `e5ca9249d66b8b3efcc9405bf74c8e3bb2e97a6f` | 20,134 | Unnecessary | Test-only, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+
+Key concerns: LOD kept tiles nominal 512 MiB budget does not account for all heap overhead; global lock serializes disk cache; append bake storage may grow; direct BlockTintSource callback lacks same panic containment as biome resolver; invalid state/tint-layer ranges need validation; fluid-water corner parity is not fully exact. LOD, HDR, menu blur, ray query and mod/JEI paths remain outside the first Vanilla startup path. All source metadata matches pinned tree. Static review only; no tests/build/APK/device execution.

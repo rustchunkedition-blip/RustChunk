@@ -369,3 +369,11 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Findings: java_text.rs may accept trailing input after null/strict-list end and mishandles UTF-16 surrogate pairs; hud_overlays.rs has unchecked boss bar enum indices plus viewport/multiplier assumptions; custom HUD helpers require finite/bounded geometry and mobile interaction redesign.
 - No tests/build/APK/install/device/gameplay results are claimed. PNG decoding/visual inspection is content inspection, not a game test.
 - Content commit is pending independent read-back QA. Do not start checkpoint 4 until checkpoint 3 read-back passes.
+
+## Grant 0601–0700 — checkpoint 4 content commit
+
+- 0676–0700 (25/25) source review is now written to Ledger/Index/TSV. 0676 PNG was decoded/visually inspected. Long text files were read in contiguous <=400-line chunks through EOF.
+- All 100 IDs 0601–0700 are COMPLETE_STATIC; 100 unique paths; all path/SHA/exact byte sizes match the pinned Starling source tree.
+- Ledger is AUDIT_LEDGER_601_800.md. Only its first half 0601–0700 is authorized/populated; 0701–0800 remain unauthorized.
+- Four checkpoint results: 0601–0625 PASS; 0626–0650 PASS; 0651–0675 PASS; 0676–0700 content written, QA pending.
+- Main must remain da9377fbbd1ba7207ed7077c5d29b0d595fa6469. No tests/build/APK/install/device/gameplay claimed.

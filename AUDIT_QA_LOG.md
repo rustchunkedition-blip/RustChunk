@@ -943,3 +943,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Findings carried forward:** JSON trailing-input and UTF-16 surrogate-pair correctness risks; unsafe boss enum indices and missing viewport/subtitle multiplier guards; custom HUD geometry bounds and Android touch/UI redesign requirements.
 - **Result:** **PASS — checkpoint 3 read-back QA.** Continue the same 100-file authorization with checkpoint 4 (0676–0700).
 - Static review only. No tests/build/APK/install/device/gameplay were run or are claimed.
+
+## 2026-12-01 — checkpoint 4 source records staged (0676–0700)
+
+- Previous HEAD guard: cf7955ca4c347812e541aac52047a340913860a5; main guard: da9377fbbd1ba7207ed7077c5d29b0d595fa6469.
+- 25 selected paths, pinned SHA and exact byte size verified against complete source tree.
+- 25 records appended to AUDIT_LEDGER_601_800.md with 15 ordered/populated fields; TSV updated to 100 COMPLETE_STATIC rows; canonical Index rows added.
+- Source coverage: all files read through EOF; PNG 0676 decoded and visually inspected; long text read in contiguous <=400-line ranges.
+- Findings: optional LOD, cache budget/accounting and global lock; Android log rollover; fluid parity; BlockTintSource panic gap; state/layer bounds.
+- This is content-only; independent read-back QA pending. No tests/build/APK/device execution.

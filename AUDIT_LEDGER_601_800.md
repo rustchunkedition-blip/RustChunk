@@ -1354,3 +1354,453 @@ No source-review records are present at scope freeze. Add one 15-field record on
 14. **Evidence required before adoption:** Recipe search consumer, Android IME/input tests and UI screenshots.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0676 — `crates/horizon-client-render/src/jei_recipes/slot.png`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5efbd42887bcfb8a5626da2b14f009e728f81b07`
+3. **Size:** 103 bytes
+4. **Coverage:** Complete Base64 Git blob decoded and visually inspected; PNG 18×18, 103 bytes.
+5. **Purpose:** JEI ingredient slot background.
+6. **Dependencies / cross-references:** JEI recipe UI sprite table, HudAtlas and local MIT/third-party notices.
+7. **Implementation / logic:** Small gray slot with raised edge and inset.
+8. **Findings:** Optional JEI asset; MIT notice is adjacent; preserve notice and verify provenance.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: JEI-specific, License-sensitive; Reason: recipe UI is optional and needs license/consumer verification.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0677 — `crates/horizon-client-render/src/jei_sprites.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d8be6036842cc10471544b4dc33d4abcac0f330c`
+3. **Size:** 1,816 bytes
+4. **Coverage:** Full text through EOF; 1,816 bytes.
+5. **Purpose:** Static sprite registry for 14 embedded JEI images.
+6. **Dependencies / cross-references:** JEI recipe UI sprite table, HudAtlas and local MIT/third-party notices.
+7. **Implementation / logic:** Maps logical names to include_bytes assets.
+8. **Findings:** Source comment points to official Just Enough Items and MIT notices; embedding adds assets even when UI unused.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: JEI-specific, License-sensitive; Reason: recipe UI is optional and needs license/consumer verification.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0678 — `crates/horizon-client-render/src/jigsaw_block.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b25bc68d9a021183e85c36b978d7430b70a3eaf4`
+3. **Size:** 5,240 bytes
+4. **Coverage:** Full text through EOF; 5,240 bytes.
+5. **Purpose:** JigsawBlockEntity state and NBT persistence.
+6. **Dependencies / cross-references:** HUD atlas, settings/menu consumers, NBT or diagnostic subsystem.
+7. **Implementation / logic:** Stores name/target/pool/joint/final_state/priorities; default joint depends on orientation.
+8. **Findings:** final_state arbitrary text; priorities numeric-cast to i32; 1.20.1 parity unproven.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Version-specific, Optional-future; Reason: concepts may transfer only after target-version comparison.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0679 — `crates/horizon-client-render/src/lod.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `28ef9b94c6bb4bbe8aaceb2ce319199d889c2031`
+3. **Size:** 246,267 bytes
+4. **Coverage:** Full source through EOF in contiguous ≤400-line chunks; final range 6001–EOF.
+5. **Purpose:** Far-terrain LOD planning/sampling/meshing/cache orchestration.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Multi-level tile plan; worker jobs; pending/ready/stale states; refinement, cutouts, retained tiles and renderer handoff.
+8. **Findings:** Large 26.3-specific optional subsystem; CPU/RAM/I/O/thermal costs unmeasured on Android; not needed for first playable world.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0680 — `crates/horizon-client-render/src/lod/bake.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a19b0999fb27707733d9d02f99886af0e8d5f362`
+3. **Size:** 19,315 bytes
+4. **Coverage:** Full text through EOF in contiguous chunks; ranges 1–400 and 401–EOF.
+5. **Purpose:** Persistent baked far-terrain sample buckets.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Fingerprints inputs, reads indexed records, decodes compressed payloads and appends updates.
+8. **Findings:** Append storage can grow; fingerprint completeness and torn-write recovery require tests.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0681 — `crates/horizon-client-render/src/lod/cache.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7b5b688f5b77bce9b33c7ae2dec114fe2dd6fa4d`
+3. **Size:** 12,805 bytes
+4. **Coverage:** Full text through EOF; 12,805 bytes.
+5. **Purpose:** Compressed per-region LOD disk cache.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Validates headers/record sizes, bounds decompression, reads/writes region data.
+8. **Findings:** Global mutex serializes unrelated region I/O; filesystem I/O under shared lock.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0682 — `crates/horizon-client-render/src/lod/detail.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1e74632611c200ac62e5f2b5cedaf5dcda624a10`
+3. **Size:** 826 bytes
+4. **Coverage:** Full text through EOF; 826 bytes.
+5. **Purpose:** Changes far-detail coarseness and invalidates pending/ready tiles.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Marks keys stale and updates atomic approximate-mode flag.
+8. **Findings:** Rapid toggling may cause broad resampling; allowed u8 range is caller-validated only.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0683 — `crates/horizon-client-render/src/lod/kept.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cc97261368d56a36c7f8a6303ca69a7449a98f27`
+3. **Size:** 7,227 bytes
+4. **Coverage:** Full text through EOF; 7,227 bytes.
+5. **Purpose:** Temporarily retains far tiles after leaving active LOD plan.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Ten-minute retention, view-scaled budget, fine/old eviction.
+8. **Findings:** 512 MiB configured max at 512-chunk view; byte estimate omits allocator, Vec capacity, HashMap and Arc overhead.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0684 — `crates/horizon-client-render/src/lod/mesh.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ab6a940cb915d6b307bb4036937b9b8517fdc50c`
+3. **Size:** 67,610 bytes
+4. **Coverage:** Full source through EOF in five contiguous ranges ending at 1601–EOF.
+5. **Purpose:** Builds far-terrain mesh from sampled columns/spans.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Finds exposed faces, merges rectangles, emits geometry and handles packing fallback.
+8. **Findings:** Tile-edge, span ordering, neighbor and winding invariants are version-specific; not a normal chunk mesher.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0685 — `crates/horizon-client-render/src/lod/packed.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c62ad33f321b26a477dbd7a9ed490c31ed7ce777`
+3. **Size:** 16,247 bytes
+4. **Coverage:** Full text through EOF; 16,247 bytes.
+5. **Purpose:** Packs far-terrain quads into 24-byte records.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** Accepts compact form only when reconstructed vertices match original bits; otherwise spills full vertices.
+8. **Findings:** CPU/GPU decoder and arena index contract must stay bit-identical.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0686 — `crates/horizon-client-render/src/lod/samples.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ef02208f0aeaa3f16c490e3d692dd6b5d255aa10`
+3. **Size:** 3,682 bytes
+4. **Coverage:** Full text through EOF; 3,682 bytes.
+5. **Purpose:** Shard-based shared LOD sample snapshots.
+6. **Dependencies / cross-references:** LOD samples/tiles, generator, worker pool, cache and renderer upload.
+7. **Implementation / logic:** 8×8 tile shards, Arc clones and copy-on-write updates.
+8. **Findings:** Hot-shard churn with retained snapshots can duplicate allocations.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0687 — `crates/horizon-client-render/src/logging.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a8529bcd345b20d891807f9a0740f7f61b50fc1a`
+3. **Size:** 41,463 bytes
+4. **Coverage:** Full source through EOF in contiguous ranges ending at 801–EOF.
+5. **Purpose:** File logging, Android logcat, rollover, rate limiting, memory tap and crash reporting.
+6. **Dependencies / cross-references:** HUD atlas, settings/menu consumers, NBT or diagnostic subsystem.
+7. **Implementation / logic:** Creates sinks, routes events, suppresses floods and rotates daily logs.
+8. **Findings:** Some fallback writes may lack equivalent locking; rollover reads whole current log into memory, peak RAM depends on log size.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Rewrite required; Qualifiers: Android-diagnostics, Locking, Memory; Reason: useful behavior requires Android-private paths and bounded rollover.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0688 — `crates/horizon-client-render/src/mark_sprite.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8d5a3f44a8f032c8d8adae8838327cba86e9afc2`
+3. **Size:** 550 bytes
+4. **Coverage:** Full text through EOF; 550 bytes.
+5. **Purpose:** Embeds Horizon brand mark as HUD sprite.
+6. **Dependencies / cross-references:** HUD atlas, settings/menu consumers, NBT or diagnostic subsystem.
+7. **Implementation / logic:** Decodes included project PNG into one atlas entry.
+8. **Findings:** Horizon branding, not a Minecraft resource; omit from Vanilla renderer.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Branding, Horizon-specific; Reason: unrelated project branding is not Minecraft content.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0689 — `crates/horizon-client-render/src/menu_blur.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ff0a0aab10027a071fa4560fe367546c8d1a69d6`
+3. **Size:** 23,545 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Six-pass menu background box blur and paused-frame cache.
+6. **Dependencies / cross-references:** Menu rendering pipeline, GPU textures/pipelines and UI style.
+7. **Implementation / logic:** Ping-pong render targets; three horizontal/vertical rounds; optional half-size software path.
+8. **Findings:** Optional visual polish; texture memory/bandwidth and surface format/copy constraints.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0690 — `crates/horizon-client-render/src/menu_blur.wgsl`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d8b15fa94478a46a2dd06f0081ab932b259b10c9`
+3. **Size:** 1,151 bytes
+4. **Coverage:** Full text through EOF; 1,151 bytes.
+5. **Purpose:** WGSL single directional box-blur shader.
+6. **Dependencies / cross-references:** Menu rendering pipeline, GPU textures/pipelines and UI style.
+7. **Implementation / logic:** Full-screen triangle and averaged bilinear samples across configured radius.
+8. **Findings:** Assumes sane radius/nonzero dimensions and filterable texture; host pipeline ABI required.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Optional-feature, Version-specific; Reason: not a first-launch Vanilla dependency.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0691 — `crates/horizon-client-render/src/menu_style.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4a3f24c9e74a6b339a1d73e40432c1ddc2944068`
+3. **Size:** 4,756 bytes
+4. **Coverage:** Full text through EOF; 4,756 bytes.
+5. **Purpose:** Global Horizon menu/overlay palette.
+6. **Dependencies / cross-references:** Menu rendering pipeline, GPU textures/pipelines and UI style.
+7. **Implementation / logic:** Once-only style initialization and named colors.
+8. **Findings:** Theme/UI-only global singleton; not native Minecraft UI.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Version-specific, Optional-future; Reason: concepts may transfer only after target-version comparison.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0692 — `crates/horizon-client-render/src/mesher/fluid.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c49671d01eaeae42936e71b04983ff1054b56d45`
+3. **Size:** 25,241 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Fluid tessellation for water/lava/custom fluid faces.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Corner heights, side occlusion, flow orientation, lighting and sprite selection.
+8. **Findings:** Comparison record reports 26/343 water-top mismatches; exact 1.20.1 fluid algorithm must be re-derived.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Terrain-core, Parity-unproven; Reason: fluid meshing is needed but this exact algorithm has comparison mismatches.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0693 — `crates/horizon-client-render/src/mesher/leaf_culling.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `bd3585be4e3d719f2a903064da2b8ed0ebef7c3f`
+3. **Size:** 25,104 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Leaf solidifying/hiding classification from padded block snapshot.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Builds unknown/open/leaf/opaque mask then bounded BFS connectivity.
+8. **Findings:** Depends on padding and snapshot freshness; CPU/scratch memory cost per section.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Version-specific, Optional-future; Reason: concepts may transfer only after target-version comparison.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0694 — `crates/horizon-client-render/src/mesher/leaf_culling_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1dc93738ca1e70369a5f312a0fba714686299d7b`
+3. **Size:** 12,529 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Leaf-culling regression fixtures.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Tests canopy/open/opaque/unknown neighborhoods and generated resource cases.
+8. **Findings:** Some ignored/daily/resource-dependent; not executed.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, Version-specific; Reason: source tests were inspected but not executed.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0695 — `crates/horizon-client-render/src/mesher/lighting.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9aaf1716c9e1aa880e37576057d06698cbb4f280`
+3. **Size:** 21,576 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Terrain block/sky light, directional shade and smooth ambient occlusion.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Samples padded block/light arrays and computes face shade/AO weights.
+8. **Findings:** Index validity and padded bounds are caller invariants; calculations are version-specific and need 1.20.1 rewrite.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Rewrite required; Qualifiers: Terrain-core, Version-specific; Reason: essential terrain lighting must be re-derived for 1.20.1.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0696 — `crates/horizon-client-render/src/mesher/mod_geometry.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f4ee26dafcdff7854f4da64588dd8cde7e970cb4`
+3. **Size:** 11,956 bytes
+4. **Coverage:** Full text through EOF; 11,956 bytes.
+5. **Purpose:** Bounded mod-generated section geometry callback API.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Registers callbacks, validates geometry/resources, enforces per-renderer and global budgets, catches callback panic.
+8. **Findings:** Limits 262,144 quads/section, 32 MiB/section, 128 MiB in-flight; u16 layer narrowing needs validation.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Mod-API, Callback-safety; Reason: optional mod APIs need stronger validation and lifecycle rules.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0697 — `crates/horizon-client-render/src/mesher/mod_geometry_diagnostic_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `64f925ca927b085c36e758d17e49cb309a6a68c4`
+3. **Size:** 887 bytes
+4. **Coverage:** Full text through EOF; 887 bytes.
+5. **Purpose:** Tests bounded Unicode diagnostic messages for mod geometry.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Long Unicode sprite identifier test validates bounded rejection diagnostics.
+8. **Findings:** Test-only and narrow; not executed.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, Version-specific; Reason: source tests were inspected but not executed.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0698 — `crates/horizon-client-render/src/mesher/mod_geometry_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c19b0c06c3fac8813154cdfd7f7d59c24a4fc346`
+3. **Size:** 12,269 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Mod geometry registration/validation/budget tests.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Tests valid/invalid quads, mapping, callback failure/panic and budget release.
+8. **Findings:** Some resource-backed/ignored daily; not executed.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, Version-specific; Reason: source tests were inspected but not executed.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0699 — `crates/horizon-client-render/src/mesher/mod_tint.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c75541e43a7b0f7dae3dc1cc3d2444a2ed6c1c92`
+3. **Size:** 15,433 bytes
+4. **Coverage:** Full text through EOF; 15,433 bytes.
+5. **Purpose:** Mod block tint source and biome color resolver registry.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** OnceLock callback registry, state/layer mapping and tint application.
+8. **Findings:** Biome resolver panic caught; direct BlockTintSource callback in ask() lacks equivalent containment; state/layer bounds and reload lifecycle need review.
+9. **RustChunk relevance:** Potential later subsystem requiring target-version adaptation.
+10. **Decision:** Primary: Adaptable; Qualifiers: Mod-API, Callback-safety; Reason: optional mod APIs need stronger validation and lifecycle rules.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0700 — `crates/horizon-client-render/src/mesher/mod_tint_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e5ca9249d66b8b3efcc9405bf74c8e3bb2e97a6f`
+3. **Size:** 20,134 bytes
+4. **Coverage:** Full source through EOF in ranges 1–400 and 401–EOF.
+5. **Purpose:** Mod tint registration and callback tests.
+6. **Dependencies / cross-references:** Terrain mesher, block/fluid state, sprite registry, section mesh and optional mod callback API.
+7. **Implementation / logic:** Exercises mappings, color resolution, fallbacks and resolver panic.
+8. **Findings:** No matching direct BlockTintSource panic test observed; tests not executed.
+9. **RustChunk relevance:** Optional / not required for initial Vanilla playability.
+10. **Decision:** Primary: Unnecessary; Qualifiers: Test-only, Version-specific; Reason: source tests were inspected but not executed.
+11. **Target-version implications:** The Starling snapshot is newer than Minecraft Java 1.20.1; do not treat its API, defaults or output as target-version truth.
+12. **Follow-up checks:** Compare with authoritative 1.20.1 source, validate caller invariants and run deterministic unit/property/GPU tests only after the corresponding RustChunk subsystem exists.
+13. **RustChunk implementation mapping:** Potential future isolated subsystem; keep outside initial Vanilla startup unless explicitly listed as a milestone.
+14. **Evidence required before adoption:** 1.20.1 reference-source mapping, boundary/error fixtures and Android device memory/performance results where applicable.
+15. **Completion state:** COMPLETE_STATIC
+
