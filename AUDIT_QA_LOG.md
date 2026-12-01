@@ -900,3 +900,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Expected content commit changes: `AUDIT_LEDGER_601_800.md`, `STARLING_REVIEW_SELECTION_0601_0700.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, `AUDIT_QA_LOG.md`.
 - **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Checkpoint 2 is not yet PASS.
 - Static review only. Embedded tests were inspected but not executed; no build/APK/install/device/gameplay result is claimed.
+
+## 2026-12-01 — Exceptional grant 0601–0700, checkpoint 2 (0626–0650) read-back QA PASS
+
+- **PASS scope:** 25/25 IDs 0626–0650; no record outside this checkpoint was included in this PASS.
+- **Source coverage:** every file was fully read through EOF; long files have contiguous, non-overlapping chunks no larger than 400 lines. All 25 pinned source blob SHAs and exact byte sizes match the frozen TSV and pinned Starling tree.
+- **Ledger:** `AUDIT_LEDGER_601_800.md` independently fetched. Records 0626–0650 each have exactly 15 sequential, populated fields; IDs, paths, SHAs, sizes and COMPLETE_STATIC match the manifest. Records 0601–0650 now total 50.
+- **Index:** all 25 canonical rows for 0626–0650 independently read back and checked against TSV and Ledger for ID/path/SHA/bytes/decision/qualifiers/Ledger filename/status.
+- **TSV:** exactly 100 sequential rows; 0601–0650 COMPLETE_STATIC (50); 0651–0700 UNREVIEWED (50).
+- **Commit:** content `bc549dcedbb76742cd8f003e86560671f764fefa`, parent `d7283ef6efe586c417aa07921ae226f9c48c9b60`. Exact changed-file set of five expected artifacts verified; all five fetched blobs match commit metadata.
+- **Branch safety:** `audit/initial-review` at `bc549dcedbb76742cd8f003e86560671f764fefa`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Result:** **PASS — checkpoint 2 read-back QA.** Continue the same 100-file authorization with checkpoint 3 (0651–0675).
+- Static review only. Embedded tests were inspected but not executed; no test/build/APK/install/device/gameplay is claimed.
