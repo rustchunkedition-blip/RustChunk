@@ -332,3 +332,15 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Four checkpoints: 0601–0625, 0626–0650, 0651–0675 and 0676–0700. Stop at each checkpoint only until its independent read-back QA passes, then continue the same authorization.
 - Current progress at scope freeze: 0/100 source files reviewed; TSV statuses 100 UNREVIEWED. First checkpoint is 0601–0625.
 - No tests/build/APK/install/device/gameplay results are claimed.
+
+## Exceptional authorization 0601–0700 — checkpoint 1 (0601–0625), content staged for QA
+
+- User grant remains exactly 100 files: IDs 0601–0700; only frozen TSV paths may be reviewed.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- Checkpoint 1 source review is complete for 25/25 IDs 0601–0625. Each file was fetched at the pinned commit, its SHA matched the frozen TSV/tree, exact byte size matched the pinned tree, and full text was read to EOF. Long files used contiguous, non-overlapping chunks no larger than 400 lines, including 0601, 0605, 0608, 0610, 0611, 0612, 0615 and 0625.
+- The 25 detailed records are appended to `AUDIT_LEDGER_601_800.md`; selection TSV rows 0601–0625 now COMPLETE_STATIC. IDs 0626–0700 remain UNREVIEWED (75).
+- Checkpoint findings span pack-only shader uniforms/weather, draw-page batching, title panorama, GPU timing, prepared models, experimental ray-query scenes, screenshots, fade encoding, regression tests, sky, GLES texture sampling, transparency sorting, frustum culling and visbuffer.
+- Candidate core-renderer follow-up: target-version 1.20.1 translucency sorting, frustum/depth planes, section fade and sky behavior. Keep all pack/ray-query/visibility-buffer and diagnostic code optional.
+- Risk register includes screenshot path TOCTOU/root trust, prepared-model input/range validation, page-run integer/group bounds, ray-scene configuration bounds and visbuffer page/resource limits.
+- No tests or builds were run; test files were inspected only. No APK, install, device execution or gameplay is claimed.
+- Content commit is pending independent read-back QA. Do not start checkpoint 2 until checkpoint 1 read-back passes.

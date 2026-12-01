@@ -852,3 +852,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Register:** binary image inspection is explicitly required for the 14 PNG files, and full text/license review is required for `jei_recipes/LICENSE.txt`; metadata alone does not count as review.
 - **Result:** **PASS — scope freeze and read-back only.** Source-review progress remains 0/100. Begin checkpoint 1 (0601–0625) under the active authorization.
 - No tests/build/APK/install/device/gameplay were run or are claimed.
+
+## 2026-12-01 — Exceptional 100 grant 0601–0700, checkpoint 1 source review staged (0601–0625)
+
+- Pre-write branch guard: `audit/initial-review` HEAD `ca03abe5ad8df16de447a123a9ba32957d7b6f4d`; `main` `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Source pin/tree revalidated: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976` / `6acb102d50d80693b093ea955441659e2e438a09`; recursive tree complete and not truncated.
+- Checkpoint: 25 IDs 0601–0625; source paths, SHA and exact byte-size values match the frozen selection and pinned tree.
+- Full-read coverage: all 25 source blobs read. Long text files use contiguous ranges no greater than 400 lines; EOF endpoints recorded in each Ledger entry. No PNG or LICENSE.txt files fall in this checkpoint.
+- Ledger `AUDIT_LEDGER_601_800.md`: records 0601–0625 appended, exactly 15 ordered and populated fields per record, and paths/IDs/SHA/size match TSV.
+- Selection TSV: IDs 0601–0625 COMPLETE_STATIC (25); 0626–0700 UNREVIEWED (75).
+- Index and Continuity updated to match checkpoint state and decisions.
+- Expected content commit changes: `AUDIT_LEDGER_601_800.md`, `STARLING_REVIEW_SELECTION_0601_0700.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, `AUDIT_QA_LOG.md`.
+- **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Source-review checkpoint does not yet count as PASS.
+- Static review only. Embedded tests were inspected but not executed; no test/build/APK/install/device/gameplay result is claimed.

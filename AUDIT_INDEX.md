@@ -340,3 +340,39 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - Checkpoints: 0601–0625, 0626–0650, 0651–0675, 0676–0700.
 - Scope remains limited to the frozen manifest; no path outside it may be inspected under this grant.
 - Static review only; no tests/build/APK/install/device gameplay are claimed.
+
+## Exceptional authorization 0601–0700 — checkpoint 1 (0601–0625)
+
+- **25/25 sources COMPLETE_STATIC**; all 25 were fully read. Long-file coverage is recorded as contiguous chunks through EOF; no tests were executed.
+- New Ledger: `AUDIT_LEDGER_601_800.md`, now 25 records (0601–0625) in the 200-ID window 0601–0800. The remaining half, 0701–0800, is still unauthorized.
+- Selection TSV: 0601–0625 COMPLETE_STATIC; 0626–0700 UNREVIEWED.
+- Records and primary decisions:
+  - 0601 — `crates/horizon-client-render/src/gfx/pack_uniforms.rs` — Unnecessary (Version-specific, Shader-pack-specific, Reference)
+  - 0602 — `crates/horizon-client-render/src/gfx/pack_uniforms/ftransform_test.rs` — Unnecessary (Test-only, GPU-dependent, Shader-pack-specific)
+  - 0603 — `crates/horizon-client-render/src/gfx/pack_weather.rs` — Unnecessary (Optional-future, Shader-pack-specific, Version-specific)
+  - 0604 — `crates/horizon-client-render/src/gfx/page_runs.rs` — Adaptable (Renderer-optimization, Version-specific, Reference)
+  - 0605 — `crates/horizon-client-render/src/gfx/panorama.rs` — Adaptable (Version-specific, Android-memory-bounded, License-review-required, Reference)
+  - 0606 — `crates/horizon-client-render/src/gfx/panorama.wgsl` — Adaptable (Version-specific, Reference)
+  - 0607 — `crates/horizon-client-render/src/gfx/pass_timing_api.rs` — Unnecessary (Optional-future, Diagnostics, GPU-feature-sensitive)
+  - 0608 — `crates/horizon-client-render/src/gfx/prepared_model.rs` — Adaptable (Optional-future, GPU-resource-sensitive, Version-specific, Reference)
+  - 0609 — `crates/horizon-client-render/src/gfx/ray_query.rs` — Unnecessary (Optional-future, Experimental, GPU-feature-sensitive)
+  - 0610 — `crates/horizon-client-render/src/gfx/ray_scene.rs` — Unnecessary (Optional-future, Experimental, GPU-memory-sensitive)
+  - 0611 — `crates/horizon-client-render/src/gfx/rt.rs` — Unnecessary (Optional-future, Experimental, Shader-pack-specific, GPU-memory-sensitive)
+  - 0612 — `crates/horizon-client-render/src/gfx/screenshot.rs` — Adaptable (Security-sensitive, Version-specific, Reference)
+  - 0613 — `crates/horizon-client-render/src/gfx/screenshot_readback.rs` — Unnecessary (Optional-future, GPU-dependent, Threading-sensitive)
+  - 0614 — `crates/horizon-client-render/src/gfx/section_fade.rs` — Adaptable (Version-specific, Shader-coupled, Reference)
+  - 0615 — `crates/horizon-client-render/src/gfx/solid_paths/tests.rs` — Unnecessary (Test-only, GPU-dependent, Renderer-optimization)
+  - 0616 — `crates/horizon-client-render/src/gfx/sprite_arrays_tests.rs` — Unnecessary (Test-only, GPU-dependent, Fixture-only)
+  - 0617 — `crates/horizon-client-render/src/gfx/stars.rs` — Adaptable (Version-specific, Reference, GPU-pipeline-coupled)
+  - 0618 — `crates/horizon-client-render/src/gfx/stars.wgsl` — Adaptable (Version-specific, Shader-coupled, Reference)
+  - 0619 — `crates/horizon-client-render/src/gfx/sunrise_fan.rs` — Adaptable (Version-specific, Shader-coupled, Reference)
+  - 0620 — `crates/horizon-client-render/src/gfx/terrain_gles.wgsl.inc` — Adaptable (Android-specific, Driver-workaround, Shader-coupled, License-review-required)
+  - 0621 — `crates/horizon-client-render/src/gfx/test_gpu.rs` — Unnecessary (Test-only, Fixture-only, Platform-specific)
+  - 0622 — `crates/horizon-client-render/src/gfx/timing.rs` — Unnecessary (Optional-future, Diagnostics, GPU-feature-sensitive)
+  - 0623 — `crates/horizon-client-render/src/gfx/translucency.rs` — Adaptable (Version-specific, Renderer-core, Reference)
+  - 0624 — `crates/horizon-client-render/src/gfx/view_frustum.rs` — Adaptable (Renderer-core, Version-specific, Reference)
+  - 0625 — `crates/horizon-client-render/src/gfx/visbuffer.rs` — Unnecessary (Optional-future, Performance-optimization, GPU-limit-sensitive)
+- Findings: optional Starling shader-pack uniforms and weather, page-run batching, title panorama and sky shaders, GPU timing/profiling, prepared entity instancing, experimental ray-query and two separately structured acceleration-scene paths, screenshot save/readback, section fade encoding, solid-path/sprite GPU regression fixtures, sky stars/sunrise geometry, GLES sprite sampling, translucency sorting, frustum culling and visibility-buffer optimization.
+- Highest-value potential follow-ups for the core renderer: recover Minecraft 1.20.1 translucent sorting and frustum/depth semantics; re-derive section fade and sky behavior from the target version; keep optional pack/ray-query/visibility-buffer/timing work out of the first vanilla startup path.
+- Risk notes retained for later caller audit: screenshot symlink TOCTOU/root trust; prepared-model vertex/range preconditions; page-run integer/group bounds; environment-driven ray-scene reach bounds; visbuffer page-buffer size and device limits.
+- All source metadata was checked against the pinned tree before records were appended. This is static review only; no tests, build, APK, installation, device run or gameplay.
