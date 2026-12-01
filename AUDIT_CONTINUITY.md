@@ -422,3 +422,9 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Findings: mod/registry UI and Horizon hosted pages are optional extension layers; offline username generation affects profile identity and can collide; OIT requires multi-pass projection/depth/format contracts and is expensive; options schema and data-fix thresholds target 26.3, not 1.20.1; large Options UI is over-coupled to Horizon extension/wardrobe/mod systems; multiline editor can underfill replacement input under character limit; custom skin cloud/profile handling needs separate privacy/security scope.
 - Source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were run.
 - Checkpoint 2 content commit pending independent read-back QA. Next checkpoint 0751–0775 may begin only after PASS. No backup before the 1000-ID milestone; main unchanged.
+## Exceptional authorization 0701–0800 — checkpoint 2 read-back QA PASS (0726–0750)
+
+- Source review/content commit: `54545e27b8ad0dfdd8f5c4fb85df9edf85c354a0`, parent `b4e306efc3010d9f4df39a0e78d2034d1e316def`.
+- Independent read-back verified 25 new Ledger records, each with exactly 15 ordered fields and matching Master Register ID/path/SHA/byte size/COMPLETE_STATIC status; 25 Index rows also match. No discrepancies.
+- Ledger now has 150 sequential records 0601–0750 in the single `AUDIT_LEDGER_601_800.md`; 0751–0800 remain unreviewed.
+- Checkpoint 2 PASS. Continue immediately with 0751–0775 under the same authorization. No backup before ID 1000; main unchanged.

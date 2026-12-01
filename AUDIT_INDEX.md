@@ -560,3 +560,11 @@ Key concerns: LOD kept tiles nominal 512 MiB budget does not account for all hea
 - Content commit `fe5a03311c918ad2ec4ec411e07879ab6cce5312` was read back; no mismatch found.
 - Next authorized checkpoint: 0726–0750. 0751–0800 remain frozen but unreviewed.
 - Static review only; tests not executed, no build/APK/install/device/gameplay.
+## Seventh authorization — checkpoint 2 (0726–0750) — PASS
+
+- 25/25 selected sources were fetched at the pinned Starling commit and read through EOF; long files used consecutive non-overlapping chunks <=400 lines.
+- 25 Ledger entries have exactly 15 ordered/populated fields. Their IDs, paths, source SHAs, byte sizes and COMPLETE_STATIC status match the master manifest and source tree.
+- 25 Index rows match manifest/Ledger on ID, path, SHA, bytes, decision and status.
+- Content commit `54545e27b8ad0dfdd8f5c4fb85df9edf85c354a0` was independently read back; no mismatch found.
+- Next authorized checkpoint: 0751–0775. IDs 0776–0800 remain frozen but unreviewed.
+- Static review only; tests not executed, no build/APK/install/device/gameplay.

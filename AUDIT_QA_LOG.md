@@ -1024,3 +1024,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Findings:** mod/extension UI is outside vanilla baseline; offline names affect offline profile identity; OIT requires Starling-specific multi-pass depth/projection/format contracts; options schema/fixers are later-version-specific; large OptionsUi couples multiple optional features; multiline editor can underfill replacement text near character limit; local skin/cloud upload needs a separate security/privacy boundary.
 - **Tests:** source test modules were inspected only, not executed. No tests/build/APK/install/device/gameplay were run.
 - **Status:** content commit created; independent read-back QA pending. Do not start checkpoint 3 before PASS. No backup ref created; backup cadence remains completed 1000-ID milestones only.
+
+## 2026-12-01 — Exceptional 0701–0800, checkpoint 2 read-back QA PASS (0726–0750)
+
+- **Content commit:** `54545e27b8ad0dfdd8f5c4fb85df9edf85c354a0`; parent `b4e306efc3010d9f4df39a0e78d2034d1e316def`.
+- **Branch:** `audit/initial-review` matched content commit before QA append; `main` remained `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Source/manifest:** all 25 selected IDs 0726–0750 have fetched source SHA matching the frozen manifest; exact size matches pinned source-tree metadata.
+- **Ledger:** 150 sequential records 0601–0750; all 25 new records have exactly 15 ordered, populated fields and match ID/path/SHA/size/status in the master manifest.
+- **Index:** exactly 25 new rows 0726–0750; all match manifest and Ledger metadata, primary decision and COMPLETE_STATIC status.
+- **Master Register:** 800 rows retained, IDs 0001–0800 contiguous and unique; first 750 COMPLETE_STATIC; 0751–0800 remain UNREVIEWED.
+- **Result:** PASS — checkpoint 2 read-back QA. Continue with 0751–0775 under existing 100-file authorization.
+- Static review only; no tests/build/APK/install/device/gameplay. No backup ref created; backup cadence remains completed 1000-ID milestones only.
