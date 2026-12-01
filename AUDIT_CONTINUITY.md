@@ -55,7 +55,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 **IDs 0001–0875: 875/875 COMPLETE_STATIC; all 35 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 75/100 source files reviewed; checkpoints 0801–0825, 0826–0850 and 0851–0875 PASS, one checkpoint remains.**
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
-- Last content/continuity reconciliation before the checkpoint QA-note commit: `163e96cd0859c4354703c26b4e22d4ba76b2203f`.
+- Current checkpoint content commit: `e57d9d5826c033d6a0fef3a8a8d83e5fe5fe754f`; independent read-back is complete.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
 - Master Register: 900 contiguous unique selected IDs; 875 COMPLETE_STATIC and 25 UNREVIEWED under the active grant.
@@ -71,10 +71,10 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 2. Re-fetch audit branch HEAD and confirm `main` is unchanged.
 3. Re-verify Starling source pin and tree.
 4. Check `AUDIT_QA_LOG.md` for the last event.
-5. Continue only within the user's active authorization.
+5. Current active authorization is IDs 0801–0900; next checkpoint is 0876–0900. Complete all 25 remaining sources without stopping at an intermediate status boundary. IDs 0901–1000 require a new explicit user grant.
 ## User operating rules — durable
 
-- An explicit grant of N files means complete all N. The active grant is Global 200; after 125 valid records, continue through 200.
+- An explicit grant of N files means complete all N. Current active grant: Exceptional 100, IDs 0801–0900. Checkpoints 0801–0825, 0826–0850 and 0851–0875 are PASS; complete the final checkpoint 0876–0900 before closing this grant. Do not infer IDs 0901–1000.
 - Each 25-file checkpoint is a mandatory Git commit/read-back/QA boundary, not a permission boundary or stop signal. Following PASS, proceed automatically to the next 25 files without asking the user again.
 - If QA fails, repair that same checkpoint, log the correction, re-read and pass QA, then continue the same authorization. Do not skip ahead or claim PASS before verification.
 - End only when the exact authorized count is complete, the user explicitly stops, or an unresolved blocker genuinely prevents safe/accurate work. A routine checkpoint is not a blocker.

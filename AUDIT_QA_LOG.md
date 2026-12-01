@@ -1162,3 +1162,19 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Content commit saved; independent read-back QA is pending.
 - The final 25 IDs 0876–0900 remain authorized. Continue within this grant; no backup before the fully reviewed and independently QA-verified 1000 milestone. No tests/build/APK/install/device/gameplay executed.
 
+
+## 2026-12-02 — Checkpoint 0851–0875 independent read-back QA PASS
+
+- **Authorization:** Exceptional 100, IDs 0801–0900; checkpoint 3/4. The 25 sources 0851–0875 were read through EOF from the pinned Starling source.
+- **Content commit:** `e57d9d5826c033d6a0fef3a8a8d83e5fe5fe754f`, parent `e169b5f53fbac530c77f5298ce374faee30d5a80`.
+- **Ledger:** 75 sequential records 0801–0875. The 25 new records 0851–0875 each have exactly 15 populated numbered fields; coverage reaches EOF and completion state is `COMPLETE_STATIC`.
+- **Master Register:** 900 contiguous unique IDs; 875 `COMPLETE_STATIC`, 25 `UNREVIEWED`. All 25 new rows match path, SHA and byte size in the pinned source tree.
+- **Index:** all 25 new rows match path/SHA/size/decision, point to `AUDIT_LEDGER_801_1000.md` and show `COMPLETE_STATIC`.
+- **Cross-document state:** Master Register, Index, Continuity and Ledger agree on 875/900 complete, 75/100 in the active grant, and one remaining checkpoint 0876–0900. The stale Global 200/125 resume instruction has been replaced with the current Exceptional 100 rule.
+- **Source pin:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; complete tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- **Branch guard:** audit branch read-back matched `e57d9d5826c033d6a0fef3a8a8d83e5fe5fe754f` before this QA-note commit; `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Backup guard:** no ref exists under `heads/backup/`; next permitted backup is after the fully reviewed, reconciled and independently QA-verified 1000-ID milestone only.
+- **Notion:** external RustChunk memory page was appended and fetched again; checkpoint PASS, content commit, current 875/900 progress and next checkpoint 0876–0900 are present.
+- **Result:** PASS — checkpoint 0851–0875 is closed. Continue immediately with the final 25 IDs 0876–0900 under the same authorization; do not stop at this checkpoint.
+- **Scope:** IDs 0901–1000 remain unauthorized; no tests/build/APK/install/device/gameplay executed.
+
