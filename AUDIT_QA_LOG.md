@@ -865,3 +865,12 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Expected content commit changes: `AUDIT_LEDGER_601_800.md`, `STARLING_REVIEW_SELECTION_0601_0700.tsv`, `AUDIT_INDEX.md`, `AUDIT_CONTINUITY.md`, `AUDIT_QA_LOG.md`.
 - **Status at this event:** content staged; independent GitHub commit/read-back QA pending. Source-review checkpoint does not yet count as PASS.
 - Static review only. Embedded tests were inspected but not executed; no test/build/APK/install/device/gameplay result is claimed.
+
+
+## 2026-12-01 — Checkpoint 1 Index table correction (0601–0625)
+
+- QA review of content commit `b97836abc38ad55623a7a54347352d2104417cea` found that the new checkpoint section in `AUDIT_INDEX.md` summarized records in bullets but did not yet provide the canonical per-record table columns required by the Index format.
+- Correction: added 25 Index rows (0601–0625), each populated with exact ID, TSV path, Ledger SHA, byte size, primary decision, qualifiers, 200-ID Ledger filename and COMPLETE_STATIC status.
+- Verified while preparing the correction: every one of the 25 Ledger entries has exactly 15 sequential ordered fields, matching SHA and size with its TSV row.
+- This is a documentation correction only. The 25 source reviews, selection, Ledger records and decisions are unchanged. The earlier commit is preserved in history.
+- Independent read-back of this correction and the final checkpoint QA remain pending.

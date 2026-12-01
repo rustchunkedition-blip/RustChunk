@@ -346,32 +346,35 @@ User authorization issued 2026-11-30 for exactly 100 additional source files. Th
 - **25/25 sources COMPLETE_STATIC**; all 25 were fully read. Long-file coverage is recorded as contiguous chunks through EOF; no tests were executed.
 - New Ledger: `AUDIT_LEDGER_601_800.md`, now 25 records (0601–0625) in the 200-ID window 0601–0800. The remaining half, 0701–0800, is still unauthorized.
 - Selection TSV: 0601–0625 COMPLETE_STATIC; 0626–0700 UNREVIEWED.
-- Records and primary decisions:
-  - 0601 — `crates/horizon-client-render/src/gfx/pack_uniforms.rs` — Unnecessary (Version-specific, Shader-pack-specific, Reference)
-  - 0602 — `crates/horizon-client-render/src/gfx/pack_uniforms/ftransform_test.rs` — Unnecessary (Test-only, GPU-dependent, Shader-pack-specific)
-  - 0603 — `crates/horizon-client-render/src/gfx/pack_weather.rs` — Unnecessary (Optional-future, Shader-pack-specific, Version-specific)
-  - 0604 — `crates/horizon-client-render/src/gfx/page_runs.rs` — Adaptable (Renderer-optimization, Version-specific, Reference)
-  - 0605 — `crates/horizon-client-render/src/gfx/panorama.rs` — Adaptable (Version-specific, Android-memory-bounded, License-review-required, Reference)
-  - 0606 — `crates/horizon-client-render/src/gfx/panorama.wgsl` — Adaptable (Version-specific, Reference)
-  - 0607 — `crates/horizon-client-render/src/gfx/pass_timing_api.rs` — Unnecessary (Optional-future, Diagnostics, GPU-feature-sensitive)
-  - 0608 — `crates/horizon-client-render/src/gfx/prepared_model.rs` — Adaptable (Optional-future, GPU-resource-sensitive, Version-specific, Reference)
-  - 0609 — `crates/horizon-client-render/src/gfx/ray_query.rs` — Unnecessary (Optional-future, Experimental, GPU-feature-sensitive)
-  - 0610 — `crates/horizon-client-render/src/gfx/ray_scene.rs` — Unnecessary (Optional-future, Experimental, GPU-memory-sensitive)
-  - 0611 — `crates/horizon-client-render/src/gfx/rt.rs` — Unnecessary (Optional-future, Experimental, Shader-pack-specific, GPU-memory-sensitive)
-  - 0612 — `crates/horizon-client-render/src/gfx/screenshot.rs` — Adaptable (Security-sensitive, Version-specific, Reference)
-  - 0613 — `crates/horizon-client-render/src/gfx/screenshot_readback.rs` — Unnecessary (Optional-future, GPU-dependent, Threading-sensitive)
-  - 0614 — `crates/horizon-client-render/src/gfx/section_fade.rs` — Adaptable (Version-specific, Shader-coupled, Reference)
-  - 0615 — `crates/horizon-client-render/src/gfx/solid_paths/tests.rs` — Unnecessary (Test-only, GPU-dependent, Renderer-optimization)
-  - 0616 — `crates/horizon-client-render/src/gfx/sprite_arrays_tests.rs` — Unnecessary (Test-only, GPU-dependent, Fixture-only)
-  - 0617 — `crates/horizon-client-render/src/gfx/stars.rs` — Adaptable (Version-specific, Reference, GPU-pipeline-coupled)
-  - 0618 — `crates/horizon-client-render/src/gfx/stars.wgsl` — Adaptable (Version-specific, Shader-coupled, Reference)
-  - 0619 — `crates/horizon-client-render/src/gfx/sunrise_fan.rs` — Adaptable (Version-specific, Shader-coupled, Reference)
-  - 0620 — `crates/horizon-client-render/src/gfx/terrain_gles.wgsl.inc` — Adaptable (Android-specific, Driver-workaround, Shader-coupled, License-review-required)
-  - 0621 — `crates/horizon-client-render/src/gfx/test_gpu.rs` — Unnecessary (Test-only, Fixture-only, Platform-specific)
-  - 0622 — `crates/horizon-client-render/src/gfx/timing.rs` — Unnecessary (Optional-future, Diagnostics, GPU-feature-sensitive)
-  - 0623 — `crates/horizon-client-render/src/gfx/translucency.rs` — Adaptable (Version-specific, Renderer-core, Reference)
-  - 0624 — `crates/horizon-client-render/src/gfx/view_frustum.rs` — Adaptable (Renderer-core, Version-specific, Reference)
-  - 0625 — `crates/horizon-client-render/src/gfx/visbuffer.rs` — Unnecessary (Optional-future, Performance-optimization, GPU-limit-sensitive)
+- Canonical Index rows for the checkpoint (one per detailed Ledger record):
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0601 | `crates/horizon-client-render/src/gfx/pack_uniforms.rs` | `a3fc6bd3c4d9bcdec701ce2c9156e526c65c033d` | 120,213 | Unnecessary | Version-specific, Shader-pack-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0602 | `crates/horizon-client-render/src/gfx/pack_uniforms/ftransform_test.rs` | `c9f6e2c365b76ee0149a0e482bc7060dd19a35af` | 9,032 | Unnecessary | Test-only, GPU-dependent, Shader-pack-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0603 | `crates/horizon-client-render/src/gfx/pack_weather.rs` | `69d225293b936473ea69ef8d1337ab9dc0e85b02` | 10,121 | Unnecessary | Optional-future, Shader-pack-specific, Version-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0604 | `crates/horizon-client-render/src/gfx/page_runs.rs` | `b7b04f14b804b1927e2a14f425c8ac94df3bc831` | 7,858 | Adaptable | Renderer-optimization, Version-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0605 | `crates/horizon-client-render/src/gfx/panorama.rs` | `adf52c353585d0851aed616f341abaffa6d559f6` | 27,015 | Adaptable | Version-specific, Android-memory-bounded, License-review-required, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0606 | `crates/horizon-client-render/src/gfx/panorama.wgsl` | `63502d0cdde9728e6d01d3f2df383f5d255eaf5b` | 831 | Adaptable | Version-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0607 | `crates/horizon-client-render/src/gfx/pass_timing_api.rs` | `1108edb959ed630643897c3931c272bac0ff9c10` | 6,621 | Unnecessary | Optional-future, Diagnostics, GPU-feature-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0608 | `crates/horizon-client-render/src/gfx/prepared_model.rs` | `28d3f3345ea9b6530002b7048c23b9ea589e1888` | 28,412 | Adaptable | Optional-future, GPU-resource-sensitive, Version-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0609 | `crates/horizon-client-render/src/gfx/ray_query.rs` | `c42e3da141d5ebe116a4e53b3d3b46ec9b4fede9` | 5,988 | Unnecessary | Optional-future, Experimental, GPU-feature-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0610 | `crates/horizon-client-render/src/gfx/ray_scene.rs` | `2935e91fd019ebfa8c7c1243f85f7aa8e4f9be34` | 20,099 | Unnecessary | Optional-future, Experimental, GPU-memory-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0611 | `crates/horizon-client-render/src/gfx/rt.rs` | `85df69325b3c668e85b754be1c117dcb08201c67` | 18,329 | Unnecessary | Optional-future, Experimental, Shader-pack-specific, GPU-memory-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0612 | `crates/horizon-client-render/src/gfx/screenshot.rs` | `0b339acf44a9f49016517a7ecfaa10a151eb8d66` | 16,475 | Adaptable | Security-sensitive, Version-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0613 | `crates/horizon-client-render/src/gfx/screenshot_readback.rs` | `4de6820ceab4e2ce64c90fec0bc83d43c6f506b3` | 9,252 | Unnecessary | Optional-future, GPU-dependent, Threading-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0614 | `crates/horizon-client-render/src/gfx/section_fade.rs` | `f18ecb68824c5ece531d0800080a19226c7ba804` | 2,684 | Adaptable | Version-specific, Shader-coupled, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0615 | `crates/horizon-client-render/src/gfx/solid_paths/tests.rs` | `0773e101d9b1425ee800973e28a72d9dfb840c03` | 28,267 | Unnecessary | Test-only, GPU-dependent, Renderer-optimization | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0616 | `crates/horizon-client-render/src/gfx/sprite_arrays_tests.rs` | `50bed31b356a4dbafe71684cb6659d946a98046a` | 7,199 | Unnecessary | Test-only, GPU-dependent, Fixture-only | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0617 | `crates/horizon-client-render/src/gfx/stars.rs` | `78a984786af6b6251e9dff95491f99ed242556f4` | 9,873 | Adaptable | Version-specific, Reference, GPU-pipeline-coupled | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0618 | `crates/horizon-client-render/src/gfx/stars.wgsl` | `777dc51b09ba1b257352fb9c699ea4d15a814d06` | 1,479 | Adaptable | Version-specific, Shader-coupled, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0619 | `crates/horizon-client-render/src/gfx/sunrise_fan.rs` | `06aa39dbdadb132f05db10b3c2de7507f6cf183b` | 10,692 | Adaptable | Version-specific, Shader-coupled, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0620 | `crates/horizon-client-render/src/gfx/terrain_gles.wgsl.inc` | `a8c55fd2e2bc67883fe12f3b97f87ed30c8728cf` | 3,272 | Adaptable | Android-specific, Driver-workaround, Shader-coupled, License-review-required | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0621 | `crates/horizon-client-render/src/gfx/test_gpu.rs` | `fdbb9a41eeb5b7ecabe65e1211f2cf069b9cec2f` | 6,403 | Unnecessary | Test-only, Fixture-only, Platform-specific | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0622 | `crates/horizon-client-render/src/gfx/timing.rs` | `d90cd826b8a65c6f27979e24b88169a9c1006a19` | 15,423 | Unnecessary | Optional-future, Diagnostics, GPU-feature-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0623 | `crates/horizon-client-render/src/gfx/translucency.rs` | `4c1ad66839147cd3d3f8824c0d5f5e053e38d534` | 5,356 | Adaptable | Version-specific, Renderer-core, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0624 | `crates/horizon-client-render/src/gfx/view_frustum.rs` | `71da9ffcf1ace75f7418f06ca80c2d7b37447055` | 10,270 | Adaptable | Renderer-core, Version-specific, Reference | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
+| 0625 | `crates/horizon-client-render/src/gfx/visbuffer.rs` | `9a9065b062b45a3b09c4cc674a433cb010adf45d` | 18,181 | Unnecessary | Optional-future, Performance-optimization, GPU-limit-sensitive | `AUDIT_LEDGER_601_800.md` | COMPLETE_STATIC |
 - Findings: optional Starling shader-pack uniforms and weather, page-run batching, title panorama and sky shaders, GPU timing/profiling, prepared entity instancing, experimental ray-query and two separately structured acceleration-scene paths, screenshot save/readback, section fade encoding, solid-path/sprite GPU regression fixtures, sky stars/sunrise geometry, GLES sprite sampling, translucency sorting, frustum culling and visibility-buffer optimization.
 - Highest-value potential follow-ups for the core renderer: recover Minecraft 1.20.1 translucent sorting and frustum/depth semantics; re-derive section fade and sky behavior from the target version; keep optional pack/ray-query/visibility-buffer/timing work out of the first vanilla startup path.
 - Risk notes retained for later caller audit: screenshot symlink TOCTOU/root trust; prepared-model vertex/range preconditions; page-run integer/group bounds; environment-driven ray-scene reach bounds; visbuffer page-buffer size and device limits.
