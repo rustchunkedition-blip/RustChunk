@@ -874,3 +874,16 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - Verified while preparing the correction: every one of the 25 Ledger entries has exactly 15 sequential ordered fields, matching SHA and size with its TSV row.
 - This is a documentation correction only. The 25 source reviews, selection, Ledger records and decisions are unchanged. The earlier commit is preserved in history.
 - Independent read-back of this correction and the final checkpoint QA remain pending.
+
+## 2026-12-01 — Exceptional grant 0601–0700, checkpoint 1 (0601–0625) read-back QA PASS
+
+- **PASS scope:** 25/25 IDs 0601–0625, and only those IDs in this checkpoint.
+- **Source coverage:** every file read fully through EOF; all large text sources have complete, contiguous, non-overlapping line ranges at or below 400 lines. Pinned Git blob SHA and exact byte size match the frozen TSV and pinned Starling tree for all 25.
+- **Ledger:** `AUDIT_LEDGER_601_800.md` independently read back. All 25 entries have exactly 15 sequential, populated fields; IDs, source paths, SHAs, byte sizes and COMPLETE_STATIC state match TSV.
+- **Index:** 25 canonical rows independently read back; each agrees with the matching Ledger/TSV ID, path, SHA, bytes, primary decision, qualifiers, Ledger filename and status.
+- **TSV:** exactly 100 grant rows remain sequential/unique; 0601–0625 COMPLETE_STATIC (25), 0626–0700 UNREVIEWED (75).
+- **Content history:** source-review content commit `b97836abc38ad55623a7a54347352d2104417cea`, parent `ca03abe5ad8df16de447a123a9ba32957d7b6f4d`; Index table correction commit `dce2620c074b1be3d4f129bd0af6c6c02077b0c8`, parent `b97836abc38ad55623a7a54347352d2104417cea`. Both exact changed-file sets and parent links independently verified; all five final checkpoint artifacts re-fetched and blob SHAs matched the corresponding commit metadata.
+- **Branch safety:** `audit/initial-review` at `dce2620c074b1be3d4f129bd0af6c6c02077b0c8`; `main` unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- **Correction chronology:** the Index originally summarized these records in bullets; QA caught the missing canonical table and a separate two-file correction commit added all 25 exact rows. The earlier commit is preserved.
+- **Result:** **PASS — checkpoint 1 read-back QA.** Continue the same 100-file authorization with checkpoint 2 (0626–0650).
+- Static review only. Embedded tests were inspected but not run; no build/APK/install/device/gameplay is claimed.
