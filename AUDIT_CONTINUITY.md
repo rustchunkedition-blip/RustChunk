@@ -52,13 +52,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 ## Current stage — verified 2026-12-01
 
-**IDs 0001–0800: 800/800 COMPLETE_STATIC; all 32 checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: selection frozen, 0/100 source files reviewed.**
+**IDs 0001–0825: 825/825 COMPLETE_STATIC; all 33 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 25/100 source files reviewed; checkpoint 0801–0825 PASS, three checkpoints remain.**
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
 - Audit branch HEAD before this reconciliation: `c99a4ac1f4bf5719253bf479c815a2b3047df644`.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
-- Master Register: 900 contiguous unique selected IDs; 800 COMPLETE_STATIC and 100 UNREVIEWED under the active grant.
+- Master Register: 900 contiguous unique selected IDs; 825 COMPLETE_STATIC and 75 UNREVIEWED under the active grant.
 - Current Ledger window: `AUDIT_LEDGER_801_1000.md`; IDs 0801–0900 are the currently authorized first half; IDs 0901–1000 require a separate explicit grant.
 - Selection: first 100 unselected `.rs` blobs, case-sensitive ordinal path order under `crates/horizon-world/src/**`, after excluding IDs 0001–0800.
 - Checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900.
@@ -473,5 +473,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The metadata-only candidate pool contains 381 unselected Rust source blobs. The 100 selected paths are unique and disjoint from prior selections; their path, SHA and byte-size values are frozen from the pinned Starling tree. No source contents were read during this scope freeze.
 - Four checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Continue under the same authorization after each independent PASS.
 - Use only `AUDIT_LEDGER_801_1000.md`; do not create per-grant or per-checkpoint Ledger/Register/TSV files.
-- Scope-freeze state: 0/100 reviewed. Backup remains deferred until the completed and independently QA-verified 1000-ID milestone.
+- Checkpoint 0801–0825: 25/25 sources read through EOF and recorded; independent read-back QA is being performed. The remaining 75 remain authorized. Backup is deferred until the complete and independently QA-verified 1000-ID milestone.
+
+
+## Checkpoint 0801–0825 — source review completed (2026-12-01)
+
+- IDs 0801–0825 were individually fetched from the pinned Starling commit and read through EOF. Files above 400 logical lines were read in sequential, non-overlapping chunks of at most 400 lines.
+- All 25 source paths, SHA values and exact byte sizes match the frozen Master Register and pinned recursive tree.
+- The 25 detailed 15-field records are in `AUDIT_LEDGER_801_1000.md`; canonical Index rows map to that Ledger. Master Register statuses 0801–0825 are COMPLETE_STATIC.
+- IDs 0826–0900 remain authorized. Next checkpoint: 0826–0850. IDs 0901–1000 remain unauthorized.
+- Static review only; no tests, build, APK, installation or device/gameplay execution.
 

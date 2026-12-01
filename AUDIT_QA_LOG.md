@@ -1092,3 +1092,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Safety checks:** `main` remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`; no backup ref exists under `heads/backup/`; no ruleset or branch-protection change was made.
 - **Notion:** the RustChunk memory page was appended with this 0801–0900 authorization, selection rule, checkpoint plan, Ledger window and 1000-ID backup policy; the page was fetched again and the appended section was present (last edited `2026-12-01T18:39:03.381Z`).
 - **Result:** PASS — repository documents, selected source metadata, branch guard and external Notion memory are synchronized. This is administrative QA only; no source content in IDs 0801–0900 was reviewed by this checkpoint.
+
+## 2026-12-01 — Checkpoint 0801–0825 source review content commit
+
+- Scope: IDs 0801–0825, first checkpoint of the Exceptional 100-file authorization 0801–0900.
+- Source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`.
+- All 25 sources were read through EOF. Files above 400 logical lines were read in sequential, non-overlapping chunks of at most 400 lines: 0806, 0807, 0808, 0810, 0811, 0814, 0818, 0822, 0823 and 0825.
+- Source paths, SHAs and byte sizes match the frozen Master Register and pinned source tree.
+- Added 25 fifteen-field Ledger records and 25 Index rows. Master Register statuses 0801–0825 changed to COMPLETE_STATIC. Corrected the stale 0701–0800 active boundary and added 0801–0900 history/checkpoint state.
+- Content commit saved; independent read-back QA is pending. PASS is not claimed until Ledger/Index/Register cross-links, commit/tree, main and backup refs are checked.
+- IDs 0826–0900 remain authorized but unreviewed; IDs 0901–1000 remain unauthorized. No backup before the fully audited 1000 milestone.
+- Static source review only; source tests were not executed; no build/APK/install/device/gameplay.
+
