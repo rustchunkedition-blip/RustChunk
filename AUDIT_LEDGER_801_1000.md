@@ -1362,3 +1362,453 @@ The filename identifies the complete 200-ID window, not the current number of re
 14. **Evidence required before adoption:** undefined
 15. **Completion state:** COMPLETE_STATIC
 
+## 0876 — `crates/horizon-world/src/effect_sync.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `6b56efa028b6ea706c502722010927039647ffbd`
+3. **Size:** 6,748 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Synchronizes active status-effect flags and visual state, including invisibility/glowing-related client-visible behaviour.
+6. **Dependencies / cross-references:** Effect instances, living entity flags, particle visibility, entity metadata and clientbound effect packets.
+7. **Implementation / logic:** Derives synchronized flags from active effects and emits state updates when effect membership or visibility changes.
+8. **Findings:** The effect lifecycle is Vanilla, but metadata flags and packet/update ordering must match the 1.20.1 protocol and entity data contract.
+9. **RustChunk relevance:** Rebuild effect-derived flags and synchronization on the 1.20.1 metadata/packet model.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Status-effects, Client-sync, Version-specific; **Reason:** The effect lifecycle is Vanilla, but metadata flags and packet/update ordering must match the 1.20.1 protocol and entity data contract.
+11. **Target-version implications:** Compare hidden/visible transitions, invisibility, glowing, update/remove order, metadata dirty state and client packet sequence.
+12. **Follow-up checks:** LivingEntity effect-derived metadata and ClientboundUpdateMobEffect/RemoveMobEffect synchronization.
+13. **RustChunk implementation mapping:** 1.20.1 Java source and packet capture for effect add/update/remove and metadata transitions.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0877 — `crates/horizon-world/src/entity_collision.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8ef42b648946f81a2f12d086a2fb38b09786560f`
+3. **Size:** 2,694 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Evaluates entity/entity collision candidates and the predicate that decides whether an entity pair can physically interact.
+6. **Dependencies / cross-references:** Entity dimensions, collision flags, spectator/passenger/root-vehicle relationships and world entity query hooks.
+7. **Implementation / logic:** Filters candidate entities by removal, identity, riding hierarchy and collision eligibility before invoking collision response.
+8. **Findings:** Collision eligibility and root-vehicle exclusions are core Vanilla rules, but candidate and callback ordering must match 1.20.1.
+9. **RustChunk relevance:** Port the predicate and candidate flow into the 1.20.1 entity collision path.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Entity-collision, Query-order, Version-specific; **Reason:** Collision eligibility and root-vehicle exclusions are core Vanilla rules, but candidate and callback ordering must match 1.20.1.
+11. **Target-version implications:** Test self/root/passenger pairs, spectators, removed entities, pushable flags, query order and client/server differences.
+12. **Follow-up checks:** Entity collision checks and Entity.pushEntities behavior.
+13. **RustChunk implementation mapping:** Deterministic entity-pair matrix and query trace against 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0878 — `crates/horizon-world/src/entity_fluid.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a4c64e357070dcf09f8aa52abf8f91da38444932`
+3. **Size:** 16,671 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Tracks entity immersion in registered fluids and accumulates the current vector/height information used by movement and environmental effects.
+6. **Dependencies / cross-references:** Fluid registry/state, entity AABB and eye position, block sections, chunk availability, fluid heights and current vector hooks.
+7. **Implementation / logic:** Scans intersecting sections/cells, determines fluid contact and eye immersion, and combines directional current contributions under bounded query rules.
+8. **Findings:** Immersion and current behaviour are core; scan order, unloaded chunk handling, fluid tags and current math must match target 1.20.1.
+9. **RustChunk relevance:** Adapt the scanner to the target fluid registry and entity/chunk APIs without carrying later mod-fluid semantics into Vanilla.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-immersion, Chunk-scan, Query-budget; **Reason:** Immersion and current behaviour are core; scan order, unloaded chunk handling, fluid tags and current math must match target 1.20.1.
+11. **Target-version implications:** Compare AABB bounds, section order, eye-fluid threshold, source/flowing fluid handling, chunk-unavailable rules, current normalization and budget exhaustion.
+12. **Follow-up checks:** Entity.updateFluidHeightAndDoFluidPushing and eye-in-fluid checks.
+13. **RustChunk implementation mapping:** Seeded world/section fixtures at chunk and fluid-surface boundaries compared with Java 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0879 — `crates/horizon-world/src/entity_fluid_tick.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `22e6fd4d26ce3c67acab376b993aa8104b43f6fb`
+3. **Size:** 2,383 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Handles entity transitions into water and the per-tick effects associated with fluid contact.
+6. **Dependencies / cross-references:** Entity previous/current fluid flags, fall distance, velocity, splash sounds/particles and world callbacks.
+7. **Implementation / logic:** Detects entry transitions, resets/updates fall state and dispatches splash/current-related callbacks in a specific order.
+8. **Findings:** Water-entry and fall-reset rules are Vanilla behaviour; exact callback and particle/sound order is version-sensitive.
+9. **RustChunk relevance:** Port to target Entity tick after matching 1.20.1 fluid and event hooks.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-entry, Tick-order, Random-events; **Reason:** Water-entry and fall-reset rules are Vanilla behaviour; exact callback and particle/sound order is version-sensitive.
+11. **Target-version implications:** Compare first-entry vs continued immersion, fall reset, splash conditions, random consumption and server/client event order.
+12. **Follow-up checks:** Entity water-state transition and splash event dispatch.
+13. **RustChunk implementation mapping:** Deterministic water-entry scenarios and callback/RNG traces against 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0880 — `crates/horizon-world/src/entity_move.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c28bc36353fc174b4f10cda7169b4925dd875024`
+3. **Size:** 8,489 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Coordinates the main entity movement sequence, including collision clipping and updates to movement/ground/collision state.
+6. **Dependencies / cross-references:** Entity bounding box and motion, collision scan, piston limits, stuck multipliers, edge backoff, support lookup, fall damage and movement callbacks.
+7. **Implementation / logic:** Orders movement restrictions, collision resolution, position updates, collision flags, ground/support checks, fall handling and post-move effects.
+8. **Findings:** Movement is among the most order-sensitive Vanilla paths: changing the sequence alters collision, fall distance, ground flags and movement callbacks.
+9. **RustChunk relevance:** Use as a structural reference; rebuild exact 1.20.1 Entity.move order and Java numeric behaviour.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Entity-movement, Mutation-order, Collision; **Reason:** Movement is among the most order-sensitive Vanilla paths: changing the sequence alters collision, fall distance, ground flags and movement callbacks.
+11. **Target-version implications:** Compare piston movement limits, stuck multipliers, axis clipping, stepping, position mutation, support, fall reset/damage, friction and callback short-circuiting.
+12. **Follow-up checks:** Entity.move and its ground/collision/fall state updates.
+13. **RustChunk implementation mapping:** Scripted movement traces for walls, corners, pistons, fluids, slopes, stepping and failed world queries against 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0881 — `crates/horizon-world/src/entity_obstruction.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `aac2306b65193e71be487eb7d6cad57bd27cdea5`
+3. **Size:** 2,524 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Checks whether an entity is obstructed by block shapes or other entity/world conditions during placement or movement transitions.
+6. **Dependencies / cross-references:** Entity type/pose, spectator/vehicle/root entity state, collision context and block collision scanner.
+7. **Implementation / logic:** Builds obstruction predicates and checks collision volume under entity/root-vehicle rules.
+8. **Findings:** The concept is core, but special entity and vehicle checks and shape query semantics require target source comparison.
+9. **RustChunk relevance:** Port only 1.20.1 entity kinds and obstruction predicates; do not inherit later entity types.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Entity-obstruction, Vehicle-hierarchy, World-collision; **Reason:** The concept is core, but special entity and vehicle checks and shape query semantics require target source comparison.
+11. **Target-version implications:** Test player/entity placement, root vehicle, spectator, no-physics, block collision context and boundary touching.
+12. **Follow-up checks:** Entity obstruction/free-space and spawn/placement collision checks.
+13. **RustChunk implementation mapping:** 1.20.1 predicate matrix plus exact voxel-shape collision fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0882 — `crates/horizon-world/src/environment_attributes.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8f2712fd86ceca23ff4871298a55dc274b142750`
+3. **Size:** 31,428 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Defines the newer Environment Attributes registry and typed values/modifiers used to describe world/environment properties.
+6. **Dependencies / cross-references:** Environment attribute IDs/types, dimension/biome context, modifier sources, codecs and environment lookup.
+7. **Implementation / logic:** Declares typed boolean/float/color-style attributes and applies ordered modifier definitions to resolve environment values.
+8. **Findings:** This registry is a later-version architecture, not part of the Vanilla 1.20.1 baseline; adopting it would add non-target APIs and fields.
+9. **RustChunk relevance:** Exclude the registry and its newer attribute IDs from the 1.20.1 runtime.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Post-1.20.1, Environment-attributes, Registry-extension; **Reason:** This registry is a later-version architecture, not part of the Vanilla 1.20.1 baseline; adopting it would add non-target APIs and fields.
+11. **Target-version implications:** If later target scope changes, map each attribute to the older 1.20.1 world/biome/weather fields and prove no behavior is silently lost.
+12. **Follow-up checks:** No 1.20.1 baseline mapping; optional later environment API only.
+13. **RustChunk implementation mapping:** Version comparison against Java 1.20.1 registries and world/biome/weather sources.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0883 — `crates/horizon-world/src/environment_system.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7daa9b066dba17c3259942aef58c0f521a03ac8e`
+3. **Size:** 15,665 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Combines biome/dimension/weather/timeline layers through the modern Environment Attributes system.
+6. **Dependencies / cross-references:** Environment attributes registry, biome and dimension context, weather layers, timeline values and world state.
+7. **Implementation / logic:** Builds layered environmental values and resolves modifier priority from static, biome, dimension and time/weather sources.
+8. **Findings:** The layer engine depends on later Environment Attributes and is not part of Vanilla 1.20.1's environment model.
+9. **RustChunk relevance:** Keep out of the 1.20.1 baseline; implement target weather, biome and dimension behavior directly from target sources.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Post-1.20.1, Environment-layers, Weather; **Reason:** The layer engine depends on later Environment Attributes and is not part of Vanilla 1.20.1's environment model.
+11. **Target-version implications:** Compare actual target weather/biome fog/sky/light behavior independently; don't import post-target environment registries.
+12. **Follow-up checks:** No baseline mapping; optional later environment-layer system.
+13. **RustChunk implementation mapping:** Java 1.20.1 biome/dimension/weather reference behavior and explicit target registry comparison.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0884 — `crates/horizon-world/src/environment_timeline.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `519d5da979732ba6382f9bfba3f38fcdf9446502`
+3. **Size:** 19,288 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Defines time-based environmental timelines and easing/interpolation rules for the newer environment system.
+6. **Dependencies / cross-references:** Timeline registries, keyframes, easing functions, game/day time and environment attributes.
+7. **Implementation / logic:** Evaluates time/keyframe tracks and interpolates attribute values using configured easing functions.
+8. **Findings:** Timeline-driven environment attributes are outside the 1.20.1 Vanilla baseline and must not become a required dependency.
+9. **RustChunk relevance:** Exclude from baseline; retain only if the target version is deliberately advanced or a separate custom feature is approved.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Post-1.20.1, Timeline, Easing-curves; **Reason:** Timeline-driven environment attributes are outside the 1.20.1 Vanilla baseline and must not become a required dependency.
+11. **Target-version implications:** For any future use, compare time domains, wraparound, interpolation precision, invalid keyframes and tick ordering.
+12. **Follow-up checks:** No 1.20.1 mapping; optional custom/later environment animation layer.
+13. **RustChunk implementation mapping:** Target version registry proof and deterministic time-series interpolation fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0885 — `crates/horizon-world/src/extra_items.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `69c2f04927ffa7492d9e87d54416ab54e75db4e7`
+3. **Size:** 925 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Provides an extra-item output hook associated with the modern consumable/component path.
+6. **Dependencies / cross-references:** Component consumable execution, item stack creation, entity inventory/drop callbacks and world side.
+7. **Implementation / logic:** Dispatches additional item results after a consume/interaction event through the modern item hook model.
+8. **Findings:** This is coupled to post-1.20.1 consumable/data-component behavior; not required for Vanilla 1.20.1 item use.
+9. **RustChunk relevance:** Exclude from the target baseline and use target ItemStack/interaction code for any required item return behavior.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Data-components, Post-1.20.1, Item-use; **Reason:** This is coupled to post-1.20.1 consumable/data-component behavior; not required for Vanilla 1.20.1 item use.
+11. **Target-version implications:** Verify 1.20.1 consumable results and stack transformations from legacy item classes rather than this hook.
+12. **Follow-up checks:** No baseline mapping; later component consumable extension.
+13. **RustChunk implementation mapping:** Target 1.20.1 item-use source and inventory/drop fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0886 — `crates/horizon-world/src/fall_damage.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d3a1dca4265ec7ea9c60a293759a8d0b12d4d4a2`
+3. **Size:** 1,826 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Tracks fall-distance accumulation and dispatches the damage/landing callback when an entity lands.
+6. **Dependencies / cross-references:** Entity vertical movement, on-ground transition, fall distance, block landing and damage source callbacks.
+7. **Implementation / logic:** Accumulates vertical fall distance and resolves landing damage/reset through ordered world callbacks.
+8. **Findings:** Fall distance and landing damage are core Vanilla behavior; exact reset and callback order must match 1.20.1.
+9. **RustChunk relevance:** Use as a direct reference for the target Entity fall-distance path.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fall-damage, Entity-state, Callback-order; **Reason:** Fall distance and landing damage are core Vanilla behavior; exact reset and callback order must match 1.20.1.
+11. **Target-version implications:** Compare downward-only accumulation, water/ladder/climbable resets, landing block multipliers, fall source, damage rounding and no-ground transitions.
+12. **Follow-up checks:** Entity causeFallDamage/onLand handling.
+13. **RustChunk implementation mapping:** Seeded landing fixtures across water, hay, slime, honey, powder snow and normal blocks compared with 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0887 — `crates/horizon-world/src/fluid.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ccdf6da4e40fe0dab4a6ff3524f8a392ab369d06`
+3. **Size:** 27,011 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Defines fluid kinds/states, source and flowing variants, amounts/falling state, fluid properties and optional mod-fluid registration.
+6. **Dependencies / cross-references:** Fluid registry, block state/property maps, tick IDs, height rules, tags and collision/flow queries.
+7. **Implementation / logic:** Maps block states to fluid state, calculates amount/falling/height and keeps distinct fluid identity/families; includes a bounded registration path for custom fluids.
+8. **Findings:** Water/lava state semantics are core; custom mod-fluid registration and extra registries are outside strict Vanilla 1.20.1 scope.
+9. **RustChunk relevance:** Port only target water/lava definitions and exact state/height/tick semantics; omit custom fluid registration from baseline.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-state, Mod-fluid-extension, Registry-identity; **Reason:** Water/lava state semantics are core; custom mod-fluid registration and extra registries are outside strict Vanilla 1.20.1 scope.
+11. **Target-version implications:** Compare source/flowing conversion, amount levels, falling state, family/tag membership, tick IDs, height and shape-cache identity.
+12. **Follow-up checks:** FluidState/FlowingFluid/WaterFluid/LavaFluid target implementation.
+13. **RustChunk implementation mapping:** Java 1.20.1 fluid state tables and exact height/tick/flow fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0888 — `crates/horizon-world/src/fluid_box.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5632b652988680dba02ee25632fba22571765608`
+3. **Size:** 3,808 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Scans the entity bounding volume for fluids and computes the waterline/occupancy information used by entities and boats.
+6. **Dependencies / cross-references:** Entity AABB, fluid state lookup, world block queries, vehicle/boat dimensions and fluid surface heights.
+7. **Implementation / logic:** Iterates the relevant block positions and resolves fluid presence/height against entity and vehicle bounds.
+8. **Findings:** Fluid immersion and boat waterline are core Vanilla; exact inclusive/exclusive bounds and query order matter.
+9. **RustChunk relevance:** Adapt to target AABB and FluidState APIs, keeping the 1.20.1 fluid surface rules.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-query, Entity-bounds, Boat-waterline; **Reason:** Fluid immersion and boat waterline are core Vanilla; exact inclusive/exclusive bounds and query order matter.
+11. **Target-version implications:** Test AABB touching boundaries, partial immersion, boat passenger dimensions, fluid heights and unloaded/chunk-edge queries.
+12. **Follow-up checks:** Entity fluid interaction and boat waterline/underwater checks.
+13. **RustChunk implementation mapping:** Reference Java 1.20.1 fluid scan fixtures over fractional entity bounds.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0889 — `crates/horizon-world/src/fluid_definitions.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b1ef89eafd9e99ee7f88b59b8f0d22e6bf37049e`
+3. **Size:** 6,485 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Loads and validates the exported fluid definitions used to construct the pinned fluid registry.
+6. **Dependencies / cross-references:** Prepared data resources, identifiers, source/flowing fluid pairs and property/default tables.
+7. **Implementation / logic:** Parses the exported definition table, checks uniqueness and source/flowing relationships, and creates stable registry entries.
+8. **Findings:** The registry loader pattern is useful, but the exported list and identifiers are version-specific and include non-target definitions.
+9. **RustChunk relevance:** Rebuild the definition export from Java 1.20.1 and include only its Vanilla fluids.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-registry, Prepared-data, Version-specific; **Reason:** The registry loader pattern is useful, but the exported list and identifiers are version-specific and include non-target definitions.
+11. **Target-version implications:** Compare IDs, source/flowing pairs, default states, tick IDs and tag membership to the target registry.
+12. **Follow-up checks:** Target Water/Lava fluid registry/bootstrap.
+13. **RustChunk implementation mapping:** Complete 1.20.1 registry dump and duplicate/missing-pair validation fixtures.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0890 — `crates/horizon-world/src/fluid_flow.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `272a51dae2831a85d29f6d16b44ad5fe5b05adc7`
+3. **Size:** 3,743 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Calculates horizontal fluid flow vectors and wall/solid-neighbour deflection for flowing fluids.
+6. **Dependencies / cross-references:** Fluid level/height, neighbouring fluid states, block collision/face sturdiness and random/world query hooks.
+7. **Implementation / logic:** Accumulates directional flow from neighbouring levels, adjusts for falling/source cases and wall effects, then normalizes the vector.
+8. **Findings:** Water/lava flow is central Vanilla simulation; neighbour order and float operations affect exact movement.
+9. **RustChunk relevance:** Port the calculation only after comparing the complete 1.20.1 FluidState/FlowingFluid rules.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-flow, Floating-point-order, Neighbor-query; **Reason:** Water/lava flow is central Vanilla simulation; neighbour order and float operations affect exact movement.
+11. **Target-version implications:** Check source vs flowing, level gradients, falling columns, wall deflection, normalization, zero vector and query order.
+12. **Follow-up checks:** FlowingFluid.getFlow and fluid entity current direction.
+13. **RustChunk implementation mapping:** Seeded neighbour-grid fixtures and bitwise vector comparisons against Java 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0891 — `crates/horizon-world/src/fluid_occupancy.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4432eca3b3337aed1935ce4a2918eeaf14adff45`
+3. **Size:** 5,690 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Determines whether an AABB/region contains any fluid by scanning resident block sections and using a precomputed registry-presence table.
+6. **Dependencies / cross-references:** Block registry/state IDs, block sections, chunk access, world height and AABB bounds.
+7. **Implementation / logic:** Floors inclusive AABB endpoints, scans intersecting chunks/sections/cells in a defined order and enforces a finite query budget.
+8. **Findings:** The algorithm is useful for collision/free-space checks, but query boundaries, loaded-chunk semantics and budget behavior must match the target.
+9. **RustChunk relevance:** Adapt to 1.20.1 chunk/section APIs and fluid registry; preserve explicit refusal on budget exhaustion.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-occupancy, Chunk-sections, Query-budget; **Reason:** The algorithm is useful for collision/free-space checks, but query boundaries, loaded-chunk semantics and budget behavior must match the target.
+11. **Target-version implications:** Compare inclusive boundaries, negative coordinates, height clipping, empty palettes, section registry identity and unloaded chunks.
+12. **Follow-up checks:** Entity fluid occupancy/containsAnyLiquid queries.
+13. **RustChunk implementation mapping:** Boundary tests around chunk/section edges and negative coordinates using Java 1.20.1 reference results.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0892 — `crates/horizon-world/src/fluid_shape.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `68f6cb8cd20f7d942c5a7189e4e27cf519b476f3`
+3. **Size:** 1,860 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Builds cached voxel shapes for fluid collision/ray queries based on fluid identity, falling state and amount.
+6. **Dependencies / cross-references:** Fluid registry/tick ID, FluidState height calculation and voxel-shape geometry/cache.
+7. **Implementation / logic:** Computes the fluid surface height and caches per-state shapes, preserving registry-entry identity and amount/falling distinctions.
+8. **Findings:** Fluid shape geometry is Vanilla-relevant; the cache key layout and supported states must match the target registry.
+9. **RustChunk relevance:** Rebuild cache keys for the 1.20.1 water/lava state space and preserve target shape semantics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Fluid-shapes, Cache-identity, Voxel-geometry; **Reason:** Fluid shape geometry is Vanilla-relevant; the cache key layout and supported states must match the target registry.
+11. **Target-version implications:** Compare all amount/falling combinations, source state, above-fluid height, cache reuse and shape bounds.
+12. **Follow-up checks:** FluidState.getShape and fluid ray/collision shape cache.
+13. **RustChunk implementation mapping:** Enumerated Java 1.20.1 fluid-state shape fixtures and identity/cache tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0893 — `crates/horizon-world/src/food.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `77c931d6f0ef710c78517d9901286ee586529e79`
+3. **Size:** 4,590 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Implements hunger, saturation, exhaustion, natural regeneration and starvation timers.
+6. **Dependencies / cross-references:** Player FoodData, difficulty, game rules, health callbacks and starvation damage source.
+7. **Implementation / logic:** Updates exhaustion/saturation and food levels, runs fast/slow regeneration timers, applies starvation thresholds and resets timer state.
+8. **Findings:** This is core Vanilla gameplay; exact float edge handling, timer increments, difficulty checks and callback ordering are significant.
+9. **RustChunk relevance:** Use as the direct model for 1.20.1 FoodData after checking each constant and Java float operation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** FoodData, Hunger, Float-order; **Reason:** This is core Vanilla gameplay; exact float edge handling, timer increments, difficulty checks and callback ordering are significant.
+11. **Target-version implications:** Compare exhaustion threshold, saturation clamp, 10/80 tick timers, peaceful/easy/normal/hard starvation, natural regeneration and NaN/signed-zero behavior.
+12. **Follow-up checks:** Player FoodData tick/eat/addExhaustion implementation.
+13. **RustChunk implementation mapping:** Deterministic 1.20.1 food state traces for all difficulties and regeneration cases.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0894 — `crates/horizon-world/src/food_properties.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `284179237984d44a6e065fd6d766f54b104e368d`
+3. **Size:** 2,866 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Implements food properties and consume listener/sound behavior through the modern item-component model.
+6. **Dependencies / cross-references:** Consumable/Food component values, item stack, random source, level sound API and player FoodData.
+7. **Implementation / logic:** Plays consume sound, updates player food, computes burp pitch and dispatches sound using component callbacks.
+8. **Findings:** The component/listener contract is post-1.20.1; target food uses legacy item classes and NBT rather than this component API.
+9. **RustChunk relevance:** Exclude component event wiring; port only behaviour independently confirmed in 1.20.1 food/item classes.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Data-components, Post-1.20.1, Consume-listeners; **Reason:** The component/listener contract is post-1.20.1; target food uses legacy item classes and NBT rather than this component API.
+11. **Target-version implications:** Compare target sound/RNG order and food mutation, but do not add modern component identifiers or listeners.
+12. **Follow-up checks:** No direct baseline component mapping; optional modern food component only.
+13. **RustChunk implementation mapping:** Java 1.20.1 item-consumption and food fixtures proving legacy storage/event behavior.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0895 — `crates/horizon-world/src/food_storage.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4301e65b4f72eb6b0130ad5657d6636e7327d97a`
+3. **Size:** 2,004 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Reads and writes FoodData fields in the vanilla player NBT compound.
+6. **Dependencies / cross-references:** NBT numeric tags, player save data and FoodData state.
+7. **Implementation / logic:** Reads food level/timer/saturation/exhaustion with Java-like numeric conversions/defaults and writes the four canonical fields while preserving other player data.
+8. **Findings:** The storage fields are part of Vanilla player persistence; coercion/default rules must match 1.20.1.
+9. **RustChunk relevance:** Use as a direct reference for Player food NBT in the target version.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Player-NBT, FoodData, Persistence; **Reason:** The storage fields are part of Vanilla player persistence; coercion/default rules must match 1.20.1.
+11. **Target-version implications:** Test all numeric NBT tag types, missing/invalid values, negative/fractional conversion, signed zero and preservation of unrelated fields.
+12. **Follow-up checks:** Player save/load FoodData fields.
+13. **RustChunk implementation mapping:** Java 1.20.1 player.dat golden fixtures and round-trip tests.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0896 — `crates/horizon-world/src/free_space.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0d0b48d0fdc7255eb37245f255312f77a8f305fd`
+3. **Size:** 1,495 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Determines whether a moved entity bounding box is free of world collision and fluid occupancy.
+6. **Dependencies / cross-references:** Block collision scan, entity movement collision context, fluid registry/presence and AABB offset.
+7. **Implementation / logic:** Offsets the collision request, checks world collision first, then performs bounded liquid occupancy testing.
+8. **Findings:** The free-space predicate is core; collision-first short-circuit and fluid occupancy order are observable.
+9. **RustChunk relevance:** Port the composition into target Entity.isFree while matching target collision and fluid APIs.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Entity-collision, Fluid-occupancy, Query-budget; **Reason:** The free-space predicate is core; collision-first short-circuit and fluid occupancy order are observable.
+11. **Target-version implications:** Compare offset sign, no-collision short-circuit, fluid inclusion, bounds and error/budget behavior.
+12. **Follow-up checks:** Entity.isFree and movement clearance checks.
+13. **RustChunk implementation mapping:** Reference tests for free/blocked/wet AABBs and target query ordering.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0897 — `crates/horizon-world/src/ground_support.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e3d761d2d5088cea4bca7694022cbefe9e02de29`
+3. **Size:** 3,583 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Finds the supporting block under an entity and updates on-ground/supporting-block state after movement.
+6. **Dependencies / cross-references:** Block collision scan, collision context, entity position/bounds and movement vector.
+7. **Implementation / logic:** Selects the nearest support candidate using distance and deterministic tie-break ordering; updates ground flags and may retry at the pre-horizontal movement footprint.
+8. **Findings:** Ground state affects fall damage and movement; signed position comparison, tie-break order and partial mutations must match 1.20.1.
+9. **RustChunk relevance:** Use as a reference for Entity ground/support state update, with exact target query order.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Ground-state, Supporting-block, Collision-order; **Reason:** Ground state affects fall damage and movement; signed position comparison, tie-break order and partial mutations must match 1.20.1.
+11. **Target-version implications:** Compare foot epsilon, Y/Z/X tie-break, retry footprint, on_ground_no_blocks and failure side effects.
+12. **Follow-up checks:** Entity.setOnGroundWithMovement and supporting-block state.
+13. **RustChunk implementation mapping:** Deterministic support grids, tie cases and movement callback traces against 1.20.1.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0898 — `crates/horizon-world/src/heightmap.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `517902dbbb8759b9972a03eafb5956b16ee9f46e`
+3. **Size:** 9,321 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Implements packed per-column heightmaps and the six Vanilla heightmap predicates used by chunk/world generation and surface queries.
+6. **Dependencies / cross-references:** PackedStorage, block-state air/fluid/motion-blocking facts, chunk section access and world height bounds.
+7. **Implementation / logic:** Maintains first-available heights, handles block updates and primes maps by scanning columns in stable X/Z/descending-Y order.
+8. **Findings:** Heightmaps are essential world/chunk data, but predicate definitions, range validation and packed bits must match Java 1.20.1 exactly.
+9. **RustChunk relevance:** Adopt the core with the exact six target heightmap types and exported 1.20.1 block-state predicates.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Heightmap, Packed-storage, Worldgen; **Reason:** Heightmaps are essential world/chunk data, but predicate definitions, range validation and packed bits must match Java 1.20.1 exactly.
+11. **Target-version implications:** Compare all six predicates, air-vs-cave-air, fluid handling, packed bit width, update/prime scan order and raw-data length fallback.
+12. **Follow-up checks:** Chunk Heightmap storage, block updates and worldgen surface queries.
+13. **RustChunk implementation mapping:** Java 1.20.1 chunk heightmap fixtures and bit-for-bit packed-storage comparison.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0899 — `crates/horizon-world/src/holder_set.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `48079e2c983abbca11770e6fbd5d3f89e60091d7`
+3. **Size:** 8,795 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Resolves registry holder sets expressed as a direct ID, tag, list or nested boolean composition.
+6. **Dependencies / cross-references:** Registry entry/tag lookup, complete registry enumeration and resource JSON decoding.
+7. **Implementation / logic:** Preserves unique member order for ID/tag/list; also supports NeoForge any/and/or/not objects as nested extension forms.
+8. **Findings:** Direct ID/tag/list forms are Vanilla-relevant; NeoForge boolean object types are not part of strict Vanilla 1.20.1 holder-set codecs.
+9. **RustChunk relevance:** Retain Vanilla codec forms only for baseline; exclude `neoforge:*` composite types unless mod support is separately approved.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Registry-holder-set, NeoForge-extension, Ordering; **Reason:** Direct ID/tag/list forms are Vanilla-relevant; NeoForge boolean object types are not part of strict Vanilla 1.20.1 holder-set codecs.
+11. **Target-version implications:** Compare duplicate removal order, tag expansion, empty list, unknown IDs, unavailable full registry, cycles and extension refusal.
+12. **Follow-up checks:** HolderSetCodec and tag-backed registry fields (biome, block, item and other registries).
+13. **RustChunk implementation mapping:** Java 1.20.1 HolderSetCodec fixtures for all Vanilla forms and explicit rejection tests for NeoForge extensions.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0900 — `crates/horizon-world/src/interaction_shapes.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `21123738bc63cb7c0762a87de92fbd8e76f12a03`
+3. **Size:** 2,395 bytes
+4. **Coverage:** Complete source blob read through EOF; exact path, SHA and byte size match the frozen Master Register and pinned source tree.
+5. **Purpose:** Loads per-block-state interaction voxel shapes and applies ray-hit face overrides where interaction shapes are closer than outline shapes.
+6. **Dependencies / cross-references:** Block registry/state IDs, cached collision-shape table, voxel clipping and ray start/end positions.
+7. **Implementation / logic:** Requires a canonical shape for every registry state; clips outline first, then replaces only the hit face when an earlier interaction shape is found.
+8. **Findings:** Interaction override is a Vanilla concept, but static shape data and canonical state identities must come from the 1.20.1 registry.
+9. **RustChunk relevance:** Port with a complete target registry-bound interaction shape table; do not import 26.3 state IDs/shapes.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Interaction-shapes, Ray-clipping, Registry-identity; **Reason:** Interaction override is a Vanilla concept, but static shape data and canonical state identities must come from the 1.20.1 registry.
+11. **Target-version implications:** Compare full state coverage, canonical alias identity, ray misses, inside flags, closest-hit face replacement and tied-distance behavior.
+12. **Follow-up checks:** BlockGetter.clipWithInteractionOverride and interaction/outline shape lookup.
+13. **RustChunk implementation mapping:** Target 1.20.1 interaction-shape export, malformed/incomplete table refusal and ray-hit fixture comparisons.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+

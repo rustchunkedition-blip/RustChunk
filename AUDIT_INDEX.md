@@ -23,8 +23,8 @@ Revalidate the pin before source review. A change of source repository, commit, 
 
 ## Current audit status — 2026-12-01
 
-- IDs 0001–0875: 875/875 `COMPLETE_STATIC`; all 35 completed checkpoint read-back QA gates passed.
-- Active Exceptional 100-file authorization: IDs 0801–0900; 75/100 source files reviewed, checkpoints 0801–0825, 0826–0850 and 0851–0875 PASS.
+- IDs 0001–0900: 900/900 `COMPLETE_STATIC`; all 36 completed checkpoint read-back QA gates passed.
+- Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 source files reviewed and all four checkpoints PASS. No active grant remains.
 - Frozen selection group: `01-world-core`; first 100 unselected `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, excluding every path in IDs 0001–0800.
 - Current Ledger window: `AUDIT_LEDGER_801_1000.md`; only 0801–0900 are authorized. IDs 0901–1000 require a separate explicit grant.
 - Backup: no backup ref currently exists. Create one only after a fully reviewed, reconciled and independently verified 1,000-ID milestone (1000, 2000, 3000, ...); none at 800 or 900.
@@ -51,11 +51,11 @@ Rules:
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0900. No per-grant Markdown Register or TSV files are active.
 
-Current verified state: IDs 0001–0875 are 875 contiguous unique source paths, all `COMPLETE_STATIC`; all 35 completed checkpoint gates passed read-back QA. The active Exceptional 100-file authorization 0801–0900 has 75/100 sources reviewed in `AUDIT_LEDGER_801_1000.md`; it selects the first 100 unselected `.rs` paths in case-sensitive ordinal order under `crates/horizon-world/src/**`. Every completed Ledger record has exactly 15 populated, ordered fields.
+Current verified state: IDs 0001–0900 are 900 contiguous unique source paths, all `COMPLETE_STATIC`; all 36 checkpoint gates across eight grants passed read-back QA. The Exceptional 100-file authorization 0801–0900 is complete in `AUDIT_LEDGER_801_1000.md`; the remaining IDs 0901–1000 in this 200-ID window are not authorized and require a new explicit grant. Every completed Ledger record has exactly 15 populated, ordered fields.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
-Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0875 are `COMPLETE_STATIC`; IDs 0876–0900 remain `UNREVIEWED` until reviewed and checkpoint QA passes; IDs 0901–1000 and later require separate explicit authorization.
+Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0900 are `COMPLETE_STATIC`; IDs 0901–1000 remain outside authorization until a new explicit grant; IDs 0901–1000 and later require separate explicit authorization.
 
 ## Checkpoint 0801–0825 — COMPLETE_STATIC (1/4 of grant)
 
@@ -152,6 +152,38 @@ Selection metadata does not prove a source was reviewed. A source is complete on
 | 0873 | `crates/horizon-world/src/effect_attribute_modifiers.rs` | `53aaac1629f0a72ddda2734b4fdb020480728162` | 4,740 | Adaptable | Status-effects, Attribute-modifiers, Iteration-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0874 | `crates/horizon-world/src/effect_notifications.rs` | `7b4559d97200df9d971d1eb2fea316ce0bf2cd1c` | 8,818 | Adaptable | Status-effects, Entity-events, Packet-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0875 | `crates/horizon-world/src/effect_particles.rs` | `a6c39689d698346cf0dcbef93ca39d9219c66a2d` | 4,560 | Adaptable | Particles, Registry-IDs, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+
+## Checkpoint 0876–0900 — COMPLETE_STATIC (4/4 of grant)
+
+25/25 sources read through EOF. The range covers effect synchronization, entity collision/fluid/movement, environment layers, fall damage, fluid state/flow/occupancy/shape, hunger and food persistence, free-space and ground support, heightmaps, holder sets and interaction ray shapes. Newer Environment Attributes/timeline, component food hooks and custom mod-fluid/NeoForge holder-set extensions are excluded from the Vanilla 1.20.1 baseline; core entity/fluid/food/heightmap behaviour is adaptable only after target registry and algorithm parity.
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0876 | `crates/horizon-world/src/effect_sync.rs` | `6b56efa028b6ea706c502722010927039647ffbd` | 6,748 | Adaptable | Status-effects, Client-sync, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0877 | `crates/horizon-world/src/entity_collision.rs` | `8ef42b648946f81a2f12d086a2fb38b09786560f` | 2,694 | Adaptable | Entity-collision, Query-order, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0878 | `crates/horizon-world/src/entity_fluid.rs` | `a4c64e357070dcf09f8aa52abf8f91da38444932` | 16,671 | Adaptable | Fluid-immersion, Chunk-scan, Query-budget | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0879 | `crates/horizon-world/src/entity_fluid_tick.rs` | `22e6fd4d26ce3c67acab376b993aa8104b43f6fb` | 2,383 | Adaptable | Fluid-entry, Tick-order, Random-events | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0880 | `crates/horizon-world/src/entity_move.rs` | `c28bc36353fc174b4f10cda7169b4925dd875024` | 8,489 | Adaptable | Entity-movement, Mutation-order, Collision | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0881 | `crates/horizon-world/src/entity_obstruction.rs` | `aac2306b65193e71be487eb7d6cad57bd27cdea5` | 2,524 | Adaptable | Entity-obstruction, Vehicle-hierarchy, World-collision | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0882 | `crates/horizon-world/src/environment_attributes.rs` | `8f2712fd86ceca23ff4871298a55dc274b142750` | 31,428 | Unnecessary | Post-1.20.1, Environment-attributes, Registry-extension | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0883 | `crates/horizon-world/src/environment_system.rs` | `7daa9b066dba17c3259942aef58c0f521a03ac8e` | 15,665 | Unnecessary | Post-1.20.1, Environment-layers, Weather | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0884 | `crates/horizon-world/src/environment_timeline.rs` | `519d5da979732ba6382f9bfba3f38fcdf9446502` | 19,288 | Unnecessary | Post-1.20.1, Timeline, Easing-curves | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0885 | `crates/horizon-world/src/extra_items.rs` | `69c2f04927ffa7492d9e87d54416ab54e75db4e7` | 925 | Unnecessary | Data-components, Post-1.20.1, Item-use | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0886 | `crates/horizon-world/src/fall_damage.rs` | `d3a1dca4265ec7ea9c60a293759a8d0b12d4d4a2` | 1,826 | Adaptable | Fall-damage, Entity-state, Callback-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0887 | `crates/horizon-world/src/fluid.rs` | `ccdf6da4e40fe0dab4a6ff3524f8a392ab369d06` | 27,011 | Adaptable | Fluid-state, Mod-fluid-extension, Registry-identity | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0888 | `crates/horizon-world/src/fluid_box.rs` | `5632b652988680dba02ee25632fba22571765608` | 3,808 | Adaptable | Fluid-query, Entity-bounds, Boat-waterline | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0889 | `crates/horizon-world/src/fluid_definitions.rs` | `b1ef89eafd9e99ee7f88b59b8f0d22e6bf37049e` | 6,485 | Adaptable | Fluid-registry, Prepared-data, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0890 | `crates/horizon-world/src/fluid_flow.rs` | `272a51dae2831a85d29f6d16b44ad5fe5b05adc7` | 3,743 | Adaptable | Fluid-flow, Floating-point-order, Neighbor-query | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0891 | `crates/horizon-world/src/fluid_occupancy.rs` | `4432eca3b3337aed1935ce4a2918eeaf14adff45` | 5,690 | Adaptable | Fluid-occupancy, Chunk-sections, Query-budget | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0892 | `crates/horizon-world/src/fluid_shape.rs` | `68f6cb8cd20f7d942c5a7189e4e27cf519b476f3` | 1,860 | Adaptable | Fluid-shapes, Cache-identity, Voxel-geometry | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0893 | `crates/horizon-world/src/food.rs` | `77c931d6f0ef710c78517d9901286ee586529e79` | 4,590 | Adaptable | FoodData, Hunger, Float-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0894 | `crates/horizon-world/src/food_properties.rs` | `284179237984d44a6e065fd6d766f54b104e368d` | 2,866 | Unnecessary | Data-components, Post-1.20.1, Consume-listeners | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0895 | `crates/horizon-world/src/food_storage.rs` | `4301e65b4f72eb6b0130ad5657d6636e7327d97a` | 2,004 | Adaptable | Player-NBT, FoodData, Persistence | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0896 | `crates/horizon-world/src/free_space.rs` | `0d0b48d0fdc7255eb37245f255312f77a8f305fd` | 1,495 | Adaptable | Entity-collision, Fluid-occupancy, Query-budget | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0897 | `crates/horizon-world/src/ground_support.rs` | `e3d761d2d5088cea4bca7694022cbefe9e02de29` | 3,583 | Adaptable | Ground-state, Supporting-block, Collision-order | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0898 | `crates/horizon-world/src/heightmap.rs` | `517902dbbb8759b9972a03eafb5956b16ee9f46e` | 9,321 | Adaptable | Heightmap, Packed-storage, Worldgen | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0899 | `crates/horizon-world/src/holder_set.rs` | `48079e2c983abbca11770e6fbd5d3f89e60091d7` | 8,795 | Adaptable | Registry-holder-set, NeoForge-extension, Ordering | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0900 | `crates/horizon-world/src/interaction_shapes.rs` | `21123738bc63cb7c0762a87de92fbd8e76f12a03` | 2,395 | Adaptable | Interaction-shapes, Ray-clipping, Registry-identity | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 
 ## Architecture discovery materials
 

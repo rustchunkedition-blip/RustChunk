@@ -52,14 +52,14 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 ## Current stage — verified 2026-12-02
 
-**IDs 0001–0875: 875/875 COMPLETE_STATIC; all 35 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900: 75/100 source files reviewed; checkpoints 0801–0825, 0826–0850 and 0851–0875 PASS, one checkpoint remains.**
+**IDs 0001–0900: 900/900 COMPLETE_STATIC; all 36 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900 is closed at 100/100, all four checkpoints PASS. No source-review grant is active; IDs 0901–1000 require a new explicit grant.**
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
 - Current checkpoint content commit: `e57d9d5826c033d6a0fef3a8a8d83e5fe5fe754f`; independent read-back is complete.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
-- Master Register: 900 contiguous unique selected IDs; 875 COMPLETE_STATIC and 25 UNREVIEWED under the active grant.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; IDs 0801–0900 are the currently authorized first half; IDs 0901–1000 require a separate explicit grant.
+- Master Register: 900 contiguous unique selected IDs; all 900 COMPLETE_STATIC; the 0801–0900 authorization is complete.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0900 are complete in the first half; IDs 0901–1000 remain blank/unauthorized pending a separate explicit grant.
 - Selection: first 100 unselected `.rs` blobs, case-sensitive ordinal path order under `crates/horizon-world/src/**`, after excluding IDs 0001–0800.
 - Checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900.
 - Backup policy: only after a 1,000-ID milestone has been fully reviewed, reconciled and independently QA-verified. No backup is due at 800 or 900; no backup ref currently exists.
@@ -473,7 +473,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The metadata-only candidate pool contains 381 unselected Rust source blobs. The 100 selected paths are unique and disjoint from prior selections; their path, SHA and byte-size values are frozen from the pinned Starling tree. No source contents were read during this scope freeze.
 - Four checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900. Continue under the same authorization after each independent PASS.
 - Use only `AUDIT_LEDGER_801_1000.md`; do not create per-grant or per-checkpoint Ledger/Register/TSV files.
-- Checkpoints 0801–0825, 0826–0850 and 0851–0875: 75/75 sources read through EOF and recorded; all three independently passed read-back QA. The remaining 25 remain authorized. Backup is deferred until the complete and independently QA-verified 1000-ID milestone.
+- Checkpoints 0801–0825, 0826–0850, 0851–0875 and 0876–0900: 100/100 sources read through EOF and recorded; all four independently passed read-back QA. This 100-file authorization is closed. Backup is deferred until the complete and independently QA-verified 1000-ID milestone.
 
 
 ## Checkpoint 0801–0825 — source review completed (2026-12-01)
@@ -501,4 +501,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - The detailed 15-field Ledger records and canonical Index rows are recorded; Master Register statuses 0851–0875 are COMPLETE_STATIC.
 - This is checkpoint 3/4 of the same Exceptional 100-file authorization 0801–0900. Next and final checkpoint: 0876–0900. IDs 0901–1000 remain unauthorized.
 - Static review only; source tests were not run; no build, APK, installation, device run or gameplay.
+
+
+## Exceptional authorization 0801–0900 — COMPLETE (2026-12-02)
+
+- The user authorized exactly 100 additional sources, IDs 0801–0900. All four 25-file checkpoints are now content-complete and awaiting/under final independent read-back verification.
+- Master Register statuses 0801–0900 are COMPLETE_STATIC; the single cumulative Ledger `AUDIT_LEDGER_801_1000.md` contains 100 detailed 15-field records for this authorized half of its 200-ID window.
+- IDs 0901–1000 remain unselected/unreviewed and unauthorized. Do not fetch or inspect their source contents without a separate explicit user grant.
+- No backup at 900. The next permitted backup point is only after ID 1000 has also been separately authorized, fully reviewed and independently QA-verified.
+- No build, test execution, APK, installation, device run or gameplay was performed.
 
