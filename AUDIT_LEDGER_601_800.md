@@ -2703,3 +2703,453 @@ The first 100 records (0601–0700) are complete. Append records 0701–0800 to 
 13. **RustChunk implementation mapping:** Optional future local skin library isolated from base player-skin rendering.
 14. **Evidence required before adoption:** 1.20.1 skin format/parity tests, malformed PNG/size tests, account isolation, upload authorization/security review and Android private-storage tests.
 15. **Completion state:** COMPLETE_STATIC
+
+## 0751 — `crates/horizon-client-render/src/pack_browser.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `78ee00d32e884a29a22ef5dabbfec559ed63a0a1`
+3. **Size:** 23,709 bytes
+4. **Coverage:** 1–639 EOF (639 logical lines; consecutive ranges); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Implements an in-game Modrinth resource-pack browser with search, category/resolution filters, game-version lookup, icons and asynchronous downloads.
+6. **Dependencies / cross-references:** Modrinth v2 API, worker-thread channels, JSON search/version responses, HTTP download client, resource-pack directory and PNG icon decoding.
+7. **Implementation / logic:** Builds encoded search/version URLs, parses project hits and primary version files, sanitizes filenames, avoids overwriting existing packs, downloads in worker threads and reports results to the UI through a channel.
+8. **Findings:** External metadata and download URLs originate from a remote registry. A future client must define redirect/host policy, network timeouts, archive verification and provenance; a returned SHA-1 is optional and is not a substitute for a stronger local integrity policy. The browser is not part of Vanilla resource loading.
+9. **RustChunk relevance:** Optional online convenience; not needed to launch or play Minecraft 1.20.1 Vanilla.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Online-service, Modrinth, Optional-UI, Network; **Reason:** Search/filter convenience is useful only after local resource-pack loading is stable; it is not a first-playable Vanilla dependency.
+11. **Target-version implications:** The service schema and resource-pack compatibility queries must match 1.20.1; Modrinth project listings do not prove pack correctness or safety.
+12. **Follow-up checks:** Before reuse, validate HTTPS/redirect destinations, content length, timeouts, SHA-1 presence/policy, archive contents, pack format and download cancellation.
+13. **RustChunk implementation mapping:** Optional resource-pack discovery UI, separate from the core pack loader and launcher.
+14. **Evidence required before adoption:** Host/redirect tests, malformed JSON, URL encoding, filename sanitization, collision/no-overwrite, large download, invalid archive, checksum and Android network lifecycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0752 — `crates/horizon-client-render/src/pack_formats/colors.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9d1be4581e6f28c9bb29ec199629dfdcc54b8656`
+3. **Size:** 4,395 bytes
+4. **Coverage:** Complete read through EOF; exact pinned blob verified; exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Reads Polytone custom color definitions for block/biome and other pack-controlled palette overrides.
+6. **Dependencies / cross-references:** Polytone resource-pack JSON, pack_palette tables, identifier matching and resource-source overlays.
+7. **Implementation / logic:** Parses pack color declarations and produces lookup tables consumed by the optional pack palette layer.
+8. **Findings:** This is a non-vanilla resource-pack extension. Its schema and resolution rules are Polytone-specific; any malformed/unknown identifiers must remain isolated from core resource loading.
+9. **RustChunk relevance:** No requirement for first Vanilla 1.20.1 startup or rendering.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, Resource-pack-extension, Version-specific; **Reason:** The file implements an optional pack format rather than the standard Vanilla color resource path.
+11. **Target-version implications:** The Polytone schema is not the 1.20.1 vanilla colormap contract.
+12. **Follow-up checks:** If optional pack extensions are later approved, define strict JSON/schema limits, identifier validation, pack priority and fallback behavior.
+13. **RustChunk implementation mapping:** Optional Polytone color adapter only.
+14. **Evidence required before adoption:** Schema fixtures, malformed/unknown identifier tests, overlay priority tests and exact 1.20.1 colormap parity before adoption.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0753 — `crates/horizon-client-render/src/pack_formats/custom_sky.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a691db268ef009fdce209cbed0d11121e4789a04`
+3. **Size:** 9,232 bytes
+4. **Coverage:** Complete read through EOF; exact pinned blob verified; exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Loads OptiFine-style custom sky layer definitions and associated texture/environment conditions.
+6. **Dependencies / cross-references:** Resource-pack JSON/properties, sky-layer renderer, texture resources, dimension/time/weather conditions and pack stack.
+7. **Implementation / logic:** Parses custom sky configuration, resolves referenced textures and prepares conditions/layers for the renderer's optional custom-sky path.
+8. **Findings:** Custom sky is an OptiFine-compatible extension with format-specific conditions, texture rules and draw ordering; it can add memory and renderer-stage dependencies.
+9. **RustChunk relevance:** Not needed for a first Vanilla 1.20.1 playable renderer.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** OptiFine, Custom-sky, Resource-pack-extension, Version-specific; **Reason:** Custom sky layers are an optional compatibility extension, not a Vanilla baseline requirement.
+11. **Target-version implications:** Do not assume the Starling 26.3/OptiFine compatibility parser matches the 1.20.1 optifine-format subset or vanilla sky behavior.
+12. **Follow-up checks:** Only revisit after vanilla sky parity; specify the exact supported format subset, dimensions, resource bounds, ordering and Android GPU budget.
+13. **RustChunk implementation mapping:** Optional custom-sky adapter behind a separate renderer feature gate.
+14. **Evidence required before adoption:** Versioned format fixtures, invalid texture/condition handling, dimension/time/weather transitions, render captures and target-GPU performance tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0754 — `crates/horizon-client-render/src/pack_formats/item_bars.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a5aa213e6707c0078840f5950c4b20719aad5e07`
+3. **Size:** 5,301 bytes
+4. **Coverage:** 1–137 EOF (137 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Reads Polytone item-modifier durability-bar color definitions and maps an item's damage ratio to a color from a PNG row.
+6. **Dependencies / cross-references:** Polytone item modifier JSON, target matching, PNG decoder, item-bar palette interface and resource-source overlay.
+7. **Implementation / logic:** Finds `<item>_bar.png` or JSON-defined bar images, builds a row of RGB colors and chooses a pixel by clamped damage ratio; later matching definitions override earlier ones.
+8. **Findings:** The decoder path slices the decoded RGBA buffer using width-derived length; correctness relies on the image decoder returning a buffer consistent with dimensions. The schema and target matcher are Polytone-specific and should not affect vanilla item durability bars.
+9. **RustChunk relevance:** A standard durability bar may be needed in Vanilla, but this custom color override is not required.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, Item-bar-colors, Resource-pack-extension; **Reason:** The custom bar-color system is an optional Polytone extension.
+11. **Target-version implications:** The optional JSON format and overlay priority do not establish the vanilla 1.20.1 durability-bar contract.
+12. **Follow-up checks:** If reintroduced, validate decoded dimensions/pixel count, PNG size, empty rows, damage NaN handling, item target precedence and pack priority.
+13. **RustChunk implementation mapping:** Optional durability-bar color extension, separate from vanilla item UI.
+14. **Evidence required before adoption:** Malformed/oversized PNG tests, dimension/pixel consistency, damage boundary/non-finite values, target matching and overlay precedence tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0755 — `crates/horizon-client-render/src/pack_formats/mod.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ca34383465c861e4e4bfd1c72802cffce53d6b97`
+3. **Size:** 1,419 bytes
+4. **Coverage:** Complete read through EOF; exact pinned blob verified; exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Defines the module boundary and exports for extra resource-pack formats supported alongside Vanilla.
+6. **Dependencies / cross-references:** Polytone and OptiFine-style parser modules, pack hook interface and pack loading integration.
+7. **Implementation / logic:** Organizes the optional format adapters and their public registration surface.
+8. **Findings:** The module groups several non-vanilla formats; importing the module wholesale would couple the baseline resource loader to features outside the approved scope.
+9. **RustChunk relevance:** No direct requirement for the initial Vanilla client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Pack-format-registry, Extension-only, Version-specific; **Reason:** It exposes optional pack formats rather than core pack semantics.
+11. **Target-version implications:** Format availability and semantics must be selected independently for 1.20.1; Starling's later version may support additions that did not exist in target.
+12. **Follow-up checks:** Keep vanilla resource loading independent and register optional format implementations only through an explicitly approved extension boundary.
+13. **RustChunk implementation mapping:** No direct base mapping; optional pack-format module boundary.
+14. **Evidence required before adoption:** Dependency graph review and per-format version/security tests if optional compatibility is later authorized.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0756 — `crates/horizon-client-render/src/pack_hooks.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f1751988c090d2b7b70592e02f69161b0314079e`
+3. **Size:** 2,107 bytes
+4. **Coverage:** 1–54 EOF (54 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Provides a platform-installed extension point for resource-pack formats beyond Vanilla, returning engine-owned palette/sky/emissive/item-bar types.
+6. **Dependencies / cross-references:** ResourceSource, PackFormats trait, static OnceLock, custom color/sky/emissive/item-bar interfaces.
+7. **Implementation / logic:** Installs a single static PackFormats implementation before first pack load; otherwise returns a Vanilla-only no-op implementation.
+8. **Findings:** The first registration wins permanently; there is no replacement/reset mechanism. This is simple but constrains tests, resource reloads and plugin lifecycle, and makes initialization order part of the API contract.
+9. **RustChunk relevance:** A Vanilla-only pack loader needs no extension hook at first playability.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Extension-API, Process-global-OnceLock, Optional-future; **Reason:** The project target is Vanilla; the hook exists only for extra pack formats.
+11. **Target-version implications:** This is Starling's extension API and not a Minecraft vanilla 1.20.1 interface.
+12. **Follow-up checks:** If an extension architecture is approved, define registration phase, duplicate-registration behavior, ownership, reset/test isolation, thread safety and failure policy.
+13. **RustChunk implementation mapping:** Possible future ResourcePackFormatRegistry behind an optional boundary; not required for vanilla startup.
+14. **Evidence required before adoption:** Registration-order tests, duplicate install, concurrency, pack reload, test isolation and extension-failure tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0757 — `crates/horizon-client-render/src/pack_options_ui.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f806ef59d79d9b37ffd0ffcc8950550820f1fd56`
+3. **Size:** 16,498 bytes
+4. **Coverage:** 1–414 EOF (414 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Builds the options UI for Polytone/resource-pack-specific settings, including typed values and pack-scoped configuration controls.
+6. **Dependencies / cross-references:** Pack options JSON, Polytone option descriptors, settings widgets, translation keys and resource-pack selection state.
+7. **Implementation / logic:** Converts pack-defined option values into UI controls, handles user edits and writes updated values to the owning pack settings.
+8. **Findings:** This is optional extension UI. It assumes the Polytone option model, key names and settings lifecycle; it should not be mixed into vanilla video/game options.
+9. **RustChunk relevance:** No requirement for a first playable Vanilla 1.20.1 client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, Configuration-UI, Resource-pack-extension; **Reason:** Pack-defined settings are optional and outside vanilla first-milestone scope.
+11. **Target-version implications:** The settings schema is Polytone/26.3-specific and requires independent 1.20.1 validation if ever adopted.
+12. **Follow-up checks:** Define option ownership, schema versioning, value bounds, reload behavior, persistence and failure handling before offering pack-defined options.
+13. **RustChunk implementation mapping:** Optional PackOptions page adapter only.
+14. **Evidence required before adoption:** Malformed option schema, bounds/enum/boolean types, pack reload, persistence, localization and Android touch-layout tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0758 — `crates/horizon-client-render/src/pack_options_ui/tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f44affc304d0e6797f64b8ad2121c997e5b31a9f`
+3. **Size:** 11,003 bytes
+4. **Coverage:** 1–281 EOF (281 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Tests the Polytone pack-options UI mapping and interaction behavior.
+6. **Dependencies / cross-references:** Pack options value descriptors, settings widgets, resource-pack fixture and UI event helpers.
+7. **Implementation / logic:** Constructs synthetic pack settings and asserts mapping between declared values and generated controls/actions.
+8. **Findings:** This file contains tests only; none were executed in this static audit. The assertions validate Starling's optional Polytone widget contract, not the 1.20.1 vanilla settings UI.
+9. **RustChunk relevance:** Useful only as a testing-pattern reference for optional pack-defined settings.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Polytone, Version-specific; **Reason:** It contains no production behavior and tests an optional extension.
+11. **Target-version implications:** The test fixtures and expected control types are format/version-specific.
+12. **Follow-up checks:** If the extension is ever approved, rebuild tests against a documented target schema and execute them on the target branch.
+13. **RustChunk implementation mapping:** Test-plan reference for optional pack settings; no production mapping.
+14. **Evidence required before adoption:** Run malformed schema, setting persistence, reload and touch/UI interaction tests after implementation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0759 — `crates/horizon-client-render/src/pack_palette.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8ed56f265fb3237dce3a2834c4bcd2653e0d8eb6`
+3. **Size:** 6,881 bytes
+4. **Coverage:** 1–184 EOF (184 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Stores the resolved palette/overrides contributed by non-vanilla resource-pack formats, including custom colors and item-bar providers.
+6. **Dependencies / cross-references:** PackFormats color tables, item-bar color provider, block/biome palette consumers and resource-pack stack precedence.
+7. **Implementation / logic:** Builds a compact data bundle for palette lookups and delegates optional item-bar coloring to the installed extension provider.
+8. **Findings:** The API is a bridge for extra format behavior; its lookups and precedence need to stay separate from the baseline vanilla colormap data to prevent extensions from changing core semantics unexpectedly.
+9. **RustChunk relevance:** Vanilla block/biome colors are core, but these additional override tables are optional.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, Palette-extension, Version-specific; **Reason:** This file packages optional color overrides, not the baseline palette source.
+11. **Target-version implications:** The optional palette extension cannot replace the exact 1.20.1 block/biome color tables.
+12. **Follow-up checks:** Rebuild vanilla palette tables independently; only add extension overrides behind explicit pack-format capability and priority rules.
+13. **RustChunk implementation mapping:** Optional extension palette adapter.
+14. **Evidence required before adoption:** Target-version color fixtures, overlay priority, unknown IDs, missing palettes and isolation tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0760 — `crates/horizon-client-render/src/pack_screen.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3e46ac212232fa39ed9686fa5a4fea1469b02a2b`
+3. **Size:** 109,657 bytes
+4. **Coverage:** 1–2852 EOF (2852 logical lines; consecutive ranges <=400 lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Implements the resource-pack selection screen, including installed pack rows, enable/disable and ordering, compatibility/warning display, icon loading, drag/drop integration and UI interaction.
+6. **Dependencies / cross-references:** Pack catalog/state, ResourceSource stack, pack metadata/icon textures, screen UI widgets, file import/browser helpers and rendering atlas slots.
+7. **Implementation / logic:** Builds the displayed pack list from available resources, preserves selection/reordering, handles row and action input, updates pack-stack state and manages bounded icon slots/re-uploads when pixels or atlas revision changes.
+8. **Findings:** This is a large Starling UI component and tightly coupled to desktop-style input and its widget/atlas pipeline. The core concepts—pack selection, priority ordering and clear status—are useful, but the complete screen is not suitable for direct Android/1.20.1 reuse.
+9. **RustChunk relevance:** Resource-pack selection is eventually relevant to a useful client, but this 26.3 screen is not required to boot the first playable baseline.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Resource-pack-UI, Version-specific, Android-adaptation; **Reason:** Resource-pack selection is useful, but the current 26.3 UI and input architecture need a target-specific rewrite.
+11. **Target-version implications:** Pack metadata, pack-format warnings and supported actions must be reconstructed from Minecraft 1.20.1; drag/drop is not the Android file-import path.
+12. **Follow-up checks:** Define the minimal 1.20.1 pack manager, stack precedence, supported-format feedback, Android document-picker flow, touch interactions and bounded icon memory.
+13. **RustChunk implementation mapping:** Rewrite as a smaller project-owned ResourcePackScreen after core resource loading works.
+14. **Evidence required before adoption:** UI state/priority tests, malformed pack metadata, icon-cache invalidation, Android SAF import, orientation/scale/touch tests and visual parity.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0761 — `crates/horizon-client-render/src/pack_tags.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `149eb77e1d55c8affc183d21d61a9b6eec81cff8`
+3. **Size:** 4,636 bytes
+4. **Coverage:** 1–125 EOF (125 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Merges resource-pack tag definitions for blocks/items/fluids and applies pack overlay precedence to tag JSON data.
+6. **Dependencies / cross-references:** ResourceSource, tag JSON parsing, namespace/tag identifiers, pack stack order and game registry consumers.
+7. **Implementation / logic:** Loads tag definitions across pack layers, merges or replaces values according to the supported overlay shape, and exposes resolved tag data.
+8. **Findings:** Tag merge and replace semantics are target-version-sensitive; identifiers and registry sets must match the 1.20.1 registries, and invalid references need a clear rejection/diagnostic policy.
+9. **RustChunk relevance:** Tags are part of vanilla resource/data loading and can matter to recipes, block behavior and client data.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Resource-pack-tags, Version-specific, Data-loading; **Reason:** The merge structure is useful but semantics and registries must be target-version exact.
+11. **Target-version implications:** Do not copy the 26.3 tag file conventions or registry names wholesale into 1.20.1.
+12. **Follow-up checks:** Compare exact 1.20.1 tag merge rules, replace flag, optional references, missing registry entries and deterministic pack priority.
+13. **RustChunk implementation mapping:** Candidate project-owned TagLoader rebuilt for 1.20.1.
+14. **Evidence required before adoption:** Versioned tag fixtures, overlay-order tests, missing/optional reference handling, duplicate values and deterministic output tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0762 — `crates/horizon-client-render/src/packs.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fd808ab98bc7015e27f44b60dea6467fc971e288`
+3. **Size:** 121,158 bytes
+4. **Coverage:** 1–3200 EOF (3200 logical lines; consecutive ranges <=400 lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Implements resource-pack discovery, stacked overlays and unified reads from directory/archive sources, with path filtering, resource listing and decompressed-size defenses.
+6. **Dependencies / cross-references:** ResourceSource directory/ZIP readers, pack metadata, pack priority/overlays, resource IDs, archive entry validation and file-size limits.
+7. **Implementation / logic:** Builds a layered pack source, resolves reads/listings according to stack precedence, filters invalid paths and restricts archive extraction/read sizes to avoid traversal and oversized content.
+8. **Findings:** This is the most reusable resource-loading architecture in the tranche, but the resource-pack format version, metadata rules, file filters and overlay semantics are tied to Starling 26.3. Archive safeguards should be retained only after independent tests of all entry-name and size paths.
+9. **RustChunk relevance:** Resource-pack stacking and unified directory/ZIP access are important for a complete Vanilla client.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Resource-pack-stack, Archive-security, Version-specific, Core-data-loading; **Reason:** The layered source abstraction is valuable, but pack protocol and metadata must be rewritten for 1.20.1.
+11. **Target-version implications:** Rebuild pack metadata, pack_format acceptance, overlay directories, namespace/resource path rules and tag/asset behavior from exact 1.20.1 sources.
+12. **Follow-up checks:** Validate traversal, absolute paths, duplicate names, symlinks, zip bombs, decompressed-size arithmetic, precedence, replace behavior, invalid UTF-8 and Android storage semantics.
+13. **RustChunk implementation mapping:** Candidate core ResourcePackStack and ResourceSource layer rewritten against 1.20.1.
+14. **Evidence required before adoption:** Adversarial ZIP/property tests, overlay priority fixtures, 1.20.1 pack-format parity, read/list consistency, large asset quotas and Android filesystem tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0763 — `crates/horizon-client-render/src/packs/cache.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `92553a80d7abe6dbe259803d117863c70b27c61d`
+3. **Size:** 53,872 bytes
+4. **Coverage:** 1–1302 EOF (1302 logical lines; consecutive ranges <=400 lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Caches processed/decompressed pack data and validates cache hits using source/dependency markers and generated output signatures.
+6. **Dependencies / cross-references:** ResourcePackStack, filesystem cache root, lock-file support, marker metadata, dependency hashes and materialized output tree.
+7. **Implementation / logic:** Checks cache markers/dependencies, acquires a file lock when supported, uses an Android-compatible no-lock fallback when the filesystem does not support locking, materializes data and validates output signatures.
+8. **Findings:** The no-lock fallback is necessary for some Android filesystems but requires explicit concurrent-writer behavior; cache publication and invalidation must remain atomic so two processes do not expose partial or mixed generations. Static source review does not prove that race occurs.
+9. **RustChunk relevance:** A bounded cache can improve resource loading and startup, but the exact cache schema and data-version keys must be rebuilt for 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Resource-cache, Android-filesystem-locking, Atomic-publication; **Reason:** The cache pattern is useful if its Android fallback and atomicity are proven for RustChunk.
+11. **Target-version implications:** Check target-version cache identity, atomic staging/rename, inter-process races on no-lock filesystems, corruption recovery and memory/disk quotas.
+12. **Follow-up checks:** Use unique staging directories or an atomic generation marker; test two concurrent writers/readers, interrupted writes, stale dependencies and corrupt output.
+13. **RustChunk implementation mapping:** Candidate project-owned PackCache with Android-safe publication and explicit quotas.
+14. **Evidence required before adoption:** Concurrency stress tests, process-kill recovery, corrupt marker/output, dependency change, disk exhaustion and Android filesystem matrix.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0764 — `crates/horizon-client-render/src/packs/import.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a0515580633e1dff7082bc2ca4369b915b3b9cda`
+3. **Size:** 6,550 bytes
+4. **Coverage:** 1–182 EOF (182 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Imports resource-pack archives into the managed pack directory while validating candidate paths and avoiding unsafe filesystem targets.
+6. **Dependencies / cross-references:** ResourcePackStack, archive file path, directory creation/copy, symlink/path checks and pack list refresh.
+7. **Implementation / logic:** Copies an accepted pack to the managed directory after checking source and destination conditions; uses safe path handling and rejects some unsafe archive/source cases.
+8. **Findings:** The current import path assumes filesystem paths and desktop-style access. Android requires document/content URIs, persistable permissions, app-managed copies, cancellation and clear quota/error behavior.
+9. **RustChunk relevance:** Pack import is useful later, but not a first-startup requirement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Pack-import, Android-SAF, Archive-validation; **Reason:** The validation/copy sequence can inform a mobile importer, but the I/O boundary must be rewritten.
+11. **Target-version implications:** Android Storage Access Framework/content-provider semantics differ from ordinary path-based import.
+12. **Follow-up checks:** Implement Android document picker/share-intent import, safe copy to app-private storage, archive preflight, size/quota limits and atomic finalization.
+13. **RustChunk implementation mapping:** Candidate Android ResourcePackImporter; not a direct code port.
+14. **Evidence required before adoption:** SAF provider tests, URI permission expiry, symlink/path traversal, archive bombs, disk-full, cancellation and failed-import recovery.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0765 — `crates/horizon-client-render/src/paged_maps.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `567619fdcc1107a43167aba53966dc925ab1d497`
+3. **Size:** 9,420 bytes
+4. **Coverage:** 1–237 EOF (237 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Manages GPU paging and texture lookup for custom/PBR resource-pack maps beyond the basic texture atlas.
+6. **Dependencies / cross-references:** GPU buffers/textures, map pages, shader binding tables, pack map metadata and render pipeline capability.
+7. **Implementation / logic:** Builds paged map data and GPU lookup structures for optional material/texture extensions.
+8. **Findings:** This subsystem serves extended pack rendering rather than the vanilla base texture/atlas path; its extra GPU resources and binding contract add memory and shader complexity.
+9. **RustChunk relevance:** Not required for the first Vanilla 1.20.1 renderer.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** PBR, Custom-map, GPU-allocation, Optional-future; **Reason:** The feature is an optional extension and adds complexity without enabling the vanilla first playable client.
+11. **Target-version implications:** Custom PBR map schema and shader stages are not assumed to be vanilla 1.20.1 behavior.
+12. **Follow-up checks:** Keep outside the base renderer; if later enabled, define a per-device memory budget, page/table bounds and fallback when GPU limits are insufficient.
+13. **RustChunk implementation mapping:** Optional future PBR/custom-map subsystem only.
+14. **Evidence required before adoption:** GPU limit tests, page-count/byte overflow, memory budget, fallback and render parity on low-memory Android devices.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0766 — `crates/horizon-client-render/src/par.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5c7d280c5faf5d5c487d1cff200205e5f9458f6a`
+3. **Size:** 1,841 bytes
+4. **Coverage:** 1–52 EOF (52 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Provides a small scoped parallel-map helper for running independent per-item work across a bounded worker set and collecting results.
+6. **Dependencies / cross-references:** Rust scoped threads, iterator/slice inputs and task closure/result handling.
+7. **Implementation / logic:** Partitions work among worker threads and collects results for the caller while keeping borrowed inputs scoped to the operation.
+8. **Findings:** Parallelism policy can oversubscribe small Android devices if worker count follows host CPU count without a cap; result ordering and panic propagation need to be explicit at each call site.
+9. **RustChunk relevance:** The general helper can support CPU-heavy asset preparation, meshing or decoding, but it is not inherently needed for first boot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Parallel-work-utility, Android-scheduling, Concurrency; **Reason:** The scoped worker pattern is reusable only after a bounded mobile concurrency policy is defined.
+11. **Target-version implications:** Android big.LITTLE scheduling and a 6 GB device require a measured worker/memory policy; do not assume desktop CPU parallelism is optimal.
+12. **Follow-up checks:** Define bounded worker count, cancellation, panic/error propagation, stable result order and backpressure before reuse.
+13. **RustChunk implementation mapping:** Candidate small parallel_map utility with Android-aware concurrency policy.
+14. **Evidence required before adoption:** Deterministic ordering tests, panic/error tests, cancellation, small-job overhead and Galaxy A22 CPU/memory profiling.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0767 — `crates/horizon-client-render/src/particles.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `dbded910c14205b6b7b523e138b964364f82f015`
+3. **Size:** 248,619 bytes
+4. **Coverage:** 1–6248 EOF (6248 logical lines; consecutive ranges <=400 lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Implements the client particle engine, particle state/lifecycle, spawning/ticking, sprite selection, collision integration, rendering and many built-in particle behaviors, plus explosion and mod/Polytone integration.
+6. **Dependencies / cross-references:** ParticleType registry, RandomSource/LegacyRandom, World/BlockFacts/Fluid, collision registry, resource-pack particle JSON/sprites, renderer vertices, mod providers, groups and Polytone models.
+7. **Implementation / logic:** Constructs particles from typed options/providers, applies per-type lifetime/size/light/behavior, ticks and culls by distance/limits, resolves sprite frames, handles collision and emits render vertices; tracks explosion debris under a per-tick cap.
+8. **Findings:** The enum/behavior roster contains particle types and compatibility paths from later Minecraft/Starling versions (the source explicitly documents TrailParticle behavior from 1.21.3 and later additions). It bundles vanilla, mod, Polytone and custom behavior into a large engine, so copying it would import unsupported types and extension dependencies into a 1.20.1 client.
+9. **RustChunk relevance:** Particles are visible core gameplay behavior, so the lifecycle/render pattern is useful, but the implementation must be rebuilt against the exact 1.20.1 particle registry, packet options, random sequence and provider semantics.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Core-particles, Version-specific, Registry/protocol-parity, Render-pipeline; **Reason:** Particles are core behavior, but the 26.3/later-version roster and combined extension engine cannot be adopted directly.
+11. **Target-version implications:** Reconstruct only 1.20.1 built-in particle types, spawn packet/option codecs, lifetime/motion/random rules, sprites and render layers; keep mod/Polytone providers out of the base path.
+12. **Follow-up checks:** Build a source-to-source matrix of all 1.20.1 particle classes/options; verify RNG call order, counts, culling, collision, age/expiry, UV frames, light and network packet parity.
+13. **RustChunk implementation mapping:** Rewrite as a smaller RustChunk ParticleEngine using 1.20.1 source contracts; isolate extension particles behind a separate future API.
+14. **Evidence required before adoption:** Per-type JVM/reference fixtures, deterministic random-sequence tests, packet round trips, collision scenes, limits/culling, render captures and Android performance/memory profiling.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0768 — `crates/horizon-client-render/src/particles/collide.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `356bd105f13df13fb91c2e34308c6c4d49b5c3d2`
+3. **Size:** 921 bytes
+4. **Coverage:** 1–25 EOF (25 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Applies block collision resolution to a particle's movement using shared scene-collision machinery.
+6. **Dependencies / cross-references:** Particle AABB, SceneCollisions, world, cached block-collision registry and axis-aligned movement.
+7. **Implementation / logic:** Skips the resolver when swept bounds contain no collidable cells; otherwise resolves movement and returns the input delta on resolver error.
+8. **Findings:** The shared collision abstraction is a useful reuse point, but particle box/movement conventions and block collision data must match 1.20.1. Returning the original delta on errors is a fail-open fallback that should be consciously retained or changed.
+9. **RustChunk relevance:** Particle collision is relevant to visible effects, but exact shapes and movement rules require target-version parity.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Particle-collision, Collision-shape-parity, Error-fallback; **Reason:** The shared collision path is useful only after its shapes and failure behavior are checked against 1.20.1.
+11. **Target-version implications:** Use the 1.20.1 block shapes, fluid behavior and particle-specific collision semantics.
+12. **Follow-up checks:** Test thin/partial shapes, fluids, unloaded chunks, resolver errors, swept bounds and axis ordering.
+13. **RustChunk implementation mapping:** Candidate particle collision adapter over RustChunk's 1.20.1 SceneCollisions.
+14. **Evidence required before adoption:** Golden movement fixtures against 1.20.1, edge cases for partial blocks/fluids and error/fallback behavior.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0769 — `crates/horizon-client-render/src/particles/explosions.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `00d0b7844dc6afd3c9762baa55ee50064c0bebde`
+3. **Size:** 7,540 bytes
+4. **Coverage:** 1–202 EOF (202 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Models weighted explosion block-particle choices and produces center/debris particles during client explosion handling.
+6. **Dependencies / cross-references:** ParticleEngine/ParticleOptions, random source, explosion radius/block count, block-air lookup and default Poof/Smoke entries.
+7. **Implementation / logic:** Tracks explosions for the next client tick, distributes up to 512 debris particles across queued explosions, samples positions in a radius and selects particle options by weight.
+8. **Findings:** Weighted random and the 512-particle cap are version-specific behavior; the module tests large weight totals against integer bounds, but exact cap/distribution and random call order must be compared with 1.20.1.
+9. **RustChunk relevance:** Explosion particles are visible gameplay behavior and the tracking/deferred-emission pattern may be reusable.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Explosion-particles, Version-specific, Weighted-random; **Reason:** The tracker design is useful but exact selection and cap behavior require 1.20.1 parity.
+11. **Target-version implications:** Rebuild from the 1.20.1 client explosion tracker and exact random/weight selection semantics.
+12. **Follow-up checks:** Test one/multiple explosions, no-block and no-air cases, total weight overflow, cap boundary, seeded RNG order and radius distribution.
+13. **RustChunk implementation mapping:** Candidate ClientExplosionParticleTracker implemented against 1.20.1.
+14. **Evidence required before adoption:** Deterministic seeded reference tests, weighted-selection boundaries, cap behavior and explosion scene captures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0770 — `crates/horizon-client-render/src/particles/groups.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c19b83915fcf1ed371078c44e9972a00368a6540`
+3. **Size:** 11,780 bytes
+4. **Coverage:** 1–313 EOF (313 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Registers optional native-mod particle groups and their per-group limits/visibility settings.
+6. **Dependencies / cross-references:** Mod API particle group declarations, ParticleEngine group storage, particle counts and resource reload.
+7. **Implementation / logic:** Resolves group registrations into the engine and associates mod particle sets/instances with group-level caps and rendering visibility.
+8. **Findings:** The behavior is driven by native mod registration and grouping semantics, not the Vanilla 1.20.1 built-in particle status/setting model.
+9. **RustChunk relevance:** Not required for Vanilla first playability.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Mod-API, Particle-groups, Optional-future; **Reason:** This file only supports mod-defined particle groups beyond the Vanilla baseline.
+11. **Target-version implications:** The registry and group ownership APIs are Starling mod extensions, not target's vanilla particle type contract.
+12. **Follow-up checks:** Keep mod-defined groups isolated if a future mod loader is approved; define ownership, group limits and reload/unregister lifecycle.
+13. **RustChunk implementation mapping:** Optional mod-particle-group API, not the base particle engine.
+14. **Evidence required before adoption:** Duplicate registrations, group caps, removal/reload, visibility toggles and malicious limit tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0771 — `crates/horizon-client-render/src/particles/mod_behaviour.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8e58fe02236dc1ad478a10a9bd163c311353d7af`
+3. **Size:** 4,952 bytes
+4. **Coverage:** 1–120 EOF (120 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Parses native mod particle behavior JSON, including velocity/jitter, animation mode, gravity, friction, lifetime, size and alpha ranges.
+6. **Dependencies / cross-references:** Serde JSON, particle sprite sets, engine Particle state and mod resource-pack particles/<name>.json.
+7. **Implementation / logic:** Rejects unknown fields and enforces finite/bounded numeric values before applying declared motion, sprite animation, lifetime and color/size curves.
+8. **Findings:** The strict bounds are valuable defense-in-depth, but this is a native mod behavior schema and its loader lifecycle is optional; the schema cannot be treated as vanilla 1.20.1 particle data.
+9. **RustChunk relevance:** No requirement for the initial Vanilla client; base particle providers should come from 1.20.1 built-in definitions.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Mod-API, Particle-behaviour-JSON, Optional-future; **Reason:** This is an optional extension schema, not Vanilla particle behavior.
+11. **Target-version implications:** Do not enable native mod particle JSON without an explicit loader/product decision and target-version schema.
+12. **Follow-up checks:** If added later, cap definition count/bytes, define reload/removal, unknown keys, ownership and per-particle allocation quotas.
+13. **RustChunk implementation mapping:** Optional future mod particle JSON adapter.
+14. **Evidence required before adoption:** Malformed JSON, unknown field, NaN/infinity, range limits, large sets, resource reload and ownership tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0772 — `crates/horizon-client-render/src/particles/native.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8f66b3aaa01068842cf18b15a1b70b52423ce96f`
+3. **Size:** 18,280 bytes
+4. **Coverage:** 1–492 EOF (492 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Provides native mod particle controllers/providers and registration, letting mod code update a particle's position, velocity, color, size, lifetime, frame and spawn requests.
+6. **Dependencies / cross-references:** ParticleController/ParticleProvider traits, mod API registration, particle engine state, world/level view and sprite sets.
+7. **Implementation / logic:** Registers providers once, calls the provider on tick, validates positions/velocity against world bounds and rejects non-finite size/color before applying updates and spawn requests.
+8. **Findings:** The provider callback is external mod code; there is no explicit panic containment visible at this adapter boundary. A panic policy must be defined before exposing callbacks in a new engine. OnceLock registration is permanent for the process.
+9. **RustChunk relevance:** Not required for a Vanilla-only first client; could inform a future sandboxed extension API.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Mod-API, Native-provider, Callback-safety, Optional-future; **Reason:** External native particle callbacks are outside the approved Vanilla scope.
+11. **Target-version implications:** This is Starling's native mod callback contract and is not part of Minecraft 1.20.1 vanilla particles.
+12. **Follow-up checks:** If future mod support is authorized, define panic isolation, time/budget limits, callback ownership, registration reset/unload and allocation limits for spawned particles.
+13. **RustChunk implementation mapping:** Optional future extension-provider interface isolated from base particle tick/draw.
+14. **Evidence required before adoption:** Panic tests, callback time budget, malicious spawn count, invalid numeric output, registration/reload lifecycle and thread-safety tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0773 — `crates/horizon-client-render/src/particles/options.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c05c469cde6e3ea1735358120623ba00621382ba`
+3. **Size:** 6,820 bytes
+4. **Coverage:** 1–170 EOF (170 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Defines typed particle spawn options for built-in, mod and resource-pack particles, including block tint, dust colors, item layers, geyser, vibration, trail, source and Polytone seed data.
+6. **Dependencies / cross-references:** ParticleType registry, protocol option classes, item stack resolution, block sprites/tint, mod API PositionSource and Polytone seed.
+7. **Implementation / logic:** Provides constructors for common option families and stores local/provider metadata separately within one options structure.
+8. **Findings:** The structure explicitly includes compatibility behavior for pre-1.20.5 entity effects and pre-1.21.4 trail lifetimes, plus later-version Geyser/Trail/Vibration and Polytone fields. This is evidence it is not an exact 1.20.1 protocol model.
+9. **RustChunk relevance:** Particle spawn option codecs are required for client/server compatibility, but this later-version combined struct must be rewritten.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Particle-protocol, Version-specific, Server-compatibility, Wire/local-separation; **Reason:** Protocol-facing option model must match 1.20.1 exactly; later-version compatibility fields should not leak into wire schema.
+11. **Target-version implications:** Derive exact 1.20.1 particle option classes and packet codecs; separate wire data from client-local extension metadata.
+12. **Follow-up checks:** Compare every 1.20.1 particle option codec, registry ID, defaults, random/constructor semantics and older server behavior; reject unknown/local-only fields from wire data.
+13. **RustChunk implementation mapping:** Rewrite as ParticleSpawnOptions matching 1.20.1 protocol exactly; keep optional local metadata in another type.
+14. **Evidence required before adoption:** Protocol round-trip fixtures, per-type decode/encode parity, malformed payload tests and client/server compatibility tests for 1.20.1.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0774 — `crates/horizon-client-render/src/particles/polytone.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2f4db6c01252aefd11c4f331cfdc89e39b7a3575`
+3. **Size:** 109,889 bytes
+4. **Coverage:** 1–2783 EOF (2783 logical lines; consecutive ranges <=400 lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Implements Polytone custom particle resource-pack definitions and modifiers, including custom types, conditions, visual parameters, item/block filters and model behavior.
+6. **Dependencies / cross-references:** Polytone JSON schemas, resource pack overlays, particle registry/engine, biome/block/item data, modifier/seed tables and optional GPU models.
+7. **Implementation / logic:** Loads custom particle definitions and modifiers, resolves conditions and targets, creates per-type state/seed data and applies visual/lifetime/size/alpha/behavior changes to matching particles.
+8. **Findings:** This module is a large third-party format extension with global registries/caches and additional data schemas; it significantly expands parser surface, memory use and reload lifecycle beyond Vanilla. None of its test modules were executed.
+9. **RustChunk relevance:** Not required for the Vanilla 1.20.1 first playable client.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, Custom-particle-JSON, Resource-pack-extension, Version-specific; **Reason:** The subsystem implements an optional third-party resource-pack format.
+11. **Target-version implications:** Polytone schema and later particle types are not a 1.20.1 vanilla contract.
+12. **Follow-up checks:** Keep out of the baseline; if later enabled, audit definition count/bytes, cache invalidation, identifier/condition grammar, memory bounds and reload/unload semantics.
+13. **RustChunk implementation mapping:** Optional future Polytone particle adapter behind a strict feature boundary.
+14. **Evidence required before adoption:** Malformed/oversized JSON, condition complexity, cache/reload, item/block filter parity, memory caps and GPU fallback tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0775 — `crates/horizon-client-render/src/particles/polytone_gpu.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f597af7b135c8c1067aeb2377c6d79c487020c45`
+3. **Size:** 16,087 bytes
+4. **Coverage:** 1–439 EOF (439 logical lines); exact source blob SHA and size matched to the frozen manifest and pinned source tree.
+5. **Purpose:** Builds GPU render data for Polytone custom model particles, including billboard orientation modes and custom geometry/texturing.
+6. **Dependencies / cross-references:** Polytone particle model data, WGSL/GPU buffers, renderer texture atlas and particle orientation transforms.
+7. **Implementation / logic:** Converts optional particle model definitions into GPU-facing geometry and computes camera/velocity-based orientation for the model particle path.
+8. **Findings:** This is an extension-only render path; it adds GPU bindings, model geometry and shader requirements not needed by vanilla particles.
+9. **RustChunk relevance:** No requirement for first-playable Vanilla rendering.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Polytone, GPU-particles, Version-specific, Optional-future; **Reason:** The custom GPU model particle route is an optional extension.
+11. **Target-version implications:** The model-particle format and shader ABI are Polytone/Starling-specific.
+12. **Follow-up checks:** Keep it separate from baseline quad particles; if later adopted, validate geometry bounds, orientation degeneracies, GPU limits and graceful fallback.
+13. **RustChunk implementation mapping:** Optional future GPU custom-particle model adapter.
+14. **Evidence required before adoption:** Shader/layout validation, degenerate orientation tests, bounds/memory limits, device fallback and capture parity.
+15. **Completion state:** COMPLETE_STATIC

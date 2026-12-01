@@ -428,3 +428,10 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - Independent read-back verified 25 new Ledger records, each with exactly 15 ordered fields and matching Master Register ID/path/SHA/byte size/COMPLETE_STATIC status; 25 Index rows also match. No discrepancies.
 - Ledger now has 150 sequential records 0601–0750 in the single `AUDIT_LEDGER_601_800.md`; 0751–0800 remain unreviewed.
 - Checkpoint 2 PASS. Continue immediately with 0751–0775 under the same authorization. No backup before ID 1000; main unchanged.
+## Exceptional authorization 0701–0800 — checkpoint 3 source review 0751–0775 (2026-12-01)
+
+- IDs 0751–0775: all 25 selected sources were fetched at the pinned Starling commit, their SHA values match the frozen Master Register, and full source content was read through EOF. Long files used consecutive non-overlapping chunks <=400 lines: `pack_browser.rs` (639 lines), `pack_screen.rs` (2,852), `packs.rs` (3,200), `packs/cache.rs` (1,302), `particles.rs` (6,248), and `particles/polytone.rs` (2,783).
+- 25 fully populated 15-field records were appended to the existing `AUDIT_LEDGER_601_800.md`; Master Register rows 0751–0775 now `COMPLETE_STATIC`; 25 Index rows added in the same 200-ID window.
+- Findings: resource-pack stack/cache/import architecture is useful but needs 1.20.1 format parity and Android-safe atomic cache/import behavior; online Modrinth, Polytone/OptiFine, pack-format hooks, PBR maps and mod particle groups are optional extensions; core particles require a 1.20.1 registry/protocol/RNG rewrite; particle collision/explosion structures may be adapted after target parity; the combined particle options model explicitly includes post-1.20.1 fields.
+- Source test modules were inspected only and not executed. No tests/build/APK/install/device/gameplay were run.
+- Checkpoint 3 content commit pending independent read-back QA. Next checkpoint 0776–0800 may begin only after PASS. No backup before the 1000-ID milestone; main unchanged.
