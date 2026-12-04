@@ -505,7 +505,7 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 
 ## Exceptional authorization 0801–0900 — COMPLETE (2026-12-02)
 
-- The user authorized exactly 100 additional sources, IDs 0801–0900. All four 25-file checkpoints are now content-complete and awaiting/under final independent read-back verification.
+- The user authorized exactly 100 additional sources, IDs 0801–0900. All four 25-file checkpoints are content-complete and independently read-back QA-verified PASS (see the final QA entry in `AUDIT_QA_LOG.md`). The authorization is closed; no source-review grant is currently active.
 - Master Register statuses 0801–0900 are COMPLETE_STATIC; the single cumulative Ledger `AUDIT_LEDGER_801_1000.md` contains 100 detailed 15-field records for this authorized half of its 200-ID window.
 - IDs 0901–1000 remain unselected/unreviewed and unauthorized. Do not fetch or inspect their source contents without a separate explicit user grant.
 - No backup at 900. The next permitted backup point is only after ID 1000 has also been separately authorized, fully reviewed and independently QA-verified.
