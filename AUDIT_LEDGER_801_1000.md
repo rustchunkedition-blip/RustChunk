@@ -2223,7 +2223,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 11. **Target-version implications:** Keep NeoForge assertions outside strict 1.20.1 target.
 12. **Follow-up checks:** Optional future mod-extension test scenarios only.
 13. **RustChunk implementation mapping:** Separate authorization and isolated RustChunk fixtures; do not claim upstream tests passed.
-14. **Evidence required before adoption:** undefined
+14. **Evidence required before adoption:** No adoption is proposed for this test-only, NeoForge-specific source. If its scenarios are later reused as independent regression cases, first derive Vanilla 1.20.1 expectations, remove NeoForge-only fixtures, verify fixture isolation, and execute the corresponding RustChunk tests; reading this upstream test file is not execution evidence.
 15. **Completion state:** COMPLETE_STATIC
 
 ## 0924 — `crates/horizon-world/src/level/bonemeal.rs`
