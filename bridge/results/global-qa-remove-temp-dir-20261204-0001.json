@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-remove-temp-dir-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:05:44.002217+00:00",
+  "finished_at": "2026-12-04T20:05:44.002830+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "audit_tmp/test_cleanup_tmp.py",
+    "bytes": 331,
+    "sha256": "8a28578fbd6d5a3ff15bdb9ca47a2f514920572d29712a5fbc33fff321f34508",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
