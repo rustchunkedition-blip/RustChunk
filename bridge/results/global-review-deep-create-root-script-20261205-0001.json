@@ -1,0 +1,14 @@
+{
+  "id": "global-review-deep-create-root-script-20261205-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:49:23.378961+00:00",
+  "finished_at": "2026-12-04T20:49:23.379513+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "test_global_review.py",
+    "bytes": 3896,
+    "sha256": "8bdece9f491dc69d3311e0fc1c668db5705fcedd2324bb024b0d4e50714ac77e",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
