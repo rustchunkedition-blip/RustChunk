@@ -85,7 +85,7 @@ Examples:
 {"id":"job-0002","action":"git_status","args":{}}
 {"id":"job-0003","action":"list_files","args":{"path":"."}}
 {"id":"job-0004","action":"read_file","args":{"path":"AUDIT_PROTOCOL.md"}}
-{"id":"job-0005","action":"python_tests","args":{"start_dir":"bridge"}}
+{"id":"job-0005","action":"python_tests","args":{"start_dir":"."}}
 {"id":"job-0006","action":"gradle","args":{"tasks":["tasks"]}}
 ```
 
