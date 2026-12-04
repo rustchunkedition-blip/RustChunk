@@ -35,7 +35,7 @@ First playable boundary and stability criteria; Android minimum API/ABIs; Java/r
 | Exceptional | 100 | 4 × 25 |
 | Global | 200 | 8 × 25 |
 
-At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current verified progress: IDs 0001–0850 are 850/850 COMPLETE_STATIC; all 34 completed checkpoints have passed read-back QA. Exceptional authorization 0801–0900 is 50/100 reviewed; checkpoints 0801–0825 and 0826–0850 passed. A checkpoint is not a new-authorization boundary. A 50-file boundary inside an active 100/200 grant is internal reporting only. Stop only at the full granted boundary, or for an actual blocker, failed QA, material decision, or explicit user stop.
+At every 25-file checkpoint, complete records and relevant documents, commit to the audit branch, read back changed files, and pass SHA/size/content/schema/Index-Ledger/EOF checks before continuing. Current verified progress before the new grant: IDs 0001–0900 are 900/900 COMPLETE_STATIC; all 36 completed checkpoints have passed read-back QA. The active Ordinary authorization 0901–0950 has two checkpoints, 0901–0925 and 0926–0950. A checkpoint is not a new-authorization boundary. Complete both checkpoints before closing this 50-file grant; do not inspect IDs 0951–1000.
 
 Each source file receives one review record. **Exactly one Ledger file covers each 200-ID window, not each 100-file grant.** The canonical windows are `AUDIT_LEDGER_1_200.md` (0001–0200), `AUDIT_LEDGER_201_400.md` (0201–0400), `AUDIT_LEDGER_401_600.md` (0401–0600), `AUDIT_LEDGER_601_800.md` (0601–0800), and `AUDIT_LEDGER_801_1000.md` (0801–1000). The current 0801–0900 grant fills only the first half of the 0801–1000 window; IDs 0901–1000 require a separate explicit grant. Each 25-file checkpoint commits an updated cumulative version of that same file. The filename states the full 200-ID window, not the number of records present. Maximum capacity remains 200 records.
 
@@ -50,31 +50,30 @@ Each source file receives one review record. **Exactly one Ledger file covers ea
 ## Lessons retained
 Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; validate all 15 Ledger fields and values; keep QA append-only; verify Index/Ledger alignment; separate decisions from qualifiers; don't claim video review without playback; verify actual ranges; distinguish static inspection from executed tests; commit and read back each checkpoint.
 
-## Current stage — verified 2026-12-02
+## Current stage — verified 2026-12-04
 
-**IDs 0001–0900: 900/900 COMPLETE_STATIC; all 36 completed checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900 is closed at 100/100, all four checkpoints PASS. No source-review grant is active; IDs 0901–1000 require a new explicit grant.**
+**Prior completed work:** IDs 0001–0900 are 900/900 `COMPLETE_STATIC`; all 36 prior checkpoint read-back QA gates PASS. Exceptional authorization 0801–0900 is closed at 100/100.
+
+**Active grant:** Ordinary 50, IDs 0901–0950, explicitly authorized 2026-12-04. At scope freeze, 0/50 source files have been reviewed; next checkpoint is 0901–0925, followed by 0926–0950. Do not fetch or inspect IDs 0951–1000.
 
 - Repository: `rustchunkedition-blip/RustChunk`; working branch: `audit/initial-review`.
-- Current checkpoint content commit: `e57d9d5826c033d6a0fef3a8a8d83e5fe5fe754f`; independent read-back is complete.
-- `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Pre-freeze audit HEAD: `f8b2e22e289475668e4db7da10a24ecbc804fe07`; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 - Starling source pin: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`; 12,916 entries, complete and untruncated.
-- Master Register: 900 contiguous unique selected IDs; all 900 COMPLETE_STATIC; the 0801–0900 authorization is complete.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0900 are complete in the first half; IDs 0901–1000 remain blank/unauthorized pending a separate explicit grant.
-- Selection: first 100 unselected `.rs` blobs, case-sensitive ordinal path order under `crates/horizon-world/src/**`, after excluding IDs 0001–0800.
-- Checkpoints: 0801–0825, 0826–0850, 0851–0875 and 0876–0900.
-- Backup policy: only after a 1,000-ID milestone has been fully reviewed, reconciled and independently QA-verified. No backup is due at 800 or 900; no backup ref currently exists.
+- Master Register: 950 contiguous unique selected IDs; 900 `COMPLETE_STATIC`, 50 `UNREVIEWED` for active grant 0901–0950. Selection group `01-world-core`, first 50 remaining `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**` after excluding 0001–0900.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; 100 completed records 0801–0900; 50 newly authorized records remain to be added after source review and checkpoint QA.
+- Backup policy: create one milestone backup only after the entire 1,000-ID window is completed, reconciled and independently QA-verified. No backup at 900 or 950.
 - Formal branch protections and rulesets remain absent by user choice; do not create or change them.
-- Static review only; no Cargo tests, build, APK, install, device launch or gameplay result is claimed.
+- Static review only; no build, APK, installation, device launch or gameplay is implied by this grant.
 
 ## Resume rules
 1. Re-read this document and `AUDIT_PROTOCOL.md`.
 2. Re-fetch audit branch HEAD and confirm `main` is unchanged.
 3. Re-verify Starling source pin and tree.
 4. Check `AUDIT_QA_LOG.md` for the last event.
-5. Current active authorization is IDs 0801–0900; next checkpoint is 0876–0900. Complete all 25 remaining sources without stopping at an intermediate status boundary. IDs 0901–1000 require a new explicit user grant.
+5. Current active authorization is Ordinary 50, IDs 0901–0950; next checkpoint is 0901–0925. Complete all 50 sources through checkpoints 0901–0925 and 0926–0950. Do not inspect IDs 0951–1000 without a separate explicit grant.
 ## User operating rules — durable
 
-- An explicit grant of N files means complete all N. Current active grant: Exceptional 100, IDs 0801–0900. Checkpoints 0801–0825, 0826–0850 and 0851–0875 are PASS; complete the final checkpoint 0876–0900 before closing this grant. Do not infer IDs 0901–1000.
+- An explicit grant of N files means complete all N. Current active grant: Ordinary 50, IDs 0901–0950. Complete both checkpoints 0901–0925 and 0926–0950, then close the grant. Do not infer IDs 0951–1000.
 - Each 25-file checkpoint is a mandatory Git commit/read-back/QA boundary, not a permission boundary or stop signal. Following PASS, proceed automatically to the next 25 files without asking the user again.
 - If QA fails, repair that same checkpoint, log the correction, re-read and pass QA, then continue the same authorization. Do not skip ahead or claim PASS before verification.
 - End only when the exact authorized count is complete, the user explicitly stops, or an unresolved blocker genuinely prevents safe/accurate work. A routine checkpoint is not a blocker.

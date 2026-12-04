@@ -21,16 +21,15 @@ The initial scope and source pin were approved before ID 0001. Each 200-ID windo
 
 Revalidate the pin before source review. A change of source repository, commit, or tree requires a new QA event and explicit scope review.
 
-## Current audit status — 2026-12-01
+## Current audit status — 2026-12-04
 
 - IDs 0001–0900: 900/900 `COMPLETE_STATIC`; all 36 completed checkpoint read-back QA gates passed.
-- Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 source files reviewed and all four checkpoints PASS. No active grant remains.
-- Frozen selection group: `01-world-core`; first 100 unselected `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, excluding every path in IDs 0001–0800.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; only 0801–0900 are authorized. IDs 0901–1000 require a separate explicit grant.
-- Backup: no backup ref currently exists. Create one only after a fully reviewed, reconciled and independently verified 1,000-ID milestone (1000, 2000, 3000, ...); none at 800 or 900.
+- Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 source files reviewed and all four checkpoints PASS.
+- Active Ordinary 50-file authorization: IDs 0901–0950; 0/50 source files reviewed at scope freeze. The two checkpoints are 0901–0925 and 0926–0950.
+- Master Register: 950 contiguous unique selected IDs; 900 `COMPLETE_STATIC` and 50 `UNREVIEWED`. Selected paths/SHA/byte sizes are frozen in the canonical manifest; source review is not complete until the matching Ledger records and QA are verified.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0900 are complete and the authorized 0901–0950 range is pending review. IDs 0951–1000 remain unauthorized.
+- Backup: no 1,000-ID milestone backup is due yet. Create one only after IDs 0901–1000 are separately authorized, fully reviewed, reconciled and independently QA-verified; no backup at 950.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
-
-
 
 ## New review-record format
 
@@ -51,7 +50,7 @@ Rules:
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–0900. No per-grant Markdown Register or TSV files are active.
 
-Current verified state: IDs 0001–0900 are 900 contiguous unique source paths, all `COMPLETE_STATIC`; all 36 checkpoint gates across eight grants passed read-back QA. The Exceptional 100-file authorization 0801–0900 is complete in `AUDIT_LEDGER_801_1000.md`; the remaining IDs 0901–1000 in this 200-ID window are not authorized and require a new explicit grant. Every completed Ledger record has exactly 15 populated, ordered fields.
+Current verified state: IDs 0001–0950 are 950 contiguous unique selected source paths; 900 are `COMPLETE_STATIC` and 50 (0901–0950) are authorized but `UNREVIEWED`. All 36 prior checkpoint gates passed read-back QA. The active Ordinary 50-file grant is recorded in `STARLING_REVIEW_MASTER_REGISTER.md`; its 25-file checkpoints are 0901–0925 and 0926–0950. IDs 0951–1000 remain unauthorized. Every completed Ledger record has exactly 15 populated, ordered fields.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 

@@ -1225,3 +1225,14 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Branch guards:** before this QA entry, audit HEAD was `d36b32693c66a9d67eee77c851affb29f44bab5e`; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No branch matching `backup` exists; no backup was created.
 - **Authorization boundary:** 0801–0900 remains closed. IDs 0901–1000 remain unauthorized; do not fetch or inspect their source contents before a separate explicit user grant. Backup remains deferred until the separately authorized and QA-verified 1000-ID milestone.
 - **Scope limitation:** static audit/documentation only. No build, test execution, APK, installation, Android device run or gameplay was performed.
+
+## 2026-12-04 — Ordinary authorization 0901–0950 scope freeze
+
+- **Authorization:** The user explicitly granted an Ordinary 50-file source review, IDs 0901–0950. This is the next 50 IDs in the existing 200-ID Ledger window 0801–1000. The separate next 50 IDs 0951–1000 remain unauthorized.
+- **Selection:** Group `01-world-core`; first 50 unselected `.rs` blobs in case-sensitive ordinal path order under `crates/horizon-world/src/**`, after subtracting all 900 prior source paths 0001–0900. The pinned tree metadata contained 281 remaining candidates at freeze; 50 selected, 231 remain unselected. All 50 paths are unique.
+- **Frozen source identity:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`; recursive tree `6acb102d50d80693b093ea955441659e2e438a09`. Each selected path, blob SHA and byte size was copied from `STARLING_TREE_MANIFEST.tsv` and frozen in `STARLING_REVIEW_MASTER_REGISTER.md`.
+- **Metadata integrity:** 50 sequential IDs 0901–0950, no duplicate paths, exact pinned path/SHA/byte-size triples. Selection was metadata-only; no source contents were fetched or inspected during scope freeze.
+- **Checkpoints:** 0901–0925 and 0926–0950. At this freeze: 0/50 review records complete; 0/2 checkpoints PASS. Use the existing cumulative Ledger `AUDIT_LEDGER_801_1000.md`.
+- **Branch guards:** audit branch pre-freeze HEAD `f8b2e22e289475668e4db7da10a24ecbc804fe07`; expected `main` SHA remains `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. The selection-freeze commit is limited to audit administration records; no Starling source, project implementation or main-branch file is modified.
+- **Backup:** not permitted at 950. Create the milestone backup only after the 1,000-ID audit is complete and independently QA-verified.
+- **Scope:** static source review only; no tests/build/APK/install/device/gameplay claim.

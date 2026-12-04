@@ -1,4 +1,4 @@
-<!-- 200-ID audit window 0801–1000; current Exceptional 100-file grant authorizes 0801–0900 only. IDs 0901–1000 require a separate explicit grant. -->
+<!-- 200-ID audit window 0801–1000; completed 0801–0900 Exceptional grant plus active Ordinary 50-file grant 0901–0950. IDs 0951–1000 remain unauthorized. -->
 
 # RustChunk — Starling Source Audit Ledger (0801–1000)
 
@@ -6,9 +6,9 @@ Source repository/ref: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee0
 Pinned recursive tree: `6acb102d50d80693b093ea955441659e2e438a09`  
 RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-review`
 
-This is the single cumulative Ledger for the full 200-ID window 0801–1000. The current user authorization covers only IDs 0801–0900 (the first 100-ID half). IDs 0901–1000 are not authorized and must not be fetched or inspected until a separate explicit grant is issued.
+This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0900 are complete. The user has now explicitly authorized an Ordinary 50-file tranche for IDs 0901–0950; IDs 0951–1000 remain unauthorized and must not be fetched or inspected until a separate explicit grant is issued.
 
-At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 now have exactly 100 complete source-review records below; every record is `COMPLETE_STATIC`, with all four checkpoints (0801–0825, 0826–0850, 0851–0875 and 0876–0900) independently read back and QA-verified PASS. The 0801–0900 authorization is closed and no source-review grant is currently active. IDs 0901–1000 remain unselected, unreviewed and unauthorized; do not fetch or inspect their source contents or add further records until a separate explicit user grant. The 100 completed records were validated for the pinned path, SHA, byte size, full EOF coverage and all 15 populated fields.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 have exactly 100 complete source-review records below; every record is `COMPLETE_STATIC`, with all four checkpoints (0801–0825, 0826–0850, 0851–0875 and 0876–0900) independently read back and QA-verified PASS. The user has separately authorized an Ordinary 50-file tranche for IDs 0901–0950. Those 50 rows are frozen in the Master Register but have not yet been reviewed; only after full EOF inspection and two checkpoint read-back QA passes may they be marked `COMPLETE_STATIC`. IDs 0951–1000 remain unauthorized. The completed 100 records for 0801–0900 were validated for pinned path, SHA, byte size, EOF coverage and all 15 populated fields.
 
 The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records.
 
