@@ -6,9 +6,9 @@ Source repository/ref: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee0
 Pinned recursive tree: `6acb102d50d80693b093ea955441659e2e438a09`  
 RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-review`
 
-This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0900 are complete. The active Ordinary 50-file tranche is 0901–0950; checkpoint 0901–0925 is complete and independently QA-verified, while 0926–0950 remains authorized and unreviewed. IDs 0951–1000 remain unauthorized and must not be fetched or inspected until a separate explicit grant is issued.
+This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0950 are complete: 0801–0900 under the prior Exceptional grant and 0901–0950 under the Ordinary 50-file grant, both checkpointed and QA-verified. IDs 0951–1000 remain unauthorized and must not be fetched or inspected until a separate explicit grant is issued.
 
-At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. Under the active Ordinary authorization 0901–0950, IDs 0901–0925 now have 25 `COMPLETE_STATIC` records and checkpoint 1/2 has independently passed read-back QA. IDs 0926–0950 remain authorized but unreviewed; IDs 0951–1000 remain unauthorized. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. IDs 0901–0950 have 50 additional `COMPLETE_STATIC` records and both checkpoints independently passed read-back QA. The cumulative Ledger now contains 150 sequential records 0801–0950. IDs 0951–1000 remain unauthorized. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
 
 The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records.
 
@@ -2260,4 +2260,454 @@ The filename identifies the complete 200-ID window, not the current number of re
 12. **Follow-up checks:** Compare pickup, flowing/source conversion, waterlogging, container placement, replacement/drop order, evaporation, failed writes and sound/event/tick order.
 13. **RustChunk implementation mapping:** Candidate Fluid/Bucket interaction subsystem; retain plan/apply only if a real RustChunk transaction needs it.
 14. **Evidence required before adoption:** Target tests for source/flowing pickup, waterlogging, pour/containers/evaporation, replacement, drops, failure and event ordering; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0926 — `crates/horizon-world/src/level/cake_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ca5b844aafd3591a37dc565b91beaefadc823e16`
+3. **Size:** 2,323 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Provides fixture tests for cake item interaction, eating slices, candle-on-cake placement/removal and item-use fallback behavior.
+6. **Dependencies / cross-references:** Sibling cake interaction handlers in interact.rs, Level TestLevel fixture, item-use pipeline, candle/candle-cake block states and resource-backed registry.
+7. **Implementation / logic:** Tests cake placement/eating and interaction fallthrough: an empty-hand server interaction eats a slice; a candle on an uneaten cake converts it to the matching candle-cake state; other item/block combinations pass or use the expected fallback.
+8. **Findings:** This is regression-test code only. It validates interaction branch selection and state transitions, but the fixture may skip when prepared resources are unavailable. No test was run.
+9. **RustChunk relevance:** Cake and candle interactions are Vanilla 1.20.1 behavior; the scenarios are useful as target regression tests.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** The interaction rules exist in the target, but replace Starling's fixture and compare the precise 1.20.1 interaction result and candle state rules.
+12. **Follow-up checks:** Trace 1.20.1 CakeBlock.use and candle placement/removal; reproduce empty-hand, held-item, already-eaten and state update cases in RustChunk tests.
+13. **RustChunk implementation mapping:** Candidate CakeBlock interaction regression scenarios only; not runtime code.
+14. **Evidence required before adoption:** Executable RustChunk 1.20.1 fixture tests asserting returned interaction result, cake bites, candle-cake mapping and item fallback; no upstream test pass is claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0927 — `crates/horizon-world/src/level/creaking.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `72ece80f60d78f6655178bab316667ffe9ca9201`
+3. **Size:** 3,297 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Implements Creaking Heart block-state updates based on matching pale-oak log connections and the overworld daytime activity window.
+6. **Dependencies / cross-references:** Level access and block-state APIs, pale-oak log/tag lookup, creaking heart properties, world day time and block-entity/client-side hooks.
+7. **Implementation / logic:** Determines whether the heart is rooted by checking aligned matching logs, derives active/dormant state from root status and day time, and dispatches protector/block-entity or client-particle behavior through neighboring systems.
+8. **Findings:** The creaking/pale-oak mechanic postdates Minecraft 1.20.1. The block-state logic is compact but belongs to a later content family; client protector/particles are not implemented by this file alone.
+9. **RustChunk relevance:** No baseline relevance to a vanilla 1.20.1 playable milestone; retain only as a possible later-version reference.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific, Optional-future, Reference; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Exclude Creaking Heart, pale-oak and related 1.21+ content from the 1.20.1 registry and behavior set.
+12. **Follow-up checks:** No first-milestone follow-up. Revisit only if the target version is explicitly advanced and its block/entity dependencies are scoped.
+13. **RustChunk implementation mapping:** No baseline pillar mapping; optional future later-version content only.
+14. **Evidence required before adoption:** A separately approved target-version change and a complete later-version block/entity/resource parity plan before any adoption.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0928 — `crates/horizon-world/src/level/data/cache.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e94d1fbe99c97ceb90da59a45c803ee03a6e2668`
+3. **Size:** 42,756 bytes
+4. **Coverage:** 1–400, 401–800, 801–1175 EOF; three consecutive, non-overlapping chunks of at most 400 logical lines.
+5. **Purpose:** Caches resolved block behavior tables and the block-state registry as disposable, versioned compressed snapshots in a game-owned cache directory.
+6. **Dependencies / cross-references:** Behaviours, BlockRegistry, block facts/behavior/tag/collision resources, fluid tag definitions, VoxelShape serialization, postcard, LZ4, SHA-256, filesystem atomic rename and build fingerprint from build.rs.
+7. **Implementation / logic:** Fingerprints resolver build identity, source resources and registry states; serializes tags/facts/shapes/block/item metadata; validates magic/version/fingerprint/checksum and decoded-size bounds before restore. Snapshots are compressed, written to a unique temporary file, fsynced and renamed. Cache miss/corruption/version mismatch falls back to normal source loading. Registry snapshots have a separate key/file.
+8. **Findings:** The cache is explicitly non-authoritative; source resources remain the truth. Length/mtime stamps memoize content digests, while the fingerprint includes registry state names/properties/default IDs. Restoration checks class, direction, kind, shape, fluid and block/item indexes. Some mod-fluid identity is reconstructed from block names. Test fixtures require 26.3 prepared resources and tests were not run.
+9. **RustChunk relevance:** A cache may shorten startup and reduce repeated parsing on Android, but it is an optimization, not a correctness dependency for the first playable milestone.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, Optional-future, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Regenerate the cached schema solely from the 1.20.1 registry and resources. Do not share cache files between target versions or source builds; retain fallback-to-source behavior.
+12. **Follow-up checks:** Benchmark cold/warm startup and memory on the Galaxy A22; test same-length source rewrites, resource stamp edge cases, corrupted/truncated/oversized payloads, failed rename, wrong build fingerprint, registry reordering and mod-fluid restoration.
+13. **RustChunk implementation mapping:** Optional ResourceLoader/BlockRegistry snapshot cache, behind the canonical 1.20.1 source loader.
+14. **Evidence required before adoption:** 1.20.1 schema parity, corruption/security tests, atomic-write failure tests, build/resource invalidation tests and measured Android benefit; review source license before copying.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0929 — `crates/horizon-world/src/level/falling.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9fa45c6efc9d45e0ad057103ba3bb726c022004e`
+3. **Size:** 5,379 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Implements falling-block landing outcomes, waterlogged placement, concrete-powder solidification and pointed-dripstone fall/impact behavior.
+6. **Dependencies / cross-references:** Level mutation and block-state APIs, replaceability/survival queries, moving piston state, fluids, scheduled ticks, falling entity data and entity damage.
+7. **Implementation / logic:** Landing returns Placed, Broken or Continue. Placement distinguishes moving-piston/replacement cases, survival, waterlogging and liquid contact; concrete powder may convert on landing. Dripstone descent walks connected segments and applies fall-distance damage/landing outcomes.
+8. **Findings:** Placement, drops, water fluid preservation, update flags and entity damage order are observable. Some classes/branches in the 26.3 snapshot are later-version-specific; the target list and exact conditions must be filtered.
+9. **RustChunk relevance:** Falling blocks, anvils, concrete powder and dripstone behavior are core Vanilla world simulation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Rebuild against 1.20.1 FallingBlockEntity and DripstoneBlock rules; exclude post-target block families and confirm landing flags.
+12. **Follow-up checks:** Compare 1.20.1 landing replaceability, waterlogging, moving piston behavior, concrete conversion, anvil damage and dripstone distance/damage.
+13. **RustChunk implementation mapping:** Candidate FallingBlock landing resolver and pointed-dripstone impact subsystem.
+14. **Evidence required before adoption:** Target-version tests for place/break/continue, wet blocks, concrete conversion, collision, entity damage and exact block update/drop order; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0930 — `crates/horizon-world/src/level/feature_world.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4071bbedb480cd50e7d7ce48cfee50c3680f0b14`
+3. **Size:** 14,557 bytes
+4. **Coverage:** 1–400, 401–410 EOF; two consecutive, non-overlapping chunks.
+5. **Purpose:** Adapts the live level to world-generation feature/placement interfaces, supplying block, fluid, entity, block-entity, tag, collision and structure-placement operations.
+6. **Dependencies / cross-references:** LevelAccess/Sim, FeatureWorld and PlacementContext traits, Worldgen GeneratorData/LiveFeatures, block registry, fluid definitions, block entities, entity NBT and level RNG.
+7. **Implementation / logic:** Implements feature reads/writes and contextual placement: ordinary versus chunk/raw block sets, update flags, shape and neighbor updates, block entities, entities, fluid states, biome/seed/tag access and placement bounds. Random helpers isolate a copied level RNG and restore the advanced state after feature use.
+8. **Findings:** The adapter is a broad contract boundary; write flags, chunk bounds, RNG copy-back, block-entity creation and entity ordering must match the target feature caller. Includes tests and newer feature resources beyond 1.20.1.
+9. **RustChunk relevance:** World generation is important for a complete playable world, but this adapter depends on a larger feature registry and level model.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Implement only 1.20.1 feature/placement contracts and registry resources; modern feature classes and placement metadata cannot be assumed compatible.
+12. **Follow-up checks:** Trace 1.20.1 WorldGenLevel/WorldGenRegion semantics, setBlock flags, chunk bounds, random source propagation, fluid/BE handling and entity insertion order.
+13. **RustChunk implementation mapping:** Candidate Worldgen FeatureWorld adapter behind the target level API.
+14. **Evidence required before adoption:** Target-version placement parity tests for writes, bounds, RNG, fluids, block entities, entities and failed placement; resource-generation validation and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0931 — `crates/horizon-world/src/level/fertile_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5805ca3432483907553e070a313fed9ef000cf29`
+3. **Size:** 7,590 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Tests extension answers for crop-soil fertility and farmland fluid hydration against crop growth speed and random tick moisture changes.
+6. **Dependencies / cross-references:** Level TestLevel fixture, crop_growth_speed, farmland random tick, soil tags, FluidKind/FluidState, fertility and hydration callback hooks.
+7. **Implementation / logic:** A test Level records which soil blocks are queried and may override fertility; it also records hydration queries and can answer for a selected fluid. Cases distinguish dry/moist farmland weighting, tagged soil from stone and lava/water at exact distances.
+8. **Findings:** Test-only code. The fixture needs prepared client resources and returns early when they are absent. It tests callback observation and override precedence; reading it does not execute it.
+9. **RustChunk relevance:** Crop growth and farmland hydration are 1.20.1 behavior, while the extension callback itself is optional.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Recreate only target-version crop growth and farmland moisture tests; do not import mod hook interfaces into the strict Vanilla core.
+12. **Follow-up checks:** Test exact soil tag filtering, 3×3 farmland contribution, hydration radius/position, water versus lava and callback precedence in a RustChunk fixture.
+13. **RustChunk implementation mapping:** Candidate crop/farmland regression scenarios only.
+14. **Evidence required before adoption:** Executable target-version fixtures asserting crop growth values, hydration checks and callback ordering; no upstream tests are claimed as run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0932 — `crates/horizon-world/src/level/fire_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `577491323e3b41036b5e44f6775f9ab9d929a3b2`
+3. **Size:** 10,422 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Tests level-provided answers for fire odds, face-specific ignition, fire-source persistence, lava ignition and block-caught-fire notifications.
+6. **Dependencies / cross-references:** Fire simulation, lava random tick, TestLevel/World fixture, LegacyRandom, block tags, LevelEvent ordering and fire hook callbacks.
+7. **Implementation / logic:** Uses long deterministic ticks to compare default flammability with level overrides, tests ignition by face and fire-source overrides, verifies lava's precise queried positions/faces for seeded branches, and checks that the caught-fire notice occurs before TNT priming.
+8. **Findings:** Test-only and resource-fixture-dependent. Fixed seeds and event snapshots encode ordering details, but the fixture may skip without prepared 26.3 resources. No test execution is claimed.
+9. **RustChunk relevance:** Fire and lava behavior are important Vanilla 1.20.1 mechanics; these cases can inform target regression tests.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Rebuild the cases against 1.20.1 fire/lava logic and tags; do not adopt the Starling extension API as a Vanilla requirement.
+12. **Follow-up checks:** Compare face-specific fire odds, burn/ignite separation, infiniburn tags, lava random sampling and caught-fire-before-TNT callback order with target source.
+13. **RustChunk implementation mapping:** Candidate fire/lava regression scenarios only.
+14. **Evidence required before adoption:** Executable seeded RustChunk 1.20.1 tests for each override, position/face and event order; no upstream test run is claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0933 — `crates/horizon-world/src/level/fire_tick_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `21029a94d9369d66c45596a15cad7816e7f9e8f2`
+3. **Size:** 5,447 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Tests fire survival, spread and burn-out behavior, including the neighbor/face query sequence and extreme odds boundaries.
+6. **Dependencies / cross-references:** Fire update/tick helpers, LegacyRandom seeded source, TestLevel fixture, LevelEvent observers and block-state/tag data.
+7. **Implementation / logic:** Records exact queried neighbors/faces for fire survival and spread, verifies random burn rolls per target and observer-before-replacement ordering, exercises i32 odds clamping and age-15 reevaluation beneath fire.
+8. **Findings:** Test-only source with a resource-dependent fixture; static inspection cannot establish that tests ran. Query order and RNG draw count are parity requirements rather than proof of test execution.
+9. **RustChunk relevance:** Fire spread is target Vanilla behavior, so assertions can guide regression coverage.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Recreate against 1.20.1 FireBlock/ BaseFireBlock ordering and RNG rather than importing later APIs.
+12. **Follow-up checks:** Validate neighbor traversal order, per-face odds, burn roll count, overflow clamp and age-15 support check in target tests.
+13. **RustChunk implementation mapping:** Candidate deterministic fire-tick tests only.
+14. **Evidence required before adoption:** Seeded target-version tests covering every recorded query and event sequence; no upstream test execution is claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0934 — `crates/horizon-world/src/level/growth.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `42b983370e7bea0e0efe2cecf72ca9ea2680a5fe`
+3. **Size:** 19,320 bytes
+4. **Coverage:** 1–400, 401–527 EOF; two consecutive, non-overlapping chunks.
+5. **Purpose:** Maintains live configured features and implements tree, crop-adjacent and plant-growth feature placement helpers.
+6. **Dependencies / cross-references:** LiveFeatures and GeneratorData, level RNG, block growth events, sapling/stem/crop classes, structure/jigsaw helpers and feature placement adapter.
+7. **Implementation / logic:** Stores immutable Arc feature snapshots behind a reloadable lock; places jigsaw/structure pieces within height/chunk bounds; selects tree variants through weighted lists; handles 2×2 sapling patterns, flower trees, feature cancellation, sapling removal/rollback and growth-stage advancement.
+8. **Findings:** Weighted choices, branch ordering and RNG calls are observable. The file includes later poplar/pale-oak tree variants and newer classes; an empty weighted list deliberately consumes no random draw. Feature snapshots are swapped as a whole on reload.
+9. **RustChunk relevance:** Trees and plant growth are core world generation/gameplay behavior; the registry/reload design is useful only with target feature data.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Rebuild the tree-kind table and configured-feature resources from 1.20.1; exclude later poplar/pale-oak and any 26.3-only growth hooks.
+12. **Follow-up checks:** Compare 1.20.1 tree grower weights/order, 2×2 detection, random draw count, cancellable event behavior, feature-failure rollback and reload lifetime.
+13. **RustChunk implementation mapping:** Candidate Growth/TreeGrower subsystem with 1.20.1-specific feature registry.
+14. **Evidence required before adoption:** Target feature export, seeded golden RNG traces and tests for every sapling/crop/plant growth family, cancellation and failed placement; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0935 — `crates/horizon-world/src/level/growth_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e629e71b2fc8e33bf2d658b5f849a75b485b5154`
+3. **Size:** 35,979 bytes
+4. **Coverage:** 1–400, 401–800, 801–992 EOF; three consecutive, non-overlapping chunks.
+5. **Purpose:** Supplies broad feature-fixture tests for tree, crop, flower, mushroom, aquatic plant, egg and other growth/placement scenarios.
+6. **Dependencies / cross-references:** Growth runtime, prepared `block-behaviours.json`, `block-properties.nbt`, BlockRegistry/Behaviours, LiveFeatures, seeded RNG and TestLevel fixture.
+7. **Implementation / logic:** Exercises tree variants and 2×2 growth, bee nest generation, feature cancellation, client prediction, mod callbacks, random-tick stage transitions, crops/flowers/mushrooms, water plants, biome freezing, structure templates and several later plant families.
+8. **Findings:** Test-only fixture requiring prepared 26.3 resource files; absent resources trigger skip paths. Numerous examples are later than 1.20.1 (for example pale oak, poplar, pitcher/eyeblossom/sniffer-related cases). No tests were run.
+9. **RustChunk relevance:** The scenarios identify important target growth families, but the upstream fixture and later-version cases do not belong in baseline runtime.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Keep only scenarios present in 1.20.1 and recreate them in RustChunk's test harness.
+12. **Follow-up checks:** Separate 1.20.1 cases from post-target cases; verify fixture skip conditions, exact feature resources, seeded randomness, crop ticks and failed template placement.
+13. **RustChunk implementation mapping:** Candidate target-version growth regression suite, not production code.
+14. **Evidence required before adoption:** A target-filtered test inventory and executable RustChunk fixtures with real 1.20.1 feature resources; no upstream test pass is claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0936 — `crates/horizon-world/src/level/hooks.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ed843e6dd4b1cdc4e95c14fabda3726751721caf`
+3. **Size:** 33,197 bytes
+4. **Coverage:** 1–400, 401–800, 801–812 EOF; three consecutive, non-overlapping chunks.
+5. **Purpose:** Dispatches level/block lifecycle handlers for neighbor changes, placement, removal side effects, indirect shape updates, player destruction and entity-inside behavior.
+6. **Dependencies / cross-references:** Block class chain and LevelAccess hooks, Sim, redstone/rail/tripwire/portal/sponge/fire/piston helpers, LevelEvent, RNG, block entities and removal/drop services.
+7. **Implementation / logic:** Uses class-based first-match dispatch for neighbor/on-place/removal/entity hooks. Preserves ordering among vanilla operations, mod observers, event emission, state replacement, drops, TNT priming and neighbor notifications; player_destroy includes paired door/bed/piston cleanup.
+8. **Findings:** The dispatcher has broad version coverage and several modern classes (for example Creaking Heart, copper bulb/crafter, potent sulfur and sculk sensor). First matching class returns early; callback ordering and random sounds are observable. Sponge absorption uses breadth-first search bounded by 65 cells and depth 6.
+9. **RustChunk relevance:** Level lifecycle dispatch and block side effects are foundational, but only the 1.20.1 class set belongs in the approved target.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Create a 1.20.1 class dispatch table and exclude all later classes. Keep Vanilla effects separate from optional mod observers.
+12. **Follow-up checks:** Trace each retained 1.20.1 BlockBehaviour/Level caller, first-match chain order, player destruction ordering, sponge cap/depth, TNT and paired-block cleanup.
+13. **RustChunk implementation mapping:** Candidate LevelBlockHooks dispatch layer with target-version class table.
+14. **Evidence required before adoption:** Target source parity for each retained class, event/observer order tests, RNG traces, block-entity/drop semantics and source-license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0937 — `crates/horizon-world/src/level/infiniburn_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `772a98901d495ff2195a337d893ba67546706c04`
+3. **Size:** 4,177 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Tests dimension-owned infiniburn tags and their effect on fire persistence across different dimensions and custom/missing/refreshed tag sets.
+6. **Dependencies / cross-references:** Fire source lookup, level dimension key, tag registry, TestLevel fixture and prepared block resources.
+7. **Implementation / logic:** Creates Overworld/Nether/End levels, changes custom or absent infiniburn tags, checks fire persistence and refreshed tag answers. Both test functions are explicitly ignored because prepared resources are required.
+8. **Findings:** Test-only and explicitly ignored resource-dependent fixture; no test was run. Useful to verify tag ownership and dimension mapping but not runtime implementation.
+9. **RustChunk relevance:** Dimension fire-source tags are relevant to Vanilla, while this fixture captures a later prepared-resource integration.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only, Optional-future; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Use 1.20.1 dimension/tag data and write executable target fixtures; do not count ignored tests as validation.
+12. **Follow-up checks:** Check 1.20.1 infiniburn tag names and dimension tag reload, custom/missing tag behavior and whether a tag refresh invalidates resolved facts.
+13. **RustChunk implementation mapping:** Candidate dimension fire-persistence test scenarios only.
+14. **Evidence required before adoption:** Target resource tags and executable Overworld/Nether/End tests; no upstream test pass is claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0938 — `crates/horizon-world/src/level/interact.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5fc58b7b70c645433c9ae2bae777b1ab2453bfa7`
+3. **Size:** 44,141 bytes
+4. **Coverage:** 1–400, 401–800, 801–1113 EOF; three consecutive, non-overlapping chunks.
+5. **Purpose:** Implements player block interaction dispatch, item-on-block handling, no-item fallback, container/menu actions and numerous block-specific use behaviors.
+6. **Dependencies / cross-references:** PlayerContext, InteractionResult, UseBranch, ItemUse/inventory services, block classes/properties, block entities/menus, sounds/game events, level RNG and LevelAccess callbacks.
+7. **Implementation / logic:** Resolves hit slots and interaction branches; handles doors/trapdoors/gates, buttons/levers, repeaters/comparators, note blocks, cake/candles, composter, berries, flower pots, beds/anchors, bells, bookshelves, pots, jukebox, dragon egg and other block interactions. Item-on-block has a saved-state no-item fallback; helpers perform state changes and event/sound emissions.
+8. **Findings:** The branch order, client/server result (`Success`/`Consume`/`Pass`), swing behavior, saved original state and callback/event order are significant. Includes post-target blocks such as copper golem statue and newer content; not every branch exists in 1.20.1.
+9. **RustChunk relevance:** Block interaction is core playable behavior and one of the largest behavior pillars.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Filter dispatch to the 1.20.1 block/item set and compare each retained branch to 1.20.1 use/useWithoutItem contracts.
+12. **Follow-up checks:** Build a per-class interaction matrix for 1.20.1; test main/offhand, client/server, hit-slot geometry, item-first/no-item fallback, menus, state and event order.
+13. **RustChunk implementation mapping:** Candidate BlockInteraction dispatcher and per-block interaction handlers.
+14. **Evidence required before adoption:** Target-version interaction parity matrix and deterministic tests for each retained branch; client/server result and event-order assertions; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0939 — `crates/horizon-world/src/level/orientation.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7a34fccefcd49dd0faabc5b22f467c05d1f80944`
+3. **Size:** 5,422 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Defines a 48-value orientation context (up, front and side bias) with indexed conversion, ordered directions, random selection and transformations.
+6. **Dependencies / cross-references:** Direction/Axis geometry, cross products, orientation consumers in experimental redstone propagation and random source.
+7. **Implementation / logic:** Stores up/front/side-bias, resolves the orthogonal side vector, maps 48 valid combinations to/from compact indexes, exposes ordered direction lists and modifiers, and randomizes orientation with one bounded RNG draw.
+8. **Findings:** It is a general value type but in this snapshot supports the experimental orientation-aware redstone path, not the standard Vanilla redstone evaluator. Side-bias and direction order must be preserved if ever used.
+9. **RustChunk relevance:** Not required for standard Minecraft 1.20.1 Vanilla behavior or the first playable milestone.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific, Optional-future, Reference; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Keep out of the baseline unless the project separately opts into the later experimental redstone update model.
+12. **Follow-up checks:** Only revisit with an explicit experimental-redstone requirement; verify orientation enumeration/index compatibility and random draw parity.
+13. **RustChunk implementation mapping:** No baseline mapping; optional future experimental-redstone context type.
+14. **Evidence required before adoption:** Separate scope approval and deterministic tests for all 48 states, transforms, directions and seeded random selection.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0940 — `crates/horizon-world/src/level/piston_carry_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `79ddc9eb67f5b8161f6a16ba775ea75b76bad7d9`
+3. **Size:** 11,478 bytes
+4. **Coverage:** 1–200, 201–352 EOF; two consecutive, non-overlapping chunks.
+5. **Purpose:** Provides fixture tests for an optional mod block-entity payload being carried with blocks by moving pistons and returned/dropped correctly.
+6. **Dependencies / cross-references:** Piston movement and moving-block lifecycle, LevelAccess piston-carry callbacks, block entity map fixture, slime/honey adhesion and scheduled block ticks.
+7. **Implementation / logic:** Tests allowed/refused/no-answer carry responses, per-position decisions, replacement of moving blocks, power loss midway, sticky retraction and slime/honey attached blocks. Asserts payload stays single, lands once and drops once when destroyed.
+8. **Findings:** Test-only and extension-specific: vanilla piston movement does not require a generic mod block entity carry hook. Prepared resource fixture may skip. Reading tests does not run the scenarios.
+9. **RustChunk relevance:** Useful only if RustChunk later adds modded block-entity carriage; not required for strict Vanilla 1.20.1.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only, Optional-future; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Implement vanilla piston movement without carrying arbitrary mod block-entity payloads; preserve vanilla block-entity destruction/relocation rules.
+12. **Follow-up checks:** If mod support is ever approved, inspect target piston rules and run carry/no-carry/retraction/replacement/adhesion tests with isolated block entities.
+13. **RustChunk implementation mapping:** Optional future piston-extension regression scenarios only.
+14. **Evidence required before adoption:** Separate mod-support authorization and executable RustChunk tests proving exactly-once payload transfer/drop; no upstream tests are claimed run.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0941 — `crates/horizon-world/src/level/piston_reactions.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8569e4612f1d32f64f9768f15301f2b10e05b549`
+3. **Size:** 1,717 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Caches a block's piston push reaction in an atomic value so the resolved reaction can be shared by simulation and replay paths.
+6. **Dependencies / cross-references:** PushReaction enum, AtomicU8 with Relaxed ordering, block facts, per-state reaction resolver and piston/replay consumers.
+7. **Implementation / logic:** Stores an initial push reaction, can resolve/replace it from an optional callback answer, maps to/from compact integer codes, and clones by reading the current atomic value.
+8. **Findings:** The atomic is a cache of a stable reaction value, not a synchronization protocol for unrelated state. Relaxed ordering is used because only the reaction scalar is shared. The extension-driven resolution is not required for a strict Vanilla-only target.
+9. **RustChunk relevance:** A lightweight reaction cache may be useful if RustChunk later separates piston planning/replay threads, but it is not a first-milestone requirement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, Optional-future, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Use 1.20.1 push-reaction semantics and thread model; do not add mod resolver hooks to the Vanilla baseline.
+12. **Follow-up checks:** Decide whether piston evaluation crosses threads; benchmark direct recomputation versus atomic cache and test all enum mappings and concurrent reads.
+13. **RustChunk implementation mapping:** Optional piston reaction cache inside a future immutable block-facts model.
+14. **Evidence required before adoption:** Architecture justification, target enum mapping tests, concurrency stress tests and performance evidence; license review before source reuse.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0942 — `crates/horizon-world/src/level/portal.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b388935ad4ebce4997d3abcb636a57f7d44353ef`
+3. **Size:** 6,797 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Finds, validates and creates Nether portal shapes in a block grid.
+6. **Dependencies / cross-references:** BlockState/registry, portal axis and frame checks, horizontal directions, replaceability, fluid-independent block state and neighbor/block update APIs.
+7. **Implementation / logic:** Searches rectangular frame interiors, validates width 2–21 and height 3–21, counts portal blocks, tracks preferred axis and frame boundaries, and creates portal blocks with target flags. Fire inside a valid empty obsidian frame may trigger portal creation.
+8. **Findings:** Frame scan order, axis fallback, maximum dimensions, state placement flags and allow-portal-spawn callback are observable. The high-level algorithm is directly relevant but must be aligned to target level/build height.
+9. **RustChunk relevance:** Nether portal construction is core Vanilla behavior and required for dimension travel.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Compare exact 1.20.1 portal shape dimensions, obsidian frame rules, fire placement, axis choice and portal-spawn event.
+12. **Follow-up checks:** Test minimum/maximum width/height, incomplete/obstructed frames, interior portal count, vertical axis selection and exact update flags.
+13. **RustChunk implementation mapping:** Candidate PortalShape finder/creator in the level pillar.
+14. **Evidence required before adoption:** 1.20.1 source parity and fixtures for valid/invalid/maximum frames, fire trigger and portal state writes; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0943 — `crates/horizon-world/src/level/portal_travel.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `54abdc81613a98818a8b2f5b0c39e9da844ea6de`
+3. **Size:** 22,781 bytes
+4. **Coverage:** 1–400, 401–628 EOF; two consecutive, non-overlapping chunks.
+5. **Purpose:** Computes safe portal exit rectangles and chooses nearby portal POIs across dimension travel.
+6. **Dependencies / cross-references:** PortalShape, collision/VoxelShape geometry, world border, chunk/section POI storage, JavaHashMap iteration, entity dimensions and LevelAccess.
+7. **Implementation / logic:** Uses half-open world-border bounds, histogram/monotonic-stack largest-rectangle search, relative portal fractions, collision-free placement, entity-size limits and a spiral fallback. Closest portal search groups POIs by chunk/section, applies dimension-dependent radius and deterministic distance/Y tie-breaking.
+8. **Findings:** Coordinate bounds, collision offsets, max entity size, chunk/section iteration order, POI hash order and tie-breaks can change destination placement. Several APIs are coupled to Starling's POI registry and level border types.
+9. **RustChunk relevance:** Portal travel and safe entity placement are core dimension-travel mechanics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Rebuild against 1.20.1 NetherPortalBlock/PortalForcer and POI contracts; verify target search radii and border/collision handling.
+12. **Follow-up checks:** Compare portal scale conversion, exit rectangle, entity collision, entity >4 size fallback, nearest POI radius/order/tie-breaking and portal creation fallback.
+13. **RustChunk implementation mapping:** Candidate PortalForcer/portal exit placement subsystem.
+14. **Evidence required before adoption:** 1.20.1 golden-coordinate tests for varied entity sizes, borders, collision grids, missing POIs and POI tie cases; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0944 — `crates/horizon-world/src/level/rails.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5fa63a8e72ec9a421b267d32ef5bbfeb49200446`
+3. **Size:** 28,901 bytes
+4. **Coverage:** 1–400, 401–798 EOF; two consecutive, non-overlapping chunks.
+5. **Purpose:** Implements rail connection/shape updates for straight, curved and sloped rails, powered-rail propagation, detector rails and tripwire hooks/wires.
+6. **Dependencies / cross-references:** RailShape and block properties, block support/survival, neighbor signal and scheduled ticks, minecart entity queries, tripwire states, sound/game events and optional rail hooks.
+7. **Implementation / logic:** Finds rail neighbors at same/above/below positions, removes soft connections, chooses shape based on straight/flexible rules and signal order, handles slope transitions, limits powered-rail recursion to depth 8, and calculates up to 41 tripwire segments with state/event updates.
+8. **Findings:** Connection order, support reads, hook refusal behavior, neighbor updates, powered-chain recursion cap, detector-rail AABB and tripwire timer/sound RNG are parity-sensitive. Hook methods are optional extension points.
+9. **RustChunk relevance:** Rails, powered rails, detector rails and tripwires are Vanilla transport/redstone behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Implement the 1.20.1 rail/tripwire class set and compare state shape enum names, max range, recursion and exact update ordering.
+12. **Follow-up checks:** Test straight/curve/slope connection, support loss, powered chain length, detector cart bounds, 1–41 tripwire span, hook orientation, and sound/event ordering.
+13. **RustChunk implementation mapping:** Candidate rail/transport redstone subsystem.
+14. **Evidence required before adoption:** 1.20.1 state/neighbor golden tests and deterministic seeded tripwire event tests; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0945 — `crates/horizon-world/src/level/redstone.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e2c6e23114b7657d77014222fd574e7e8222260a`
+3. **Size:** 65,017 bytes
+4. **Coverage:** 1–400, 401–800, 801–1200, 1201–1600, 1601–1667 EOF; five consecutive, non-overlapping chunks, each at most 400 logical lines.
+5. **Purpose:** Implements Vanilla-style redstone signals and update behavior for wire, repeaters, comparators, torches, observers, plates, buttons, levers and signal consumers.
+6. **Dependencies / cross-references:** SignalAccess/LevelAccess, block class/state facts, orientation queries, Java HashSet iteration reproduction, scheduled tick priorities, RNG, entity AABBs, block entities and optional redstone hooks.
+7. **Implementation / logic:** Separates weak/direct signal lookup, calculates wire connection/power, reproduces seven-position Java HashSet neighbor order, handles diode/comparator inputs/output and tick priority, torch burnout history, observer pulses, pressure plates, doors/trapdoors/gates, lamps, notes, TNT/dispenser/hopper and other consumers.
+8. **Findings:** Neighbor iteration, weak/direct signal distinctions, comparator side inputs, tick priority, torch-toggle history, RNG and callback order are critical. The 26.3 file contains later classes such as copper bulbs, crafter, calibrated sensors and other modern consumers; one unit test covers the reproduced hash order but was not executed.
+9. **RustChunk relevance:** Redstone is a foundational Vanilla subsystem; this source offers extensive behavioral reference but not a direct target drop-in.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Build the 1.20.1 redstone class/signal set only; remove post-target consumers and verify every retained direct/weak signal path against target source.
+12. **Follow-up checks:** Compare wire power and connection graph, repeater lock/delay/priority, comparator analog/item-frame input, torch burnout, observer timing, pressure plate AABB, note-block event and TNT priming.
+13. **RustChunk implementation mapping:** Candidate Redstone SignalGetter plus wire/diode/consumer handlers, split into target-version modules.
+14. **Evidence required before adoption:** Target-version deterministic signal network fixtures, seeded RNG traces, scheduled-tick priority tests and exact notification order; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0946 — `crates/horizon-world/src/level/redstone/experimental.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b7cc9d6b621be93408c936d1496d0f6474103741`
+3. **Size:** 8,046 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Implements an experimental orientation-aware redstone-wire evaluator that computes propagation before applying state changes and neighbor notifications.
+6. **Dependencies / cross-references:** Orientation/SideBias, HashMap/VecDeque, redstone signal helpers, LevelAccess, block states and direction ordering.
+7. **Implementation / logic:** Runs turn-off and turn-on queues, remembers each wire's first-discovery orientation, computes final powers in a temporary evaluator, applies all changed states, then emits oriented neighbor updates.
+8. **Findings:** This is an opt-in experimental algorithm, separate from the default redstone evaluator. It adds orientation-driven RNG and a different two-phase notification order; not part of standard 1.20.1 Vanilla baseline.
+9. **RustChunk relevance:** Not required for the approved strict Vanilla first milestone.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific, Optional-future, Reference; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Exclude unless the user separately requests an experimental redstone mode and the target version provides matching semantics.
+12. **Follow-up checks:** No first-milestone follow-up; optional future work would require target-specific state/network and ordering tests.
+13. **RustChunk implementation mapping:** No baseline mapping; optional future experimental redstone evaluator.
+14. **Evidence required before adoption:** Separate feature authorization, deterministic orientation/queue tests and measured behavior against the target experimental toggle.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0947 — `crates/horizon-world/src/level/removal.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `02972991a049af631ef9e150426a9edd9b5f6a9e`
+3. **Size:** 11,334 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Models block-entity pre-removal side effects and item-stack spill positions/counts/motion, jukebox/lectern ejection positions and block-break XP.
+6. **Dependencies / cross-references:** BlockPos, RandomSource, block/entity identifiers, container slot counts, LevelBlockEntity removal, item entity spawning, loot/XP and orb sizing.
+7. **Implementation / logic:** Maps block names to no-op/content/campfire/shulker/jukebox/lectern/shrieker/beacon/creaking-heart effects. Container spills consume position RNG even for empty stacks, then split counts into 10–30 stacks with triangular velocities. Also computes jukebox/lectern positions and XP ranges for ores/sculk/spawners.
+8. **Findings:** Exact side-effect category, drop order, random draw count and floating-point spill bits matter. The name table includes 26.3-era copper chests/shelves/creaking heart; remove later entries for target. Some experience outputs differ by block family and RNG.
+9. **RustChunk relevance:** Block replacement, container drops and experience orbs are core Vanilla mechanics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Rebuild the preRemove name table and loot/XP mapping for 1.20.1; do not include later shelves/copper chests/creaking heart.
+12. **Follow-up checks:** Compare BlockEntity.preRemoveSideEffects, Containers.dropItemStack RNG sequence, jukebox/lectern ejection, furnace XP and all 1.20.1 ore/spawner XP ranges.
+13. **RustChunk implementation mapping:** Candidate block-entity removal side effects and item-spill kernel.
+14. **Evidence required before adoption:** 1.20.1 source parity and seeded tests for empty/nonempty stacks, stack splitting, position/motion bits, XP and exactly-once block entity removal; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0948 — `crates/horizon-world/src/level/sculk.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b5023b13323946265f777754ff3aefb4e5446451`
+3. **Size:** 32,432 bytes
+4. **Coverage:** 1–400, 401–800, 801–876 EOF; three consecutive, non-overlapping chunks.
+5. **Purpose:** Implements sculk sensor phases, calibrated-sensor activation, shrieker/catalyst block ticks and the sculk charge-cursor spreader for sculk and sculk veins.
+6. **Dependencies / cross-references:** SculkSpreader/ChargeCursor, block/fluid/tag APIs, scheduled ticks, RNG, multiface face helpers, sensor redstone neighbor updates, catalyst/shrieker block-entity callers and growth-inhibitor/sculk-replaceable tags.
+7. **Implementation / logic:** Handles 30/10-tick sensor active windows and 10-tick cooldown, 90-tick shrieking, 8-tick catalyst bloom, cursor caps/charge/merge/distance and decay. Spreads/regrows veins across faces, places sculk, tests obstructed movement, chooses growth at distance and emits charge/sound/level events.
+8. **Findings:** Cursor processing/merging order, random direction shuffles, charge decay, block tags, event IDs and waterlogging matter. Sensor/shrieker/catalyst entity behavior is split between this file and their block entities. The calibrated sensor and much sculk content are present in 1.20.1, but parity still required.
+9. **RustChunk relevance:** Sculk mechanics and sensors are part of 1.20.1 gameplay and world behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior is relevant or structurally useful, but Starling 26.3 APIs/content must be checked and adapted to Minecraft 1.20.1 before reuse.
+11. **Target-version implications:** Compare target SculkSpreader constants, calibrated sensor timing, tags and exact RNG algorithm against 1.20.1 source.
+12. **Follow-up checks:** Test cursor max/merge/decay, distance cap, growth-inhibitor threshold, vein face order, waterlogged behavior, sensor timing and block-entity event sequence.
+13. **RustChunk implementation mapping:** Candidate SculkSpreader/sensor subsystem.
+14. **Evidence required before adoption:** 1.20.1 seeded spreader/cursor tests and sensor/shrieker/catalyst state/event sequence tests; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0949 — `crates/horizon-world/src/level/shapes.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `bee992d7aa6a82809e1636e054595d140f2f8b79`
+3. **Size:** 53,134 bytes
+4. **Coverage:** 1–400, 401–800, 801–1200, 1201–1401 EOF; four consecutive, non-overlapping chunks.
+5. **Purpose:** Implements the central BlockBehaviour.updateShape dispatch for class chains and family helpers for connection, support, fluids, portals, walls, stairs and related shapes.
+6. **Dependencies / cross-references:** Block class chain and state table, LevelAccess/Sim, block tags/properties, water/fluid schedulers, neighbor updates, RNG, portal shapes, wall/stair geometry and connection hooks.
+7. **Implementation / logic:** Calls a mod pre-hook then walks each block's class chain with super-style fallback. Handles survival/removal, water ticks, connected fence/bar/pane/wall/stair/chest states, plant growth links, fire/coral, leaves, liquids, redstone wire, tripwire, portal validity and other per-class updates.
+8. **Findings:** This is broad 26.3 class-table logic with many post-1.20.1 classes (creaking heart, pitcher crop, copper chest/statue, potent sulfur, shelf, dried ghast, etc.). Dispatch chain order and `None`-style super fallback are structural; individual branches need filtering and rewrite for the target class set.
+9. **RustChunk relevance:** Neighbor-driven block state updates are essential to virtually every block and world interaction.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The overall dispatcher/schema is pinned to post-target classes and must be rebuilt around the 1.20.1 class set; retain only verified behavioral concepts.
+11. **Target-version implications:** Rebuild the class chain and retained 1.20.1 behaviors from the target block registry; do not import the 26.3 enum/class list wholesale.
+12. **Follow-up checks:** Construct a 1.20.1 updateShape matrix by block family, compare support/waterlogging/connection/super fallback, and cover all retained classes with fixtures.
+13. **RustChunk implementation mapping:** Candidate target-version BlockBehaviour.updateShape dispatcher; new class table and branch implementation required.
+14. **Evidence required before adoption:** Exhaustive 1.20.1 class coverage matrix, exact update-order/neighbor tests, seeded random tick checks and license clearance before reuse.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0950 — `crates/horizon-world/src/level/shelf.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f060fa530ae6665d61a9b05d5a4989e6750c46cb`
+3. **Size:** 8,291 bytes
+4. **Coverage:** 1–EOF; entire source read.
+5. **Purpose:** Implements the powered wooden shelf block's side-chain part and neighbor linking for chains of up to three shelves.
+6. **Dependencies / cross-references:** Wooden-shelf tag and powered/side-chain/facing properties, block state changes, redstone neighbor signal and a cached neighbor-position map.
+7. **Implementation / logic:** Models unconnected/right/center/left parts, reads each neighbor once, computes compatible same-facing powered chains, caps chain size at three, updates neighbor parts on powering up/down and emits activation/deactivation sounds and game events.
+8. **Findings:** The shelf block/content is later than Minecraft 1.20.1 and depends on a dedicated wooden_shelves tag and side_chain property. The chain algorithm is concise but not a target baseline mechanic.
+9. **RustChunk relevance:** No requirement for the 1.20.1 Vanilla first milestone.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific, Optional-future, Reference; **Reason:** This source is a test/fixture module or a later-version/optional feature outside the strict Vanilla 1.20.1 first milestone.
+11. **Target-version implications:** Exclude shelf block, tag and properties from the target registry and interaction system.
+12. **Follow-up checks:** No first-milestone follow-up; revisit only if target scope changes to include shelves.
+13. **RustChunk implementation mapping:** No baseline mapping; optional future block-family extension.
+14. **Evidence required before adoption:** Separate target-version authorization plus registry/state/interaction/resource parity if shelves are later adopted.
 15. **Completion state:** COMPLETE_STATIC
