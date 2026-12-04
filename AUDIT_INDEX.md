@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`. IDs 0801–1000 are content-complete; independent read-back QA for checkpoint 0976–1000 is pending.
+The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`. IDs 0801–1000 are complete and QA-verified; the 0951–1000 authorization is closed.
 
 ## Project and source pins
 
@@ -23,13 +23,13 @@ Revalidate the pin before source review. A change of source repository, commit, 
 
 ## Current audit status — 2026-12-04
 
-- IDs 0001–1000: 1000/1000 `COMPLETE_STATIC`; 39 completed 25-file checkpoint read-back QA gates passed; checkpoint 0976–1000 is content-complete and awaiting QA.
+- IDs 0001–1000: 1000/1000 `COMPLETE_STATIC`; all 40 completed 25-file checkpoint read-back QA gates passed.
 - Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 sources reviewed and all four checkpoints PASS.
 - Completed Ordinary 50-file authorization: IDs 0901–0950; 50/50 reviewed and both checkpoints PASS.
-- Ordinary 50-file authorization: IDs 0951–1000; 50/50 content-reviewed, checkpoint 0951–0975 PASS, checkpoint 0976–1000 awaiting independent QA.
+- Completed Ordinary 50-file authorization: IDs 0951–1000; 50/50 reviewed and both checkpoints PASS.
 - Master Register: 1,000 contiguous unique selected IDs; all 1,000 are `COMPLETE_STATIC`. Paths/SHA/byte sizes remain frozen in the canonical manifest.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; all 200 records 0801–1000 are content-complete; checkpoint 0976–1000 QA is pending.
-- Backup: no 1,000-ID milestone backup is due yet. Create one only after IDs 0901–1000 are separately authorized, fully reviewed, reconciled and independently QA-verified; no backup at 950.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; all 200 records 0801–1000 are complete and independently QA-verified.
+- Backup: no backup branch has been created. Keep `main` untouched; any milestone backup branch requires separate explicit approval.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 
 ## New review-record format
@@ -1043,7 +1043,7 @@ Each row represents one selected source blob and must map to exactly one detaile
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–1000. No per-grant Markdown Register or TSV files are active.
 
-Current content state: IDs 0001–1000 are 1,000 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. Thirty-nine checkpoint gates are QA-verified; checkpoint 0976–1000 is content-complete and awaiting independent read-back QA. The Ordinary 50-file grant 0951–1000 is not closed until that QA passes. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. Fifty-two historical decision fields do not use a canonical primary value or omit one; these are marked `Undetermined` here and their legacy decision text is preserved in Qualifiers rather than silently normalized.
+Current verified state: IDs 0001–1000 are 1,000 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. All 40 completed checkpoint gates are recorded in `AUDIT_QA_LOG.md`. The Ordinary 50-file grant 0951–1000 is closed, with checkpoints 0951–0975 and 0976–1000 both PASS. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. Fifty-two historical decision fields do not use a canonical primary value or omit one; these are marked `Undetermined` here and their legacy decision text is preserved in Qualifiers rather than silently normalized.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
