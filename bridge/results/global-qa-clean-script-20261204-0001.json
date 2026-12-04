@@ -1,0 +1,12 @@
+{
+  "id": "global-qa-clean-script-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:05:08.262928+00:00",
+  "finished_at": "2026-12-04T20:05:08.263325+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "deleted_bytes": 8442,
+    "workspace_changes_are_uncommitted": true
+  }
+}
