@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-stage-script-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T19:58:37.490350+00:00",
+  "finished_at": "2026-12-04T19:58:37.492544+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "bytes": 7783,
+    "sha256": "5a18900cc9a92ff40a36899145c2873cb800cf73eb0c1729c4286898feb85182",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
