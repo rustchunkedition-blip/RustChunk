@@ -1,0 +1,8 @@
+{
+  "id": "recheck-20261204-2040-src-probe",
+  "status": "error",
+  "started_at": "2026-12-04T17:08:25.464840+00:00",
+  "finished_at": "2026-12-04T17:08:25.465136+00:00",
+  "action": "read_file",
+  "error": "Requested path is not a regular file."
+}
