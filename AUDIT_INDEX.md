@@ -1047,7 +1047,7 @@ Current verified state: IDs 0001–1000 are 1,000 contiguous unique reviewed sou
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
-Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0950 are `COMPLETE_STATIC`; IDs 0951–1000 remain outside authorization until a new explicit grant.
+Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0001–1000 are `COMPLETE_STATIC`; all ten source-review authorizations are closed. No source-review authorization is currently active, and IDs after 1000 remain outside scope until a new explicit grant.
 
 ## Ordinary authorization 0901–0950 — checkpoint 1 (0901–0925) — PASS
 
