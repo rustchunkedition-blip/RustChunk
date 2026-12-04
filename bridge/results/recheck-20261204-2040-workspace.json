@@ -1,0 +1,15 @@
+{
+  "id": "recheck-20261204-2040-workspace",
+  "status": "ok",
+  "started_at": "2026-12-04T17:08:37.310744+00:00",
+  "finished_at": "2026-12-04T17:08:37.322041+00:00",
+  "action": "workspace_info",
+  "output": {
+    "workspace": "/workspaces/RustChunk",
+    "git_root": "/workspaces/RustChunk",
+    "branch": "audit/initial-review",
+    "head": "378c451a7e0b69ffb8b25ad2fb64e8d9f89e5bf8",
+    "python": "3.14.2 (main, Oct 28 2026, 19:03:49) [GCC 13.3.0]",
+    "platform": "Linux-6.8.0-1070-azure-x86_64-with-glibc2.39"
+  }
+}
