@@ -21,7 +21,7 @@ The initial scope and source pin were approved before ID 0001. Each 200-ID windo
 
 Revalidate the pin before source review. A change of source repository, commit, or tree requires a new QA event and explicit scope review.
 
-## Current audit status — 2026-12-04
+## Current audit status — 2026-12-05
 
 - IDs 0001–1000: 1000/1000 `COMPLETE_STATIC`; all 40 completed 25-file checkpoint read-back QA gates passed.
 - Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 sources reviewed and all four checkpoints PASS.
@@ -29,8 +29,8 @@ Revalidate the pin before source review. A change of source repository, commit, 
 - Completed Ordinary 50-file authorization: IDs 0951–1000; 50/50 reviewed and both checkpoints PASS.
 - Master Register: 1,000 contiguous unique selected IDs; all 1,000 are `COMPLETE_STATIC`. Paths/SHA/byte sizes remain frozen in the canonical manifest.
 - Current Ledger window: `AUDIT_LEDGER_801_1000.md`; all 200 records 0801–1000 are complete and independently QA-verified.
-- Backup: no backup branch has been created. Keep `main` untouched; any milestone backup branch requires separate explicit approval.
-- `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
+- Backup: the user explicitly authorized the 1,000-ID milestone backup after the global review. No backup branch exists yet; create it only after final review and read-back QA. Keep `main` untouched.
+- Global cross-document review: the live pinned Starling tree and all 12,916 Manifest entries match exactly (11,727 blobs, 1,189 trees; zero path/type/SHA/size mismatches). All 1,000 Ledger records, Index rows and Master Register rows reconcile; all 1,000 source identities match the pinned Manifest. Decision totals: 3 Essential, 520 Adaptable, 83 Rewrite required, 342 Unnecessary, 52 Undetermined. The 52 Undetermined rows comprise 46 preserved noncanonical legacy decisions and 6 explicit Undetermined decisions; all 46 legacy phrases remain in Qualifiers. Two literal `undefined` values in Ledger fields 13/14 (IDs 0175 and 0923) were replaced with explicit evidence-based text; the primary decisions and source identities did not change. A deeper Codespace rerun remains pending because its local checkout is behind GitHub at `4ba4077f...` and the test workspace has temporary untracked artifacts. `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 
 ## New review-record format
 
@@ -1043,7 +1043,7 @@ Each row represents one selected source blob and must map to exactly one detaile
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–1000. No per-grant Markdown Register or TSV files are active.
 
-Current verified state: IDs 0001–1000 are 1,000 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. All 40 completed checkpoint gates are recorded in `AUDIT_QA_LOG.md`. The Ordinary 50-file grant 0951–1000 is closed, with checkpoints 0951–0975 and 0976–1000 both PASS. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. Fifty-two historical decision fields do not use a canonical primary value or omit one; these are marked `Undetermined` here and their legacy decision text is preserved in Qualifiers rather than silently normalized.
+Current verified state: IDs 0001–1000 are 1,000 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. All 40 completed checkpoint gates are recorded in `AUDIT_QA_LOG.md`. The Ordinary 50-file grant 0951–1000 is closed, with checkpoints 0951–0975 and 0976–1000 both PASS. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. The 52 `Undetermined` rows comprise 46 legacy noncanonical decision phrases and 6 explicit `Undetermined` decisions. The 46 legacy phrases are preserved in Qualifiers; no primary decision was invented.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
