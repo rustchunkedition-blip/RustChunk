@@ -24,9 +24,9 @@ This file records what the user authorized and which exact source blobs were sel
 | Immutable Starling commit | `0e5bb58a44efa8e38ee067172a11e3c573829976` |
 | Recursive source tree | `6acb102d50d80693b093ea955441659e2e438a09` |
 | Source tree completeness | 12,916 entries: 11,727 blobs and 1,189 trees; `truncated=false` |
-| Current selected rows | 1000, IDs 0001–0950 |
+| Current selected rows | 1000, IDs 0001–1000 |
 | Current selected status | 950 `COMPLETE_STATIC`; 50 `UNREVIEWED` among selected IDs 0001–1000; the 0901–0950 authorization is closed |
-| Unselected source blobs | 10,777 of 11,727 |
+| Unselected source blobs | 10,727 of 11,727 |
 
 Revalidate the immutable commit/tree before any future source selection. A selection row is a frozen metadata record, not proof by itself that the source was read.
 
@@ -53,6 +53,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0701–0800 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0801–0900 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0901–0950 | Ordinary | 2026-12-04 | 50 | COMPLETE; 50/50 reviewed; 2/2 checkpoints PASS |
+| 0951–1000 | Ordinary | 2026-12-04 | 50 | ACTIVE; 0/50 reviewed; 0/2 checkpoints complete |
 
 Checkpoint boundaries:
 
