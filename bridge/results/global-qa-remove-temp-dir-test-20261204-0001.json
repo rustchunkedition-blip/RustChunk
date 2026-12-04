@@ -1,0 +1,16 @@
+{
+  "id": "global-qa-remove-temp-dir-test-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:05:56.148254+00:00",
+  "finished_at": "2026-12-04T20:05:56.217491+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 0,
+    "passed": true,
+    "output": {
+      "text": "test_remove_temporary_directory (test_cleanup_tmp.TemporaryAuditCleanup.test_remove_temporary_directory) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "truncated": false,
+      "bytes": 209
+    }
+  }
+}
