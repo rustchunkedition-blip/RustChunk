@@ -1,0 +1,11 @@
+{
+  "id": "ping-20261204-0002",
+  "status": "ok",
+  "started_at": "2026-12-04T16:38:21.955029+00:00",
+  "finished_at": "2026-12-04T16:38:21.955050+00:00",
+  "action": "ping",
+  "output": {
+    "message": "pong",
+    "runner_version": "0.1.0"
+  }
+}
