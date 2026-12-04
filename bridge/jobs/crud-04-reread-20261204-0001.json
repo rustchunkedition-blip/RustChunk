@@ -1,0 +1,7 @@
+{
+  "id": "crud-04-reread-20261204-0001",
+  "action": "read_file",
+  "args": {
+    "path": ".bridge-smoke-test/roundtrip.txt"
+  }
+}
