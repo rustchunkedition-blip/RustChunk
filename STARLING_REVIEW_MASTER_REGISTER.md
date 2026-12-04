@@ -53,7 +53,7 @@ Authorization boundaries are explicit. A checkpoint is a commit/read-back/QA bou
 | 0701–0800 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0801–0900 | Exceptional | 2026-12-01 | 100 | `COMPLETE_STATIC`; 4/4 checkpoints PASS |
 | 0901–0950 | Ordinary | 2026-12-04 | 50 | COMPLETE; 50/50 reviewed; 2/2 checkpoints PASS |
-| 0951–1000 | Ordinary | 2026-12-04 | 50 | COMPLETE; 50/50 reviewed; checkpoints 0951–0975 and 0976–1000 PASS; 2/2 complete |
+| 0951–1000 | Ordinary | 2026-12-04 | 50 | CONTENT COMPLETE; 50/50 reviewed; checkpoint 0951–0975 PASS; checkpoint 0976–1000 awaiting independent QA |
 
 Checkpoint boundaries:
 
@@ -205,14 +205,14 @@ User authorization: exactly 50 additional sources, IDs 0951–1000, issued 2026-
 - Checkpoints: 0951–0975 and 0976–1000. Each is a mandatory commit/read-back/QA boundary, not a new permission boundary.
 - Every path, blob SHA and exact byte size below is frozen from Starling commit `0e5bb58a44efa8e38ee067172a11e3c573829976` / tree `6acb102d50d80693b093ea955441659e2e438a09` and must be rechecked before review.
 - Detailed records go in the existing 200-ID Ledger `AUDIT_LEDGER_801_1000.md`; no separate Ledger/Register/TSV file is created.
-- At freeze: 0/50 sources reviewed. Final result (2026-12-04): both checkpoints 0951–0975 and 0976–1000 are 25/25 `COMPLETE_STATIC`; the 50-file authorization is 50/50 and closed after independent QA. No source after ID 1000 is authorized.
+- At freeze: 0/50 sources reviewed. Content result (2026-12-04): both checkpoints 0951–0975 and 0976–1000 are 25/25 `COMPLETE_STATIC`; checkpoint 1 passed independent QA and checkpoint 2 is awaiting QA. The authorization is not closed until checkpoint 2 passes. No source after ID 1000 is authorized.
 
 ## Current authorization boundary
 
 Last completed authorization: 0901–0950 (50/50, 2/2 checkpoints PASS). Active authorization: 0951–1000 (Ordinary 50, 0/50 reviewed, 0/2 checkpoints complete). IDs after 1000 remain unauthorized and must not be selected or fetched for review until a separate explicit grant.
 
 - 0901–0950: 0901–0925 (PASS); 0926–0950 (PASS); authorization closed.
-- 0951–1000: 0951–0975 (PASS); 0976–1000 (PASS); authorization closed at 50/50.
+- 0951–1000: 0951–0975 (PASS); 0976–1000 (content complete; independent QA pending).
 - Static-review-only boundary remains: no build, test execution, APK, installation, device run, or gameplay is authorized or claimed.
 
 ## Canonical 0001–1000 selection manifest (TSV)
