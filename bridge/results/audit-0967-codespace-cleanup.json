@@ -1,0 +1,12 @@
+{
+  "id": "audit-0967-codespace-cleanup",
+  "status": "ok",
+  "started_at": "2026-12-04T18:49:47.855819+00:00",
+  "finished_at": "2026-12-04T18:49:47.856176+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": "audit_tmp/0967_ticks.rs",
+    "deleted_bytes": 16212,
+    "workspace_changes_are_uncommitted": true
+  }
+}
