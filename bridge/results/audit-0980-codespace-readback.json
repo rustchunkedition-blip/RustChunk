@@ -1,0 +1,8 @@
+{
+  "id": "audit-0980-codespace-readback",
+  "status": "error",
+  "started_at": "2026-12-04T18:55:20.086810+00:00",
+  "finished_at": "2026-12-04T18:55:20.087133+00:00",
+  "action": "read_file",
+  "error": "Requested path is not a regular file."
+}
