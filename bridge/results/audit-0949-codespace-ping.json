@@ -1,0 +1,11 @@
+{
+  "id": "audit-0949-codespace-ping",
+  "status": "ok",
+  "started_at": "2026-12-04T17:47:47.863387+00:00",
+  "finished_at": "2026-12-04T17:47:47.863405+00:00",
+  "action": "ping",
+  "output": {
+    "message": "pong",
+    "runner_version": "0.1.0"
+  }
+}
