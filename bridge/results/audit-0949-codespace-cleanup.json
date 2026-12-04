@@ -1,0 +1,12 @@
+{
+  "id": "audit-0949-codespace-cleanup",
+  "status": "ok",
+  "started_at": "2026-12-04T17:48:34.229269+00:00",
+  "finished_at": "2026-12-04T17:48:34.229682+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": "audit_tmp/shapes_recheck_20261204.rs",
+    "deleted_bytes": 53134,
+    "workspace_changes_are_uncommitted": true
+  }
+}
