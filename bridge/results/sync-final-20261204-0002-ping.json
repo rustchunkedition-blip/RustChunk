@@ -1,0 +1,11 @@
+{
+  "id": "sync-final-20261204-0002-ping",
+  "status": "ok",
+  "started_at": "2026-12-04T17:39:19.811377+00:00",
+  "finished_at": "2026-12-04T17:39:19.811396+00:00",
+  "action": "ping",
+  "output": {
+    "message": "pong",
+    "runner_version": "0.1.0"
+  }
+}
