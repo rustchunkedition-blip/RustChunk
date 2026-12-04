@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-rewrite-script-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T19:59:24.954853+00:00",
+  "finished_at": "2026-12-04T19:59:24.955948+00:00",
+  "action": "write_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "bytes": 7770,
+    "sha256": "990bb34209aef441c8fd51f268fc7a1ef14d4bf0f8bd73e542465785c5444406",
+    "created": false,
+    "workspace_changes_are_uncommitted": true
+  }
+}
