@@ -1213,3 +1213,15 @@ This log is append-only. It records setup checks, source-review checkpoints, cor
 - **Result:** PASS — authorization 0801–0900 is closed at 100/100. No source-review authorization is currently active. Do not fetch or inspect IDs 0901–1000 until an explicit new user grant.
 - **Scope:** static review only; no tests/build/APK/install/device/gameplay executed.
 
+
+
+## 2026-12-04 — 0801–0900 status-rollup reconciliation PASS
+
+- **Scope:** documentation-only reconciliation after resume. No new source IDs were reviewed and no Starling source content outside the already closed 0801–0900 grant was fetched or inspected.
+- **Detected stale summaries:** the Ledger introduction still reported 50/100 and IDs 0851–0900 as UNREVIEWED; Continuity said final read-back QA was pending; the Master Register tranche heading still said ACTIVE. These rollups conflicted with the 100 completed source records and the final QA entry dated 2026-12-02.
+- **Corrections on `audit/initial-review`:** Ledger preamble commit `20c1bec5cd22ef15b69c02ec0e29df7182d91388`; Continuity correction commit `ae1dc01666c33790c6ab4ad66866e4b150963ca3`; Master Register heading correction commit `d36b32693c66a9d67eee77c851affb29f44bab5e`.
+- **Independent read-back at `d36b32693c66a9d67eee77c851affb29f44bab5e`:** Ledger contains exactly 100 sequential records 0801–0900; each has the 15 numbered fields in order, COMPLETE_STATIC, and no literal `undefined`. Master Register and Index each contain exactly 100 rows for 0801–0900. All 100 rows match Ledger and each other for path, source SHA, byte size and completion status; Index points to `AUDIT_LEDGER_801_1000.md`. Mismatch count: 0.
+- **Rollup consistency:** Ledger says 100/100 complete and closed; Continuity says all four checkpoints independently PASS and no active grant; Master Register labels the tranche COMPLETE/CLOSED; Index current status reports 900/900 complete and no active grant. No stale ACTIVE/pending/50-of-100 summary remains in these current-status sections.
+- **Branch guards:** before this QA entry, audit HEAD was `d36b32693c66a9d67eee77c851affb29f44bab5e`; `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`. No branch matching `backup` exists; no backup was created.
+- **Authorization boundary:** 0801–0900 remains closed. IDs 0901–1000 remain unauthorized; do not fetch or inspect their source contents before a separate explicit user grant. Backup remains deferred until the separately authorized and QA-verified 1000-ID milestone.
+- **Scope limitation:** static audit/documentation only. No build, test execution, APK, installation, Android device run or gameplay was performed.
