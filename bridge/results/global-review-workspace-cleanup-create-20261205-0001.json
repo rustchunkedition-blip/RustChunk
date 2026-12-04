@@ -1,0 +1,14 @@
+{
+  "id": "global-review-workspace-cleanup-create-20261205-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:52:35.704857+00:00",
+  "finished_at": "2026-12-04T20:52:35.705685+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "test_workspace_cleanup.py",
+    "bytes": 455,
+    "sha256": "610ce0e7e872d3a204ca3cf8fb507410104a2613de39145d2ab769c97aaa0d2d",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
