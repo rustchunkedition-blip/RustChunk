@@ -155,7 +155,7 @@ User authorization: exactly 100 additional sources, IDs 0701–0800, issued 2026
 - Checkpoints: 0701–0725, 0726–0750, 0751–0775, 0776–0800. All four must pass independently; checkpoint boundaries do not end this 100-file authorization.
 - Detailed records were appended to the existing `AUDIT_LEDGER_601_800.md`; no additional per-grant Ledger, Register, or TSV was created.
 
-### IDs 0801–0900 — eighth Exceptional 100-file tranche (ACTIVE)
+### IDs 0801–0900 — eighth Exceptional 100-file tranche (COMPLETE; CLOSED)
 
 User authorization: exactly 100 additional sources, IDs 0801–0900, issued 2026-12-01. This is the first half of the new 200-ID Ledger window 0801–1000 and continues the source study in the world/gameplay domain.
 
