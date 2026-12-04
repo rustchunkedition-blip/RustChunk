@@ -8,7 +8,7 @@ RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-
 
 This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0950 are complete: 0801–0900 under the prior Exceptional grant and 0901–0950 under the previous Ordinary 50-file grant, both checkpointed and QA-verified. IDs 0951–1000 are authorized under a new Ordinary 50-file grant, with checkpoints 0951–0975 and 0976–1000.
 
-At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current content status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. IDs 0901–0950 have 50 additional `COMPLETE_STATIC` records and both checkpoints independently passed read-back QA. IDs 0951–0975 now have 25 `COMPLETE_STATIC` records in checkpoint 1 of the active Ordinary grant; independent read-back QA is pending. The cumulative Ledger contains 175 sequential records 0801–0975. IDs 0976–1000 are authorized but not yet reviewed. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current content status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. IDs 0901–0950 have 50 additional `COMPLETE_STATIC` records and both checkpoints independently passed read-back QA. IDs 0951–1000 now have 50 `COMPLETE_STATIC` records across two completed content checkpoints; independent read-back QA for checkpoint 2 is pending. The cumulative Ledger contains 200 sequential records 0801–1000. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
 
 The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records. The current active authorization is 0951–1000; do not inspect IDs after 1000 without a separate explicit grant.
 
@@ -3161,4 +3161,455 @@ The filename identifies the complete 200-ID window, not the current number of re
 12. **Follow-up checks:** Compare signed zero/NaN behavior, max attribute clamping, health data capture, healing on dead entities, absorption updates and callback failures.
 13. **RustChunk implementation mapping:** LivingEntity health/absorption operations and synchronized entity data.
 14. **Evidence required before adoption:** Target source diff, numeric edge fixtures, server/client synchronized-data traces and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+
+## 0976 — `crates/horizon-world/src/living_hurt.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8c95e6c3a95557e2467a954d164bc407bd220ec4`
+3. **Size:** 12,536 bytes
+4. **Coverage:** 1–364 EOF (364 logical lines); full source read, matching frozen Master Register and pinned tree.
+5. **Purpose:** Implements outer living-entity hurt dispatch, invulnerability cooldown, equipment/helmet blocking, post-hit state updates, damage sounds, death handling, statistics and attacker/player criteria.
+6. **Dependencies / cross-references:** `living_damage::DamageContainer`, `Reduction`, `HurtWorld`, damage-source tags, synchronized hurt state, blocking equipment, entity/player services and NeoForge incoming/pre/post damage event adapters.
+7. **Implementation / logic:** Applies invulnerability/death/fire-resistance guards; creates a DamageContainer; invokes incoming-damage hook; wakes sleeping entities; applies blocking/freezing/helmet logic; selects fresh versus cooldown hit; calls actual damage; updates hurt timers, mob/player state, blocked events, knockback, death/hurt sounds, last source/time, effects and criteria.
+8. **Findings:** The ordering is valuable, but the source explicitly models NeoForge `LivingIncomingDamageEvent`, `LivingDamageEvent.Pre` and `LivingDamageEvent.Post`, with a NeoForge-shaped DamageContainer and post-attack invulnerability mutation. The outer method name and contracts are later than the 1.20.1 Vanilla baseline.
+9. **RustChunk relevance:** The hurt/cooldown/blocking/helmet/sound sequence is essential to combat and survival, but the extension event model is not.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** Preserve only the behavioral ordering as a reference; rebuild the complete hurt pipeline from 1.20.1 Vanilla without NeoForge events or DamageContainer.
+11. **Target-version implications:** Implement 1.20.1 `LivingEntity.hurt(DamageSource, float)` and player damage flow; exclude incoming/pre/post hooks, event-driven cooldown changes and newer damage tags not present in target.
+12. **Follow-up checks:** Compare invulnerability checks, damage type tags, sleeping interruption, shield blocking, freezing multiplier, helmet damage, hurt cooldown, lastHurt updates, knockback, sound/death ordering and statistics.
+13. **RustChunk implementation mapping:** Vanilla LivingEntity hurt/cooldown pipeline and player damage integration.
+14. **Evidence required before adoption:** Complete 1.20.1 source comparison, deterministic damage/cooldown traces, shield/helmet fixtures and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0977 — `crates/horizon-world/src/living_landing.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `cb28df84ca899cb4d5ebddcf6d0114d62aea97a0`
+3. **Size:** 2,901 bytes
+4. **Coverage:** 1–69 EOF (69 logical lines); full source read.
+5. **Purpose:** Coordinates fluid-interaction refresh, landing block callbacks and particles, fall-damage handling and climbable-position cleanup after entity movement.
+6. **Dependencies / cross-references:** `fall_damage::FallDamageWorld`, `check_fall_damage`, `LivingLandingWorld`, block state/position, entity position, fluid state and level particle/event services.
+7. **Implementation / logic:** Refreshes fluid interaction when not already in water. On server-side grounded landing with positive fall distance, calls the changed-block hook, computes floored damage power using a small epsilon and safe-fall distance, then emits landing particles only for non-air landing state. It delegates to fall-damage handling and clears last climbable position on ground.
+8. **Findings:** The sequence and float/NaN handling are deliberate. Particle position may be shifted toward the landing block when the entity's current x/z block differs; particle count and speed use specific float narrowing. These details can affect parity.
+9. **RustChunk relevance:** Landing effects, fluid refresh and fall damage are ordinary living-entity behavior required by 1.20.1.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The flow is relevant, but callback APIs, state capture and exact target fall/particle behavior must be compared against 1.20.1.
+11. **Target-version implications:** Rebuild against 1.20.1 Entity.checkFallDamage and LivingEntity fall handling; verify server authority, fluid refresh and the target landing particle behavior.
+12. **Follow-up checks:** Compare grounded/airborne cases, water state, safe-fall boundary, landing block/current block mismatch, NaN position behavior, particle count/speed and climbable cleanup.
+13. **RustChunk implementation mapping:** Entity landing phase, fluid refresh, landing particles and fall-damage handoff.
+14. **Evidence required before adoption:** Target-source method trace, seeded fall-distance fixtures and particle/event-order comparison.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0978 — `crates/horizon-world/src/living_motion.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0708f099bab3839c7f140b2b4099c3773d70d799`
+3. **Size:** 8,355 bytes
+4. **Coverage:** 1–245 EOF (245 logical lines); full source read, including inline jump tests.
+5. **Purpose:** Implements jump boost/power, ground jump and sprint impulse, gravity, slow-falling gravity, vertical swim impulse, default flying speed and air drag.
+6. **Dependencies / cross-references:** `LivingMotionWorld`, `living_air::modified_friction`, Vec3/trigonometry, jump-strength/block attributes, effects, yaw, gravity, passenger state, movement sync and air-movement attributes.
+7. **Implementation / logic:** Jump power narrows strength through f32, applies block factor and jump boost, then an adjustment hook. Ground jump clamps vertical velocity and adds a 0.2 look-direction sprint impulse. Gravity reads no-gravity and gravity attribute; slow falling caps downward gravity. Air drag combines a 0.91/0.98 base with a modifier.
+8. **Findings:** Jump and gravity sequencing are useful references; `omnidirectional_air_mover`, `air_drag_modifier` and the adjustable jump-power hook are later/extension-oriented. Inline tests cover sprint impulse and float narrowing; they were read, not executed.
+9. **RustChunk relevance:** Jumping, gravity, slow falling, swimming and flying speed are core movement behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** Reuse the sequencing as a guide, but rebuild attributes and remove later movement modifiers using the exact 1.20.1 movement implementation.
+11. **Target-version implications:** Verify 1.20.1 jump-strength sources, block jump factor, jump boost, gravity and slow-falling logic; do not assume generic gravity or air-drag attributes exist in the target.
+12. **Follow-up checks:** Compare f32/f64 narrowing, jump threshold, sprint direction, nonfinite delta handling, gravity and slow-falling bounds, swim impulse and flying speed.
+13. **RustChunk implementation mapping:** LivingEntity jump, gravity, swim impulse and flight movement helpers.
+14. **Evidence required before adoption:** Target Java source diff, deterministic vector fixtures, float edge cases and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0979 — `crates/horizon-world/src/living_use_flags.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ae1ecb31ed5a10661beea44be4c3300fe6e00652`
+3. **Size:** 869 bytes
+4. **Coverage:** 1–26 EOF (26 logical lines); full source read.
+5. **Purpose:** Reads and updates synchronized living-entity item-use and used-hand flags in one byte.
+6. **Dependencies / cross-references:** `SyncedValues<u8>`, `Observer`, `DataError` and `InteractionHand`.
+7. **Implementation / logic:** Uses data accessor ID 8; bit 0 indicates using an item and bit 1 selects offhand. Updates preserve unrelated bits using signed-byte bitwise operations, then write the new byte through the observer.
+8. **Findings:** The bit representation is compact and likely close to Vanilla, but accessor IDs, signed conversion and observer/network dirty behavior are version- and implementation-sensitive.
+9. **RustChunk relevance:** Item-use state and active hand are important to eating, blocking, charging and player animation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The bit logic is reusable only after verifying the 1.20.1 synchronized-data accessor and update semantics.
+11. **Target-version implications:** Confirm LivingEntity's 1.20.1 shared flags accessor ID, bit assignments and entity-data synchronization behavior.
+12. **Follow-up checks:** Compare main/offhand selection, simultaneous flag updates, signed-byte values, observer notifications and client replication.
+13. **RustChunk implementation mapping:** LivingEntity synchronized flags and active-item-use state.
+14. **Evidence required before adoption:** Target source/data-accessor mapping and client/server byte synchronization tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0980 — `crates/horizon-world/src/loot.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9f9574e9789acd342750e36e7f302ba339357129`
+3. **Size:** 158,681 bytes
+4. **Coverage:** 1–400, 401–800, 801–1200, 1201–1600, 1601–2000, 2001–2400, 2401–2800, 2801–3200, 3201–3600, 3601–3693 EOF (3,693 logical lines); consecutive, non-overlapping ranges; full source read.
+5. **Purpose:** Implements loot table loading and evaluation: pack overlays, table caching, item/enchantment metadata, tag and holder-set resolution, loot conditions, weighted pools/entries, nested tables, item functions, enchantment selection, stack splitting and entity/container loot generation.
+6. **Dependencies / cross-references:** `fill`, `query`, `holder_sets`, `loot/tags`, `loot_conditions`, `load_resources`, `native_load_context`, `native_load_hooks`, `item_defaults`, `tag_layers`, JSON-folder/resource loading, LegacyRandom, NBT and serde_json.
+7. **Implementation / logic:** Loads data-pack JSON across namespaces with overlays and a weak shared-table cache; lazily parses tables; evaluates pool rolls, weighted entries, conditions and nested tables while preserving random draw order; applies functions and enchantment selection; splits and shuffles stacks; exposes entity/container roll paths and native mod hook context.
+8. **Findings:** The core loot algorithms are valuable behavioral references, but the runtime item model is explicitly component-based (`LootStack.components`, ItemDefaults, component patches), with later functions such as set_components, set_custom_model_data, book content, tooltip display and instrument components. It also embeds NeoForge load conditions, native loot table/function/condition hooks and mod-specific query contexts. This is not a compatible 1.20.1 implementation. Inline namespace/cache tests were read, not executed.
+9. **RustChunk relevance:** Loot tables, entity drops, container filling, enchantment rolls, item modifiers and predicates are essential gameplay systems, but they must be implemented using the target's item/NBT and loot APIs.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The 26.3 component-era stack model and NeoForge extension surfaces require a target-specific rewrite; preserve only verified algorithmic behavior such as pool selection, RNG order, stack splitting and enchantment selection.
+11. **Target-version implications:** Rebuild for 1.20.1 ItemStack/NBT, target loot function/condition registries, target enchantment representation and datapack loading; exclude post-target components and all NeoForge mod hooks.
+12. **Follow-up checks:** Compare 1.20.1 loot function/condition inventories, pool/entry weighting, nested-table recursion, random sequence selection, luck/bonus rolls, enchantment compatibility, map search, item NBT functions, stack splitting and container slot shuffle.
+13. **RustChunk implementation mapping:** New target-version LootData/LootTable evaluator, item-stack transformation layer and container/entity loot entry points.
+14. **Evidence required before adoption:** Complete 1.20.1 loot codec/function/condition inventory, Java RNG traces, item NBT round-trip fixtures, datapack reload tests and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0981 — `crates/horizon-world/src/loot/fill.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f94541dc64be1a698555035816f14dabbbee690f`
+3. **Size:** 3,348 bytes
+4. **Coverage:** 1–97 EOF (97 logical lines); full source read.
+5. **Purpose:** Fills a container from a loot table using a seed or supplied random source, then splits/shuffles stacks and distributes them among available empty slots.
+6. **Dependencies / cross-references:** Parent LootData, ContainerLootContext, LootContext, LegacyRandom, Context::table_raw, stack splitter, shuffle and shuffle-and-split helpers.
+7. **Implementation / logic:** Creates an empty slot array; rolls the table with biome/luck/entity context; shuffles available slot indices; splits large stacks; shuffles stack fragments; places them into selected slots while preserving occupied slots and advancing the same random source.
+8. **Findings:** The separation between rolling, splitting and slot placement is useful. The exact RNG advancement for missing/empty tables and zero available slots is significant; the implementation depends on the newer LootData and LootStack APIs.
+9. **RustChunk relevance:** Container loot generation is a core Vanilla feature for chests, barrels and other loot containers.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The algorithmic phases transfer, but the target 1.20.1 container fill call path and RNG contract must be confirmed.
+11. **Target-version implications:** Rebuild against 1.20.1 LootTable.fill and ItemStack semantics; preserve the exact order of slot shuffle, stack splitting and stack shuffle only if verified.
+12. **Follow-up checks:** Compare seeded fill output, occupied-slot preservation, missing table/no-draw behavior, empty table draws and slot-count boundaries.
+13. **RustChunk implementation mapping:** Container loot fill and random slot distribution.
+14. **Evidence required before adoption:** Java 1.20.1 seeded container loot traces and target-native stack fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0982 — `crates/horizon-world/src/loot/holder_sets.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `e3cedba4cc05ffb5bf7342a27effa5676a5e3067`
+3. **Size:** 15,671 bytes
+4. **Coverage:** 1–400, 401–407 EOF (407 logical lines); consecutive, non-overlapping ranges; full source read, including inline holder-set tests.
+5. **Purpose:** Resolves and binds engine-owned holder-set fields in loot tables, item modifiers, predicates, enchantments and smelting recipes against item, enchantment, biome and instrument registries.
+6. **Dependencies / cross-references:** LootData, PackOverlay, TagLayers, iterative loot tag resolver, `holder_set::StringLookup`, LazyJson, item/enchantment facts, biome and instrument resource loading.
+7. **Implementation / logic:** Builds registry universes, sorts IDs according to registry-specific order, resolves direct IDs/tags/typed holder-set objects, walks only engine-owned structural fields (leaving opaque mod payloads untouched), snapshots rewritten tables and binds enchantment and recipe fields before publishing.
+8. **Findings:** The structural walk and separation of opaque extension payloads are useful. The file also supports NeoForge typed holder-set objects and later loot function/component fields, and its instrument/biome universe assumptions must be compared to 1.20.1. Inline tests exercise resource fixtures and mod-specific holder sets; they were read, not run.
+9. **RustChunk relevance:** Tag/holder-set resolution is required for loot conditions, enchantments, recipes and datapack-driven gameplay.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The holder-set resolution boundary is useful, but the target registry universe, codecs and supported structural fields must be rebuilt from 1.20.1.
+11. **Target-version implications:** Verify 1.20.1 HolderSet codecs and item/enchantment/biome/instrument registry contents; exclude NeoForge-specific holder-set types and post-target component fields.
+12. **Follow-up checks:** Compare registry ordering, tag expansion, missing universe errors, nested entity predicates, recipe ingredient resolution and pack overlay precedence.
+13. **RustChunk implementation mapping:** Loot/recipe HolderSet binding and registry-tag resolution layer.
+14. **Evidence required before adoption:** 1.20.1 codec/source comparison, registry fixtures, datapack overlay tests and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0983 — `crates/horizon-world/src/loot/load_resources.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `592bb1d50226dac4f15981a35e1bce81aa93ebe0`
+3. **Size:** 1,997 bytes
+4. **Coverage:** 1–72 EOF (72 logical lines); full source read.
+5. **Purpose:** Loads JSON resource kinds from every namespace and hashes resource-file paths, sizes and modification times for cache invalidation.
+6. **Dependencies / cross-references:** Parent loot module, `json_folder::namespaces/read`, enchantment-definition codec, filesystem traversal and serde_json.
+7. **Implementation / logic:** Enumerates namespace directories, loads each kind, sorts files, parses JSON or specialized enchantment definitions and inserts namespaced IDs. Cache hashing recursively sorts entries and hashes path, file length and modification time.
+8. **Findings:** The deterministic file ordering and resource-cache invalidation idea are useful. The actual folder loader is Starling-specific and does not reproduce Minecraft's 1.20.1 ResourceManager/datapack reload pipeline by itself.
+9. **RustChunk relevance:** Loot tables, enchantments, recipes and predicates require namespaced resource loading.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The loader pattern is reusable, but source enumeration, pack precedence, codecs and cache invalidation must match the target resource manager.
+11. **Target-version implications:** Implement 1.20.1 ResourceManager and datapack priority/reload semantics; verify specialized enchantment and loot JSON codecs.
+12. **Follow-up checks:** Compare namespace/path ordering, duplicate resource precedence, malformed JSON handling, directory traversal and reload invalidation.
+13. **RustChunk implementation mapping:** Namespaced data-pack resource loader for loot/enchantment/recipe JSON.
+14. **Evidence required before adoption:** Target resource-manager source trace, datapack overlay fixtures and cache invalidation tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0984 — `crates/horizon-world/src/loot/query.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8adb2bf628b1cd330e750fb9e9e7e992f3b36eb1`
+3. **Size:** 3,488 bytes
+4. **Coverage:** 1–91 EOF (91 logical lines); full source read.
+5. **Purpose:** Holds thread-local loot query parameters and implements NeoForge-specific loot-table-ID and item-ability conditions.
+6. **Dependencies / cross-references:** LootStack, `UNKNOWN_LOOT_TABLE`, thread-local Rc/LootQuery, item ability default callback and native load hooks.
+7. **Implementation / logic:** A shared query stores the first table ID, optional queried stack and tool; nested rolls reuse the query. Conditions recognize `neoforge:loot_table_id` and `neoforge:can_item_perform_ability`, delegating ability checks to default and mod hooks.
+8. **Findings:** The conditions and ability hook are explicitly NeoForge-specific. The thread-local query ID is an extension mechanism, not a 1.20.1 Vanilla loot-context requirement.
+9. **RustChunk relevance:** No direct first-milestone Vanilla dependency; query identity may be useful only if a separately approved extension layer is later built.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** This file's behavior is defined around NeoForge loot conditions and mod ability callbacks, which are outside the Vanilla-only target.
+11. **Target-version implications:** Do not register the NeoForge condition types in the 1.20.1 Vanilla loot codec.
+12. **Follow-up checks:** If a mod extension is authorized later, isolate query context from the target-native LootContext and validate nested/root completion semantics.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping; optional future loot extension adapter.
+14. **Evidence required before adoption:** Separate extension approval and a target-independent query-context design.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0985 — `crates/horizon-world/src/loot/tags.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `5f867ca66217bb46cd984a5cc5423d81c354db89`
+3. **Size:** 5,801 bytes
+4. **Coverage:** 1–155 EOF (155 logical lines); full source read, including inline tag traversal tests.
+5. **Purpose:** Provides an engine-owned tag-read interface for loot extension code and resolves nested tag membership iteratively.
+6. **Dependencies / cross-references:** LootData, TagLayers, registry/tag maps, HashSet/HashMap and tag membership consumers.
+7. **Implementation / logic:** Expands nested tags using explicit Enter/Exit steps, builds each subtag once, preserves resolved order and deduplicates members; a cycle returns an empty result. Test-only step budget prevents exponential repeated traversal in regression tests.
+8. **Findings:** Iterative graph traversal and deterministic deduplication are useful. The resolver delegates semantics to TagLayers, including layered/removal behavior that must be checked against 1.20.1; the LootTags trait itself exists to expose tags to mods.
+9. **RustChunk relevance:** Tag expansion underpins loot conditions, item/enchantment sets and datapack-driven block/item behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The iterative traversal is a useful implementation pattern, but tag layering and removal semantics must match the 1.20.1 tag loader.
+11. **Target-version implications:** Rebuild from 1.20.1 TagLoader semantics; exclude the mod-facing LootTags API unless an extension layer is separately approved.
+12. **Follow-up checks:** Verify replace/append/nested tag behavior, cycle handling, duplicates, ordering and whether the target supports the same removal directives.
+13. **RustChunk implementation mapping:** Registry tag graph expansion and membership lookup.
+14. **Evidence required before adoption:** 1.20.1 TagLoader source comparison, cyclic/nested tag fixtures and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0986 — `crates/horizon-world/src/loot_conditions.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `ca44e1c4a4eb62129a409ab30d8d35233c7ff515`
+3. **Size:** 579 bytes
+4. **Coverage:** 1–13 EOF (13 logical lines); full source read.
+5. **Purpose:** Applies resource-pack overlays for one JSON kind and filters resources through captured load conditions.
+6. **Dependencies / cross-references:** PackOverlay, LoadConditions, serde_json, resource IDs and HashMap.
+7. **Implementation / logic:** For each overlay ID, selects the top pack's file, parses JSON, replaces the lower resource, then retains only IDs whose load conditions allow the resource.
+8. **Findings:** The overlay replacement shape is understandable, but `LoadConditions` and per-pack conditional resource activation are mod/NeoForge-oriented and not part of the strict 1.20.1 Vanilla data-pack contract.
+9. **RustChunk relevance:** Ordinary datapack resource precedence is needed, but this conditional filter is not.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** The file implements a mod-package condition layer rather than Vanilla datapack loading.
+11. **Target-version implications:** Use 1.20.1 ResourceManager and datapack priority rules; do not apply NeoForge LoadConditions.
+12. **Follow-up checks:** Compare top-pack replacement and invalid JSON handling only if extracting the generic overlay idea.
+13. **RustChunk implementation mapping:** No runtime mapping for the Vanilla baseline.
+14. **Evidence required before adoption:** Target ResourceManager precedence tests and separate extension approval for conditional mod packs.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0987 — `crates/horizon-world/src/loot_fill_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `177c1c8a6043f7efff2b2fa8838061b5992f22fd`
+3. **Size:** 6,854 bytes
+4. **Coverage:** 1–210 EOF (210 logical lines); full source read.
+5. **Purpose:** Tests container loot fill, slot shuffle, stack splitting, random advancement, missing/empty table behavior and entity/luck context.
+6. **Dependencies / cross-references:** LootData, ContainerLootContext, LegacyRandom, temporary filesystem fixtures, item defaults and loot table loader.
+7. **Implementation / logic:** Builds temporary data-pack resources, records expected seeded slot output and subsequent RNG draws, checks occupied-slot preservation, zero slots, missing tables, empty rolls and context-dependent bonus rolls.
+8. **Findings:** This is a self-contained test fixture rather than runtime code. Its recorded RNG values are useful candidate parity cases, but the tests were read and not executed.
+9. **RustChunk relevance:** Container fill and stack distribution are important to 1.20.1 loot behavior.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** The file is test code; its scenarios can be translated into a target-native suite later.
+11. **Target-version implications:** Expected outputs must be verified against 1.20.1 loot functions, item stack sizes and random source behavior.
+12. **Follow-up checks:** Recreate each scenario using target resources and explicitly report test execution, skips and fixture failures.
+13. **RustChunk implementation mapping:** No runtime mapping; candidate container-loot regression tests.
+14. **Evidence required before adoption:** 1.20.1 Java oracle, deterministic RNG fixtures and executed target-native tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0988 — `crates/horizon-world/src/loot_query.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `254d6a1d10007c432dbe97a166f599338a8171e4`
+3. **Size:** 3,004 bytes
+4. **Coverage:** 1–94 EOF (94 logical lines); full source read, including test-module declaration.
+5. **Purpose:** Provides LootContext construction for extension callbacks and the general loot-table roll/inline-root entry points.
+6. **Dependencies / cross-references:** LootData, Context, LootContext, LootQuery, LootStack, LegacyRandom, biome/open-water parameters and native load hooks.
+7. **Implementation / logic:** Builds a native callback context lazily, drawing a seed only when needed; copies query ID/stack/tool, entity/damage/player, luck, biome and place. `roll` and `roll_inline` evaluate a table/root, split stacks, finish the shared query and advance the caller's random source.
+8. **Findings:** The roll entry points are core behavior, but the query context and native callback payload are extension-oriented. Random advancement and root/nested completion order are important.
+9. **RustChunk relevance:** LootTable roll entry points and context propagation are required for entity and world loot.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** Retain the roll/context sequencing as a reference while rebuilding the target 1.20.1 LootContext and removing NeoForge callback plumbing.
+11. **Target-version implications:** Match 1.20.1 LootContext parameters, random sequence selection, entity/biome/fishing context and nested table semantics.
+12. **Follow-up checks:** Compare empty/missing table behavior, random source cloning/copy-back, context propagation, nested rolls and root completion against 1.20.1.
+13. **RustChunk implementation mapping:** Target LootTable roll entry points and LootContext construction.
+14. **Evidence required before adoption:** Target Java source trace, seeded roll fixtures, context propagation tests and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0989 — `crates/horizon-world/src/loot_query_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a8aa879a6cdf128ac5d726157c1495352cc63565`
+3. **Size:** 7,606 bytes
+4. **Coverage:** 1–193 EOF (193 logical lines); full source read.
+5. **Purpose:** Tests queried loot-table ID first-wins behavior, nested/inline roots, mod item-ability callbacks and query context propagation.
+6. **Dependencies / cross-references:** loot_query module, LootData fixture, LootQuery, LegacyRandom, native_load_hooks test installer and optional prepared resources.
+7. **Implementation / logic:** Builds in-memory loot tables and checks root ID completion, nested table behavior, unknown-table fallback, tool/ability callback observations and a prepared-resource tag/ability test.
+8. **Findings:** Most tests exercise NeoForge-specific conditions and mod ability hooks; one test is explicitly ignored pending prepared resources. No tests were executed.
+9. **RustChunk relevance:** Only the generic nested/root context scenarios may inspire target-native loot tests.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only, Version-specific; **Reason:** The test module validates mod-specific query/ability hooks, not a required Vanilla runtime contract.
+11. **Target-version implications:** Do not import NeoForge condition expectations into the 1.20.1 Vanilla loot test suite.
+12. **Follow-up checks:** Extract only generic nested table cases and rebuild them against the target LootContext.
+13. **RustChunk implementation mapping:** No runtime mapping; optional target loot-query regression cases.
+14. **Evidence required before adoption:** Target-native loot fixtures and explicit executed/ignored/skipped reporting.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0990 — `crates/horizon-world/src/move_gate.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `0b710a4d0e7c5dc5ed7c12c8eb3847710d018bae`
+3. **Size:** 3,790 bytes
+4. **Coverage:** 1–103 EOF (103 logical lines); full source read.
+5. **Purpose:** Carries one physical entity-move invocation's cause, requested delta and mod-hook decision (run with replacement delta or skip).
+6. **Dependencies / cross-references:** `entity_move::MoverType`, Vec3 and client-side movement gate/collision integration.
+7. **Implementation / logic:** Creates a pending gate, arms it with mover cause and requested vector, records replacement/skip decisions, reports whether movement was overridden and exposes the final delta.
+8. **Findings:** The file is explicitly a gate for the `entity_move` listener and custom client correction semantics. It is not a Vanilla entity movement requirement.
+9. **RustChunk relevance:** No first-milestone Vanilla requirement; movement cancellation/replacement is an extension feature.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** This is a mod-hook control surface and should not be placed in the Vanilla movement pipeline.
+11. **Target-version implications:** Use 1.20.1 Entity.move collision and packet correction behavior without this gate.
+12. **Follow-up checks:** If extensions are authorized later, review cancellation, replacement and correction semantics independently of Vanilla physics.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping.
+14. **Evidence required before adoption:** Separate extension approval and target-independent movement hook design.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0991 — `crates/horizon-world/src/movement_emission.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f762ced22f08f7e9cc801e16ad71758ae93e5d72`
+3. **Size:** 5,607 bytes
+4. **Coverage:** 1–158 EOF (158 logical lines); full source read.
+5. **Purpose:** Tracks movement and flight distances and dispatches footsteps, swimming and flapping sounds/events.
+6. **Dependencies / cross-references:** Vec3, BlockPos, block state/tag queries, MovementEmissionWorld, movement events, water state and entity movement distances.
+7. **Implementation / logic:** Distinguishes sound/event emission modes; computes horizontal/full distance; updates movement/flight counters; selects legacy/current block positions for step sound/event; advances next-step threshold; emits swim sound/event or flapping events under the corresponding conditions.
+8. **Findings:** The separation of sound and event emission and the legacy/current position ordering are useful. The exact distance accumulation and Java int-to-float narrowing affect when steps occur.
+9. **RustChunk relevance:** Footsteps, swimming and flapping are core movement feedback and statistics-adjacent behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The event sequencing is useful, but movement emission guards and state queries must match 1.20.1.
+11. **Target-version implications:** Rebuild from 1.20.1 Entity movement emission and step/swim/flap event logic; verify the target enum and thresholds.
+12. **Follow-up checks:** Compare crouch/rail/climbable/powder-snow branches, sound/event flags, position mismatch, distance accumulation, swim and flap thresholds.
+13. **RustChunk implementation mapping:** Entity movement effects, footsteps, swimming and flapping event dispatch.
+14. **Evidence required before adoption:** 1.20.1 source trace, deterministic movement-distance fixtures and event-order tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0992 — `crates/horizon-world/src/movement_properties.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `b4dcfb8e2eb38fb411db68b5ebb200dc96588cca`
+3. **Size:** 8,260 bytes
+4. **Coverage:** 1–227 EOF (227 logical lines); full source read.
+5. **Purpose:** Loads registry-bound movement coefficients and binds fence/wall/bounce/water tags into per-block movement records.
+6. **Dependencies / cross-references:** DATA_VERSION, compression validation, BlockRegistry/BlockTable, BlockStateId, MovementBlockWorld, MovementTags and MovementSupport.
+7. **Implementation / logic:** Validates a versioned NBT table, requires a complete coefficient definition for every registry block, binds tag memberships to a state-indexed snapshot and exposes jump/speed factor queries through a registry world adapter.
+8. **Findings:** Friction, speed factor, jump factor and fence/gate identity are relevant to 1.20.1. Bounce restitution, fall-distance reduction and suppresses-bounce tags are newer generalized movement features; the table is tied to a Starling-specific DATA_VERSION and registry.
+9. **RustChunk relevance:** Block friction/speed/jump factors and support classification affect entity movement.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The registry-bound snapshot pattern is useful, but the movement schema and included coefficients must be rebuilt for the 1.20.1 block registry.
+11. **Target-version implications:** Retain target-supported friction/speed/jump/fence/wall/water/bubble data only; omit later restitution/fall-reduction fields unless target source proves they exist.
+12. **Follow-up checks:** Compare 1.20.1 block friction/speed/jump values, tag membership, default state binding, reload snapshots and registry completeness.
+13. **RustChunk implementation mapping:** Versioned block movement property table and registry-bound movement lookup.
+14. **Evidence required before adoption:** Target 1.20.1 block coefficient extraction, registry validation fixtures and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0993 — `crates/horizon-world/src/movement_restitution.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `7006d05ccd929866ff4b2f0adb107e12e29fd432`
+3. **Size:** 3,820 bytes
+4. **Coverage:** 1–103 EOF (103 logical lines); full source read.
+5. **Purpose:** Applies generalized post-collision restitution, combining entity bounciness, block restitution, gravity, air drag and bounce callbacks.
+6. **Dependencies / cross-references:** BlockStateId, MovementProperties, RestitutionWorld, movement support position, entity velocity, effective gravity and bounce event/sync callbacks.
+7. **Implementation / logic:** Reverses horizontal velocity on collision; for vertical collision below, evaluates suppression and block restitution, scales for nonliving entities, computes gravity/drag adjustment and invokes bounce callbacks before syncing position and setting velocity.
+8. **Findings:** This is a generalized restitution system with entity/block bounciness, suppressing-bounce flags and callback hooks, not the 1.20.1 Vanilla slime-block path. The target uses its own block-specific landing/bounce behavior.
+9. **RustChunk relevance:** Slime-block bounce is a Vanilla feature, but this generic restitution engine is not required to implement it.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** The generalized restitution model is a later extension and should not replace target-specific 1.20.1 block bounce behavior.
+11. **Target-version implications:** Implement 1.20.1 slime-block and fall-on-block behavior in its native entity/block callbacks; exclude generic restitution attributes and mod bounce hooks.
+12. **Follow-up checks:** Compare 1.20.1 slime block bounce, fall-distance reset, collision side effects and entity velocity handling separately.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping; target-specific bounce belongs in block/entity landing code.
+14. **Evidence required before adoption:** 1.20.1 slime/fall behavior source trace and seeded collision fixtures.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0994 — `crates/horizon-world/src/movement_statistics.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `39385cc18631514bdc8e8a925b34cbea34470c22`
+3. **Size:** 4,514 bytes
+4. **Coverage:** 1–128 EOF (128 logical lines); full source read.
+5. **Purpose:** Implements ServerPlayer movement-stat selection, centimeter distance conversion and associated exhaustion.
+6. **Dependencies / cross-references:** Vec3, MovementStatisticsWorld, player movement state, stat IDs and exhaustion service.
+7. **Implementation / logic:** Selects swim/underwater/water/climb/sprint/crouch/walk/elytra/fly stats by movement state; reproduces Java float/double rounding and narrowing behavior; applies exhaustion rates to selected distance categories.
+8. **Findings:** Exact rounding is deliberately implemented rather than using a generic round function; vertical climb stats narrow a rounded double to int with Java wrapping semantics. The packet listener/accepted movement boundary is owned by the caller.
+9. **RustChunk relevance:** Player movement statistics and exhaustion are required for survival gameplay and advancement/stat tracking.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The formulas and branch order are useful, but caller authority and exact stat names must match 1.20.1.
+11. **Target-version implications:** Verify 1.20.1 ServerPlayer.checkMovementStatistics, packet acceptance boundary, statistic identifiers and exhaustion rates.
+12. **Follow-up checks:** Compare centimeter rounding at float boundaries, climb height conversion, swimming/underwater branches, elytra/fly thresholds and exhaustion.
+13. **RustChunk implementation mapping:** ServerPlayer movement-stat and exhaustion accounting.
+14. **Evidence required before adoption:** Target source diff, numeric rounding fixtures and accepted-packet movement traces.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0995 — `crates/horizon-world/src/movement_support.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d42f5d00896ecfe1150a70a08ef0b95cce41e9ef`
+3. **Size:** 3,597 bytes
+4. **Coverage:** 1–95 EOF (95 logical lines); full source read.
+5. **Purpose:** Computes support block positions and the block-derived jump/speed factors used by living-entity movement.
+6. **Dependencies / cross-references:** Vec3, BlockPos, MovementBlockWorld, MovementLocation, fence/wall/fence-gate/water/bubble queries and block movement coefficients.
+7. **Implementation / logic:** Uses three exact offsets for legacy support, movement support and on-support checks. If a supporting block exists, fences/walls/gates can retain the support position; otherwise the position is floored from entity coordinates. Jump factor evaluates both current and lower blocks; speed factor may short-circuit for water/bubble or non-default current factor.
+8. **Findings:** Query order and the exact offsets are important. The code deliberately queries the lower block even when the current jump factor is not 1.0; speed-factor lookup has distinct short-circuits.
+9. **RustChunk relevance:** Block support and movement factors are core entity movement behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The support calculations are useful, but block classification and factor lookups must be tied to the 1.20.1 registry and target Entity APIs.
+11. **Target-version implications:** Confirm target 1.20.1 support-position offsets, fence/wall/gate handling and block factor methods.
+12. **Follow-up checks:** Compare negative coordinates, supporting-block overrides, fence/wall/gate states, water/bubble short-circuit and lower-block query order.
+13. **RustChunk implementation mapping:** Entity support-position and block movement-factor resolver.
+14. **Evidence required before adoption:** 1.20.1 source comparison, coordinate boundary fixtures and block-factor query traces.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0996 — `crates/horizon-world/src/native_load_context.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `88e15465730c1059a1a3b1b56193d0d628513a9e`
+3. **Size:** 28,221 bytes
+4. **Coverage:** 1–400, 401–735 EOF (735 logical lines); consecutive, non-overlapping ranges; full source read, including inline security/fixture tests.
+5. **Purpose:** Captures per-mod settings and registry snapshots for data-load, menu/recipe loop and world-generation hook contexts.
+6. **Dependencies / cross-references:** LoadContext, LoadInputs, Snapshot, LoopContext, WorldgenContext, filesystem APIs, rustix/capability filesystem APIs, registry snapshots, recipe properties and native load/worldgen hooks.
+7. **Implementation / logic:** Captures settings at owning load boundaries, limits each file/key/aggregate bytes and enumeration counts, rejects invalid package paths and symlinks, uses descriptor-relative no-follow traversal on Unix and capability-based no-follow traversal on Windows, and freezes registry/settings snapshots for later callbacks.
+8. **Findings:** The file contains substantial defensive filesystem handling and concurrency-safe snapshot semantics, but its entire purpose is to supply settings/registry context to native mod hooks. Inline tests cover symlinks, FIFO handling, size/key limits and snapshot isolation; they were read, not run.
+9. **RustChunk relevance:** No first-milestone Vanilla dependency. Some filesystem-hardening patterns may be relevant only if a future plugin/mod sandbox is explicitly approved.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** This is a mod-settings and native-hook context service, not a Minecraft 1.20.1 Vanilla runtime subsystem.
+11. **Target-version implications:** Do not introduce per-mod settings or native hook contexts into the Vanilla-only baseline; ordinary datapack/config loading needs its own target-specific design.
+12. **Follow-up checks:** If a future extension system is authorized, review path validation, no-follow guarantees, file replacement races, byte/key limits and platform-specific filesystem behavior separately.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping; optional future extension sandbox/load-context service.
+14. **Evidence required before adoption:** Separate extension approval, platform security review and adversarial filesystem tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0997 — `crates/horizon-world/src/native_load_context/recipe_properties.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `c80e4574564944fe681b7ce8519abeed91448f5c`
+3. **Size:** 1,915 bytes
+4. **Coverage:** 1–45 EOF (45 logical lines); full source read, including inline context snapshot test.
+5. **Purpose:** Stores immutable membership sets for mod-created recipe properties in menu/recipe loop contexts.
+6. **Dependencies / cross-references:** LoopContext, LoadContext, LoopSide, Arc<HashMap<String, HashSet<String>>> and recipe property checks.
+7. **Implementation / logic:** Allows a resource generation to install mod-created property sets; existing cloned loop contexts retain the previous Arc snapshot after replacement.
+8. **Findings:** This is explicitly a mod-created recipe-property facility. Its one test checks snapshot retention and unknown-set behavior; it was read, not run.
+9. **RustChunk relevance:** No first-milestone Vanilla requirement; recipe property membership belongs to mod extension APIs.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** The file implements mod-created recipe property sets outside the approved Vanilla target.
+11. **Target-version implications:** Use 1.20.1 recipe serializers/ingredient/tag semantics; do not import mod property-set membership into Vanilla.
+12. **Follow-up checks:** Only if extension support is separately approved, verify immutable reload generations and recipe-station integration.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping.
+14. **Evidence required before adoption:** Separate extension approval and target-independent recipe-property design.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0998 — `crates/horizon-world/src/native_load_hook_fixtures.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4522ef0b3ffcb124d4fc5239bcfe2b40f8fbf3d9`
+3. **Size:** 2,847 bytes
+4. **Coverage:** 1–66 EOF (66 logical lines); full source read.
+5. **Purpose:** Installs test callbacks for native load hooks and captures observed loot query/ability context in thread-local test state.
+6. **Dependencies / cross-references:** NativeLoadHooks, native_load_hooks::install, LootStack, LootContext, LootTags and test-only callback state.
+7. **Implementation / logic:** Installs a process-wide callback set once; provides test defaults for item abilities/components and captures query/ability observations for assertions.
+8. **Findings:** This is a test fixture module, not runtime game behavior. It depends on mod hook types and should not be linked into the Vanilla runtime.
+9. **RustChunk relevance:** No runtime relevance; only supports Starling's extension-hook tests.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** The file exists solely to provide a native-load-hook test installer and observations.
+11. **Target-version implications:** Exclude from the production Vanilla crate; target tests should use isolated test doubles for required behavior.
+12. **Follow-up checks:** Ensure build configuration does not expose test fixture hooks to production code.
+13. **RustChunk implementation mapping:** No runtime mapping.
+14. **Evidence required before adoption:** None for the Vanilla baseline; if reused in tests, isolate behind test-only compilation.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0999 — `crates/horizon-world/src/native_load_hooks.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `17645ab7099c358163b41a7fa824c015d679f1e6`
+3. **Size:** 2,538 bytes
+4. **Coverage:** 1–81 EOF (81 logical lines); full source read.
+5. **Purpose:** Defines and stores process-wide callbacks for data-loading mod extensions: item abilities, default components, loot table load, loot functions/conditions and item ability checks.
+6. **Dependencies / cross-references:** LoadContext, LootContext, LootStack, LootTags, serde_json maps and OnceLock.
+7. **Implementation / logic:** Installs a callback bundle once using OnceLock; each hook wrapper delegates when callbacks are installed and otherwise uses no-op/default behavior.
+8. **Findings:** All callback surfaces are native mod integration points, including component defaults and NeoForge loot hooks. The module is not required for a strict Vanilla runtime.
+9. **RustChunk relevance:** No first-milestone Vanilla dependency; only relevant if native mod compatibility is later authorized.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** The file is a process-wide mod hook registry and the project target is Vanilla without mod loaders.
+11. **Target-version implications:** Exclude native load hooks and component-default callbacks from the 1.20.1 Vanilla baseline.
+12. **Follow-up checks:** If extension support is later approved, define an explicit hook lifecycle, threading model, error contract and isolation boundary.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping.
+14. **Evidence required before adoption:** Separate mod-extension authorization and a security/thread-safety design review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 1000 — `crates/horizon-world/src/native_worldgen_hooks.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `d36f919a2c83e8e86d2a2003b9cf2a96ba83e37d`
+3. **Size:** 6,669 bytes
+4. **Coverage:** 1–154 EOF (154 logical lines); full source read.
+5. **Purpose:** Exposes callbacks for modded world-generation behavior: alter-ground providers, under-trunk block placement, block-state rotation and feature execution.
+6. **Dependencies / cross-references:** WorldgenContext, BlockStateId, worldgen structure Rotation, feature random access, ground/tree access adapters, Arc/OnceLock/RwLock and native worldgen hook registration.
+7. **Implementation / logic:** Defines random-access traits for decorator/trunk contexts, mod ground-provider objects, tree position lists and a process-wide callback bundle. Publishes a resource-generation context and runs features with the hook tables captured at feature start.
+8. **Findings:** The file is explicitly for native mod worldgen hooks and Part callbacks; it has no standalone Vanilla generation behavior. It also couples worldgen worker threads to a process-wide extension registry and context snapshot.
+9. **RustChunk relevance:** Vanilla tree/worldgen algorithms are needed, but these mod callback surfaces are not part of the 1.20.1 Vanilla baseline.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Reference, Version-specific, Optional-future; **Reason:** This module is exclusively a mod-worldgen extension interface and should not be imported into the Vanilla implementation.
+11. **Target-version implications:** Implement target 1.20.1 tree decorators, trunk placers and structure rotations directly; exclude native Part callbacks.
+12. **Follow-up checks:** If a mod extension is authorized later, verify feature snapshot consistency across reload, random draw order, worker-thread safety and provider replacement semantics.
+13. **RustChunk implementation mapping:** No first-milestone runtime mapping; vanilla tree/worldgen logic is reviewed in its own target-specific sources.
+14. **Evidence required before adoption:** Separate extension approval, thread-safety review and 1.20.1 worldgen parity tests.
 15. **Completion state:** COMPLETE_STATIC
