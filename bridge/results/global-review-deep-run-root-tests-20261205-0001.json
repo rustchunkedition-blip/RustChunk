@@ -1,0 +1,16 @@
+{
+  "id": "global-review-deep-run-root-tests-20261205-0001",
+  "status": "failed",
+  "started_at": "2026-12-04T20:49:36.141858+00:00",
+  "finished_at": "2026-12-04T20:49:36.272261+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 1,
+    "passed": false,
+    "output": {
+      "text": "setUpClass (test_global_review.QA) ... ERROR\n\n======================================================================\nERROR: setUpClass (test_global_review.QA)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspaces/RustChunk/test_global_review.py\", line 23, in setUpClass\n    c.rs=sum((ledger(*x) for x in FILES),[])\n         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspaces/RustChunk/test_global_review.py\", line 23, in <genexpr>\n    c.rs=sum((ledger(*x) for x in FILES),[])\n              ~~~~~~^^^^\n  File \"/workspaces/RustChunk/test_global_review.py\", line 13, in ledger\n    fs=[(int(x[1]),x[2].strip(),x[3].strip()) for x in F.findall(z)]\n         ~~~^^^^^^\nValueError: invalid literal for int() with base 10: 'Source repository/ref'\n\n----------------------------------------------------------------------\nRan 0 tests in 0.004s\n\nFAILED (errors=1)\n",
+      "truncated": false,
+      "bytes": 928
+    }
+  }
+}
