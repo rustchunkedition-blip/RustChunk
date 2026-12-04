@@ -1,0 +1,13 @@
+{
+  "id": "crud-04-reread-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T15:38:40.745199+00:00",
+  "finished_at": "2026-12-04T15:38:40.745530+00:00",
+  "action": "read_file",
+  "output": {
+    "path": ".bridge-smoke-test/roundtrip.txt",
+    "bytes": 55,
+    "sha256": "9441ce280eabe05de72bc59dd7fd73c26330bd4acf831bb332948435b1a07a90",
+    "content": "RustChunk Bridge temporary round-trip test\nstage=write\n"
+  }
+}
