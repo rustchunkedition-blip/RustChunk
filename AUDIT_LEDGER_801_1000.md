@@ -8,9 +8,9 @@ RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-
 
 This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0950 are complete: 0801–0900 under the prior Exceptional grant and 0901–0950 under the previous Ordinary 50-file grant, both checkpointed and QA-verified. IDs 0951–1000 are authorized under a new Ordinary 50-file grant, with checkpoints 0951–0975 and 0976–1000.
 
-At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current content status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. IDs 0901–0950 have 50 additional `COMPLETE_STATIC` records and both checkpoints independently passed read-back QA. IDs 0951–1000 now have 50 `COMPLETE_STATIC` records across two completed content checkpoints; independent read-back QA for checkpoint 2 is pending. The cumulative Ledger contains 200 sequential records 0801–1000. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current content status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. IDs 0901–0950 have 50 additional `COMPLETE_STATIC` records and both checkpoints independently passed read-back QA. IDs 0951–1000 have 50 `COMPLETE_STATIC` records across two checkpoints, both independently read-back QA-verified. The cumulative Ledger contains 200 sequential records 0801–1000. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
 
-The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records. The current active authorization is 0951–1000; do not inspect IDs after 1000 without a separate explicit grant.
+The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records. The 0951–1000 authorization is closed; do not inspect IDs after 1000 without a separate explicit grant.
 
 ## 0801 — `crates/horizon-world/src/active_effect_tick.rs`
 
