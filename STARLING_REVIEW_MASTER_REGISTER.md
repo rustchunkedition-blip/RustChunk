@@ -218,24 +218,6 @@ Last completed authorization: 0901–0950 (50/50, 2/2 checkpoints PASS). Active 
 
 ```tsv
 sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
-
-
-Last completed authorization: 0901–0950 (50/50, 2/2 checkpoints PASS); prior Exceptional authorization 0801–0900 is also complete. No source-review grant is currently active. IDs 0951–1000 remain unauthorized and require a separate explicit user grant.
-
-- 0701–0800: 0701–0725, 0726–0750, 0751–0775, 0776–0800 (4/4 PASS).
-- 0801–0900: 0801–0825, 0826–0850, 0851–0875, 0876–0900 (4/4 PASS).
-- 0901–0950: 0901–0925 (PASS); 0926–0950 (PASS); authorization closed at 50/50.
-- No source after ID 0950 may be selected, fetched for review, or marked reviewed without a separate explicit user grant.
-- Static-review-only boundary remains: no build, test execution, APK, installation, device run, or gameplay is claimed.
-
-## Pre-consolidation snapshot
-
-Before this consolidation, six Markdown selection/register files and six per-range TSV manifests were present separately. They were consolidated into this file; the exact pre-consolidation repository state is preserved at `backup/pre-master-register-20261201`, pointing to commit `80696b66cee44b1f1997d08aff6ada9303b136a4`.
-
-## Canonical 0001–1000 selection manifest (TSV)
-
-```tsv
-sequence	selection_group	blob_size_bytes	blob_sha	source_path	status
 0001	01-root-config-and-governance	114	458330c93359f503d2f949860f658ff2e82ca46b	.dockerignore	COMPLETE_STATIC
 0002	01-root-config-and-governance	768	ae97404660fb263913ce6a26ddaa9939f122feed	.gitattributes	COMPLETE_STATIC
 0003	01-root-config-and-governance	913	c9bb14614bd392a8b4f9dfa3125e83ba159ea300	.gitignore	COMPLETE_STATIC
