@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-fix-bold-marker-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:02:55.035749+00:00",
+  "finished_at": "2026-12-04T20:02:55.036481+00:00",
+  "action": "write_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "bytes": 8374,
+    "sha256": "3942ce563bff30907039d006c9874979627dd1680021a479e01bc0b42210cd01",
+    "created": false,
+    "workspace_changes_are_uncommitted": true
+  }
+}
