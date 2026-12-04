@@ -1,0 +1,12 @@
+{
+  "id": "global-review-remove-temp-test-20261205-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:51:30.470584+00:00",
+  "finished_at": "2026-12-04T20:51:30.470925+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": "test_global_review.py",
+    "deleted_bytes": 4161,
+    "workspace_changes_are_uncommitted": true
+  }
+}
