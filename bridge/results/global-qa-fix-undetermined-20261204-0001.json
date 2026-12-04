@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-fix-undetermined-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:03:43.283225+00:00",
+  "finished_at": "2026-12-04T20:03:43.283887+00:00",
+  "action": "write_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "bytes": 8386,
+    "sha256": "bc20b5f96ace4ee7c6f20d46dc6a09e83f5b821e61b589ee66e6259c94cbe82c",
+    "created": false,
+    "workspace_changes_are_uncommitted": true
+  }
+}
