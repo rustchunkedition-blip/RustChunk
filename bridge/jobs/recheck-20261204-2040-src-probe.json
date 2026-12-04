@@ -1,0 +1,7 @@
+{
+  "id": "recheck-20261204-2040-src-probe",
+  "action": "read_file",
+  "args": {
+    "path": "crates/horizon-world/src/inventory_pickup.rs"
+  }
+}
