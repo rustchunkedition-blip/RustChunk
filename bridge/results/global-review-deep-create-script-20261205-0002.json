@@ -1,0 +1,8 @@
+{
+  "id": "global-review-deep-create-script-20261205-0002",
+  "status": "error",
+  "started_at": "2026-12-04T20:48:59.132390+00:00",
+  "finished_at": "2026-12-04T20:48:59.132594+00:00",
+  "action": "create_file",
+  "error": "File already exists; use write_file to replace it."
+}
