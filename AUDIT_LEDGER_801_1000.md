@@ -6,9 +6,9 @@ Source repository/ref: `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee0
 Pinned recursive tree: `6acb102d50d80693b093ea955441659e2e438a09`  
 RustChunk repository/branch: `rustchunkedition-blip/RustChunk` / `audit/initial-review`
 
-This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0900 are complete. The user has now explicitly authorized an Ordinary 50-file tranche for IDs 0901–0950; IDs 0951–1000 remain unauthorized and must not be fetched or inspected until a separate explicit grant is issued.
+This is the single cumulative Ledger for the full 200-ID window 0801–1000. IDs 0801–0900 are complete. The active Ordinary 50-file tranche is 0901–0950; checkpoint 0901–0925 is complete and independently QA-verified, while 0926–0950 remains authorized and unreviewed. IDs 0951–1000 remain unauthorized and must not be fetched or inspected until a separate explicit grant is issued.
 
-At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 have exactly 100 complete source-review records below; every record is `COMPLETE_STATIC`, with all four checkpoints (0801–0825, 0826–0850, 0851–0875 and 0876–0900) independently read back and QA-verified PASS. The user has separately authorized an Ordinary 50-file tranche for IDs 0901–0950. Those 50 rows are frozen in the Master Register but have not yet been reviewed; only after full EOF inspection and two checkpoint read-back QA passes may they be marked `COMPLETE_STATIC`. IDs 0951–1000 remain unauthorized. The completed 100 records for 0801–0900 were validated for pinned path, SHA, byte size, EOF coverage and all 15 populated fields.
+At the original freeze, IDs 0801–0900 were selected in the Master Register as `UNREVIEWED`. **Current verified status (2026-12-04):** IDs 0801–0900 have 100 `COMPLETE_STATIC` records and all four checkpoints PASS. Under the active Ordinary authorization 0901–0950, IDs 0901–0925 now have 25 `COMPLETE_STATIC` records and checkpoint 1/2 has independently passed read-back QA. IDs 0926–0950 remain authorized but unreviewed; IDs 0951–1000 remain unauthorized. The records below preserve pinned source identity, exact byte size, full EOF coverage, the 15-field schema and target-version findings.
 
 The filename identifies the complete 200-ID window, not the current number of records. Maximum capacity: 200 records.
 
@@ -1812,3 +1812,452 @@ The filename identifies the complete 200-ID window, not the current number of re
 14. **Evidence required before adoption:** Compare the mapped implementation (Target 1.20.1 interaction-shape export, malformed/incomplete table refusal and ray-hit fixture comparisons.) against exact Minecraft 1.20.1 source/API and preserve golden reference outputs for these checks: BlockGetter.clipWithInteractionOverride and interaction/outline shape lookup.. Required executable tests were not run during this static audit.
 15. **Completion state:** COMPLETE_STATIC
 
+## 0901 — `crates/horizon-world/src/inventory_pickup.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8d9545cd339628cf724cdf3eeb854c7c7ba20db9`
+3. **Size:** 5,167 bytes
+4. **Coverage:** 1–159 EOF (159 logical lines); full source read.
+5. **Purpose:** Handles player inventory pickup, compatible-stack merging, destination selection and inventory/equipment callbacks.
+6. **Dependencies / cross-references:** PlayerInventory; equipment-slot mapping; ItemStack/StackRef storage; stackability and item/component equality; inventory observers.
+7. **Implementation / logic:** Merges compatible stacks in a defined hand/equipment/ordinary-slot order, then inserts any remainder into an empty slot. The damaged-stack route copies and clears before calling the non-equipment setter; pickup timing and callbacks follow the mutation path.
+8. **Findings:** Slot priority, merge predicate, copy/clear order and callback timing are observable. Count operations use wrapping arithmetic; this is not equivalent to generic first-free-slot insertion.
+9. **RustChunk relevance:** Core player inventory and pickup behavior needed for playable Minecraft.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Rebuild with 1.20.1 ItemStack/NBT and compare exact destination ordering, equality and callback semantics.
+12. **Follow-up checks:** Compare selected/offhand/36-slot order, partial insertion, damaged-stack behavior, invalid slot handling, callbacks and count limits against the 1.20.1 implementation.
+13. **RustChunk implementation mapping:** Candidate Inventory/ItemStack insertion path; retain behavior only after target-specific implementation.
+14. **Evidence required before adoption:** 1.20.1 parity tests for slot priority, partial insertion, damage, invalid indices, callbacks and count boundaries; clear license before copying/adapting.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0902 — `crates/horizon-world/src/inventory_tick.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a7d38cb157d15a3a368d71b33ecf7c09a301296c`
+3. **Size:** 2,671 bytes
+4. **Coverage:** 1–87 EOF (87 logical lines); full source read.
+5. **Purpose:** Ticks inventory/equipment stacks and decrements item pop-time.
+6. **Dependencies / cross-references:** Player inventory slots; EquipmentSlot enumeration; StackRef; item inventory-tick dispatch; server-level query.
+7. **Implementation / logic:** Visits ordinary slots 0–35 before equipment; selected slot is classified MainHand. Item ticking is gated by a server-level check. Equipment slots are read when reached rather than snapshotted before callbacks.
+8. **Findings:** Slot order and side gate matter; an earlier callback can change a later slot's observed value. Avoid eager snapshotting without parity evidence.
+9. **RustChunk relevance:** Held-item ticking is part of player simulation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Confirm 1.20.1 player/item tick call sites and client/server conditions; do not assume the 26.3 gate is correct.
+12. **Follow-up checks:** Compare Player.tickInventory/Item.inventoryTick, selected-hand assignment, equipment enumeration, mutation visibility and pop-time boundaries.
+13. **RustChunk implementation mapping:** Candidate player-inventory tick dispatcher.
+14. **Evidence required before adoption:** Target call-site trace and tests for order, side, mutation visibility, empty stacks and timer boundaries; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0903 — `crates/horizon-world/src/inventory_use.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4ef3a14bfee311408709bb0aa51db225a94718e0`
+3. **Size:** 15,036 bytes
+4. **Coverage:** 1–400, 401–488 EOF; consecutive non-overlapping chunks, no more than 400 logical lines each.
+5. **Purpose:** Connects generic item-use lifecycle to player inventory, stable stack handles and synchronized using/offhand flags.
+6. **Dependencies / cross-references:** item_use_lifecycle.rs; item_use_start.rs; item_after_use.rs; item_stack_refs.rs; player inventory; synced flags; item-use services.
+7. **Implementation / logic:** InventoryUse and UseView reborrow inventory/flags; service traits provide duration, finish/release, vibration and equipment callbacks. Reborrow boundaries avoid holding RefCell borrows across callbacks.
+8. **Findings:** Callback order, active-stack replacement and sync observations are visible. Full coverage is 1–400 and 401–488, with no gap.
+9. **RustChunk relevance:** A useful adapter pattern for item-use/inventory integration.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Rebuild against 1.20.1 hand state, inventory and synchronized entity data; component-era item metadata is not a direct match.
+12. **Follow-up checks:** Sequence and reentrancy checks for begin/tick/release/finish/stop, hand swaps, active-stack replacement, sync flags and borrow safety.
+13. **RustChunk implementation mapping:** Candidate PlayerInventory-to-ItemUse adapter, after stack/use primitives exist.
+14. **Evidence required before adoption:** Target-version sequence tests for lifecycle transitions, hand swaps, sync and callback reentrancy; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0904 — `crates/horizon-world/src/item_after_use.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `01b4d84df7e95e93b339adeb0cf0dd9f88a5b22c`
+3. **Size:** 2,548 bytes
+4. **Coverage:** 1–69 EOF (69 logical lines); full source read.
+5. **Purpose:** Handles post-use stack transformation, returned remainder and cooldown application.
+6. **Dependencies / cross-references:** ItemStack copy/template behavior; finish callback; item cooldown manager; hand replacement.
+7. **Implementation / logic:** Copies the original stack before finish; remainder and cooldown derive from the saved original even if finish replaces the live hand item.
+8. **Findings:** The original pre-finish stack and returned live stack are distinct; copy timing, remainder source and cooldown target must remain ordered.
+9. **RustChunk relevance:** Food and container-remainder behavior is common Vanilla gameplay.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Compare Item.finishUsingItem and remainder/cooldown rules in 1.20.1.
+12. **Follow-up checks:** Test empty/non-empty remainder, transformation, count changes, creative use, cooldown target and hand replacement.
+13. **RustChunk implementation mapping:** Candidate item-use completion and remainder resolver.
+14. **Evidence required before adoption:** Target-version behavior tests for remainder/transformation/cooldown and compatible-license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0905 — `crates/horizon-world/src/item_blocking.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `22acf744fd58eadf062e2c186b2ffe5ce81ee430`
+3. **Size:** 3,062 bytes
+4. **Coverage:** 1–84 EOF (84 logical lines); full source read.
+5. **Purpose:** Determines whether a held item blocks an attack and applies durability/callback effects.
+6. **Dependencies / cross-references:** Damage and projectile data; blocking metadata; item durability; entity look/use state; level hooks.
+7. **Implementation / logic:** Checks bypass and piercing, evaluates directional blocking, computes blocked damage, damages the blocking item and invokes the blocking callback when conditions permit.
+8. **Findings:** Angle, projectile piercing, blocked amount, durability mutation and callback order interact. The source uses modern component-era blocking data.
+9. **RustChunk relevance:** Shield blocking and projectile interaction are core combat behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** 1.20.1 predates blocks_attacks component; rebuild shield conditions and damage logic against the target version.
+12. **Follow-up checks:** Parity cases for front/side/back, melee/projectile, bypass/piercing, blocked amount, shield durability and callback order.
+13. **RustChunk implementation mapping:** Candidate combat damage resolver and shield-use subsystem.
+14. **Evidence required before adoption:** 1.20.1 parity tests for blocking geometry/damage/callbacks; license review before reuse.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0906 — `crates/horizon-world/src/item_cooldowns.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `11e840471c1994113c4b251744dfdda8126e51e8`
+3. **Size:** 4,395 bytes
+4. **Coverage:** 1–136 EOF (136 logical lines); full source read.
+5. **Purpose:** Stores cooldown groups/ticks, computes progress, expires entries and notifies observers.
+6. **Dependencies / cross-references:** JavaHashMap cursor semantics; item identifier/cooldown metadata; player classification; cooldown observers.
+7. **Implementation / logic:** Uses wrapping end ticks, computes percentage from start/end, walks a Java-compatible cursor and removes entries before end callbacks. Group resolution evaluates item_identifier before fallback; seconds convert at 20 ticks per second.
+8. **Findings:** Iteration/removal/callback visibility, tick wrap, float conversion and lookup order are observable. Modern cooldown-group metadata is version-specific.
+9. **RustChunk relevance:** Cooldowns affect repeated item use and HUD progress.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Compare 1.20.1 ItemCooldowns keying, expiry comparison and tick semantics.
+12. **Follow-up checks:** Golden cases for add/replace/remove/expiry, wrap boundaries, fractional seconds, item/group fallback and observer reentrancy.
+13. **RustChunk implementation mapping:** Candidate ItemCooldowns service and progress projection.
+14. **Evidence required before adoption:** Target-version tests for cooldown timing/map mutation and observer order; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0907 — `crates/horizon-world/src/item_defaults.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `fa828ba83d17136817fa3aa04ddff6fb0d480118`
+3. **Size:** 13,779 bytes
+4. **Coverage:** 1–368 EOF (368 logical lines); full source read.
+5. **Purpose:** Loads immutable default item-component snapshots for a resource root and coordinates concurrent loads.
+6. **Dependencies / cross-references:** Native load hooks; items.json; serde_json; Arc/Weak; Mutex/Condvar/OnceLock; item prototypes.
+7. **Implementation / logic:** Weak root-keyed cache shares snapshots; an in-flight gate elects one loader while others wait. Hooks run once and the immutable snapshot is published. Max-stack values are bounded then sanitized.
+8. **Findings:** Single-flight caching is separable; component schema and NeoForge modification hook postdate 1.20.1. Numeric conversion through f64 requires strict codec parity checks.
+9. **RustChunk relevance:** Item defaults/resource loading matter, but this schema is not the target's source of truth.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** This modern component-based schema/API cannot be ported directly to 1.20.1; only independently verified concepts are reusable.
+11. **Target-version implications:** 1.20.1 uses pre-component item definitions. Recreate defaults from target registries/classes, not this modern component table.
+12. **Follow-up checks:** Check 1.20.1 defaults/codecs, reload lifetime, concurrent load failure, hook semantics and fractional numeric inputs.
+13. **RustChunk implementation mapping:** Candidate resource-loader cache design only; do not import the item-component schema.
+14. **Evidence required before adoption:** Target 1.20.1 defaults export, strict codec tests, reload/concurrency/failure tests, A22 memory profile and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0908 — `crates/horizon-world/src/item_durability.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `9f48955fcc71e159e0c1f1cb9d1b2543e42e967c`
+3. **Size:** 5,777 bytes
+4. **Coverage:** 1–191 EOF (191 logical lines); full source read.
+5. **Purpose:** Projects durability and applies damage, break and non-breaking mutation paths.
+6. **Dependencies / cross-references:** ItemStack damage/max-damage; unbreakable state; enchantment processing; creative checks; break callbacks.
+7. **Implementation / logic:** Clamps damage; positive damage passes through enchantment processing. Server notification precedes the write; on break it copies the stack, shrinks the original, then invokes the break callback. Non-breaking damage caps at maxDamage−1.
+8. **Findings:** Notification/write/copy/shrink/callback order is observable; the underlying storage projection is component-based.
+9. **RustChunk relevance:** Tool, armor and shield durability are core mechanics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Translate storage to 1.20.1 ItemStack/NBT and item-class properties; do not import modern durability components.
+12. **Follow-up checks:** Test zero/negative/positive damage, unbreakable/creative items, enchantment reduction, break-copy contents and callback order.
+13. **RustChunk implementation mapping:** Candidate ItemStack durability kernel and player damage service.
+14. **Evidence required before adoption:** Target tests for damage values, enchantments, creative handling and break callback sequence; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0909 — `crates/horizon-world/src/item_particles.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `70a9e0f6bb36d1fac0f0e0693e2a251fffd77bd1`
+3. **Size:** 2,672 bytes
+4. **Coverage:** 1–73 EOF (73 logical lines); full source read.
+5. **Purpose:** Spawns item-eating particles using a held-stack visual snapshot, actor position and orientation.
+6. **Dependencies / cross-references:** Item template; actor RNG; pitch/yaw; eye position; level access; particle sink; vector transforms.
+7. **Implementation / logic:** Creates one item template before the loop; samples random velocity/offset values, rotates by pitch/yaw, offsets from eye position and emits particles.
+8. **Findings:** Random draw count/order and single snapshot are observable; template backing is modern component infrastructure.
+9. **RustChunk relevance:** Eating particles are visible client behavior for later parity.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Compare 1.20.1 particle payload, eye position, rotation convention and RNG sequence.
+12. **Follow-up checks:** Seeded traces for draw order, rotations, offsets, particle count and empty-stack handling.
+13. **RustChunk implementation mapping:** Candidate client eating-particle effect.
+14. **Evidence required before adoption:** Target-version seeded particle tests; mobile render test after renderer exists; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0910 — `crates/horizon-world/src/item_stack_refs.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `a516c93d661e37669aca5b0a6481c0d7d9d743d8`
+3. **Size:** 2,518 bytes
+4. **Coverage:** 1–72 EOF (72 logical lines); full source read.
+5. **Purpose:** Provides shared identity handles for mutable stacks and explicit value copies.
+6. **Dependencies / cross-references:** item_stack_storage.rs; component prototype; Rc<RefCell>; inventory callbacks; simulation-thread ownership.
+7. **Implementation / logic:** Cloning shares Rc identity; equality is pointer identity. ItemStacks::copy creates an independent value; split mutates original and returns another handle.
+8. **Findings:** Identity differs from value equality; Rc<RefCell> is single-thread-oriented and borrows must not cross callbacks.
+9. **RustChunk relevance:** Could simplify inventory mutation semantics, but is an architectural choice.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Verify 1.20.1 ItemStack copy/EMPTY/equality semantics and worker-thread boundaries.
+12. **Follow-up checks:** Decide identity-versus-value requirements; test clone identity, deep copy, split, canonical empty, reentrant borrow and thread ownership.
+13. **RustChunk implementation mapping:** Candidate simulation-thread StackHandle abstraction, separate from data storage.
+14. **Evidence required before adoption:** Architecture decision and tests for identity, copy, split, EMPTY, reentrancy and thread safety; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0911 — `crates/horizon-world/src/item_stack_storage.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `8b5092a62929481df783377c0816837d945eff10`
+3. **Size:** 4,190 bytes
+4. **Coverage:** 1–142 EOF (142 logical lines); full source read.
+5. **Purpose:** Implements stack value storage, emptiness, count changes, component patches, copy/split and consumption.
+6. **Dependencies / cross-references:** ComponentMap/Patch/Prototype; StackRef; item registry; infinite-material callback.
+7. **Implementation / logic:** Stores item/air/count/pop-time/component map. Copy, split, consume and transmute-copy manipulate component patches; item/component equality differs from count equality.
+8. **Findings:** Negative/zero counts, wrapping arithmetic, copy-and-clear and callback order matter; component-patch schema is not 1.20.1.
+9. **RustChunk relevance:** A core ItemStack abstraction is essential, but this representation is incompatible with target.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** This modern component-based schema/API cannot be ported directly to 1.20.1; only independently verified concepts are reusable.
+11. **Target-version implications:** Recreate 1.20.1 pre-component tag/data and EMPTY/count semantics.
+12. **Follow-up checks:** Compare 1.20.1 copy/copyWithCount/split/consume/isEmpty/sameItem/sameItemSameTags and malformed counts/tags.
+13. **RustChunk implementation mapping:** Candidate core ItemStack value type redesigned for target version.
+14. **Evidence required before adoption:** Target source parity and tests for empty/count/tag/copy/split/remainder/creative consume and integer edges; license.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0912 — `crates/horizon-world/src/item_template.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `41a795e1b8369395bb9ea6b4652e37721975f984`
+3. **Size:** 6,907 bytes
+4. **Coverage:** 1–204 EOF (204 logical lines); full source read.
+5. **Purpose:** Defines immutable item templates and validates damageability, stackability, contents and max count.
+6. **Dependencies / cross-references:** Component Patch/Prototype; StackRef/storage; contents schema; max-stack metadata.
+7. **Implementation / logic:** Template patch overrides base patch; validation checks damageability/stackability, contents then max count. apply_validated restores raw patch on error; constructors distinguish zero and negative counts.
+8. **Findings:** Rollback/validation order are deliberate. new rejects air and zero but allows negative; non-empty constructors reject non-positive; contents validation is immediate-only.
+9. **RustChunk relevance:** Template factories can inform stack creation but not with this component representation.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** This modern component-based schema/API cannot be ported directly to 1.20.1; only independently verified concepts are reusable.
+11. **Target-version implications:** Rebuild around 1.20.1 tags and item properties; later container/bundle rules are not baseline.
+12. **Follow-up checks:** Test invalid templates, raw patch rollback, stack limits, damageable stack constraints and contained items.
+13. **RustChunk implementation mapping:** Candidate ItemStack factory/validation layer redesigned for 1.20.1.
+14. **Evidence required before adoption:** Target tests for invalid templates, rollback, stack-size and item-content rules; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0913 — `crates/horizon-world/src/item_use.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `2ffef560f35fe0a89274e671f94cd24742c87a16`
+3. **Size:** 2,148 bytes
+4. **Coverage:** 1–62 EOF (62 logical lines); full source read.
+5. **Purpose:** Computes active blocking state and elapsed item-use ticks.
+6. **Dependencies / cross-references:** Use state; blocking-delay metadata; held item; virtual duration and remaining-tick queries.
+7. **Implementation / logic:** Checks active use and delay, resolves held item/duration and compares elapsed ticks. A separate elapsed-time helper invokes a virtual remaining-tick query and interpolates partial ticks.
+8. **Findings:** Ordinary and virtual remaining-tick paths differ; held item is reread around virtual calls and subtraction wraps.
+9. **RustChunk relevance:** Elapsed use and blocking feed combat and animation.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Map blocking delay to 1.20.1 shield/item classes; modern blocks_attacks component is absent.
+12. **Follow-up checks:** Test active/ended use, hand changes during virtual calls, duration overrides, delay boundary and interpolation.
+13. **RustChunk implementation mapping:** Candidate LivingEntity item-use query helpers.
+14. **Evidence required before adoption:** Target tests for state changes, duration, delay and interpolation; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0914 — `crates/horizon-world/src/item_use_catalog.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `943099692feff6e9e0947a9c5f7ec6eb72329de8`
+3. **Size:** 8,701 bytes
+4. **Coverage:** 1–239 EOF (239 logical lines); full source read.
+5. **Purpose:** Loads a DataVersion-pinned item catalog and maps modern components to typed use metadata.
+6. **Dependencies / cross-references:** DataVersion/schema; item IDs/names; serde_json; durability helpers; component keys.
+7. **Implementation / logic:** Requires schema/DataVersion, contiguous IDs, unique canonical names and air index zero; maps consumable, blocks_attacks, kinetic_weapon and instrument metadata.
+8. **Findings:** Catalog describes pinned 26.3 and modern component keys. Successful parse would not prove 1.20.1 compatibility.
+9. **RustChunk relevance:** Generated registry metadata could help; this concrete catalog cannot be used.
+10. **Decision:** **Primary:** Rewrite required; **Qualifiers:** Version-specific, Reference; **Reason:** This modern component-based schema/API cannot be ported directly to 1.20.1; only independently verified concepts are reusable.
+11. **Target-version implications:** Generate a fresh 1.20.1 catalog; never import 26.3 IDs or component values.
+12. **Follow-up checks:** Create target-generated manifest and verify registry IDs, names, use durations and target codec.
+13. **RustChunk implementation mapping:** Candidate generated ItemRegistry metadata export rebuilt from 1.20.1.
+14. **Evidence required before adoption:** Immutable 1.20.1 catalog and parser rejection/parity tests for versions, IDs, names and item behavior.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0915 — `crates/horizon-world/src/item_use_lifecycle.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `f0f15096faff8db2c5cc6d06f97a60787f5f9943`
+3. **Size:** 5,520 bytes
+4. **Coverage:** 1–172 EOF (172 logical lines); full source read.
+5. **Purpose:** Implements begin/tick/complete/release/stop transitions for living-entity item use.
+6. **Dependencies / cross-references:** UseState; inventory/hand callbacks; item duration/release/finish; side query; sync flags; vibration hooks.
+7. **Implementation / logic:** Tick refreshes stack and calls item tick; completion validates the used hand; release invokes item callback and may tick again; stop clears server state then resets timer/item.
+8. **Findings:** Transition ordering and side-specific branches matter; repeated hand/level reads and finish replacement are observable.
+9. **RustChunk relevance:** Foundational for food, bows, shields and other held-use interactions.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Rebuild around 1.20.1 LivingEntity use state; exclude later kinetic/vibration hooks absent a target equivalent.
+12. **Follow-up checks:** Test all transitions, item swaps, use-on-release, client prediction, callback failure and finish replacement.
+13. **RustChunk implementation mapping:** Generic ItemUse state machine with target-version services.
+14. **Evidence required before adoption:** Target transition tests for start/tick/complete/release/stop and callback order; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0916 — `crates/horizon-world/src/item_use_start.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `376b1d25707982e4f77ac1eca3095d88f097b5e2`
+3. **Size:** 1,748 bytes
+4. **Coverage:** 1–54 EOF (54 logical lines); full source read.
+5. **Purpose:** Starts item use by saving hand/stack/duration and applying server-side synchronization.
+6. **Dependencies / cross-references:** item_use_lifecycle.rs; hand inventory; side query; equipment sync; using/offhand flags; vibration callbacks.
+7. **Implementation / logic:** Returns for empty/already-using; otherwise stores item and duration. Server path synchronizes equipment, sets flags, starts vibration and optionally clears kinetic history.
+8. **Findings:** Equipment sync precedes flag setting; level is queried more than once; later vibration/kinetic hooks may not exist in target.
+9. **RustChunk relevance:** Starting use coordinates client prediction and server state.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Compare 1.20.1 LivingEntity.startUsingItem and retain only target-supported flags/callbacks.
+12. **Follow-up checks:** Test main/offhand, empty/already-using, client/server behavior and equipment packet order.
+13. **RustChunk implementation mapping:** ItemUse start transition.
+14. **Evidence required before adoption:** Target state-transition tests and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0917 — `crates/horizon-world/src/json_file.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `3acc67135ffe1583965ffeea2f301abab2c0faa7`
+3. **Size:** 2,440 bytes
+4. **Coverage:** 1–67 EOF (67 logical lines); full source read.
+5. **Purpose:** Wraps file reads and serde JSON errors with source-path context.
+6. **Dependencies / cross-references:** Rust file/path APIs; serde Deserialize; serde_json.
+7. **Implementation / logic:** Read/parse helpers include the source path in I/O and InvalidData errors; generic read combines both operations. Tests cover malformed, empty and missing input.
+8. **Findings:** Utility is broadly version-neutral. Test code was inspected statically, not executed.
+9. **RustChunk relevance:** Useful diagnostics for registry/data-pack loading.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** No direct game-version schema; adopt only if consistent with RustChunk resource-loader policy.
+12. **Follow-up checks:** Check missing/empty/malformed inputs, path details, error-kind preservation and line/column reporting.
+13. **RustChunk implementation mapping:** Candidate shared JSON/resource error helper.
+14. **Evidence required before adoption:** RustChunk tests for read/parse errors and path context; license review if copied.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0918 — `crates/horizon-world/src/json_folder.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `98096388f69f4192ee19e5fad202e585f8f3156b`
+3. **Size:** 12,914 bytes
+4. **Coverage:** 1–321 EOF (321 logical lines); full source read.
+5. **Purpose:** Recursively lists JSON resources, caches directory bytes and supports prepared-resource bundles.
+6. **Dependencies / cross-references:** json_file.rs; prepared_files; resource IDs/namespaces; serde_json; Arc/Weak/Mutex/Condvar/OnceLock.
+7. **Implementation / logic:** Scans .json paths, maps them to resource IDs and sorts; weak cache shares bytes and single-flight avoids duplicate scans. Prepared resources load from horizon-data.bin and namespaces are merged.
+8. **Findings:** Unreadable entries/subfolders warn and skip while root failure aborts. Prepared format and cache lifecycle are Horizon-specific.
+9. **RustChunk relevance:** Deterministic resource discovery and reduced repeated I/O may help a mobile data-pack loader.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Compare 1.20.1 resource-pack namespace and precedence; prepared bundle format is not Vanilla.
+12. **Follow-up checks:** Check duplicate resource IDs, traversal/error policy, symlinks, reload lifetime and concurrent failure behavior.
+13. **RustChunk implementation mapping:** Candidate ResourceManager JSON-folder provider; prepared-file acceleration optional.
+14. **Evidence required before adoption:** Target discovery parity tests, reload/concurrency tests and Android I/O/memory benchmarks; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0919 — `crates/horizon-world/src/lazy_json.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `280abbb0f24fdec613fe2621bc1164ef3ca5b109`
+3. **Size:** 2,754 bytes
+4. **Coverage:** 1–88 EOF (88 logical lines); full source read.
+5. **Purpose:** Stores JSON text and parses lazily, caching hot reads with OnceLock.
+6. **Dependencies / cross-references:** serde_json::Value; OnceLock; Cow; Clone/Deref/From.
+7. **Implementation / logic:** get caches parsed Value; read borrows cached or returns a temporary owned parse; construction serializes; Clone copies text and cached state.
+8. **Findings:** Trades parse CPU for lower retained object-graph memory; benefit depends on access ratio and payload size.
+9. **RustChunk relevance:** Potential memory optimization on a 6 GB Android device, not required for first playable behavior.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Optional-future, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** No target schema dependency; benchmark workload-specific memory and parse cost.
+12. **Follow-up checks:** Measure cold/hot lookups, scans, clones, peak RSS, load CPU and numeric/string round-trip fidelity.
+13. **RustChunk implementation mapping:** Optional future resource-data memory optimization.
+14. **Evidence required before adoption:** Reproducible target-device benchmark for peak memory/load latency plus numeric/escaping/nesting tests; license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0920 — `crates/horizon-world/src/level/block_entity_neighbor_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `80939032b871d6086374b5e6975cee58501224a0`
+3. **Size:** 6,014 bytes
+4. **Coverage:** 1–174 EOF (174 logical lines); full source read.
+5. **Purpose:** Fixture tests cover block-entity neighbor notifications, weak changes, unloaded neighbors and callback ordering.
+6. **Dependencies / cross-references:** Sibling block_entity_neighbors.rs; World/TestLevel fixture; block registry; observer doubles.
+7. **Implementation / logic:** Tests horizontal directions, adjacent versus farther unloaded cells, weak-change queries and vanilla notification before extension notice.
+8. **Findings:** Test-only. Fixture may early-return if setup unavailable. Reading this file does not execute its tests.
+9. **RustChunk relevance:** Useful regression scenarios if the target comparator/neighbor invalidation path is implemented.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only; **Reason:** Test-only or NeoForge-only content is outside the strict Vanilla 1.20.1 first milestone; retain at most regression scenarios or future-extension notes.
+11. **Target-version implications:** Recreate equivalent cases in RustChunk's own 1.20.1 fixture rather than porting Starling fixtures.
+12. **Follow-up checks:** Check fixture skip behavior and implement executable tests for direction/load boundaries, weak changes and notification order.
+13. **RustChunk implementation mapping:** Candidate regression scenarios only; not runtime code.
+14. **Evidence required before adoption:** Target fixtures that execute all cases and assert direction, load boundaries, weak changes and ordering; no upstream test execution claimed.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0921 — `crates/horizon-world/src/level/block_entity_neighbors.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `894a3ecabdcb01c15952b8249ccb515210d5b06d`
+3. **Size:** 640 bytes
+4. **Coverage:** 1–18 EOF (18 logical lines); full source read.
+5. **Purpose:** Defines an optional observer interface for block-entity neighbor notifications and weak-change propagation.
+6. **Dependencies / cross-references:** BlockPos/BlockStateId; level comparator/neighbor walk; block_entity_neighbor_tests.rs.
+7. **Implementation / logic:** Default observer is no-op and weak-change predicate false; extension is notified after vanilla comparator processing by the caller.
+8. **Findings:** The trait is only an extension point; actual notification walk and loaded-cell policy are defined elsewhere.
+9. **RustChunk relevance:** Comparator and redstone neighbor updates matter; external observer API is optional.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Derive vanilla behavior from 1.20.1 and expose an observer only if RustChunk needs this extension.
+12. **Follow-up checks:** Trace callers and test notification order, weak propagation, unloaded cells and no-subscriber behavior.
+13. **RustChunk implementation mapping:** Optional hook beside the target neighbor invalidation kernel.
+14. **Evidence required before adoption:** Target comparator/redstone tests and call-site trace; license review before reuse.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0922 — `crates/horizon-world/src/level/block_maps.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `4fefdcfe6deb249d2e4d933a9e06976c97e950ab`
+3. **Size:** 12,662 bytes
+4. **Coverage:** 1–309 EOF (309 logical lines); full source read.
+5. **Purpose:** Implements NeoForge block data maps for flammability, oxidation, waxing and derived scrape/unwax relations.
+6. **Dependencies / cross-references:** Behaviours; block registry/state/rank; serde_json; Arc/RwLock; NeoForge data-map identifiers.
+7. **Implementation / logic:** Decodes maps, chooses inverse predecessor by lowest registry rank, removes inverse cycles and swaps immutable map snapshots on reload.
+8. **Findings:** Explicit NeoForge extension, outside strict Vanilla 1.20.1. Tie-break is a local choice and may differ from NeoForge iteration.
+9. **RustChunk relevance:** Some Vanilla fire/copper behavior matters, but the mod data-map API is not baseline.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Version-specific, Optional-future, Reference; **Reason:** Test-only or NeoForge-only content is outside the strict Vanilla 1.20.1 first milestone; retain at most regression scenarios or future-extension notes.
+11. **Target-version implications:** Use 1.20.1 vanilla registry/tag data; mod support requires separate scope authorization.
+12. **Follow-up checks:** Verify only Vanilla fire, copper oxidation, scraping and waxing behavior for this milestone.
+13. **RustChunk implementation mapping:** No first-milestone implementation; optional future mod-extension reference.
+14. **Evidence required before adoption:** Target Vanilla fire/copper/wax tests; future extension needs separate approval and deterministic inverse/cycle tests.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0923 — `crates/horizon-world/src/level/block_maps_tests.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `42ca00987e8e0fddca031c5d425b01d77fdf6edc`
+3. **Size:** 5,843 bytes
+4. **Coverage:** 1–139 EOF (139 logical lines); full source read.
+5. **Purpose:** Fixture tests exercise NeoForge block maps for fire, copper weathering/lightning, waxing/scraping and reload removal.
+6. **Dependencies / cross-references:** block_maps.rs; Behaviours; shared World fixture; block registry; ticks; serde_json fixtures.
+7. **Implementation / logic:** Installs map snapshot, checks fire/copper/waxing effects and state-property preservation, then uninstalls via RAII and rechecks vanilla answers.
+8. **Findings:** Tests concern a mod extension rather than strict Vanilla baseline. Static inspection only; no tests run.
+9. **RustChunk relevance:** Potential regression scenarios only if a separate mod/data-map layer is authorized.
+10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Test-only, Fixture-only, Optional-future; **Reason:** Test-only or NeoForge-only content is outside the strict Vanilla 1.20.1 first milestone; retain at most regression scenarios or future-extension notes.
+11. **Target-version implications:** Keep NeoForge assertions outside strict 1.20.1 target.
+12. **Follow-up checks:** Optional future mod-extension test scenarios only.
+13. **RustChunk implementation mapping:** Separate authorization and isolated RustChunk fixtures; do not claim upstream tests passed.
+14. **Evidence required before adoption:** undefined
+15. **Completion state:** COMPLETE_STATIC
+
+## 0924 — `crates/horizon-world/src/level/bonemeal.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `00f93008280f67c8c98b6603609320dddf191092`
+3. **Size:** 53,700 bytes
+4. **Coverage:** 1–400, 401–800, 801–1000, 1001–1200, 1201–1325 EOF; five consecutive non-overlapping chunks, no more than 400 logical lines each.
+5. **Purpose:** Implements bone-meal validation, success probabilities, plant/crop growth, water-plant behavior and feature/template placement helpers.
+6. **Dependencies / cross-references:** Level Sim/Behaviours; block classes/properties; RNG; fluids; feature registry/world; tags; structure processors.
+7. **Implementation / logic:** Dispatches mod and native bonemeal targets, separates validity from success, preserves per-kind probability/RNG order and handles growth for crops, trees, fungi, grasses, vines, aquatic plants, dripleaf and lichen; also includes feature/template helpers.
+8. **Findings:** Complete source is 53,700 bytes and 1,325 logical lines, not 925. Earlier exploratory fetch stopped at requested line 925 and was wrongly treated as EOF; this re-review reached line 1325 before writing any Ledger record. Includes post-1.20.1 plants such as pitcher crop and dry grasses.
+9. **RustChunk relevance:** Bone-meal and plant growth are recognizable Vanilla systems; this broad source is a behavior reference only.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Map retained blocks/features/tags against 1.20.1; exclude post-target classes and preserve target RNG order.
+12. **Follow-up checks:** Verify target block-kind list, probabilities, RNG draws, brightness/build-height, feature placement, aquatic plant placement and state preservation.
+13. **RustChunk implementation mapping:** Candidate BoneMeal/BonemealableBlock subsystem with version-pinned block-kind table and feature-world adapter.
+14. **Evidence required before adoption:** 1.20.1 block/tag/feature mapping, seeded RNG tests, fixtures for each growth family/feature failure and license review.
+15. **Completion state:** COMPLETE_STATIC
+
+## 0925 — `crates/horizon-world/src/level/buckets.rs`
+
+1. **Source repository/ref:** `rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976`
+2. **Source SHA:** `1698e35c1314c1abbc89ac0c538105d317bd4253`
+3. **Size:** 20,210 bytes
+4. **Coverage:** 1–400, 401–494 EOF; consecutive non-overlapping chunks, no more than 400 logical lines each.
+5. **Purpose:** Implements bucket pickup/empty for fluids, waterlogged blocks, powder snow and mob buckets, plus planned fluid writes for mod containers.
+6. **Dependencies / cross-references:** Level simulation; block classes/interfaces; FluidKind/FluidState; fluid tick scheduler; events/sounds; block destruction; NeoForge hooks.
+7. **Implementation / logic:** Selects bucket result from block/fluid state; plans pour/drain/fill/hiss before applying; FluidWrite records intent. Apply stage mutates blocks, schedules fluid ticks, handles dousing, particles, sounds and game events.
+8. **Findings:** Plan/apply supports external transactions; water/lava basics are relevant but mod fluids, later buckets and NeoForge hooks are version/extension-specific. Event ordering is observable.
+9. **RustChunk relevance:** Water/lava buckets are core world mechanics.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Version-specific, Reference, License-review-required; **Reason:** The behavior or infrastructure concept is relevant, but Starling 26.3 APIs/data require explicit 1.20.1 parity checks before adaptation.
+11. **Target-version implications:** Implement only 1.20.1 Vanilla fluid/bucket contract and filter mod/post-target branches.
+12. **Follow-up checks:** Compare pickup, flowing/source conversion, waterlogging, container placement, replacement/drop order, evaporation, failed writes and sound/event/tick order.
+13. **RustChunk implementation mapping:** Candidate Fluid/Bucket interaction subsystem; retain plan/apply only if a real RustChunk transaction needs it.
+14. **Evidence required before adoption:** Target tests for source/flowing pickup, waterlogging, pour/containers/evaporation, replacement, drops, failure and event ordering; license review.
+15. **Completion state:** COMPLETE_STATIC

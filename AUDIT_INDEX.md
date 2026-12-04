@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the active 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`, with only 0801–0900 currently authorized.
+The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the active 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`. IDs 0801–0950 are authorized; 0901–0925 has passed, 0926–0950 is next, and 0951–1000 remains unauthorized.
 
 ## Project and source pins
 
@@ -23,11 +23,11 @@ Revalidate the pin before source review. A change of source repository, commit, 
 
 ## Current audit status — 2026-12-04
 
-- IDs 0001–0900: 900/900 `COMPLETE_STATIC`; all 36 completed checkpoint read-back QA gates passed.
+- IDs 0001–0925: 925/925 `COMPLETE_STATIC`; all 37 completed 25-file checkpoint read-back QA gates passed.
 - Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 source files reviewed and all four checkpoints PASS.
-- Active Ordinary 50-file authorization: IDs 0901–0950; 0/50 source files reviewed at scope freeze. The two checkpoints are 0901–0925 and 0926–0950.
-- Master Register: 950 contiguous unique selected IDs; 900 `COMPLETE_STATIC` and 50 `UNREVIEWED`. Selected paths/SHA/byte sizes are frozen in the canonical manifest; source review is not complete until the matching Ledger records and QA are verified.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0900 are complete and the authorized 0901–0950 range is pending review. IDs 0951–1000 remain unauthorized.
+- Active Ordinary 50-file authorization: IDs 0901–0950; 25/50 reviewed and checkpoint 0901–0925 is PASS. Checkpoint 0926–0950 remains next.
+- Master Register: 950 contiguous unique selected IDs; 925 `COMPLETE_STATIC` and 25 `UNREVIEWED`. Selected paths/SHA/byte sizes remain frozen in the canonical manifest.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0925 are complete. IDs 0926–0950 remain authorized but unreviewed; IDs 0951–1000 remain unauthorized.
 - Backup: no 1,000-ID milestone backup is due yet. Create one only after IDs 0901–1000 are separately authorized, fully reviewed, reconciled and independently QA-verified; no backup at 950.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 
@@ -55,6 +55,43 @@ Current verified state: IDs 0001–0950 are 950 contiguous unique selected sourc
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
 Selection metadata does not prove a source was reviewed. A source is complete only when its matching 15-field Ledger record and QA evidence are present. IDs 0801–0900 are `COMPLETE_STATIC`; IDs 0901–1000 remain outside authorization until a new explicit grant; IDs 0901–1000 and later require separate explicit authorization.
+
+## Ordinary authorization 0901–0950 — checkpoint 1 (0901–0925) — PASS
+
+- **25/25 sources COMPLETE_STATIC.** Every pinned source SHA and exact byte size matches the frozen Master Register; each file was read from first line through EOF.
+- **Long-file coverage:** 0903: 1–400, 401–488; 0924: 1–400, 401–800, 801–1000, 1001–1200, 1201–1325; 0925: 1–400, 401–494. All ranges are consecutive, non-overlapping and reach EOF.
+- **Correction:** an earlier exploratory fetch of 0924 stopped at requested line 925; the complete pinned file contains 1,325 logical lines. This was corrected before any Ledger record was written.
+- **Target-version finding:** pinned Starling identifies Minecraft 26.3. Modern item-component schemas and NeoForge block maps are not direct 1.20.1 Vanilla implementations.
+- **Codespace:** Runner answered a fresh ping; a temporary full copy of 0924 was read back at 53,700 bytes with matching SHA-256, then deleted. The Runner's final git status reports a clean workspace at the pre-commit HEAD.
+- **Next:** 0926–0950 remains authorized and unreviewed; 0951–1000 remains unauthorized.
+
+| ID | Source path | Blob SHA | Bytes | Primary decision | Qualifiers | Ledger file | Status |
+|---:|---|---|---:|---|---|---|---|
+| 0901 | `crates/horizon-world/src/inventory_pickup.rs` | `8d9545cd339628cf724cdf3eeb854c7c7ba20db9` | 5,167 | Adaptable | Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0902 | `crates/horizon-world/src/inventory_tick.rs` | `a7d38cb157d15a3a368d71b33ecf7c09a301296c` | 2,671 | Adaptable | Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0903 | `crates/horizon-world/src/inventory_use.rs` | `4ef3a14bfee311408709bb0aa51db225a94718e0` | 15,036 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0904 | `crates/horizon-world/src/item_after_use.rs` | `01b4d84df7e95e93b339adeb0cf0dd9f88a5b22c` | 2,548 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0905 | `crates/horizon-world/src/item_blocking.rs` | `22acf744fd58eadf062e2c186b2ffe5ce81ee430` | 3,062 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0906 | `crates/horizon-world/src/item_cooldowns.rs` | `11e840471c1994113c4b251744dfdda8126e51e8` | 4,395 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0907 | `crates/horizon-world/src/item_defaults.rs` | `fa828ba83d17136817fa3aa04ddff6fb0d480118` | 13,779 | Rewrite required | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0908 | `crates/horizon-world/src/item_durability.rs` | `9f48955fcc71e159e0c1f1cb9d1b2543e42e967c` | 5,777 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0909 | `crates/horizon-world/src/item_particles.rs` | `70a9e0f6bb36d1fac0f0e0693e2a251fffd77bd1` | 2,672 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0910 | `crates/horizon-world/src/item_stack_refs.rs` | `a516c93d661e37669aca5b0a6481c0d7d9d743d8` | 2,518 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0911 | `crates/horizon-world/src/item_stack_storage.rs` | `8b5092a62929481df783377c0816837d945eff10` | 4,190 | Rewrite required | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0912 | `crates/horizon-world/src/item_template.rs` | `41a795e1b8369395bb9ea6b4652e37721975f984` | 6,907 | Rewrite required | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0913 | `crates/horizon-world/src/item_use.rs` | `2ffef560f35fe0a89274e671f94cd24742c87a16` | 2,148 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0914 | `crates/horizon-world/src/item_use_catalog.rs` | `943099692feff6e9e0947a9c5f7ec6eb72329de8` | 8,701 | Rewrite required | Version-specific, Reference | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0915 | `crates/horizon-world/src/item_use_lifecycle.rs` | `f0f15096faff8db2c5cc6d06f97a60787f5f9943` | 5,520 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0916 | `crates/horizon-world/src/item_use_start.rs` | `376b1d25707982e4f77ac1eca3095d88f097b5e2` | 1,748 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0917 | `crates/horizon-world/src/json_file.rs` | `3acc67135ffe1583965ffeea2f301abab2c0faa7` | 2,440 | Adaptable | Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0918 | `crates/horizon-world/src/json_folder.rs` | `98096388f69f4192ee19e5fad202e585f8f3156b` | 12,914 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0919 | `crates/horizon-world/src/lazy_json.rs` | `280abbb0f24fdec613fe2621bc1164ef3ca5b109` | 2,754 | Adaptable | Reference, Optional-future, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0920 | `crates/horizon-world/src/level/block_entity_neighbor_tests.rs` | `80939032b871d6086374b5e6975cee58501224a0` | 6,014 | Unnecessary | Test-only, Fixture-only | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0921 | `crates/horizon-world/src/level/block_entity_neighbors.rs` | `894a3ecabdcb01c15952b8249ccb515210d5b06d` | 640 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0922 | `crates/horizon-world/src/level/block_maps.rs` | `4fefdcfe6deb249d2e4d933a9e06976c97e950ab` | 12,662 | Unnecessary | Version-specific, Optional-future, Reference | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0923 | `crates/horizon-world/src/level/block_maps_tests.rs` | `42ca00987e8e0fddca031c5d425b01d77fdf6edc` | 5,843 | Unnecessary | Test-only, Fixture-only, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0924 | `crates/horizon-world/src/level/bonemeal.rs` | `00f93008280f67c8c98b6603609320dddf191092` | 53,700 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0925 | `crates/horizon-world/src/level/buckets.rs` | `1698e35c1314c1abbc89ac0c538105d317bd4253` | 20,210 | Adaptable | Version-specific, Reference, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 
 ## Checkpoint 0801–0825 — COMPLETE_STATIC (1/4 of grant)
 

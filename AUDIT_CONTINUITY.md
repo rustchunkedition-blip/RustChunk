@@ -510,3 +510,13 @@ Pin repository/commit/tree/path/blob SHA/byte size; read text through EOF; valid
 - No backup at 900. The next permitted backup point is only after ID 1000 has also been separately authorized, fully reviewed and independently QA-verified.
 - No build, test execution, APK, installation, device run or gameplay was performed.
 
+## Ordinary authorization 0901–0950 — checkpoint 1 completed (2026-12-04)
+
+- Scope of this entry: exactly IDs 0901–0925. IDs 0926–0950 remain authorized but were not fetched or reviewed during this checkpoint.
+- All 25 sources were fetched from rustchunkedition-blip/starling-fork@0e5bb58a44efa8e38ee067172a11e3c573829976. Source path, Git blob SHA and exact byte size match the frozen Master Register. Each was read through EOF and recorded in the existing 200-ID Ledger AUDIT_LEDGER_801_1000.md with 15 populated fields.
+- Long-file coverage: 0903 (1–400, 401–488), 0924 (1–400, 401–800, 801–1000, 1001–1200, 1201–1325), and 0925 (1–400, 401–494). All range sets are sequential, non-overlapping and through EOF.
+- Correction: the earlier exploratory read of 0924 stopped at line 925 and was incorrectly treated as EOF. The full pinned file is 1,325 logical lines; this was corrected before any Ledger record was written.
+- Codespace Runner answered a fresh ping and reported workspace /workspaces/RustChunk, branch audit/initial-review, base HEAD 378c451a7e0b69ffb8b25ad2fb64e8d9f89e5bf8, clean and synced. Starling sources are not checked out in that workspace; a temporary 0924 source copy was staged for Runner read-back, verifying 53,700 bytes and SHA-256 0a1e1cdbed2351cb8b6a581ab91a664a941ccbe7be738a387daa408f8fee5095. It was deleted; final Runner git status confirmed clean at the base HEAD.
+- Static findings: component-era item defaults/catalog/stack storage/templates need a 1.20.1 rewrite; NeoForge data maps are outside strict Vanilla baseline; inventory/use/durability/bonemeal/buckets are behavioral references pending target parity.
+- Checkpoint result after content commit and independent read-back QA: 25/25 COMPLETE_STATIC, 1/2 checkpoints PASS. Next checkpoint: 0926–0950 within the same already-authorized tranche. IDs 0951–1000 remain unauthorized.
+- Static review only. No upstream tests, build, APK, installation, Android device run or gameplay were executed. main remains unchanged.
