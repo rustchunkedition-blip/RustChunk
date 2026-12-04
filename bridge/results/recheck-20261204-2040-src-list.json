@@ -1,0 +1,8 @@
+{
+  "id": "recheck-20261204-2040-src-list",
+  "status": "error",
+  "started_at": "2026-12-04T17:08:13.735521+00:00",
+  "finished_at": "2026-12-04T17:08:13.735784+00:00",
+  "action": "list_files",
+  "error": "Requested directory does not exist."
+}
