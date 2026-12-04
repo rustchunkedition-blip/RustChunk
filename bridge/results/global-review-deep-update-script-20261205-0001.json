@@ -1,0 +1,14 @@
+{
+  "id": "global-review-deep-update-script-20261205-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:50:35.978302+00:00",
+  "finished_at": "2026-12-04T20:50:35.979744+00:00",
+  "action": "write_file",
+  "output": {
+    "path": "test_global_review.py",
+    "bytes": 4161,
+    "sha256": "13f7929ab707313a1d3665d138a268ee57b19b14e81501ad7e8981019335b436",
+    "created": false,
+    "workspace_changes_are_uncommitted": true
+  }
+}
