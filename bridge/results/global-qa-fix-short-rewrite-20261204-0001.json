@@ -1,0 +1,14 @@
+{
+  "id": "global-qa-fix-short-rewrite-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:04:37.730411+00:00",
+  "finished_at": "2026-12-04T20:04:37.730963+00:00",
+  "action": "write_file",
+  "output": {
+    "path": "audit_tmp/test_global_audit.py",
+    "bytes": 8442,
+    "sha256": "abdc975b5c084e994aba22902c778873edca52a85cd75781cd61c694de81d0f4",
+    "created": false,
+    "workspace_changes_are_uncommitted": true
+  }
+}
