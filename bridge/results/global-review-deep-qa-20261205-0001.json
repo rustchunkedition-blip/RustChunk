@@ -1,0 +1,8 @@
+{
+  "id": "global-review-deep-qa-20261205-0001",
+  "status": "error",
+  "started_at": "2026-12-04T20:48:16.643778+00:00",
+  "finished_at": "2026-12-04T20:48:16.643997+00:00",
+  "action": "write_file",
+  "error": "File does not exist; use create_file to add it."
+}
