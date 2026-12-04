@@ -1,0 +1,7 @@
+{
+  "id": "recheck-20261204-2040-src-list",
+  "action": "list_files",
+  "args": {
+    "path": "crates/horizon-world/src"
+  }
+}
