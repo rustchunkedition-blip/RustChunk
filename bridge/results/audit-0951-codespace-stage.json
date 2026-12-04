@@ -1,0 +1,14 @@
+{
+  "id": "audit-0951-codespace-stage",
+  "status": "ok",
+  "started_at": "2026-12-04T18:40:17.942640+00:00",
+  "finished_at": "2026-12-04T18:40:17.943370+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "audit_tmp/0951_signal_access.rs",
+    "bytes": 3633,
+    "sha256": "28636148c07712932ef58cec04ed56b0b0ad794825d2482fde52b51f17507165",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
