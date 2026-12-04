@@ -3157,7 +3157,7 @@ The filename represents the full authorization range, not the number of records 
 10. **Decision:** **Primary:** Unnecessary; **Qualifiers:** Optional/future, Version-specific, License-review-required; **Reason:** Outside vanilla scope.
 11. **Target-version implications:** Starling is pinned to Minecraft Java 26.3. This file alone does not establish compatibility with RustChunk's Minecraft Java 1.20.1 Vanilla target; version-specific structures and semantics require independent verification.
 12. **Follow-up checks:** Keep outside first milestone; require independently rebuilt 1.20.1 mod and explicit permission before use.
-13. **RustChunk implementation mapping:** undefined
+13. **RustChunk implementation mapping:** Not applicable — metadata-only native-mod descriptor; no RustChunk code subsystem is mapped to this file.
 14. **Evidence required before adoption:** Before adoption: verify exact provenance and per-file/dependency license; validate against Minecraft Java 1.20.1; run relevant static/unit/integration/build checks; inspect APK/artifact contents for private or proprietary inputs; and validate actual behavior on the Galaxy A22. Static review alone is not adoption approval.
 15. **Completion state:** COMPLETE_STATIC
 
