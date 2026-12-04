@@ -1,0 +1,12 @@
+{
+  "id": "crud-05-delete-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T15:38:52.502440+00:00",
+  "finished_at": "2026-12-04T15:38:52.502789+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": ".bridge-smoke-test/roundtrip.txt",
+    "deleted_bytes": 55,
+    "workspace_changes_are_uncommitted": true
+  }
+}
