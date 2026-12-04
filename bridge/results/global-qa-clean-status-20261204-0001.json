@@ -1,0 +1,15 @@
+{
+  "id": "global-qa-clean-status-20261204-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:05:20.381648+00:00",
+  "finished_at": "2026-12-04T20:05:20.399010+00:00",
+  "action": "git_status",
+  "output": {
+    "path": "/workspaces/RustChunk",
+    "git_root": "/workspaces/RustChunk",
+    "branch": "audit/initial-review",
+    "head": "4ba4077f1577c5aba196b34f302d6b765f489cfe",
+    "clean": false,
+    "status": "## audit/initial-review...origin/audit/initial-review\n?? audit_tmp/"
+  }
+}
