@@ -1,0 +1,16 @@
+{
+  "id": "global-qa-tests-20261204-0004",
+  "status": "failed",
+  "started_at": "2026-12-04T20:03:07.104739+00:00",
+  "finished_at": "2026-12-04T20:03:07.309205+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 1,
+    "passed": false,
+    "output": {
+      "text": "test_1000_records_and_15_field_schema (test_global_audit.GlobalAuditTests.test_1000_records_and_15_field_schema) ... ok\ntest_codespace_checkout_identity_and_tracked_cleanliness (test_global_audit.GlobalAuditTests.test_codespace_checkout_identity_and_tracked_cleanliness) ... ok\ntest_every_ledger_entry_matches_pinned_manifest (test_global_audit.GlobalAuditTests.test_every_ledger_entry_matches_pinned_manifest) ... ok\ntest_index_and_master_register_match_all_ledger_rows (test_global_audit.GlobalAuditTests.test_index_and_master_register_match_all_ledger_rows) ... FAIL\ntest_latest_audit_and_qa_boundaries (test_global_audit.GlobalAuditTests.test_latest_audit_and_qa_boundaries) ... ok\ntest_manifest_structure_and_totals (test_global_audit.GlobalAuditTests.test_manifest_structure_and_totals) ... ok\n\n======================================================================\nFAIL: test_index_and_master_register_match_all_ledger_rows (test_global_audit.GlobalAuditTests.test_index_and_master_register_match_all_ledger_rows)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspaces/RustChunk/audit_tmp/test_global_audit.py\", line 156, in test_index_and_master_register_match_all_ledger_rows\n    self.assertIn(\"Legacy decision:\", ix[\"qualifiers\"], x[\"id\"])\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 'Legacy decision:' not found in 'Reference' : 10\n\n----------------------------------------------------------------------\nRan 6 tests in 0.106s\n\nFAILED (failures=1)\n",
+      "truncated": false,
+      "bytes": 1566
+    }
+  }
+}
