@@ -1,0 +1,16 @@
+{
+  "id": "global-review-workspace-cleanup-run-20261205-0001",
+  "status": "ok",
+  "started_at": "2026-12-04T20:52:47.790698+00:00",
+  "finished_at": "2026-12-04T20:52:47.874016+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 0,
+    "passed": true,
+    "output": {
+      "text": "test_remove_temporary_artifacts (test_workspace_cleanup.Cleanup.test_remove_temporary_artifacts) ... ok\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n",
+      "truncated": false,
+      "bytes": 201
+    }
+  }
+}
