@@ -4,7 +4,7 @@
 
 This Index belongs only to the new RustChunk project. It does not continue or import Old-account audit IDs 1–3700. Historical Old records remain in Old and are read-only.
 
-The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`. IDs 0801–0975 are complete and QA-verified; IDs 0976–1000 are authorized but not yet reviewed.
+The initial scope and source pin were approved before ID 0001. Each 200-ID window uses exactly one cumulative Ledger; the 0801–1000 window is recorded in `AUDIT_LEDGER_801_1000.md`. IDs 0801–1000 are complete and QA-verified; the 0951–1000 authorization is closed.
 
 ## Project and source pins
 
@@ -23,12 +23,12 @@ Revalidate the pin before source review. A change of source repository, commit, 
 
 ## Current audit status — 2026-12-04
 
-- IDs 0001–0975: 975/975 `COMPLETE_STATIC`; all 39 completed 25-file checkpoint read-back QA gates passed.
+- IDs 0001–1000: 1000/1000 `COMPLETE_STATIC`; all 40 completed 25-file checkpoint read-back QA gates passed.
 - Completed Exceptional 100-file authorization: IDs 0801–0900; 100/100 sources reviewed and all four checkpoints PASS.
 - Completed Ordinary 50-file authorization: IDs 0901–0950; 50/50 reviewed and both checkpoints PASS.
-- Active Ordinary 50-file authorization: IDs 0951–1000; 25/50 reviewed, checkpoint 0951–0975 PASS, checkpoint 0976–1000 pending.
-- Master Register: 1,000 contiguous unique selected IDs; 975 are `COMPLETE_STATIC` and 25 (0976–1000) remain `UNREVIEWED`. Paths/SHA/byte sizes remain frozen in the canonical manifest.
-- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; records 0801–0975 are complete. IDs 0976–1000 are authorized but remain unreviewed.
+- Completed Ordinary 50-file authorization: IDs 0951–1000; 50/50 reviewed and both checkpoints PASS.
+- Master Register: 1,000 contiguous unique selected IDs; all 1,000 are `COMPLETE_STATIC`. Paths/SHA/byte sizes remain frozen in the canonical manifest.
+- Current Ledger window: `AUDIT_LEDGER_801_1000.md`; all 200 records 0801–1000 are complete.
 - Backup: no 1,000-ID milestone backup is due yet. Create one only after IDs 0901–1000 are separately authorized, fully reviewed, reconciled and independently QA-verified; no backup at 950.
 - `main` remains unchanged at `da9377fbbd1ba7207ed7077c5d29b0d595fa6469`.
 
@@ -1013,12 +1013,37 @@ Each row represents one selected source blob and must map to exactly one detaile
 | 0973 | `crates/horizon-world/src/living_fall.rs` | `df44dd9e5edcd431cca4e35358b2e4da101b3cc0` | 8,040 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0974 | `crates/horizon-world/src/living_fluid.rs` | `efde153eba5737da3059920e2948c9718262e63f` | 5,314 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 | 0975 | `crates/horizon-world/src/living_health.rs` | `5b071e93f931f43df4a6217f583cc063eee64063` | 3,646 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0976 | `crates/horizon-world/src/living_hurt.rs` | `8c95e6c3a95557e2467a954d164bc407bd220ec4` | 12,536 | Rewrite required | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0977 | `crates/horizon-world/src/living_landing.rs` | `cb28df84ca899cb4d5ebddcf6d0114d62aea97a0` | 2,901 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0978 | `crates/horizon-world/src/living_motion.rs` | `0708f099bab3839c7f140b2b4099c3773d70d799` | 8,355 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0979 | `crates/horizon-world/src/living_use_flags.rs` | `ae1ecb31ed5a10661beea44be4c3300fe6e00652` | 869 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0980 | `crates/horizon-world/src/loot.rs` | `9f9574e9789acd342750e36e7f302ba339357129` | 158,681 | Rewrite required | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0981 | `crates/horizon-world/src/loot/fill.rs` | `f94541dc64be1a698555035816f14dabbbee690f` | 3,348 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0982 | `crates/horizon-world/src/loot/holder_sets.rs` | `e3cedba4cc05ffb5bf7342a27effa5676a5e3067` | 15,671 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0983 | `crates/horizon-world/src/loot/load_resources.rs` | `592bb1d50226dac4f15981a35e1bce81aa93ebe0` | 1,997 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0984 | `crates/horizon-world/src/loot/query.rs` | `8adb2bf628b1cd330e750fb9e9e7e992f3b36eb1` | 3,488 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0985 | `crates/horizon-world/src/loot/tags.rs` | `5f867ca66217bb46cd984a5cc5423d81c354db89` | 5,801 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0986 | `crates/horizon-world/src/loot_conditions.rs` | `ca44e1c4a4eb62129a409ab30d8d35233c7ff515` | 579 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0987 | `crates/horizon-world/src/loot_fill_tests.rs` | `177c1c8a6043f7efff2b2fa8838061b5992f22fd` | 6,854 | Unnecessary | Test-only, Fixture-only | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0988 | `crates/horizon-world/src/loot_query.rs` | `254d6a1d10007c432dbe97a166f599338a8171e4` | 3,004 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0989 | `crates/horizon-world/src/loot_query_tests.rs` | `a8aa879a6cdf128ac5d726157c1495352cc63565` | 7,606 | Unnecessary | Test-only, Fixture-only, Version-specific | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0990 | `crates/horizon-world/src/move_gate.rs` | `0b710a4d0e7c5dc5ed7c12c8eb3847710d018bae` | 3,790 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0991 | `crates/horizon-world/src/movement_emission.rs` | `f762ced22f08f7e9cc801e16ad71758ae93e5d72` | 5,607 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0992 | `crates/horizon-world/src/movement_properties.rs` | `b4dcfb8e2eb38fb411db68b5ebb200dc96588cca` | 8,260 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0993 | `crates/horizon-world/src/movement_restitution.rs` | `7006d05ccd929866ff4b2f0adb107e12e29fd432` | 3,820 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0994 | `crates/horizon-world/src/movement_statistics.rs` | `39385cc18631514bdc8e8a925b34cbea34470c22` | 4,514 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0995 | `crates/horizon-world/src/movement_support.rs` | `d42f5d00896ecfe1150a70a08ef0b95cce41e9ef` | 3,597 | Adaptable | Reference, Version-specific, License-review-required | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0996 | `crates/horizon-world/src/native_load_context.rs` | `88e15465730c1059a1a3b1b56193d0d628513a9e` | 28,221 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0997 | `crates/horizon-world/src/native_load_context/recipe_properties.rs` | `c80e4574564944fe681b7ce8519abeed91448f5c` | 1,915 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0998 | `crates/horizon-world/src/native_load_hook_fixtures.rs` | `4522ef0b3ffcb124d4fc5239bcfe2b40f8fbf3d9` | 2,847 | Unnecessary | Test-only, Fixture-only | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 0999 | `crates/horizon-world/src/native_load_hooks.rs` | `17645ab7099c358163b41a7fa824c015d679f1e6` | 2,538 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
+| 1000 | `crates/horizon-world/src/native_worldgen_hooks.rs` | `d36f919a2c83e8e86d2a2003b9cf2a96ba83e37d` | 6,669 | Unnecessary | Reference, Version-specific, Optional-future | `AUDIT_LEDGER_801_1000.md` | COMPLETE_STATIC |
 
 ## Ordering and selection
 
 All authorization and frozen source-selection data now live in one file: `STARLING_REVIEW_MASTER_REGISTER.md`. It contains the authorization histories, tranche-specific selection rationale/group rules, and one merged TSV manifest with IDs 0001–1000. No per-grant Markdown Register or TSV files are active.
 
-Current verified state: IDs 0001–0975 are 975 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. IDs 0976–1000 are the remaining 25 authorized but `UNREVIEWED` sources. All 39 completed checkpoint gates are recorded in `AUDIT_QA_LOG.md`. The active Ordinary 50-file grant is 0951–1000, with checkpoints 0951–0975 and 0976–1000. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. Fifty-two historical decision fields do not use a canonical primary value or omit one; these are marked `Undetermined` here and their legacy decision text is preserved in Qualifiers rather than silently normalized.
+Current verified state: IDs 0001–1000 are 1,000 contiguous unique reviewed source paths, each with 15 populated, ordered Ledger fields. All 40 completed checkpoint gates are recorded in `AUDIT_QA_LOG.md`. The Ordinary 50-file grant 0951–1000 is closed, with checkpoints 0951–0975 and 0976–1000 both PASS. A prior Index audit found only 350 rows despite the old 950-row claim; this table has been reconstructed from the five cumulative Ledgers and cross-checked against the frozen Master Register. Fifty-two historical decision fields do not use a canonical primary value or omit one; these are marked `Undetermined` here and their legacy decision text is preserved in Qualifiers rather than silently normalized.
 
 The former six Markdown Register files and six TSV manifests are superseded by the master file. A temporary `backup/pre-master-register-20261201` ref was created during consolidation, then deleted by the user; the current GitHub lookup for `heads/backup/` returns no refs. No backup ref currently exists. Earlier event sections below may mention the former backup name because it existed at that historical point; the event log is intentionally preserved.
 
