@@ -170,7 +170,7 @@ User authorization: exactly 100 additional sources, IDs 0801–0900, issued 2026
 - Detailed records go in the single 200-ID Ledger `AUDIT_LEDGER_801_1000.md`. IDs 0901–1000 remain unauthorized and must not be fetched or inspected until separately authorized.
 - At freeze: 0/100 sources reviewed. Final verified result: 100/100 source reviews complete; all four checkpoints 0801–0825, 0826–0850, 0851–0875 and 0876–0900 independently PASS. The authorization is closed; IDs 0901–1000 require a separate explicit grant.
 
-### IDs 0901–0950 — ninth Ordinary 50-file tranche (ACTIVE)
+### IDs 0901–0950 — ninth Ordinary 50-file tranche (COMPLETE; CLOSED)
 
 User authorization: exactly 50 additional sources, IDs 0901–0950, issued 2026-12-04. This is the next 50 IDs in the second half of the 200-ID Ledger window 0801–1000. IDs 0951–1000 remain unauthorized.
 
@@ -187,7 +187,7 @@ User authorization: exactly 50 additional sources, IDs 0901–0950, issued 2026-
 
 The following single global TSV block is the canonical, machine-readable sequence for all selected sources. Its six columns preserve the previous manifest schema: sequence, selection_group, blob_size_bytes, blob_sha, source_path, status. Do not split it into per-grant TSV files.
 
-- IDs are globally unique and sequential. Rows 0001–0950 are frozen; later rows may be appended only after a new explicit user authorization and a fresh deterministic selection freeze.
+- IDs are globally unique and sequential. Rows 0001–1000 are frozen and complete; any IDs after 1000 require a new explicit user authorization and a fresh deterministic selection freeze.
 - The row order is authoritative and must never be regenerated from tree order or a locale-dependent sort.
 - Each path is unique. The exact source commit/tree, blob SHA and byte size must be checked before future source review.
 - `COMPLETE_STATIC` means a static source review is recorded in its 15-field Ledger entry; it does not mean tests passed, the project built, or the game ran.
@@ -195,7 +195,7 @@ The following single global TSV block is the canonical, machine-readable sequenc
 
 
 
-### IDs 0951–1000 — tenth Ordinary 50-file tranche (ACTIVE)
+### IDs 0951–1000 — tenth Ordinary 50-file tranche (COMPLETE; CLOSED)
 
 User authorization: exactly 50 additional sources, IDs 0951–1000, issued 2026-12-04. This completes the currently authorized 200-ID Ledger window 0801–1000; no authorization for a global audit beyond ID 1000 is implied.
 
@@ -209,7 +209,7 @@ User authorization: exactly 50 additional sources, IDs 0951–1000, issued 2026-
 
 ## Current authorization boundary
 
-Last completed authorization: 0901–0950 (50/50, 2/2 checkpoints PASS). Active authorization: 0951–1000 (Ordinary 50, 0/50 reviewed, 0/2 checkpoints complete). IDs after 1000 remain unauthorized and must not be selected or fetched for review until a separate explicit grant.
+Last completed authorization: 0951–1000 (50/50, 2/2 checkpoints PASS). No source-review authorization is currently active. IDs after 1000 remain unauthorized and must not be selected or fetched for review until a separate explicit grant. The separately authorized global cross-document review does not authorize source review beyond ID 1000.
 
 - 0901–0950: 0901–0925 (PASS); 0926–0950 (PASS); authorization closed.
 - 0951–1000: 0951–0975 (PASS); 0976–1000 (PASS); authorization closed at 50/50.
