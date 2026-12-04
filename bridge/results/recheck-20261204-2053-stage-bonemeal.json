@@ -1,0 +1,14 @@
+{
+  "id": "recheck-20261204-2053-stage-bonemeal",
+  "status": "ok",
+  "started_at": "2026-12-04T17:13:20.216486+00:00",
+  "finished_at": "2026-12-04T17:13:20.217395+00:00",
+  "action": "create_file",
+  "output": {
+    "path": "audit_tmp/bonemeal_recheck_20261204.rs",
+    "bytes": 53700,
+    "sha256": "0a1e1cdbed2351cb8b6a581ab91a664a941ccbe7be738a387daa408f8fee5095",
+    "created": true,
+    "workspace_changes_are_uncommitted": true
+  }
+}
