@@ -1,0 +1,16 @@
+{
+  "id": "global-review-deep-tests-20261205-0002",
+  "status": "failed",
+  "started_at": "2026-12-04T20:49:11.076036+00:00",
+  "finished_at": "2026-12-04T20:49:11.150402+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 1,
+    "passed": false,
+    "output": {
+      "text": "test_runner_and_checkout (test_global_review.GlobalReviewSmoke.test_runner_and_checkout) ... FAIL\n\n======================================================================\nFAIL: test_runner_and_checkout (test_global_review.GlobalReviewSmoke.test_runner_and_checkout)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspaces/RustChunk/audit_tmp/test_global_review.py\", line 7, in test_runner_and_checkout\n    self.assertEqual(p.stdout.strip(),'7e1bc414747811a9508fd381f844a15f9b193f43')\n    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: '4ba4077f1577c5aba196b34f302d6b765f489cfe' != '7e1bc414747811a9508fd381f844a15f9b193f43'\n- 4ba4077f1577c5aba196b34f302d6b765f489cfe\n+ 7e1bc414747811a9508fd381f844a15f9b193f43\n\n\n----------------------------------------------------------------------\nRan 1 test in 0.007s\n\nFAILED (failures=1)\n",
+      "truncated": false,
+      "bytes": 941
+    }
+  }
+}
