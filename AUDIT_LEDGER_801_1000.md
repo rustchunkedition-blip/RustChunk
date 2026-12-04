@@ -3048,7 +3048,7 @@ The filename identifies the complete 200-ID window, not the current number of re
 7. **Implementation / logic:** Non-water/lava blocks return no handler; non-source fluids and contexts without a living entity return empty shape unless the context forces fluid collision. For a candidate entity shape above the fluid, the code queries fluid above before invoking the entity standability callback.
 8. **Findings:** The explicit callback order and distinction between source/flowing fluids are important. The abstraction depends on Starling's collision-context and entity-identity contracts and may be narrower than 1.20.1's native fluid collision implementation.
 9. **RustChunk relevance:** Fluid collision and entity standing behavior affect movement and world interaction.
-10. **Decision:** **Adaptable; Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The contextual query sequence is a useful reference, but target collision-context and fluid-shape semantics must be rebuilt.
+10. **Decision:** **Primary:** Adaptable; **Qualifiers:** Reference, Version-specific, License-review-required; **Reason:** The contextual query sequence is a useful reference, but target collision-context and fluid-shape semantics must be rebuilt.
 11. **Target-version implications:** Verify 1.20.1 FluidState shape and entity-specific collision behavior; do not assume this custom handler is a drop-in replacement.
 12. **Follow-up checks:** Compare source/flowing water and lava, always-collide contexts, empty entity shapes, above-fluid queries and standability callback order.
 13. **RustChunk implementation mapping:** Context-aware fluid collision-shape provider used by entity movement.
