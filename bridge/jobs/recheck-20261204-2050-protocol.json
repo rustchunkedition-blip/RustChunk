@@ -1,0 +1,7 @@
+{
+  "id": "recheck-20261204-2050-protocol",
+  "action": "read_file",
+  "args": {
+    "path": "AUDIT_PROTOCOL.md"
+  }
+}
