@@ -1,0 +1,12 @@
+{
+  "id": "audit-0951-codespace-cleanup",
+  "status": "ok",
+  "started_at": "2026-12-04T18:40:48.779214+00:00",
+  "finished_at": "2026-12-04T18:40:48.779581+00:00",
+  "action": "delete_file",
+  "output": {
+    "path": "audit_tmp/0951_signal_access.rs",
+    "deleted_bytes": 3633,
+    "workspace_changes_are_uncommitted": true
+  }
+}
