@@ -1,0 +1,16 @@
+{
+  "id": "global-qa-tests-20261204-0001",
+  "status": "failed",
+  "started_at": "2026-12-04T19:58:55.455895+00:00",
+  "finished_at": "2026-12-04T19:58:55.704952+00:00",
+  "action": "python_tests",
+  "output": {
+    "returncode": 1,
+    "passed": false,
+    "output": {
+      "text": "setUpClass (test_global_audit.GlobalAuditTests) ... ERROR\n\n======================================================================\nERROR: setUpClass (test_global_audit.GlobalAuditTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/workspaces/RustChunk/audit_tmp/test_global_audit.py\", line 65, in setUpClass\n    for x in parse_ledger(path, lo, hi):\n             ~~~~~~~~~~~~^^^^^^^^^^^^^^\n  File \"/workspaces/RustChunk/audit_tmp/test_global_audit.py\", line 45, in parse_ledger\n    raise AssertionError(f\"{path}: record IDs/count incorrect\")\nAssertionError: AUDIT_LEDGER_1_200.md: record IDs/count incorrect\n\n----------------------------------------------------------------------\nRan 0 tests in 0.007s\n\nFAILED (errors=1)\n",
+      "truncated": false,
+      "bytes": 789
+    }
+  }
+}
